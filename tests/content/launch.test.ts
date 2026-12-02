@@ -7,7 +7,7 @@ import { loadConfig } from '../../scripts/lib/publish';
 import { summarize } from '../../scripts/lib/report';
 import { TUNING } from '../../scripts/lib/tuning';
 import { readIndex, readPublished, readPublishedExtras, validateContent } from '../../scripts/lib/validate';
-import { LEAGUES, MECHANICS, ROUNDS, STATS, statInfo } from '../../src/shared/catalog';
+import { LEAGUES, MECHANICS, QUESTIONS_PER_DAY, QUESTIONS_PER_ROUND, ROUNDS, STATS, statInfo } from '../../src/shared/catalog';
 import { addDays, daysBetween } from '../../src/shared/dates';
 import { correctChoice, distances, problemsWith } from '../../src/shared/evaluate';
 import { factKeysOf, keyOf, matchupOf, subjectsOf } from '../../src/shared/keys';
@@ -38,15 +38,16 @@ describe('launch coverage', () => {
     expect(index!.days).toEqual(published.map((day) => day.day));
   });
 
-  it('has 12 distinct questions per day, 168 for the launch fortnight', () => {
+  it('has 20 distinct questions per day, 280 for the launch fortnight', () => {
+    expect(QUESTIONS_PER_DAY).toBe(20);
     expect(launch).toHaveLength(14);
     for (const day of launch) {
       const questions = allQuestions(day.manifest);
-      expect(questions, day.day).toHaveLength(12);
-      expect(new Set(questions.map(keyOf)).size).toBe(12);
-      expect(new Set(questions.map((question) => question.id)).size).toBe(12);
+      expect(questions, day.day).toHaveLength(QUESTIONS_PER_DAY);
+      expect(new Set(questions.map(keyOf)).size).toBe(QUESTIONS_PER_DAY);
+      expect(new Set(questions.map((question) => question.id)).size).toBe(QUESTIONS_PER_DAY);
     }
-    expect(launchQuestions).toHaveLength(168);
+    expect(launchQuestions).toHaveLength(280);
   });
 });
 
@@ -54,7 +55,7 @@ describe('every published question', () => {
   it('passes every content rule', () => {
     const result = validateContent({ days: published, index, ledger, facts, extras });
     expect(result.issues).toEqual([]);
-    expect(result.questions).toBe(published.length * 12);
+    expect(result.questions).toBe(published.length * QUESTIONS_PER_DAY);
   });
 
   it('has exactly one correct answer, computed from the numbers', () => {
@@ -104,7 +105,7 @@ describe('every published question', () => {
       expect(shown.name).toBeTruthy();
       expect(shown.license).toBeTruthy();
     }
-    expect(checked).toBe(224); // 56 pairs + 112 single-player questions
+    expect(checked).toBe(374); // 94 pairs + 186 single-player questions
   });
 
   it('prints its season, stat and unit', () => {
@@ -130,26 +131,54 @@ describe('every published question', () => {
 });
 
 describe('round make-up', () => {
-  it('gives each league round three questions from that league, one per mechanic', () => {
+  /** How often each value appears, smallest first: [1, 2, 2] is one thing once and two things twice. */
+  const tally = (values: readonly string[]): number[] => {
+    const counts = new Map<string, number>();
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+    return [...counts.values()].sort((x, y) => x - y);
+  };
+
+  it('gives each league round five questions from that league: every mechanic and every stat, none more than twice', () => {
     for (const day of launch) {
       for (const league of LEAGUES) {
         const round = day.manifest.rounds[league];
-        expect(round).toHaveLength(3);
+        expect(round).toHaveLength(QUESTIONS_PER_ROUND);
         expect(round.every((question) => question.league === league), `${day.day} ${league}`).toBe(true);
         expect(new Set(round.map((question) => question.mechanic))).toEqual(new Set(MECHANICS));
-        expect(new Set(round.map((question) => question.stat)).size).toBe(3);
+        expect(tally(round.map((question) => question.mechanic)), `${day.day} ${league}`).toEqual([1, 2, 2]);
+        expect(tally(round.map((question) => question.stat)), `${day.day} ${league}`).toEqual([1, 2, 2]);
+        // never the same kind of question about the same stat twice in a round
+        expect(new Set(round.map((question) => `${question.mechanic}|${question.stat}`)).size).toBe(QUESTIONS_PER_ROUND);
       }
     }
   });
 
-  it('gives the mixed round one question per league, one per mechanic', () => {
+  it('gives the mixed round every league and every mechanic, none more than twice', () => {
     for (const day of launch) {
       const mixed = day.manifest.rounds.mixed;
-      expect(mixed).toHaveLength(3);
+      expect(mixed).toHaveLength(QUESTIONS_PER_ROUND);
       expect(new Set(mixed.map((question) => question.league)), day.day).toEqual(new Set(LEAGUES));
-      expect(new Set(mixed.map((question) => question.mechanic))).toEqual(new Set(MECHANICS));
+      expect(tally(mixed.map((question) => question.league)), day.day).toEqual([1, 2, 2]);
+      expect(tally(mixed.map((question) => question.mechanic)), day.day).toEqual([1, 2, 2]);
+      // a league that appears twice gets two different kinds of question about two different stats
+      for (const league of LEAGUES) {
+        const own = mixed.filter((question) => question.league === league);
+        expect(new Set(own.map((question) => question.mechanic)).size).toBe(own.length);
+        expect(new Set(own.map((question) => question.stat)).size).toBe(own.length);
+      }
     }
     expect(Object.keys(launch[0]!.manifest.rounds).sort()).toEqual([...ROUNDS].sort());
+  });
+
+  it('never asks the same kind of question twice in a row', () => {
+    for (const day of launch) {
+      for (const round of ROUNDS) {
+        const questions = day.manifest.rounds[round];
+        for (let i = 1; i < questions.length; i += 1) {
+          expect(questions[i]!.mechanic, `${day.day} ${round} ${i + 1}`).not.toBe(questions[i - 1]!.mechanic);
+        }
+      }
+    }
   });
 
   it('rotates mechanic order and league assignments across days', () => {
@@ -170,7 +199,7 @@ describe('freshness', () => {
       expect(seen.get(key), `${question.id} repeats ${seen.get(key)}`).toBeUndefined();
       seen.set(key, question.id);
     }
-    expect(seen.size).toBe(168);
+    expect(seen.size).toBe(280);
   });
 
   it('never reuses a player-season-stat fact, or a player, within a day', () => {
@@ -198,32 +227,36 @@ describe('freshness', () => {
   it('rotates eras, players and stat categories', () => {
     const summary = summarize(launch.map((day) => day.manifest), facts);
     expect(summary.maxPlayerUses).toBeLessThanOrEqual(3);
-    expect(summary.distinctPlayers).toBeGreaterThanOrEqual(150);
+    expect(summary.distinctPlayers).toBeGreaterThanOrEqual(250);
     for (const league of LEAGUES) {
       const own = launchQuestions.filter(({ question }) => question.league === league).map(({ question }) => question);
-      expect(own).toHaveLength(56);
+      // 70 in the league's own rounds, plus one or two a day in the mixed round
+      expect([93, 94]).toContain(own.length);
       for (const stat of STATS[league]) {
         const count = own.filter((question) => question.stat === stat.key).length;
-        expect(count, `${league} ${stat.key}`).toBeGreaterThanOrEqual(16);
-        expect(count).toBeLessThanOrEqual(21);
+        expect(count, `${league} ${stat.key}`).toBeGreaterThanOrEqual(27);
+        expect(count).toBeLessThanOrEqual(35);
       }
       expect(new Set(own.map((question) => question.season)).size, league).toBeGreaterThanOrEqual(12);
     }
     for (const day of launch) {
       for (const league of LEAGUES) {
         const seasons = allQuestions(day.manifest).filter((question) => question.league === league).map((question) => question.season);
-        expect(new Set(seasons).size, `${day.day} ${league}`).toBe(seasons.length); // four questions, four seasons
+        expect(seasons.length).toBeGreaterThanOrEqual(6);
+        expect(new Set(seasons).size, `${day.day} ${league}`).toBe(seasons.length); // six or seven questions, each from a different season
       }
     }
   });
 
   it('balances where the correct answer sits over the batch', () => {
     const { positions } = summarize(launch.map((day) => day.manifest), facts);
-    expect(positions.more[0]! + positions.more[1]!).toBe(56);
+    // 280 questions, a third of them of each kind, give or take the mixed round's odd one out
+    const total = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0);
+    expect(total(positions.more) + total(positions.line) + total(positions.closest)).toBe(280);
+    for (const mechanic of MECHANICS) expect(Math.abs(total(positions[mechanic]) - 280 / 3)).toBeLessThan(3);
     expect(Math.abs(positions.more[0]! - positions.more[1]!)).toBeLessThanOrEqual(4);
     expect(Math.abs(positions.line[0]! - positions.line[1]!)).toBeLessThanOrEqual(4);
-    expect(Math.max(...positions.closest) - Math.min(...positions.closest)).toBeLessThanOrEqual(4);
-    expect(positions.closest.reduce((sum, value) => sum + value, 0)).toBe(56);
+    expect(Math.max(...positions.closest) - Math.min(...positions.closest)).toBeLessThanOrEqual(2);
   });
 });
 
@@ -326,9 +359,9 @@ describe('the validator catches what it claims to', () => {
       rulesFor((days) => {
         const mixed = days[0]!.manifest.rounds.mixed;
         const nhl = days[0]!.manifest.rounds.nhl;
-        mixed[0] = { ...nhl[0]!, id: mixed[0]!.id };
-        mixed[1] = { ...nhl[1]!, id: mixed[1]!.id };
-        mixed[2] = { ...nhl[2]!, id: mixed[2]!.id };
+        mixed.forEach((question, i) => {
+          mixed[i] = { ...nhl[i]!, id: question.id };
+        });
         return days;
       }),
     ).toContain('mixed coverage');

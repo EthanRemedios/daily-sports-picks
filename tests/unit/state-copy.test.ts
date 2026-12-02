@@ -1,10 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { askLine, choiceLabels, combinedNote, contextLine, explainLine, hintLine, revealLines, verdictLine } from '../../src/copy';
+import { QUESTIONS_PER_ROUND, ROUNDS } from '../../src/shared/catalog';
+import { numberWord } from '../../src/shared/format';
 import { ADVANCE_GUARD_MS, advance, answer, currentQuestion, getAttempt, isFinished, results, score, startAttempt } from '../../src/state';
 import { closest, line, more } from '../helpers/questions';
 
 describe('one round in memory', () => {
-  const questions = [more(69, 57), line(52, 50), closest(44, [38, 46, 54])];
+  const questions = [more(69, 57), line(52, 50), closest(44, [38, 46, 54]), more(31, 40), line(18, 20)];
 
   it('accepts exactly one answer per question, however often a button is tapped', () => {
     const attempt = startAttempt('2026-01-01', 'nhl', questions);
@@ -29,17 +34,18 @@ describe('one round in memory', () => {
     expect(advance(attempt, 99_999)).toBe(false); // question two has no answer yet
   });
 
-  it('gives one point per correct answer and finishes after three', () => {
+  it('gives one point per correct answer and finishes after the fifth', () => {
+    expect(questions).toHaveLength(QUESTIONS_PER_ROUND);
     const attempt = startAttempt('2026-01-03', 'nhl', questions);
-    const picks = [0, 1, 1]; // right, wrong, right
+    const picks = [0, 1, 1, 1, 0]; // right, wrong, right, right, wrong
     picks.forEach((pick, i) => {
       expect(currentQuestion(attempt)).toBe(questions[i]);
       answer(attempt, pick, i * 10_000);
       advance(attempt, i * 10_000 + ADVANCE_GUARD_MS);
     });
     expect(isFinished(attempt)).toBe(true);
-    expect(results(attempt)).toEqual([true, false, true]);
-    expect(score(attempt)).toBe(2);
+    expect(results(attempt)).toEqual([true, false, true, true, false]);
+    expect(score(attempt)).toBe(3);
     expect(answer(attempt, 0, 1e9)).toBe(false);
     expect(currentQuestion(attempt)).toBeUndefined();
   });
@@ -54,6 +60,20 @@ describe('one round in memory', () => {
 });
 
 describe('wording', () => {
+  it('says how many rounds and questions there are, in the page as in the game', () => {
+    expect(numberWord(ROUNDS.length)).toBe('four');
+    expect(numberWord(QUESTIONS_PER_ROUND)).toBe('five');
+    expect(numberWord(42)).toBe('42');
+    // The static page text is written by hand, so it is checked against the catalog here.
+    const page = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'index.html'), 'utf8').replace(/\s+/g, ' ');
+    const each = `${numberWord(QUESTIONS_PER_ROUND)} questions`;
+    expect(page).toContain(`Four rounds, ${each} each, from real`); // meta description
+    expect(page).toContain(`Four rounds, ${each} each. New lineup every day.`); // link preview
+    expect(page).toContain(`Each one has ${each}`); // How it works
+    expect(page).toContain(`opens the same ${each} for anyone`);
+    expect(page).not.toMatch(/three questions/);
+  });
+
   it('prints the season, the stat and the unit in every question', () => {
     const who = more(69, 57);
     expect(contextLine(who)).toBe('2023–24 NHL regular season');

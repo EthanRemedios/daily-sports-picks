@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { askLine } from '../../src/copy';
 import { formatDayLong, formatDayShort } from '../../src/shared/dates';
-import { NOW, TODAY, index, playRound, questionsOf } from './helpers';
+import { MIXED_PICKS, NOW, TODAY, index, playRound, questionsOf } from './helpers';
 
 /**
  * `npm run preview:single` packs the build and its published days into one
@@ -46,12 +46,12 @@ test.describe('single-file preview copy', () => {
     await page.locator('.tile[data-round="mixed"]').tap();
     const questions = questionsOf(TODAY, 'mixed');
     await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
-    await playRound(page, questions, [true, true, false]);
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
-    await expect(page.locator('.share__text')).toHaveValue(new RegExp(`Daily Sports Picks: Mixed\\n${formatDayShort(TODAY)}\\n🟩🟩⬛ 2/3\\n.*day=${TODAY}&round=mixed$`));
+    await playRound(page, questions, MIXED_PICKS);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    await expect(page.locator('.share__text')).toHaveValue(new RegExp(`Daily Sports Picks: Mixed\\n${formatDayShort(TODAY)}\\n🟩⬛🟩🟩⬛ 3/5\\n.*day=${TODAY}&round=mixed$`));
 
     await page.locator('.bar .back').tap();
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('You got 2 of 3');
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('You got 3 of 5');
     await page.getByRole('link', { name: 'Earlier lineups' }).tap();
     await expect(page.locator('.days__link')).toHaveCount(3);
 

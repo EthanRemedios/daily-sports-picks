@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { ROUNDS } from '../../src/shared/catalog';
-import { NOW, TODAY, distHtml, index, openAt, playRound, questionsOf } from './helpers';
+import { ALL_RIGHT, MIXED_PICKS, NOW, TODAY, distHtml, index, openAt, playRound, questionsOf } from './helpers';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
 
@@ -33,7 +33,7 @@ test.describe('thin, stateless delivery', () => {
     await openAt(page, NOW);
     for (const round of ROUNDS) {
       await page.locator(`.tile[data-round="${round}"], .tiles--small .tile[data-round="${round}"]`).first().tap();
-      await playRound(page, questionsOf(TODAY, round), [true, false, true]);
+      await playRound(page, questionsOf(TODAY, round), MIXED_PICKS);
       await page.locator('.bar .back').tap();
     }
     violations.push(...(await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? [])));
@@ -54,7 +54,7 @@ test.describe('thin, stateless delivery', () => {
   test('nothing is stored in the browser after playing', async ({ page, context }) => {
     await openAt(page, NOW);
     await page.locator('.tile[data-round="nba"]').tap();
-    await playRound(page, questionsOf(TODAY, 'nba'), [true, true, true]);
+    await playRound(page, questionsOf(TODAY, 'nba'), ALL_RIGHT);
     const stored = await page.evaluate(async () => ({
       cookie: document.cookie,
       local: window.localStorage.length,

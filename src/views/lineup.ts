@@ -1,9 +1,13 @@
 import { h } from '../dom';
 import { MODES } from '../router';
-import { ROUNDS } from '../shared/catalog';
+import { QUESTIONS_PER_ROUND, ROUNDS } from '../shared/catalog';
 import { formatDayLong, formatDayShort, msUntilNextDay } from '../shared/dates';
+import { numberWord } from '../shared/format';
 import { SITE_NAME } from '../share';
 import { archiveLink, homeLink, keyboardHint, modeCard, roundTile, type App } from './common';
+
+/** "Four rounds, five questions each." Built from the catalog so the words cannot drift from the game. */
+const ROUNDS_LEDE = `${numberWord(ROUNDS.length).replace(/^./, (first) => first.toUpperCase())} rounds, ${numberWord(QUESTIONS_PER_ROUND)} questions each.`;
 
 function localTime(ms: number): string {
   return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -31,7 +35,7 @@ export function lineupView(options: LineupOptions): HTMLElement {
         { class: 'masthead' },
         h('h1', { class: 'wordmark', tabindex: -1, 'data-focus': true }, SITE_NAME),
         h('p', { class: 'masthead__date' }, h('time', { datetime: day }, formatDayLong(day))),
-        h('p', { class: 'masthead__lede' }, 'Four rounds, three questions each.'),
+        h('p', { class: 'masthead__lede' }, ROUNDS_LEDE),
       )
     : h(
         'header',

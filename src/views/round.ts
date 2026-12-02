@@ -38,7 +38,8 @@ function progress(attempt: Attempt): HTMLElement {
     'div',
     { class: 'progress' },
     h('ol', { class: 'progress__steps' }, ...items),
-    h('p', { class: 'progress__text' }, `Question ${attempt.index + 1} of ${QUESTIONS_PER_ROUND}`),
+    // "Question" is for screen readers; five boxes leave room for only the count on a small phone.
+    h('p', { class: 'progress__text' }, srOnly('Question '), `${attempt.index + 1} of ${QUESTIONS_PER_ROUND}`),
   );
 }
 

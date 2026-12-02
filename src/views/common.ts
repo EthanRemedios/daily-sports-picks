@@ -22,12 +22,7 @@ export interface App {
   pageUrl(): string;
 }
 
-const TILE_COPY: Record<RoundId, string> = {
-  nhl: 'Play 3 questions',
-  nba: 'Play 3 questions',
-  nfl: 'Play 3 questions',
-  mixed: 'Play 1 per league',
-};
+const TILE_COPY = `Play ${QUESTIONS_PER_ROUND} questions`;
 
 /** For screen readers, where the short visible label is not enough. */
 const TILE_SPOKEN: Record<RoundId, string> = {
@@ -57,13 +52,14 @@ export function roundTile(day: string, round: RoundId, options: { small?: boolea
       'span',
       { class: 'tile__sub tile__sub--done' },
       options.small ? `${score(attempt)} of ${QUESTIONS_PER_ROUND}` : `You got ${score(attempt)} of ${QUESTIONS_PER_ROUND}`,
-      squares(results(attempt), QUESTIONS_PER_ROUND, 'Your answers'),
+      // The small tiles under a result have no room for five squares; the score says it.
+      options.small ? null : squares(results(attempt), QUESTIONS_PER_ROUND, 'Your answers'),
     );
   } else if (attempt && (attempt.index > 0 || attempt.revealed)) {
     const at = Math.min(attempt.index + 1, QUESTIONS_PER_ROUND);
     status = h('span', { class: 'tile__sub' }, options.small ? 'Continue' : `Continue at question ${at}`);
   } else {
-    status = h('span', { class: 'tile__sub' }, options.small ? 'Play' : TILE_COPY[round], options.small ? null : srOnly(`, ${TILE_SPOKEN[round]}`));
+    status = h('span', { class: 'tile__sub' }, options.small ? 'Play' : TILE_COPY, options.small ? null : srOnly(`, ${TILE_SPOKEN[round]}`));
   }
   return h(
     'a',

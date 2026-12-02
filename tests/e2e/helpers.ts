@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page } from '@playwright/test';
-import type { RoundId } from '../../src/shared/catalog';
+import { QUESTIONS_PER_ROUND, type RoundId } from '../../src/shared/catalog';
 import { addDays } from '../../src/shared/dates';
 import { choiceCount, correctChoice } from '../../src/shared/evaluate';
 import type { DayIndex, DayManifest, Question } from '../../src/shared/types';
@@ -56,6 +56,7 @@ export async function next(page: Page): Promise<void> {
 
 /** Play a whole round. `picks` says, per question, whether to answer correctly. */
 export async function playRound(page: Page, questions: Question[], picks: boolean[]): Promise<void> {
+  expect(picks, 'one pick per question').toHaveLength(questions.length);
   for (let i = 0; i < questions.length; i += 1) {
     await expect(page.locator('.round')).toHaveAttribute('data-question', String(i + 1));
     const question = questions[i] as Question;
@@ -63,6 +64,24 @@ export async function playRound(page: Page, questions: Question[], picks: boolea
     await next(page);
   }
   await expect(page.locator('.result')).toBeVisible();
+}
+
+/** Pick patterns for a round, as long as a round is. */
+export const ROUND_SIZE = QUESTIONS_PER_ROUND;
+export const ALL_RIGHT: boolean[] = Array<boolean>(ROUND_SIZE).fill(true);
+export const ALL_WRONG: boolean[] = Array<boolean>(ROUND_SIZE).fill(false);
+/** right, wrong, right, right, wrong */
+export const MIXED_PICKS: boolean[] = [true, false, true, true, false];
+
+/** What a result should show for a set of picks: the score, and the share squares. */
+export function scoreOf(picks: readonly boolean[]): number {
+  return picks.filter(Boolean).length;
+}
+export function shareSquares(picks: readonly boolean[]): string {
+  return picks.map((hit) => (hit ? '🟩' : '⬛')).join('');
+}
+export function shareScore(picks: readonly boolean[]): string {
+  return `${scoreOf(picks)}/${picks.length}`;
 }
 
 export function roundPath(day: string, round: RoundId): string {

@@ -1,4 +1,4 @@
-import { LEAGUES, MECHANICS, ROUNDS, STATS, type League, type Mechanic, type RoundId } from '../../src/shared/catalog';
+import { LEAGUES, MECHANICS, STATS, type League, type Mechanic, type RoundId } from '../../src/shared/catalog';
 import { dayNumber } from '../../src/shared/dates';
 import { rngFor, shuffled } from '../../src/shared/rng';
 
@@ -7,16 +7,25 @@ import { rngFor, shuffled } from '../../src/shared/rng';
  * for answer positions). It never depends on where a batch starts or ends, so
  * appending dates later cannot shift what an earlier date was given.
  *
- * Every round uses all three mechanics. Their order, the stat each one gets,
- * the era the season is drawn from and, in the Mixed round, which league gets
- * which mechanic all rotate with the date.
+ * A round has five questions. There are three mechanics, three stats per
+ * league and three eras, and five does not divide by three, so every round is
+ * built the same way from a three-by-three board:
+ *
+ *   one "single" question, whose mechanic, stat and era appear once, and
+ *   a two-by-two grid: the other two mechanics, each with the other two stats.
+ *
+ * So a round always uses every mechanic and every stat, none more than twice,
+ * and never asks the same kind of question about the same stat twice. Which
+ * mechanic, stat and era is the single one rotates with the date, at a
+ * different phase for each league. The Mixed round is built the same way with
+ * leagues in place of stats: one league appears once, the other two twice.
  */
 
 export const ERAS = 3;
 
 export interface Slot {
   round: RoundId;
-  /** Position within the round, 0 to 2. */
+  /** Position within the round, 0 to 4. */
   index: number;
   league: League;
   mechanic: Mechanic;
@@ -27,107 +36,130 @@ export interface Slot {
   target: number;
 }
 
-/** The six orders of three things. 0–2 are rotations, 3–5 are reflections. */
-const ORDERS: ReadonlyArray<readonly [number, number, number]> = [
-  [0, 1, 2],
-  [1, 2, 0],
-  [2, 0, 1],
-  [0, 2, 1],
-  [2, 1, 0],
-  [1, 0, 2],
-];
+type Shape = Omit<Slot, 'target'>;
 
-function order(n: number): readonly [number, number, number] {
-  return ORDERS[((n % 6) + 6) % 6] as readonly [number, number, number];
+function mod(n: number, m: number): number {
+  return ((n % m) + m) % m;
 }
 
-function leagueMechanics(d: number, l: number): readonly [number, number, number] {
-  return order(d + 2 * l);
+/** The slow counters every rotation below is made from. */
+function phase(d: number): { r: number; q: number; p: number; k: number } {
+  return { r: mod(d, 3), q: mod(Math.floor(d / 3), 3), p: mod(Math.floor(d / 9), 3), k: mod(Math.floor(d / 27), 2) };
 }
 
-function leagueStat(d: number, l: number, i: number): number {
-  return (i + 2 * d + l) % 3;
-}
-
-function leagueEra(d: number, l: number, i: number): number {
-  return (2 * i + Math.floor(d / 6) + 2 * l) % 3;
+interface Cell {
+  /** Row and column on the three-by-three board. */
+  a: number;
+  b: number;
+  era: number;
+  /** Where the cell sits in the two-by-two grid, or null for the single cell. */
+  grid: readonly [number, number] | null;
 }
 
 /**
- * Answer positions for a mechanic's four questions of the day (one per round).
+ * Five cells of a three-by-three board: the single cell and the two-by-two grid
+ * made of the other two rows and the other two columns.
  *
- * They are balanced in small blocks of days: over a block every choice is
- * correct equally often, and inside a block the split is shuffled so there is
- * no rhythm to learn. No single day is ever lopsided, which keeps any stretch
- * of days close to even wherever a batch happens to start.
+ * Eras: the single cell takes the single era, and the grid is a Latin square of
+ * the other two, so a row or a column never gets the same era twice.
  *
- *   two choices    2-day blocks: one day splits 1-3, 2-2 or 3-1, the other day mirrors it
- *   three choices  3-day blocks: every day has each position once plus one extra,
- *                  and the extra is a different position on each of the three days
+ * Order: the two cells on a diagonal of the grid share neither a row nor a
+ * column, so the round runs diagonal, single, other diagonal. Neighbours then
+ * never share a row or a column, and exactly eight such orders exist.
  */
-function targetsFor(seed: string, mechanic: Mechanic, d: number): number[] {
-  const choices = mechanic === 'closest' ? 3 : 2;
-  const block = Math.floor(d / choices);
-  const dayInBlock = ((d % choices) + choices) % choices;
-  const blockRng = rngFor(seed, 'targets', mechanic, block);
-  let counts: number[];
-  if (choices === 2) {
-    const first = [1, 2, 2, 3][Math.floor(blockRng() * 4)] as number;
-    const zeros = dayInBlock === 0 ? first : ROUNDS.length - first;
-    counts = [zeros, ROUNDS.length - zeros];
-  } else {
-    const extra = shuffled([0, 1, 2], blockRng)[dayInBlock] as number;
-    counts = [0, 1, 2].map((position) => (position === extra ? 2 : 1));
-  }
-  const pool = counts.flatMap((count, choice) => Array<number>(count).fill(choice));
-  return shuffled(pool, rngFor(seed, 'targets', mechanic, block, 'day', dayInBlock));
+function five(aSingle: number, bSingle: number, eraSingle: number, flip: number, order: number): Cell[] {
+  const rows = [(aSingle + 1) % 3, (aSingle + 2) % 3] as const;
+  const columns = [(bSingle + 1) % 3, (bSingle + 2) % 3] as const;
+  const eras = [(eraSingle + 1) % 3, (eraSingle + 2) % 3] as const;
+  const cell = (i: number, j: number): Cell => ({ a: rows[i] as number, b: columns[j] as number, era: eras[(i + j + flip) % 2] as number, grid: [i, j] });
+  const single: Cell = { a: aSingle, b: bSingle, era: eraSingle, grid: null };
+  const main = [cell(0, 0), cell(1, 1)];
+  const anti = [cell(0, 1), cell(1, 0)];
+  const o = mod(order, 8);
+  const [first, last] = o < 4 ? [main, anti] : [anti, main];
+  const lead = o % 4 < 2 ? first : [...first].reverse();
+  const tail = o % 2 === 0 ? last : [...last].reverse();
+  return [...lead, single, ...tail];
+}
+
+/** Everything about a day's twenty questions except where the correct answers sit. */
+function shapeOf(d: number): Shape[] {
+  const { r, q, p, k } = phase(d);
+  const slots: Shape[] = [];
+
+  LEAGUES.forEach((league, l) => {
+    // Each league runs the same rotation at its own phase. Over any nine days a
+    // league's single question is every mechanic with every stat exactly once.
+    const rl = (r + l) % 3;
+    const ql = (q + 2 * l) % 3;
+    const cells = five(rl, (2 * rl + ql) % 3, (ql + p) % 3, (k + l) % 2, 5 * d + 3 * l);
+    cells.forEach((cell, index) => {
+      slots.push({ round: league, index, league, mechanic: MECHANICS[cell.a] as Mechanic, stat: STATS[league][cell.b]!.key, era: cell.era });
+    });
+  });
+
+  // Mixed: rows are mechanics, columns are leagues. One league appears once and
+  // the other two twice, each time with a different mechanic and a different stat.
+  const statBase = (q + p) % 3;
+  const cells = five((2 * r + q + 1) % 3, r, (r + p + 2) % 3, k, 3 * d + 1);
+  cells.forEach((cell, index) => {
+    const league = LEAGUES[cell.b] as League;
+    const statStep = cell.grid ? 1 + ((cell.grid[0] + cell.grid[1] + k) % 2) : 0;
+    slots.push({ round: 'mixed', index, league, mechanic: MECHANICS[cell.a] as Mechanic, stat: STATS[league][(statBase + statStep) % 3]!.key, era: cell.era });
+  });
+
+  return slots;
+}
+
+/**
+ * Answer positions.
+ *
+ * Each mechanic has one long, endless sequence of answer positions, and its
+ * questions take the next ones in order: day after day, round after round. The
+ * sequence is made of short blocks, each holding every position equally often
+ * in a shuffled order. So over any stretch of days the positions stay close to
+ * even wherever a batch happens to start, no day is lopsided, and there is no
+ * rhythm to learn.
+ *
+ *   two choices    blocks of four: each position twice
+ *   three choices  blocks of three: each position once
+ *
+ * To know where a day starts in the sequence without counting from the first
+ * day ever, the plan uses its own period: a mechanic is asked exactly 60 times
+ * in every nine-day cycle (five times a day in the league rounds, and fifteen
+ * times per cycle in the Mixed round).
+ */
+const BLOCK: Record<Mechanic, readonly number[]> = { more: [0, 0, 1, 1], line: [0, 0, 1, 1], closest: [0, 1, 2] };
+export const TARGET_CYCLE_DAYS = 9;
+export const TARGETS_PER_CYCLE = 60;
+
+function countOf(shape: readonly Shape[], mechanic: Mechanic): number {
+  return shape.filter((slot) => slot.mechanic === mechanic).length;
+}
+
+/** How many of this mechanic's questions come before day d. */
+function sequenceStart(mechanic: Mechanic, d: number): number {
+  const cycle = Math.floor(d / TARGET_CYCLE_DAYS);
+  let at = cycle * TARGETS_PER_CYCLE;
+  for (let day = cycle * TARGET_CYCLE_DAYS; day < d; day += 1) at += countOf(shapeOf(day), mechanic);
+  return at;
+}
+
+function sequenceValue(seed: string, mechanic: Mechanic, at: number): number {
+  const block = BLOCK[mechanic];
+  const number = Math.floor(at / block.length);
+  return shuffled(block, rngFor(seed, 'targets', mechanic, number))[at - number * block.length] as number;
 }
 
 export function planDay(day: string, seed: string): Slot[] {
   const d = dayNumber(day);
-  const targets = new Map(MECHANICS.map((mechanic) => [mechanic, targetsFor(seed, mechanic, d)] as const));
-  const slots: Slot[] = [];
-  const target = (mechanic: Mechanic, roundIndex: number): number =>
-    (targets.get(mechanic) as number[])[roundIndex] as number;
-
-  LEAGUES.forEach((league, l) => {
-    const mechanics = leagueMechanics(d, l);
-    for (let i = 0; i < 3; i += 1) {
-      const mechanic = MECHANICS[mechanics[i] as number] as Mechanic;
-      slots.push({
-        round: league,
-        index: i,
-        league,
-        mechanic,
-        stat: STATS[league][leagueStat(d, l, i)]!.key,
-        era: leagueEra(d, l, i),
-        target: target(mechanic, l),
-      });
-    }
+  const shape = shapeOf(d);
+  const next = new Map(MECHANICS.map((mechanic) => [mechanic, sequenceStart(mechanic, d)] as const));
+  return shape.map((slot) => {
+    const at = next.get(slot.mechanic) as number;
+    next.set(slot.mechanic, at + 1);
+    return { ...slot, target: sequenceValue(seed, slot.mechanic, at) };
   });
-
-  // Mixed: one question per league. League order and the mechanic each league
-  // gets both rotate daily. Stat and era also step every day, with a slower
-  // shift every six days so that, over time, every league meets every
-  // mechanic, stat and era here equally often.
-  const leagueOrder = order(5 * d + 1);
-  const mechanicOrder = order(d + 1);
-  const slow = Math.floor(d / 6);
-  for (let j = 0; j < 3; j += 1) {
-    const l = leagueOrder[j] as number;
-    const league = LEAGUES[l] as League;
-    const mechanic = MECHANICS[mechanicOrder[j] as number] as Mechanic;
-    slots.push({
-      round: 'mixed',
-      index: j,
-      league,
-      mechanic,
-      stat: STATS[league][(d + slow) % 3]!.key,
-      era: (d + l + 2 * slow) % 3,
-      target: target(mechanic, ROUNDS.indexOf('mixed')),
-    });
-  }
-  return slots;
 }
 
 /** Split a league's seasons (ascending) into three eras of near-equal size. */

@@ -51,18 +51,19 @@ describe('share text', () => {
   const url = 'https://example.com/?day=2026-12-01&round=nba';
 
   it('names the league and date, shows one square per question, and ends with the link', () => {
-    const text = buildShareText({ round: 'nba', day: '2026-12-01', results: [true, false, true], url });
-    expect(text.split('\n')).toEqual(['Daily Sports Picks: NBA', 'Tue, Dec 1, 2026', '🟩⬛🟩 2/3', url]);
+    const text = buildShareText({ round: 'nba', day: '2026-12-01', results: [true, false, true, true, false], url });
+    expect(text.split('\n')).toEqual(['Daily Sports Picks: NBA', 'Tue, Dec 1, 2026', '🟩⬛🟩🟩⬛ 3/5', url]);
   });
 
   it('covers every score and the mixed round', () => {
-    expect(buildShareText({ round: 'mixed', day: '2026-12-14', results: [true, true, true], url })).toContain('Mixed');
-    expect(buildShareText({ round: 'nhl', day: '2026-12-14', results: [true, true, true], url })).toContain('🟩🟩🟩 3/3');
-    expect(buildShareText({ round: 'nfl', day: '2026-12-14', results: [false, false, false], url })).toContain('⬛⬛⬛ 0/3');
+    const all = (hit: boolean) => Array<boolean>(5).fill(hit);
+    expect(buildShareText({ round: 'mixed', day: '2026-12-14', results: all(true), url })).toContain('Mixed');
+    expect(buildShareText({ round: 'nhl', day: '2026-12-14', results: all(true), url })).toContain('🟩🟩🟩🟩🟩 5/5');
+    expect(buildShareText({ round: 'nfl', day: '2026-12-14', results: all(false), url })).toContain('⬛⬛⬛⬛⬛ 0/5');
   });
 
   it('gives nothing away: no names, no totals', () => {
-    const text = buildShareText({ round: 'nhl', day: '2026-12-01', results: [false, true, true], url });
+    const text = buildShareText({ round: 'nhl', day: '2026-12-01', results: [false, true, true, false, true], url });
     expect(text).not.toMatch(/goals|points|assists|yards|Higher|Lower/i);
     expect(text.split('\n')).toHaveLength(4);
   });

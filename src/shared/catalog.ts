@@ -17,7 +17,7 @@ export type Mechanic = (typeof MECHANICS)[number];
 export const SCOPE = 'regular' as const;
 export type Scope = typeof SCOPE;
 
-export const QUESTIONS_PER_ROUND = 3;
+export const QUESTIONS_PER_ROUND = 5;
 export const QUESTIONS_PER_DAY = ROUNDS.length * QUESTIONS_PER_ROUND;
 
 export interface LeagueInfo {

@@ -122,17 +122,31 @@ export function validateContent(snapshot: ContentSnapshot): ValidationResult {
       if (questions.length !== QUESTIONS_PER_ROUND) {
         add(where, 'round size', `has ${questions.length} questions, expected ${QUESTIONS_PER_ROUND}`);
       }
-      const mechanics = questions.map((question) => question.mechanic).sort();
-      if (mechanics.join(',') !== [...MECHANICS].sort().join(',')) {
-        add(where, 'mechanics', `each round uses every mechanic once; found ${mechanics.join(', ')}`);
+      // A round of five uses every mechanic, none more than twice, and never the same one twice in a row.
+      const mechanics = questions.map((question) => question.mechanic);
+      const onceOrTwice = (used: readonly string[], all: readonly string[]): boolean =>
+        all.every((one) => {
+          const times = used.filter((value) => value === one).length;
+          return times >= 1 && times <= 2;
+        });
+      if (!onceOrTwice(mechanics, MECHANICS)) {
+        add(where, 'mechanics', `each round uses every mechanic, none more than twice; found ${mechanics.join(', ')}`);
       }
+      mechanics.forEach((mechanic, i) => {
+        if (i > 0 && mechanic === mechanics[i - 1]) add(`${where} ${i + 1}`, 'mechanics', `same kind of question as the one before it (${mechanic})`);
+      });
       const leagues = questions.map((question) => question.league);
       if (round === 'mixed') {
-        if ([...leagues].sort().join(',') !== [...LEAGUES].sort().join(',')) {
-          add(where, 'mixed coverage', `needs one question per league; found ${leagues.join(', ')}`);
+        if (!onceOrTwice(leagues, LEAGUES)) {
+          add(where, 'mixed coverage', `needs every league, none more than twice; found ${leagues.join(', ')}`);
         }
       } else if (!leagues.every((league) => league === round)) {
         add(where, 'league round', `every question must be ${round}; found ${leagues.join(', ')}`);
+      } else {
+        const stats = questions.map((question) => question.stat);
+        if (!onceOrTwice(stats, STATS[round].map((stat) => stat.key))) {
+          add(where, 'stats', `a league round uses every stat, none more than twice; found ${stats.join(', ')}`);
+        }
       }
 
       questions.forEach((question, i) => {

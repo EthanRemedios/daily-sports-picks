@@ -695,6 +695,11 @@ textarea {
 .square--miss {
   border-style: dashed;
 }
+/* Five squares have to fit beside "You got 4 of 5" on a play button. */
+.tile .square {
+  width: 1rem;
+  height: 1rem;
+}
 
 /* ---------- progress and the heads-up strip */
 
@@ -742,6 +747,9 @@ textarea {
 .hud__note {
   font-weight: 600;
   font-size: 0.9375rem;
+}
+.progress__text {
+  white-space: nowrap;
 }
 .hud__note {
   color: var(--ink-soft);

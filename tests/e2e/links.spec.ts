@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { askLine } from '../../src/copy';
 import { ROUNDS, ROUND_NAME } from '../../src/shared/catalog';
 import { addDays, formatDayCompact, formatDayLong, formatDayShort } from '../../src/shared/dates';
-import { FIRST_DAY, LAST_DAY, NOW, TODAY, choose, index, next, openAt, playRound, questionsOf, right, roundPath } from './helpers';
+import { ALL_RIGHT, FIRST_DAY, LAST_DAY, NOW, ROUND_SIZE, TODAY, choose, index, next, openAt, playRound, questionsOf, right, roundPath } from './helpers';
 
 test.describe('dated links', () => {
   test('a challenge link opens that exact lineup, on any later day', async ({ page }) => {
@@ -111,8 +111,8 @@ test.describe('after coverage ends', () => {
   test('past links keep working', async ({ page }) => {
     await openAt(page, later, roundPath(FIRST_DAY, 'mixed'));
     const questions = questionsOf(FIRST_DAY, 'mixed');
-    await playRound(page, questions, [true, true, true]);
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    await playRound(page, questions, ALL_RIGHT);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
   });
 
   test('before launch, home says so and offers nothing to play', async ({ page }) => {
@@ -136,12 +136,12 @@ test.describe('UTC rollover', () => {
 
     await page.locator('[data-next]').click();
     await expect(page.locator('.round')).toHaveAttribute('data-day', TODAY);
-    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[1]!));
-    await choose(page, right(questions[1]!));
-    await next(page);
-    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[2]!));
-    await choose(page, right(questions[2]!));
-    await next(page);
+    for (const question of questions.slice(1)) {
+      await expect(page.locator('.sheet__ask')).toHaveText(askLine(question));
+      await expect(page.locator('.round')).toHaveAttribute('data-day', TODAY);
+      await choose(page, right(question));
+      await next(page);
+    }
 
     // the result and its share link still belong to the day the round started
     await expect(page.locator('.result')).toHaveAttribute('data-day', TODAY);

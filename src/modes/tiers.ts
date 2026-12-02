@@ -27,7 +27,8 @@ export function mysteryTier(points: number): Tier {
   return ladder(points, [1, 20, 40, 60, 80]);
 }
 
-/** A daily round: three questions. */
-export function roundTier(score: number): Tier {
-  return (['Benched', 'Rookie', 'All-Star', 'Hall of Famer'] as const)[Math.max(0, Math.min(3, score))] as Tier;
+/** A daily round: the share of its questions answered correctly. With five questions, each score has its own title. */
+export function roundTier(score: number, total: number): Tier {
+  const share = total > 0 ? Math.max(0, Math.min(1, score / total)) : 0;
+  return TIERS[Math.round(share * (TIERS.length - 1))] as Tier;
 }

@@ -23,7 +23,7 @@ export function shareLines(title: string, day: string, result: string, url: stri
 /**
  * The text people paste into a group chat. It names the league and date, shows
  * one square per question without giving any answer away, and ends with the
- * link that opens the same three questions.
+ * link that opens the same questions.
  */
 export function buildShareText(input: ShareInput): string {
   const score = input.results.filter(Boolean).length;

@@ -5,7 +5,7 @@ import { formatDayLong } from '../../src/shared/dates';
 import { formatNumber } from '../../src/shared/format';
 import { subjectsOf } from '../../src/shared/keys';
 import { showName } from '../../src/views/round';
-import { NOW, TODAY, choose, next, openAt, playRound, questionsOf, readDay, right, roundPath, wrong } from './helpers';
+import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, choose, next, openAt, playRound, questionsOf, readDay, right, roundPath, scoreOf, wrong } from './helpers';
 
 test.describe('home', () => {
   test('shows four obvious play buttons for today, all on screen without scrolling', async ({ page }) => {
@@ -32,7 +32,8 @@ test.describe('home', () => {
     await openAt(page, NOW);
     await page.locator('.tile[data-round="nfl"]').tap();
     await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
-    await expect(page.locator('.progress__text')).toHaveText('Question 1 of 3');
+    await expect(page.locator('.progress__text')).toHaveText(`Question 1 of ${ROUND_SIZE}`);
+    await expect(page.locator('.progress__step')).toHaveCount(ROUND_SIZE);
     const first = questionsOf(TODAY, 'nfl')[0]!;
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(askLine(first));
     await expect(page).toHaveURL(new RegExp(`\\?day=${TODAY}&round=nfl$`));
@@ -40,16 +41,17 @@ test.describe('home', () => {
 });
 
 for (const round of ROUNDS) {
-  test(`${ROUND_NAME[round]} round: three questions, verified reveals, score out of three`, async ({ page }) => {
+  test(`${ROUND_NAME[round]} round: five questions, verified reveals, score out of five`, async ({ page }) => {
     const questions = questionsOf(TODAY, round);
+    expect(questions).toHaveLength(ROUND_SIZE);
     const manifest = readDay(TODAY);
-    const picks = [true, false, true];
+    const picks = MIXED_PICKS;
     await openAt(page, NOW);
     await page.locator(`.tile[data-round="${round}"]`).tap();
 
     for (const [i, question] of questions.entries()) {
       await expect(page.locator('.round')).toHaveAttribute('data-question', String(i + 1));
-      await expect(page.locator('.progress__text')).toHaveText(`Question ${i + 1} of 3`);
+      await expect(page.locator('.progress__text')).toHaveText(`Question ${i + 1} of ${ROUND_SIZE}`);
       // the question prints its season, league, stat and unit
       await expect(page.locator('.sheet__context')).toHaveText(contextLine(question));
       await expect(page.locator('.sheet__ask')).toHaveText(askLine(question));
@@ -78,51 +80,66 @@ for (const round of ROUNDS) {
       await expect(page.locator('.reveal__source')).toContainText(source.license);
       await expect(page.locator('#announcer')).toContainText(picks[i] ? 'Correct.' : 'Not this time.');
 
-      await expect(page.locator('[data-next]')).toHaveText(i === 2 ? 'See your score' : 'Next question');
+      await expect(page.locator('[data-next]')).toHaveText(i === questions.length - 1 ? 'See your score' : 'Next question');
       await next(page);
     }
 
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You got 2 of 3');
-    await expect(page.locator('.sheet--result .square')).toHaveCount(3);
-    await expect(page.locator('.sheet--result .square--hit')).toHaveCount(2);
-    await expect(page.locator('.sheet--result .square--miss')).toHaveCount(1);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You got 3 of 5');
+    await expect(page.locator('.sheet--result .square')).toHaveCount(5);
+    await expect(page.locator('.sheet--result .square--hit')).toHaveCount(3);
+    await expect(page.locator('.sheet--result .square--miss')).toHaveCount(2);
     await expect(page.locator('.sheet--result .squares')).toContainText('Question 2: missed');
+    await expect(page.locator('.sheet--result .squares')).toContainText('Question 5: missed');
+    await expect(page.locator('.tier')).toContainText('All-Star');
     if (round === 'mixed') expect(new Set(questions.map((question) => question.league))).toEqual(new Set(LEAGUES));
+    // no two questions in a row of the same kind
+    questions.forEach((question, i) => {
+      if (i > 0) expect(question.mechanic, `question ${i + 1}`).not.toBe(questions[i - 1]!.mechanic);
+    });
   });
 }
 
 test.describe('scoring', () => {
   const cases: Array<[string, boolean[], number]> = [
-    ['a perfect round', [true, true, true], 3],
-    ['nothing right', [false, false, false], 0],
-    ['only the last one', [false, false, true], 1],
+    ['a perfect round', ALL_RIGHT, 5],
+    ['nothing right', ALL_WRONG, 0],
+    ['only the last one', [false, false, false, false, true], 1],
+    ['all but one', [true, true, false, true, true], 4],
   ];
   for (const [name, picks, expected] of cases) {
     test(`one point per correct answer: ${name}`, async ({ page }) => {
       await openAt(page, NOW, roundPath(TODAY, 'nba'));
       await playRound(page, questionsOf(TODAY, 'nba'), picks);
       await expect(page.locator('.result')).toHaveAttribute('data-score', String(expected));
-      await expect(page.locator('.score__number')).toHaveText(`${expected} of 3`);
+      expect(scoreOf(picks)).toBe(expected);
+      await expect(page.locator('.score__number')).toHaveText(`${expected} of ${ROUND_SIZE}`);
       await expect(page.locator('.sheet--result .square--hit')).toHaveCount(expected);
+      // the trophy is for a perfect round only, and every score has its own title
+      await expect(page.locator('.sheet--result .prize')).toHaveCount(expected === ROUND_SIZE ? 1 : 0);
+      await expect(page.locator('.tier')).toContainText(['Benched', 'Rookie', 'Starter', 'All-Star', 'MVP', 'Hall of Famer'][expected]!);
     });
   }
 
   test('the lineup remembers finished and unfinished rounds for this tab', async ({ page }) => {
     await openAt(page, NOW);
     await page.locator('.tile[data-round="nhl"]').tap();
-    await playRound(page, questionsOf(TODAY, 'nhl'), [true, true, false]);
+    await playRound(page, questionsOf(TODAY, 'nhl'), MIXED_PICKS);
     // other rounds are offered from the result screen
     await expect(page.locator('.tiles--small .tile')).toHaveCount(3);
     await page.locator('.tiles--small .tile[data-round="nba"]').tap();
     await choose(page, right(questionsOf(TODAY, 'nba')[0]!));
     await page.locator('.bar .back').tap();
-    await expect(page.locator('.tile[data-round="nhl"]')).toContainText('You got 2 of 3');
+    await expect(page.locator('.tile[data-round="nhl"]')).toContainText('You got 3 of 5');
+    await expect(page.locator('.tile[data-round="nhl"] .square')).toHaveCount(5);
+    await expect(page.locator('.tile[data-round="nhl"] .square--hit')).toHaveCount(3);
     await expect(page.locator('.tile[data-round="nba"]')).toContainText('Continue at question 1');
-    await expect(page.locator('.tile[data-round="nfl"]')).toContainText('Play 3 questions');
+    await expect(page.locator('.tile[data-round="nfl"]')).toContainText('Play 5 questions');
     // a finished round opens on its result, not on the questions again
     await page.locator('.tile[data-round="nhl"]').tap();
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
+    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    // the small buttons under a result show a finished round's score in words
+    await expect(page.locator('.tiles--small .tile[data-round="nba"]')).toContainText('Continue');
   });
 });
 
@@ -144,11 +161,11 @@ test.describe('one answer per question', () => {
     await expect(page.locator('.choice.is-picked')).toHaveCount(1);
     await expect(mine).toHaveClass(/is-picked/);
     await next(page);
-    await choose(page, right(questions[1]!));
-    await next(page);
-    await choose(page, right(questions[2]!));
-    await next(page);
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
+    for (const question of questions.slice(1)) {
+      await choose(page, right(question));
+      await next(page);
+    }
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE - 1));
   });
 
   test('a fast double tap cannot skip the reveal', async ({ page }) => {
@@ -180,10 +197,10 @@ test.describe('reload', () => {
     await expect(page.locator('.reveal')).toHaveCount(0);
     await expect(page.locator('.progress__step--miss')).toHaveCount(0);
     // and the fresh attempt scores on its own
-    await playRound(page, questions, [true, true, true]);
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    await playRound(page, questions, ALL_RIGHT);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
     await page.goto('./');
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('Play 1 per league');
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('Play 5 questions');
   });
 });
 

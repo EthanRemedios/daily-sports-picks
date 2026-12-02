@@ -1,6 +1,6 @@
 # Daily Sports Picks
 
-A mobile-first daily sports trivia site. Four rounds a day (NHL, NBA, NFL, Mixed), three questions each, one point per correct answer, and a spoiler-free result to paste into a group chat. An arcade shelf under the rounds adds four more ways to play: Sudden Death, Blitz, Mystery Player and Imposter, a pass-the-phone party game.
+A mobile-first daily sports trivia site. Four rounds a day (NHL, NBA, NFL, Mixed), five questions each, one point per correct answer, and a spoiler-free result to paste into a group chat. An arcade shelf under the rounds adds four more ways to play: Sudden Death, Blitz, Mystery Player and Imposter, a pass-the-phone party game.
 
 It is a static site. The browser downloads HTML, CSS, one script and one small JSON file for the day being played, plus one arcade data file when an arcade mode is opened. There is no backend, login, cookie, database, tracker or runtime API. Questions are prepared ahead of time from open datasets and committed to this repository.
 
@@ -43,7 +43,7 @@ Coverage currently ends **2026-12-14 (UTC)**. Days are UTC calendar dates and a 
 
 `--start` is worked out for you (the day after the last published date). Append refuses to regenerate a published date, to leave a gap, or to overwrite a file.
 
-With today's fact pool the generator can supply 324 more days after 2026-12-14, through 2027-11-03, before it reports a shortage (measured, not estimated; NFL passing yards runs out first). Importing each season when it finishes extends that.
+With today's fact pool the generator can supply 175 more days after 2026-12-14, through 2027-06-07, before it reports a shortage (measured, not estimated; NFL passing yards runs out first, and five slots in that span take a different era than planned). Rounds of five use the pool faster than rounds of three did: the same measurement gave 324 days before the change. Importing each season when it finishes extends the supply, and so does keeping more quarterbacks per season (`POOL_DEPTH.nfl.passing_yards` in `scripts/import/config.ts`, currently 20).
 
 ### What can never happen
 
@@ -74,7 +74,7 @@ Published questions are never rewritten by an import. If a source later corrects
 
 ### Before launch only: starting over
 
-Nothing here is live yet, so the launch batch can still be thrown away, for example to change `launchDay` or `seed` in `content/config.json`. Delete `public/data/days/*.json`, the `public/data/extras/` folder, `public/data/index.json`, `content/ledger.json` and `content/batches/*.md`, then run `npm run content:append` followed by `npm run content:extras`. Rebuilding today gives the same questions and the same arcade data; the day files would differ from the published ones only in carrying NBA team labels, which the fact records gained after the launch batch was published. Do not do this once the site is public: links people have shared would open different questions.
+Nothing here is live yet, so the launch batch can still be thrown away, for example to change `launchDay` or `seed` in `content/config.json`. Delete `public/data/days/*.json`, the `public/data/extras/` folder, `public/data/index.json`, `content/ledger.json` and `content/batches/*.md`, then run `npm run content:append` followed by `npm run content:extras`. With nothing else changed, this rebuilds the same files byte for byte. The launch batch was last rebuilt this way on 2026-12-02, when rounds went from three questions to five. Do not do this once the site is public: links people have shared would open different questions.
 
 ## The arcade
 
@@ -116,7 +116,7 @@ Every number is a full regular-season total. Players traded mid-season carry the
 | NBA | [hoopR player season stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats) (SportsDataverse, from ESPN) | CC BY 4.0 | 2001–02 to 2025–26 | Uses season totals as published. |
 | NFL | [nflverse player stats](https://github.com/nflverse/nflverse-data/releases/tag/stats_player) | CC BY 4.0 | 2011 to 2025 | Uses regular-season totals as published. |
 
-Each record in `content/facts/` keeps the source file URL, the retrieval date, season, scope, stable player id, stat key, unit and exact value, and the team or teams the source lists for that season. The launch batch was built from files retrieved on 2026-12-01. The files were downloaded again on 2026-12-02 (UTC) and re-imported: no value changed, and the facts now carry that date.
+Each record in `content/facts/` keeps the source file URL, the retrieval date, season, scope, stable player id, stat key, unit and exact value, and the team or teams the source lists for that season. The files were retrieved on 2026-12-02 (UTC). An earlier download on 2026-12-01 gave the same value for every record.
 
 Seasons left out on purpose:
 
@@ -174,12 +174,12 @@ content/
                         each arcade data version
 public/data/
   index.json            list of published days and arcade data versions
-  days/YYYY-MM-DD.json  one immutable file per day (12 questions)
+  days/YYYY-MM-DD.json  one immutable file per day (20 questions)
   extras/v1/            arcade.json, mystery.json, party.json (immutable once published)
 tests/                  unit, content and browser tests
 ```
 
-How a day is built: `scripts/lib/rotation.ts` decides, from the date alone, which mechanic, stat and era each of the 12 slots gets and where the correct answer should sit. Every round uses all three mechanics; their order, and which league gets which mechanic in the Mixed round, change daily. Over any 18 days every league meets every mechanic, stat and era equally often. `scripts/lib/generate.ts` then fills each slot from the fact pool, favoring recognizable names and close calls, under the rules above. Tuning lives in `scripts/lib/tuning.ts` and affects future dates only.
+How a day is built: `scripts/lib/rotation.ts` decides, from the date alone, which mechanic, stat and era each of the 20 slots gets and where the correct answer should sit. Five does not divide by three, so every round is one "single" question plus a two-by-two grid: the other two mechanics, each with the other two stats (in the Mixed round, the other two leagues). A round therefore uses every mechanic and every stat, none more than twice, never asks the same kind of question about the same stat twice, and never asks the same kind of question twice in a row. Which mechanic, stat and era is the single one changes daily, at a different phase for each league. Over any nine days every league meets every mechanic with every stat equally often; over any 27 days every era too; over any 54 days every combination of the three. Answer positions come from one continuous shuffled sequence per mechanic, so they stay close to even over any stretch of days and no single day is lopsided. `scripts/lib/generate.ts` then fills each slot from the fact pool, favoring recognizable names and close calls, under the rules above. Tuning lives in `scripts/lib/tuning.ts` and affects future dates only.
 
 How the site behaves:
 
@@ -212,15 +212,15 @@ The experiment is whether people come back on their own and bring friends. The s
 
 Recorded on 2026-12-02 (UTC), on the finished project.
 
-- `npm test`: 157 passed (12 files).
-- `npm run test:e2e`: 86 passed.
-- `npm run content:validate`: 14 days, 168 questions, arcade data v1 with 360 questions, all rules pass.
-- `npm run content:verify-sources`: all 224 published numbers match the source files downloaded on 2026-12-02 (74 NHL, 74 NBA, 76 NFL).
-- Import: 5,320 fact records; 68 independent spot-check totals reproduced exactly. The 2026-12-02 re-import added team information and changed no value.
-- On 2026-12-01, one answer per league was also checked by hand against the cited file with separate tools: Nikita Kucherov 2025–26, 130 points (NHL); Giannis Antetokounmpo 2,014 and Khris Middleton 1,652 points in 2017–18 (NBA); Mike Evans 13 and CeeDee Lamb 12 receiving touchdowns in 2023 (NFL). The Kucherov total also matches independent season reports.
+- `npm test`: 163 passed (12 files).
+- `npm run test:e2e`: 87 passed.
+- `npm run content:validate`: 14 days, 280 questions, arcade data v1 with 360 questions, all rules pass.
+- `npm run content:verify-sources`: all 374 published numbers match the source files downloaded on 2026-12-02 (126 NHL, 125 NBA, 123 NFL).
+- Import: 5,320 fact records; 68 independent spot-check totals reproduced exactly.
+- One launch-day answer per league was also checked by hand against the cited file with tools separate from this project's code (Python's csv module, awk and grep): Nathan MacKinnon 2025–26, 53 goals in 80 regular-season games (NHL); Donovan Mitchell 2025–26, 1,952 points (NBA); Jared Cook 2019, 9 receiving touchdowns (NFL). The MacKinnon total also matches NHL.com's season recap.
 - The build was also served with `python3 -m http.server`, at the root and in a sub-folder. All four rounds were completed and all four arcade modes were opened and played into on a phone-sized viewport, with no failed request and nothing requested outside the folder.
-- The single-file copy was opened from disk with the network blocked, in light and dark themes, and its main screens were looked at: lineup, a reveal, Sudden Death, Blitz, Mystery Player, Imposter setup and a held card.
-- The "starting over" steps above were run in a throwaway copy and produced the same 168 questions and byte-identical arcade data.
+- The single-file copy was opened from disk with the network blocked, in light and dark themes, and its main screens were looked at: lineup, a reveal, Sudden Death, Blitz, Mystery Player, Imposter setup and a held card. The five-question screens (progress row, result, finished-round buttons) were looked at on 360 and 320 pixel wide phones.
+- The "starting over" steps above were run in a throwaway copy and rebuilt every published file byte for byte.
 - A clean copy (`npm ci`, build, tests) was run from scratch.
 
 Not verified:

@@ -8,6 +8,7 @@ import { History, allQuestions, emptyLedger, loadLedger } from '../../scripts/li
 import { contentPaths, dayFile, sha256, type ContentPaths } from '../../scripts/lib/paths';
 import { ContentError, appendDays } from '../../scripts/lib/publish';
 import { readIndex, readPublished, validateContent } from '../../scripts/lib/validate';
+import { QUESTIONS_PER_DAY } from '../../src/shared/catalog';
 import { addDays, dayRange } from '../../src/shared/dates';
 import { keyOf, matchupOf, subjectsOf } from '../../src/shared/keys';
 import { record, store, syntheticStore } from '../helpers/facts';
@@ -77,7 +78,7 @@ describe('appending a batch', () => {
     expect(readIndex(paths)).toEqual({ v: 1, days: result.dates });
     const check = validateContent({ days: published, index: readIndex(paths), ledger: loadLedger(paths), facts: realFacts });
     expect(check.issues).toEqual([]);
-    expect(check.questions).toBe(168);
+    expect(check.questions).toBe(14 * QUESTIONS_PER_DAY);
     expect(existsSync(join(paths.batchesDir, '2026-12-01_2026-12-14.md'))).toBe(true);
   });
 
@@ -114,7 +115,7 @@ describe('appending a batch', () => {
     const check = validateContent({ days: published, index: readIndex(paths), ledger: ledgerAfter, facts: realFacts });
     expect(check.issues).toEqual([]);
     const keys = published.flatMap((day) => allQuestions(day.manifest).map(keyOf));
-    expect(new Set(keys).size).toBe(21 * 12);
+    expect(new Set(keys).size).toBe(21 * QUESTIONS_PER_DAY);
   });
 
   it('gives a date the same lineup whether it was generated in one batch or two', () => {
@@ -169,14 +170,14 @@ describe('appending a batch', () => {
     expect(after.flatMap((question) => subjectsOf(question).map((s) => `${question.league}:${s.id}`))).not.toContain(blockedPlayer);
     expect(after.map(keyOf)).not.toContain(keyOf(single));
     expect(after.map(keyOf)).not.toContain(keyOf(pair));
-    expect(after).toHaveLength(168);
+    expect(after).toHaveLength(14 * QUESTIONS_PER_DAY);
   });
 });
 
 describe('insufficient data', () => {
   it('fails with an actionable shortage report and writes nothing', () => {
     // Enough for a few days, nowhere near enough for sixty.
-    const small = syntheticStore({ seasons: 4, playersPerSeason: 8 });
+    const small = syntheticStore({ seasons: 4, playersPerSeason: 12 });
     const paths = freshRoot();
     const before = listAll(paths.root);
     let caught: unknown;
@@ -187,7 +188,7 @@ describe('insufficient data', () => {
     }
     expect(caught).toBeInstanceOf(ShortageError);
     const message = (caught as ShortageError).message;
-    expect(message).toMatch(/^Not enough content to fill \d{4}-\d{2}-\d{2} (nhl|nba|nfl|mixed) question [123]: (NHL|NBA|NFL) \w+ \((more|line|closest)\)\./);
+    expect(message).toMatch(/^Not enough content to fill \d{4}-\d{2}-\d{2} (nhl|nba|nfl|mixed) question [1-5]: (NHL|NBA|NFL) \w+ \((more|line|closest)\)\./);
     expect(message).toContain('Candidates left after each rule:');
     expect(message).toMatch(/\b0\s+(totals never asked about before|pairs never asked before|totals that allow a fair question|pairs outside the 7-day matchup cooldown|player and fact not already used today)/);
     expect(message).toContain('Nothing was written.');
@@ -199,7 +200,7 @@ describe('insufficient data', () => {
   });
 
   it('publishes a short batch cleanly from a small store', () => {
-    const small = syntheticStore({ seasons: 4, playersPerSeason: 8 });
+    const small = syntheticStore({ seasons: 4, playersPerSeason: 12 });
     const paths = freshRoot();
     const result = appendDays({ paths, facts: small, days: 2 });
     expect(result.dates).toHaveLength(2);
@@ -214,7 +215,7 @@ describe('insufficient data', () => {
 
   it('reports a shortage rather than breaking the matchup cooldown or repeating a pair', () => {
     // One league-stat-season with exactly two comparable players: only one pair exists for it.
-    const facts: FactStore = syntheticStore({ seasons: 6, playersPerSeason: 10 });
+    const facts: FactStore = syntheticStore({ seasons: 6, playersPerSeason: 14 });
     const goals = facts.records.filter((entry) => !(entry.league === 'nhl' && entry.stat === 'goals'));
     const onlyPair = [
       record({ league: 'nhl', stat: 'goals', season: 2015, playerId: 'nhl-1', player: 'NHL Player 1', value: 50, rank: 1 }),
@@ -276,7 +277,7 @@ describe('cooldowns and history', () => {
         }
       }
     });
-    expect(keys.size).toBe(60 * 12);
+    expect(keys.size).toBe(60 * QUESTIONS_PER_DAY);
     expect(relaxations).toEqual([]); // with the real pool, no preference had to give
   });
 

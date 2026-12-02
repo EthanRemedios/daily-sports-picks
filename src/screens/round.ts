@@ -8,7 +8,7 @@ import { resultView } from '../views/result';
 import { announcement, roundView, type RoundHandlers } from '../views/round';
 import { choiceFromKey, isNextKey, settleReveal, type Screen, type Stage } from './types';
 
-/** A daily round: three questions, one answer each, then the score. */
+/** A daily round: five questions, one answer each, then the score. */
 export function openRound(stage: Stage, manifest: DayManifest, day: string, round: RoundId, focus: boolean): Screen {
   const attempt = startAttempt(day, round, manifest.rounds[round]);
   const title = `${ROUND_NAME[round]} round, ${formatDayShort(day)}`;

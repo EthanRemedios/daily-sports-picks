@@ -343,6 +343,9 @@ describe('result titles', () => {
     expect(blitzTier(0, 60)).toBe('Benched');
     expect(blitzTier(20, 60)).toBe('Hall of Famer');
     expect([0, 5, 20, 45, 60, 85, 100].map(mysteryTier)).toEqual(['Benched', 'Rookie', 'Starter', 'All-Star', 'MVP', 'Hall of Famer', 'Hall of Famer']);
-    expect([0, 1, 2, 3].map(roundTier)).toEqual(['Benched', 'Rookie', 'All-Star', 'Hall of Famer']);
+    // a round of five: every score has its own title
+    expect([0, 1, 2, 3, 4, 5].map((score) => roundTier(score, 5))).toEqual(['Benched', 'Rookie', 'Starter', 'All-Star', 'MVP', 'Hall of Famer']);
+    expect(roundTier(3, 3)).toBe('Hall of Famer'); // a perfect round is the top title whatever its length
+    expect(roundTier(0, 0)).toBe('Benched');
   });
 });

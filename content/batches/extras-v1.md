@@ -14,376 +14,376 @@ Applies from 2026-12-01 (UTC). Built from seasons through NHL 2026, NBA 2026, NF
 | NBA    |           60 |              40 |            20 |   120 |
 | NFL    |           60 |              40 |            20 |   120 |
 
-360 questions, 298 different players, nobody more than 4 times. Blitz uses the 300 two-choice questions.
+360 questions, 291 different players, nobody more than 4 times. Blitz uses the 300 two-choice questions.
 
 **NHL**
 
-1. Who had more — NHL 2011–12 goals: Milan Michalek (35) or Alex Ovechkin (38) → Alex Ovechkin by 3 goals
+1. Who had more — NHL 2011–12 goals: Max Pacioretty (33) or Alex Ovechkin (38) → Alex Ovechkin by 5 goals
 2. Who had more — NHL 2012–13 assists: Nicklas Backstrom (40) or Claude Giroux (35) → Nicklas Backstrom by 5 assists
 3. Who had more — NHL 2015–16 points: Joe Thornton (82) or Alex Ovechkin (71) → Joe Thornton by 11 points
 4. Who had more — NHL 2016–17 goals: Nikita Kucherov (40) or Sidney Crosby (44) → Sidney Crosby by 4 goals
-5. Who had more — NHL 2017–18 assists: Patrick Kane (49) or Anze Kopitar (57) → Anze Kopitar by 8 assists
-6. Who had more — NHL 2016–17 points: Artemi Panarin (74) or Phil Kessel (70) → Artemi Panarin by 4 points
+5. Who had more — NHL 2017–18 assists: Nicklas Backstrom (50) or Anze Kopitar (57) → Anze Kopitar by 7 assists
+6. Who had more — NHL 2016–17 points: Blake Wheeler (74) or Johnny Gaudreau (61) → Blake Wheeler by 13 points
 7. Who had more — NHL 2025–26 goals: Jake Guentzel (38) or Kirill Kaprizov (45) → Kirill Kaprizov by 7 goals
-8. Who had more — NHL 2025–26 assists: Artemi Panarin (56) or Leon Draisaitl (62) → Leon Draisaitl by 6 assists
+8. Who had more — NHL 2025–26 assists: Mitch Marner (56) or Leon Draisaitl (62) → Leon Draisaitl by 6 assists
 9. Who had more — NHL 2025–26 points: Macklin Celebrini (115) or Leon Draisaitl (97) → Macklin Celebrini by 18 points
-10. Who had more — NHL 2014–15 goals: Max Pacioretty (37) or Zach Parise (33) → Max Pacioretty by 4 goals
-11. Who had more — NHL 2011–12 assists: PA Parenteau (49) or Evgeni Malkin (59) → Evgeni Malkin by 10 assists
-12. Who had more — NHL 2011–12 points: Ilya Kovalchuk (83) or Jordan Eberle (76) → Ilya Kovalchuk by 7 points
+10. Who had more — NHL 2014–15 goals: Vladimir Tarasenko (37) or Corey Perry (33) → Vladimir Tarasenko by 4 goals
+11. Who had more — NHL 2011–12 assists: Martin St. Louis (49) or Evgeni Malkin (59) → Evgeni Malkin by 10 assists
+12. Who had more — NHL 2011–12 points: Ilya Kovalchuk (83) or Martin St. Louis (74) → Ilya Kovalchuk by 9 points
 13. Who had more — NHL 2020–21 goals: Connor McDavid (33) or Leon Draisaitl (31) → Connor McDavid by 2 goals
-14. Who had more — NHL 2017–18 assists: Aleksander Barkov (51) or Artemi Panarin (55) → Artemi Panarin by 4 assists
-15. Who had more — NHL 2020–21 points: Patrick Kane (66) or Jonathan Huberdeau (61) → Patrick Kane by 5 points
-16. Who had more — NHL 2023–24 goals: Wyatt Johnston (32) or Sebastian Aho (36) → Sebastian Aho by 4 goals
+14. Who had more — NHL 2017–18 assists: Ryan Getzlaf (50) or Artemi Panarin (55) → Artemi Panarin by 5 assists
+15. Who had more — NHL 2020–21 points: Patrick Kane (66) or David Perron (58) → Patrick Kane by 8 points
+16. Who had more — NHL 2023–24 goals: Alex Ovechkin (31) or Kyle Connor (34) → Kyle Connor by 3 goals
 17. Who had more — NHL 2021–22 assists: Mitch Marner (62) or Artemi Panarin (74) → Artemi Panarin by 12 assists
-18. Who had more — NHL 2025–26 points: Kyle Connor (92) or Alex DeBrincat (85) → Kyle Connor by 7 points
-19. Who had more — NHL 2013–14 goals: Phil Kessel (37) or Corey Perry (43) → Corey Perry by 6 goals
+18. Who had more — NHL 2025–26 points: Kyle Connor (92) or Tim Stützle (83) → Kyle Connor by 9 points
+19. Who had more — NHL 2013–14 goals: Max Pacioretty (39) or Joe Pavelski (41) → Joe Pavelski by 2 goals
 20. Who had more — NHL 2015–16 assists: Claude Giroux (45) or Ryan O'Reilly (39) → Claude Giroux by 6 assists
-21. Who had more — NHL 2014–15 points: Nick Foligno (73) or John Tavares (86) → John Tavares by 13 points
-22. Who had more — NHL 2020–21 goals: David Pastrnak (20) or Max Pacioretty (24) → Max Pacioretty by 4 goals
-23. Who had more — NHL 2018–19 assists: Nicklas Backstrom (52) or Claude Giroux (63) → Claude Giroux by 11 assists
-24. Who had more — NHL 2020–21 points: Alex DeBrincat (56) or Nathan MacKinnon (65) → Nathan MacKinnon by 9 points
-25. Who had more — NHL 2022–23 goals: David Pastrnak (61) or Leon Draisaitl (52) → David Pastrnak by 9 goals
-26. Who had more — NHL 2024–25 assists: Nick Suzuki (59) or Mikko Rantanen (56) → Nick Suzuki by 3 assists
-27. Who had more — NHL 2024–25 points: Connor McDavid (100) or Jack Eichel (94) → Connor McDavid by 6 points
-28. Who had more — NHL 2014–15 goals: Tyler Seguin (37) or Sean Monahan (31) → Tyler Seguin by 6 goals
-29. Who had more — NHL 2014–15 assists: Mike Ribeiro (47) or Jamie Benn (52) → Jamie Benn by 5 assists
-30. Who had more — NHL 2015–16 points: Anze Kopitar (74) or Nicklas Backstrom (70) → Anze Kopitar by 4 points
-31. Who had more — NHL 2020–21 goals: Tyler Toffoli (28) or Alex Ovechkin (24) → Tyler Toffoli by 4 goals
-32. Who had more — NHL 2016–17 assists: Patrick Kane (55) or Ryan Johansen (47) → Patrick Kane by 8 assists
-33. Who had more — NHL 2018–19 points: Steven Stamkos (98) or Sebastian Aho (83) → Steven Stamkos by 15 points
-34. Who had more — NHL 2025–26 goals: Matt Boldy (42) or Nikita Kucherov (44) → Nikita Kucherov by 2 goals
-35. Who had more — NHL 2021–22 assists: Nathan MacKinnon (56) or Evgeny Kuznetsov (54) → Nathan MacKinnon by 2 assists
-36. Who had more — NHL 2023–24 points: Robert Thomas (86) or Zach Hyman (77) → Robert Thomas by 9 points
-37. Who had more — NHL 2012–13 goals: Brad Marchand (18) or Phil Kessel (20) → Phil Kessel by 2 goals
-38. Who had more — NHL 2012–13 assists: Sidney Crosby (41) or Ryan Getzlaf (34) → Sidney Crosby by 7 assists
-39. Who had more — NHL 2012–13 points: Chris Kunitz (52) or Martin St. Louis (60) → Martin St. Louis by 8 points
-40. Who had more — NHL 2017–18 goals: Anze Kopitar (35) or Nathan MacKinnon (39) → Nathan MacKinnon by 4 goals
-41. Who had more — NHL 2019–20 assists: Jonathan Huberdeau (55) or Patrick Kane (51) → Jonathan Huberdeau by 4 assists
-42. Who had more — NHL 2019–20 points: Blake Wheeler (65) or Mitch Marner (67) → Mitch Marner by 2 points
-43. Who had more — NHL 2024–25 goals: Brandon Hagel (35) or Sam Reinhart (39) → Sam Reinhart by 4 goals
-44. Who had more — NHL 2025–26 assists: Kyle Connor (53) or William Nylander (49) → Kyle Connor by 4 assists
-45. Who had more — NHL 2024–25 points: Mitch Marner (102) or Kyle Connor (97) → Mitch Marner by 5 points
-46. Who had more — NHL 2015–16 goals: Alex Ovechkin (50) or Jamie Benn (41) → Alex Ovechkin by 9 goals
-47. Who had more — NHL 2014–15 assists: Joe Thornton (49) or Claude Giroux (48) → Joe Thornton by 1 assist
-48. Who had more — NHL 2014–15 points: Henrik Zetterberg (66) or Nicklas Backstrom (78) → Nicklas Backstrom by 12 points
-49. Who had more — NHL 2017–18 goals: Evgeni Malkin (42) or Patrik Laine (44) → Patrik Laine by 2 goals
-50. Who had more — NHL 2017–18 assists: Johnny Gaudreau (60) or Mathew Barzal (63) → Mathew Barzal by 3 assists
-51. Who had more — NHL 2018–19 points: Aleksander Barkov (96) or Mark Scheifele (84) → Aleksander Barkov by 12 points
-52. Who had more — NHL 2021–22 goals: Mikko Rantanen (36) or David Pastrnak (40) → David Pastrnak by 4 goals
-53. Who had more — NHL 2025–26 assists: Martin Necas (62) or Nathan MacKinnon (74) → Nathan MacKinnon by 12 assists
-54. Who had more — NHL 2025–26 points: Tage Thompson (81) or Cole Caufield (88) → Cole Caufield by 7 points
-55. Who had more — NHL 2013–14 goals: Sidney Crosby (36) or Max Pacioretty (39) → Max Pacioretty by 3 goals
-56. Who had more — NHL 2013–14 assists: Sidney Crosby (68) or Joe Thornton (65) → Sidney Crosby by 3 assists
-57. Who had more — NHL 2014–15 points: Jamie Benn (87) or Tyler Seguin (77) → Jamie Benn by 10 points
-58. Who had more — NHL 2017–18 goals: Nikita Kucherov (39) or John Tavares (37) → Nikita Kucherov by 2 goals
-59. Who had more — NHL 2019–20 assists: David Pastrnak (47) or Nikita Kucherov (52) → Nikita Kucherov by 5 assists
-60. Who had more — NHL 2019–20 points: Steven Stamkos (66) or Jonathan Huberdeau (78) → Jonathan Huberdeau by 12 points
+21. Who had more — NHL 2014–15 points: Nicklas Backstrom (78) or Sidney Crosby (84) → Sidney Crosby by 6 points
+22. Who had more — NHL 2020–21 goals: Nathan MacKinnon (20) or Max Pacioretty (24) → Max Pacioretty by 4 goals
+23. Who had more — NHL 2018–19 assists: Mikko Rantanen (56) or Aleksander Barkov (61) → Aleksander Barkov by 5 assists
+24. Who had more — NHL 2020–21 points: Aleksander Barkov (58) or Sidney Crosby (62) → Sidney Crosby by 4 points
+25. Who had more — NHL 2022–23 goals: Mikko Rantanen (55) or Brayden Point (51) → Mikko Rantanen by 4 goals
+26. Who had more — NHL 2024–25 assists: Clayton Keller (60) or Artemi Panarin (52) → Clayton Keller by 8 assists
+27. Who had more — NHL 2024–25 points: David Pastrnak (106) or Mikko Rantanen (88) → David Pastrnak by 18 points
+28. Who had more — NHL 2014–15 goals: Zach Parise (33) or Evgeni Malkin (28) → Zach Parise by 5 goals
+29. Who had more — NHL 2014–15 assists: Ryan Getzlaf (45) or Joe Thornton (49) → Joe Thornton by 4 assists
+30. Who had more — NHL 2015–16 points: Anze Kopitar (74) or John Tavares (70) → Anze Kopitar by 4 points
+31. Who had more — NHL 2020–21 goals: Brad Marchand (29) or Alex Ovechkin (24) → Brad Marchand by 5 goals
+32. Who had more — NHL 2016–17 assists: Patrick Kane (55) or Tyler Seguin (46) → Patrick Kane by 9 assists
+33. Who had more — NHL 2018–19 points: Aleksander Barkov (96) or Mark Scheifele (84) → Aleksander Barkov by 12 points
+34. Who had more — NHL 2025–26 goals: Filip Forsberg (40) or Nikita Kucherov (44) → Nikita Kucherov by 4 goals
+35. Who had more — NHL 2021–22 assists: Sidney Crosby (53) or Brad Marchand (48) → Sidney Crosby by 5 assists
+36. Who had more — NHL 2023–24 points: Sebastian Aho (89) or Gustav Nyquist (75) → Sebastian Aho by 14 points
+37. Who had more — NHL 2012–13 goals: Blake Wheeler (19) or Thomas Vanek (20) → Thomas Vanek by 1 goal
+38. Who had more — NHL 2012–13 assists: Mike Ribeiro (36) or Ryan Getzlaf (34) → Mike Ribeiro by 2 assists
+39. Who had more — NHL 2012–13 points: Steven Stamkos (57) or Martin St. Louis (60) → Martin St. Louis by 3 points
+40. Who had more — NHL 2017–18 goals: Anze Kopitar (35) or James van Riemsdyk (36) → James van Riemsdyk by 1 goal
+41. Who had more — NHL 2019–20 assists: Jonathan Huberdeau (55) or Evgeni Malkin (49) → Jonathan Huberdeau by 6 assists
+42. Who had more — NHL 2019–20 points: Blake Wheeler (65) or Sebastian Aho (66) → Sebastian Aho by 1 point
+43. Who had more — NHL 2024–25 goals: John Tavares (38) or Alex DeBrincat (39) → Alex DeBrincat by 1 goal
+44. Who had more — NHL 2025–26 assists: Mikko Rantanen (55) or Jason Robertson (51) → Mikko Rantanen by 4 assists
+45. Who had more — NHL 2024–25 points: Leon Draisaitl (106) or Mark Scheifele (87) → Leon Draisaitl by 19 points
+46. Who had more — NHL 2015–16 goals: Patrick Kane (46) or Jamie Benn (41) → Patrick Kane by 5 goals
+47. Who had more — NHL 2014–15 assists: Mike Ribeiro (47) or Alexander Steen (40) → Mike Ribeiro by 7 assists
+48. Who had more — NHL 2014–15 points: Claude Giroux (73) or Tyler Seguin (77) → Tyler Seguin by 4 points
+49. Who had more — NHL 2016–17 goals: Patrick Marleau (27) or Jeff Carter (32) → Jeff Carter by 5 goals
+50. Who had more — NHL 2017–18 assists: Phil Kessel (58) or Jakub Voracek (65) → Jakub Voracek by 7 assists
+51. Who had more — NHL 2018–19 points: Mitch Marner (94) or Jonathan Toews (81) → Mitch Marner by 13 points
+52. Who had more — NHL 2021–22 goals: William Nylander (34) or Jake Guentzel (40) → Jake Guentzel by 6 goals
+53. Who had more — NHL 2025–26 assists: Mark Scheifele (67) or Nathan MacKinnon (74) → Nathan MacKinnon by 7 assists
+54. Who had more — NHL 2025–26 points: Wyatt Johnston (86) or Cole Caufield (88) → Cole Caufield by 2 points
+55. Who had more — NHL 2013–14 goals: Tyler Seguin (37) or Corey Perry (43) → Corey Perry by 6 goals
+56. Who had more — NHL 2013–14 assists: Ryan Getzlaf (56) or Matt Duchene (47) → Ryan Getzlaf by 9 assists
+57. Who had more — NHL 2013–14 points: Jonathan Toews (68) or Gabriel Landeskog (65) → Jonathan Toews by 3 points
+58. Who had more — NHL 2017–18 goals: Connor McDavid (41) or Claude Giroux (34) → Connor McDavid by 7 goals
+59. Who had more — NHL 2019–20 assists: David Pastrnak (47) or Ryan O'Reilly (49) → Ryan O'Reilly by 2 assists
+60. Who had more — NHL 2019–20 points: Brad Marchand (87) or Nathan MacKinnon (93) → Nathan MacKinnon by 6 points
 61. Higher or lower — NHL 2012–13 goals: Steven Stamkos vs benchmark 35 → LOWER (29, 6 away)
-62. Higher or lower — NHL 2015–16 assists: Joe Thornton vs benchmark 55 → HIGHER (63, 8 away)
-63. Higher or lower — NHL 2012–13 points: Steven Stamkos vs benchmark 65 → LOWER (57, 8 away)
-64. Higher or lower — NHL 2017–18 goals: Connor McDavid vs benchmark 45 → LOWER (41, 4 away)
-65. Higher or lower — NHL 2018–19 assists: Mitch Marner vs benchmark 75 → LOWER (68, 7 away)
-66. Higher or lower — NHL 2019–20 points: John Tavares vs benchmark 65 → LOWER (60, 5 away)
+62. Higher or lower — NHL 2015–16 assists: Patrick Kane vs benchmark 55 → HIGHER (60, 5 away)
+63. Higher or lower — NHL 2012–13 points: Taylor Hall vs benchmark 55 → LOWER (50, 5 away)
+64. Higher or lower — NHL 2017–18 goals: John Tavares vs benchmark 40 → LOWER (37, 3 away)
+65. Higher or lower — NHL 2018–19 assists: Brent Burns vs benchmark 70 → LOWER (67, 3 away)
+66. Higher or lower — NHL 2019–20 points: Anze Kopitar vs benchmark 70 → LOWER (62, 8 away)
 67. Higher or lower — NHL 2025–26 goals: Macklin Celebrini vs benchmark 40 → HIGHER (45, 5 away)
-68. Higher or lower — NHL 2022–23 assists: Tim Stützle vs benchmark 45 → HIGHER (51, 6 away)
-69. Higher or lower — NHL 2025–26 points: Jack Hughes vs benchmark 70 → HIGHER (77, 7 away)
-70. Higher or lower — NHL 2015–16 goals: Filip Forsberg vs benchmark 40 → LOWER (33, 7 away)
+68. Higher or lower — NHL 2023–24 assists: Nikita Kucherov vs benchmark 95 → HIGHER (100, 5 away)
+69. Higher or lower — NHL 2025–26 points: Mika Zibanejad vs benchmark 75 → HIGHER (78, 3 away)
+70. Higher or lower — NHL 2015–16 goals: Patrice Bergeron vs benchmark 35 → LOWER (32, 3 away)
 71. Higher or lower — NHL 2015–16 assists: Brent Burns vs benchmark 50 → LOWER (48, 2 away)
-72. Higher or lower — NHL 2014–15 points: Joe Pavelski vs benchmark 75 → LOWER (70, 5 away)
-73. Higher or lower — NHL 2016–17 goals: Mark Scheifele vs benchmark 35 → LOWER (32, 3 away)
-74. Higher or lower — NHL 2017–18 assists: Taylor Hall vs benchmark 60 → LOWER (54, 6 away)
+72. Higher or lower — NHL 2014–15 points: Evgeni Malkin vs benchmark 75 → LOWER (70, 5 away)
+73. Higher or lower — NHL 2016–17 goals: Chris Kreider vs benchmark 30 → LOWER (28, 2 away)
+74. Higher or lower — NHL 2017–18 assists: Henrik Sedin vs benchmark 50 → LOWER (47, 3 away)
 75. Higher or lower — NHL 2016–17 points: Connor McDavid vs benchmark 90 → HIGHER (100, 10 away)
-76. Higher or lower — NHL 2022–23 goals: Jake Guentzel vs benchmark 30 → HIGHER (36, 6 away)
-77. Higher or lower — NHL 2023–24 assists: Sebastian Aho vs benchmark 50 → HIGHER (53, 3 away)
-78. Higher or lower — NHL 2023–24 points: Brayden Point vs benchmark 85 → HIGHER (90, 5 away)
-79. Higher or lower — NHL 2014–15 goals: Rick Nash vs benchmark 35 → HIGHER (42, 7 away)
-80. Higher or lower — NHL 2013–14 assists: Victor Hedman vs benchmark 35 → HIGHER (42, 7 away)
-81. Higher or lower — NHL 2014–15 points: Daniel Sedin vs benchmark 70 → HIGHER (76, 6 away)
+76. Higher or lower — NHL 2023–24 goals: Auston Matthews vs benchmark 65 → HIGHER (69, 4 away)
+77. Higher or lower — NHL 2023–24 assists: Jason Robertson vs benchmark 45 → HIGHER (51, 6 away)
+78. Higher or lower — NHL 2023–24 points: Mitch Marner vs benchmark 80 → HIGHER (85, 5 away)
+79. Higher or lower — NHL 2014–15 goals: John Tavares vs benchmark 35 → HIGHER (38, 3 away)
+80. Higher or lower — NHL 2013–14 assists: Kyle Okposo vs benchmark 40 → HIGHER (42, 2 away)
+81. Higher or lower — NHL 2014–15 points: Steven Stamkos vs benchmark 65 → HIGHER (72, 7 away)
 82. Higher or lower — NHL 2020–21 goals: Patrice Bergeron vs benchmark 20 → HIGHER (23, 3 away)
-83. Higher or lower — NHL 2018–19 assists: Blake Wheeler vs benchmark 65 → HIGHER (71, 6 away)
-84. Higher or lower — NHL 2020–21 points: Mark Scheifele vs benchmark 70 → LOWER (63, 7 away)
-85. Higher or lower — NHL 2022–23 goals: Mikko Rantanen vs benchmark 60 → LOWER (55, 5 away)
-86. Higher or lower — NHL 2025–26 assists: Clayton Keller vs benchmark 60 → HIGHER (62, 2 away)
-87. Higher or lower — NHL 2022–23 points: John Tavares vs benchmark 70 → HIGHER (80, 10 away)
-88. Higher or lower — NHL 2015–16 goals: Brad Marchand vs benchmark 40 → LOWER (37, 3 away)
-89. Higher or lower — NHL 2014–15 assists: John Carlson vs benchmark 45 → LOWER (43, 2 away)
-90. Higher or lower — NHL 2012–13 points: Jonathan Toews vs benchmark 40 → HIGHER (48, 8 away)
-91. Higher or lower — NHL 2020–21 goals: Auston Matthews vs benchmark 35 → HIGHER (41, 6 away)
-92. Higher or lower — NHL 2016–17 assists: Johnny Gaudreau vs benchmark 40 → HIGHER (43, 3 away)
+83. Higher or lower — NHL 2018–19 assists: Connor McDavid vs benchmark 70 → HIGHER (75, 5 away)
+84. Higher or lower — NHL 2020–21 points: Nathan MacKinnon vs benchmark 70 → LOWER (65, 5 away)
+85. Higher or lower — NHL 2022–23 goals: David Pastrnak vs benchmark 65 → LOWER (61, 4 away)
+86. Higher or lower — NHL 2025–26 assists: Jack Eichel vs benchmark 55 → HIGHER (63, 8 away)
+87. Higher or lower — NHL 2023–24 points: Nikita Kucherov vs benchmark 130 → HIGHER (144, 14 away)
+88. Higher or lower — NHL 2015–16 goals: Steven Stamkos vs benchmark 40 → LOWER (36, 4 away)
+89. Higher or lower — NHL 2014–15 assists: P.K. Subban vs benchmark 50 → LOWER (45, 5 away)
+90. Higher or lower — NHL 2012–13 points: Matt Duchene vs benchmark 35 → HIGHER (43, 8 away)
+91. Higher or lower — NHL 2019–20 goals: Patrik Laine vs benchmark 25 → HIGHER (28, 3 away)
+92. Higher or lower — NHL 2016–17 assists: Mikael Granlund vs benchmark 40 → HIGHER (43, 3 away)
 93. Higher or lower — NHL 2019–20 points: Aleksander Barkov vs benchmark 65 → LOWER (62, 3 away)
-94. Higher or lower — NHL 2023–24 goals: Nick Suzuki vs benchmark 35 → LOWER (33, 2 away)
-95. Higher or lower — NHL 2023–24 assists: Roman Josi vs benchmark 65 → LOWER (62, 3 away)
-96. Higher or lower — NHL 2025–26 points: Clayton Keller vs benchmark 80 → HIGHER (88, 8 away)
-97. Higher or lower — NHL 2014–15 goals: Vladimir Tarasenko vs benchmark 40 → LOWER (37, 3 away)
-98. Higher or lower — NHL 2011–12 assists: Ilya Kovalchuk vs benchmark 40 → HIGHER (46, 6 away)
+94. Higher or lower — NHL 2024–25 goals: William Nylander vs benchmark 50 → LOWER (45, 5 away)
+95. Higher or lower — NHL 2023–24 assists: David Pastrnak vs benchmark 70 → LOWER (63, 7 away)
+96. Higher or lower — NHL 2025–26 points: Alex DeBrincat vs benchmark 80 → HIGHER (85, 5 away)
+97. Higher or lower — NHL 2014–15 goals: Jamie Benn vs benchmark 40 → LOWER (35, 5 away)
+98. Higher or lower — NHL 2011–12 assists: Blake Wheeler vs benchmark 45 → HIGHER (47, 2 away)
 99. Higher or lower — NHL 2015–16 points: Patrice Bergeron vs benchmark 75 → LOWER (68, 7 away)
-100. Higher or lower — NHL 2019–20 goals: Patrice Bergeron vs benchmark 35 → LOWER (31, 4 away)
-101. Closest guess — NHL 2012–13 goals: James Neal → [21] / 26 / 31 (real 21, off by 0)
-102. Closest guess — NHL 2014–15 assists: Daniel Sedin → [57] / 65 / 73 (real 56, off by 1)
-103. Closest guess — NHL 2012–13 points: Rick Nash → 27 / 35 / [43] (real 42, off by 1)
-104. Closest guess — NHL 2018–19 goals: Jonathan Huberdeau → 18 / 24 / [30] (real 30, off by 0)
-105. Closest guess — NHL 2017–18 assists: Brad Marchand → 29 / 40 / [51] (real 51, off by 0)
-106. Closest guess — NHL 2020–21 points: Anze Kopitar → [53] / 63 / 73 (real 50, off by 3)
-107. Closest guess — NHL 2024–25 goals: William Nylander → [45] / 54 / 63 (real 45, off by 0)
-108. Closest guess — NHL 2022–23 assists: Matthew Tkachuk → 45 / 57 / [69] (real 69, off by 0)
-109. Closest guess — NHL 2023–24 points: Adrian Kempe → 64 / [75] / 86 (real 75, off by 0)
-110. Closest guess — NHL 2011–12 goals: Rick Nash → 21 / 26 / [31] (real 30, off by 1)
-111. Closest guess — NHL 2014–15 assists: Logan Couture → [41] / 48 / 55 (real 40, off by 1)
-112. Closest guess — NHL 2013–14 points: Evgeni Malkin → 62 / [71] / 80 (real 72, off by 1)
-113. Closest guess — NHL 2017–18 goals: William Karlsson → 34 / [41] / 48 (real 43, off by 2)
+100. Higher or lower — NHL 2019–20 goals: Max Pacioretty vs benchmark 35 → LOWER (32, 3 away)
+101. Closest guess — NHL 2012–13 goals: Phil Kessel → [21] / 26 / 31 (real 20, off by 1)
+102. Closest guess — NHL 2014–15 assists: Jakub Voracek → [58] / 69 / 80 (real 59, off by 1)
+103. Closest guess — NHL 2013–14 points: Tyler Seguin → 61 / 74 / [87] (real 84, off by 3)
+104. Closest guess — NHL 2019–20 goals: Auston Matthews → 32 / 40 / [48] (real 47, off by 1)
+105. Closest guess — NHL 2018–19 assists: Johnny Gaudreau → 32 / 46 / [60] (real 63, off by 3)
+106. Closest guess — NHL 2020–21 points: Kirill Kaprizov → [50] / 58 / 66 (real 51, off by 1)
+107. Closest guess — NHL 2023–24 goals: Jack Eichel → [31] / 36 / 41 (real 31, off by 0)
+108. Closest guess — NHL 2022–23 assists: Erik Karlsson → 37 / 54 / [71] (real 76, off by 5)
+109. Closest guess — NHL 2024–25 points: Kyle Connor → 83 / [101] / 119 (real 97, off by 4)
+110. Closest guess — NHL 2011–12 goals: Evander Kane → 18 / 24 / [30] (real 30, off by 0)
+111. Closest guess — NHL 2014–15 assists: Erik Karlsson → [43] / 53 / 63 (real 45, off by 2)
+112. Closest guess — NHL 2013–14 points: David Krejci → 56 / [66] / 76 (real 69, off by 3)
+113. Closest guess — NHL 2017–18 goals: Eric Staal → 33 / [44] / 55 (real 42, off by 2)
 114. Closest guess — NHL 2016–17 assists: Brent Burns → 41 / [48] / 55 (real 47, off by 1)
-115. Closest guess — NHL 2019–20 points: John Carlson → 63 / [74] / 85 (real 75, off by 1)
-116. Closest guess — NHL 2023–24 goals: Sam Reinhart → 41 / [55] / 69 (real 57, off by 2)
-117. Closest guess — NHL 2022–23 assists: Jason Robertson → [62] / 71 / 80 (real 63, off by 1)
-118. Closest guess — NHL 2022–23 points: Mikko Rantanen → [102] / 118 / 134 (real 105, off by 3)
+115. Closest guess — NHL 2019–20 points: Jonathan Huberdeau → 68 / [77] / 86 (real 78, off by 1)
+116. Closest guess — NHL 2023–24 goals: Zach Hyman → 38 / [52] / 66 (real 54, off by 2)
+117. Closest guess — NHL 2022–23 assists: Artemi Panarin → [65] / 74 / 83 (real 63, off by 2)
+118. Closest guess — NHL 2022–23 points: Matthew Tkachuk → [106] / 119 / 132 (real 109, off by 3)
 119. Closest guess — NHL 2012–13 goals: Logan Couture → 12 / 17 / [22] (real 21, off by 1)
-120. Closest guess — NHL 2015–16 assists: Joe Pavelski → 31 / [40] / 49 (real 40, off by 0)
+120. Closest guess — NHL 2015–16 assists: Kyle Okposo → 33 / [41] / 49 (real 42, off by 1)
 
 **NBA**
 
 1. Who had more — NBA 2007–08 points: LeBron James (2,250) or Carmelo Anthony (1,978) → LeBron James by 272 points
 2. Who had more — NBA 2005–06 assists: Steve Nash (826) or Chauncey Billups (699) → Steve Nash by 127 assists
-3. Who had more — NBA 2007–08 made threes: Mike Miller (155) or Steve Nash (179) → Steve Nash by 24 threes
-4. Who had more — NBA 2013–14 points: James Harden (1,851) or Damian Lillard (1,695) → James Harden by 156 points
+3. Who had more — NBA 2007–08 made threes: JR Smith (157) or Steve Nash (179) → Steve Nash by 22 threes
+4. Who had more — NBA 2013–14 points: James Harden (1,851) or John Wall (1,583) → James Harden by 268 points
 5. Who had more — NBA 2012–13 assists: Stephen Curry (539) or Russell Westbrook (607) → Russell Westbrook by 68 assists
 6. Who had more — NBA 2013–14 made threes: Paul George (182) or Kevin Durant (192) → Kevin Durant by 10 threes
-7. Who had more — NBA 2021–22 points: Jayson Tatum (2,046) or LeBron James (1,695) → Jayson Tatum by 351 points
+7. Who had more — NBA 2021–22 points: Giannis Antetokounmpo (2,002) or LeBron James (1,695) → Giannis Antetokounmpo by 307 points
 8. Who had more — NBA 2022–23 assists: Chris Paul (524) or Tyrese Haliburton (585) → Tyrese Haliburton by 61 assists
 9. Who had more — NBA 2022–23 made threes: Buddy Hield (288) or Damian Lillard (244) → Buddy Hield by 44 threes
-10. Who had more — NBA 2003–04 points: Zach Randolph (1,626) or Kobe Bryant (1,557) → Zach Randolph by 69 points
+10. Who had more — NBA 2003–04 points: Sam Cassell (1,603) or Mike Bibby (1,506) → Sam Cassell by 97 points
 11. Who had more — NBA 2003–04 assists: Jason Terry (437) or Andre Miller (501) → Andre Miller by 64 assists
-12. Who had more — NBA 2009–10 made threes: Chauncey Billups (157) or Manu Ginobili (132) → Chauncey Billups by 25 threes
+12. Who had more — NBA 2009–10 made threes: Chauncey Billups (157) or Joe Johnson (129) → Chauncey Billups by 28 threes
 13. Who had more — NBA 2012–13 points: Russell Westbrook (1,903) or Stephen Curry (1,786) → Russell Westbrook by 117 points
 14. Who had more — NBA 2012–13 assists: Jeff Teague (579) or Greivis Vasquez (704) → Greivis Vasquez by 125 assists
-15. Who had more — NBA 2017–18 made threes: Eric Gordon (218) or Stephen Curry (212) → Eric Gordon by 6 threes
-16. Who had more — NBA 2020–21 points: Stephen Curry (2,015) or Bradley Beal (1,878) → Stephen Curry by 137 points
-17. Who had more — NBA 2023–24 assists: Mike Conley (449) or Damian Lillard (508) → Damian Lillard by 59 assists
-18. Who had more — NBA 2023–24 made threes: Fred VanVleet (227) or CJ McCollum (239) → CJ McCollum by 12 threes
+15. Who had more — NBA 2017–18 made threes: Damian Lillard (227) or Donovan Mitchell (187) → Damian Lillard by 40 threes
+16. Who had more — NBA 2020–21 points: Stephen Curry (2,015) or Luka Doncic (1,830) → Stephen Curry by 185 points
+17. Who had more — NBA 2023–24 assists: Devin Booker (472) or Dejounte Murray (502) → Dejounte Murray by 30 assists
+18. Who had more — NBA 2023–24 made threes: Fred VanVleet (227) or Klay Thompson (268) → Klay Thompson by 41 threes
 19. Who had more — NBA 2008–09 points: LeBron James (2,304) or Kobe Bryant (2,201) → LeBron James by 103 points
-20. Who had more — NBA 2005–06 assists: Allen Iverson (532) or T.J. Ford (473) → Allen Iverson by 59 assists
-21. Who had more — NBA 2003–04 made threes: Jason Terry (146) or Gilbert Arenas (125) → Jason Terry by 21 threes
+20. Who had more — NBA 2005–06 assists: Kirk Hinrich (514) or Gilbert Arenas (484) → Kirk Hinrich by 30 assists
+21. Who had more — NBA 2003–04 made threes: Kirk Hinrich (144) or Gilbert Arenas (125) → Kirk Hinrich by 19 threes
 22. Who had more — NBA 2017–18 points: Jrue Holiday (1,537) or Bradley Beal (1,857) → Bradley Beal by 320 points
-23. Who had more — NBA 2015–16 assists: Damian Lillard (512) or Jeff Teague (470) → Damian Lillard by 42 assists
-24. Who had more — NBA 2011–12 made threes: Kyle Korver (118) or Jason Terry (138) → Jason Terry by 20 threes
-25. Who had more — NBA 2021–22 points: Anthony Edwards (1,533) or Jordan Poole (1,405) → Anthony Edwards by 128 points
-26. Who had more — NBA 2018–19 assists: Jrue Holiday (518) or Eric Bledsoe (430) → Jrue Holiday by 88 assists
+23. Who had more — NBA 2015–16 assists: Stephen Curry (527) or Damian Lillard (512) → Stephen Curry by 15 assists
+24. Who had more — NBA 2011–12 made threes: Joe Johnson (125) or Brandon Jennings (129) → Brandon Jennings by 4 threes
+25. Who had more — NBA 2021–22 points: Kevin Durant (1,643) or Julius Randle (1,447) → Kevin Durant by 196 points
+26. Who had more — NBA 2018–19 assists: Damian Lillard (551) or Kemba Walker (484) → Damian Lillard by 67 assists
 27. Who had more — NBA 2025–26 made threes: Donovan Mitchell (224) or Nickeil Alexander-Walker (251) → Nickeil Alexander-Walker by 27 threes
 28. Who had more — NBA 2006–07 points: Allen Iverson (1,709) or Vince Carter (2,070) → Vince Carter by 361 points
-29. Who had more — NBA 2005–06 assists: Ricky Davis (394) or Rafer Alston (425) → Rafer Alston by 31 assists
-30. Who had more — NBA 2004–05 made threes: Chauncey Billups (165) or Tracy McGrady (142) → Chauncey Billups by 23 threes
+29. Who had more — NBA 2005–06 assists: Raymond Felton (446) or Mike James (460) → Mike James by 14 assists
+30. Who had more — NBA 2004–05 made threes: Joe Johnson (177) or Chauncey Billups (165) → Joe Johnson by 12 threes
 31. Who had more — NBA 2016–17 points: Russell Westbrook (2,558) or Isaiah Thomas (2,199) → Russell Westbrook by 359 points
-32. Who had more — NBA 2010–11 assists: Chris Paul (782) or Deron Williams (667) → Chris Paul by 115 assists
-33. Who had more — NBA 2017–18 made threes: Bradley Beal (199) or Kyle Korver (164) → Bradley Beal by 35 threes
-34. Who had more — NBA 2019–20 points: LeBron James (1,698) or Jayson Tatum (1,547) → LeBron James by 151 points
-35. Who had more — NBA 2022–23 assists: De'Aaron Fox (447) or Fred VanVleet (495) → Fred VanVleet by 48 assists
+32. Who had more — NBA 2010–11 assists: Chris Paul (782) or Russell Westbrook (670) → Chris Paul by 112 assists
+33. Who had more — NBA 2017–18 made threes: Bradley Beal (199) or CJ McCollum (189) → Bradley Beal by 10 threes
+34. Who had more — NBA 2019–20 points: CJ McCollum (1,556) or Buddy Hield (1,382) → CJ McCollum by 174 points
+35. Who had more — NBA 2022–23 assists: CJ McCollum (429) or Fred VanVleet (495) → Fred VanVleet by 66 assists
 36. Who had more — NBA 2019–20 made threes: Donovan Mitchell (173) or Zach LaVine (184) → Zach LaVine by 11 threes
-37. Who had more — NBA 2003–04 points: Kevin Garnett (1,987) or Paul Pierce (1,836) → Kevin Garnett by 151 points
-38. Who had more — NBA 2002–03 assists: Jamaal Tinsley (548) or Jason Terry (600) → Jason Terry by 52 assists
-39. Who had more — NBA 2001–02 made threes: Mike Miller (116) or Allan Houston (136) → Allan Houston by 20 threes
-40. Who had more — NBA 2011–12 points: Antawn Jamison (1,118) or Paul Pierce (1,181) → Paul Pierce by 63 points
-41. Who had more — NBA 2016–17 assists: Mike Conley (433) or Jrue Holiday (488) → Jrue Holiday by 55 assists
-42. Who had more — NBA 2012–13 made threes: Danny Green (177) or Ryan Anderson (213) → Ryan Anderson by 36 threes
-43. Who had more — NBA 2020–21 points: Zach LaVine (1,591) or Luka Doncic (1,830) → Luka Doncic by 239 points
-44. Who had more — NBA 2025–26 assists: Luka Doncic (530) or LaMelo Ball (514) → Luka Doncic by 16 assists
-45. Who had more — NBA 2021–22 made threes: Luka Doncic (201) or Terry Rozier (222) → Terry Rozier by 21 threes
-46. Who had more — NBA 2001–02 points: Ray Allen (1,503) or Allan Houston (1,567) → Allan Houston by 64 points
-47. Who had more — NBA 2006–07 assists: Chris Paul (569) or Andre Miller (625) → Andre Miller by 56 assists
-48. Who had more — NBA 2006–07 made threes: Kobe Bryant (137) or Shane Battier (157) → Shane Battier by 20 threes
-49. Who had more — NBA 2011–12 points: Kobe Bryant (1,616) or Kevin Love (1,432) → Kobe Bryant by 184 points
-50. Who had more — NBA 2012–13 assists: Chris Paul (678) or Goran Dragic (569) → Chris Paul by 109 assists
-51. Who had more — NBA 2012–13 made threes: James Harden (179) or Kyle Korver (189) → Kyle Korver by 10 threes
-52. Who had more — NBA 2023–24 points: Paul George (1,671) or Jayson Tatum (1,987) → Jayson Tatum by 316 points
+37. Who had more — NBA 2003–04 points: Peja Stojakovic (1,964) or Carmelo Anthony (1,725) → Peja Stojakovic by 239 points
+38. Who had more — NBA 2002–03 assists: Andre Miller (537) or John Stockton (629) → John Stockton by 92 assists
+39. Who had more — NBA 2001–02 made threes: Chucky Atkins (138) or Cuttino Mobley (149) → Cuttino Mobley by 11 threes
+40. Who had more — NBA 2011–12 points: John Wall (1,076) or Chris Paul (1,189) → Chris Paul by 113 points
+41. Who had more — NBA 2016–17 assists: Kyrie Irving (418) or Rajon Rondo (461) → Rajon Rondo by 43 assists
+42. Who had more — NBA 2011–12 made threes: Ray Allen (106) or Deron Williams (115) → Deron Williams by 9 threes
+43. Who had more — NBA 2020–21 points: DeMar DeRozan (1,316) or Trae Young (1,594) → Trae Young by 278 points
+44. Who had more — NBA 2025–26 assists: Jamal Murray (535) or Shai Gilgeous-Alexander (448) → Jamal Murray by 87 assists
+45. Who had more — NBA 2021–22 made threes: Jordan Poole (211) or Terry Rozier (222) → Terry Rozier by 11 threes
+46. Who had more — NBA 2002–03 points: Paul Pierce (2,048) or Kobe Bryant (2,461) → Kobe Bryant by 413 points
+47. Who had more — NBA 2006–07 assists: Andre Miller (625) or Deron Williams (745) → Deron Williams by 120 assists
+48. Who had more — NBA 2006–07 made threes: Kirk Hinrich (140) or Jason Terry (162) → Jason Terry by 22 threes
+49. Who had more — NBA 2011–12 points: Kevin Durant (1,850) or Kobe Bryant (1,616) → Kevin Durant by 234 points
+50. Who had more — NBA 2012–13 assists: Chris Paul (678) or Deron Williams (604) → Chris Paul by 74 assists
+51. Who had more — NBA 2012–13 made threes: Brandon Jennings (173) or Kyle Korver (189) → Kyle Korver by 16 threes
+52. Who had more — NBA 2023–24 points: Kyrie Irving (1,487) or Dejounte Murray (1,753) → Dejounte Murray by 266 points
 53. Who had more — NBA 2021–22 assists: Luka Doncic (568) or Kyle Lowry (474) → Luka Doncic by 94 assists
-54. Who had more — NBA 2021–22 made threes: Anthony Edwards (215) or Fred VanVleet (242) → Fred VanVleet by 27 threes
+54. Who had more — NBA 2021–22 made threes: Trae Young (233) or Evan Fournier (241) → Evan Fournier by 8 threes
 55. Who had more — NBA 2007–08 points: Jason Richardson (1,788) or Monta Ellis (1,636) → Jason Richardson by 152 points
-56. Who had more — NBA 2006–07 assists: Steve Nash (884) or Jason Kidd (736) → Steve Nash by 148 assists
-57. Who had more — NBA 2004–05 made threes: Damon Jones (225) or Jamal Crawford (185) → Damon Jones by 40 threes
-58. Who had more — NBA 2012–13 points: Monta Ellis (1,577) or Deron Williams (1,476) → Monta Ellis by 101 points
-59. Who had more — NBA 2015–16 assists: Isaiah Thomas (509) or James Harden (612) → James Harden by 103 assists
-60. Who had more — NBA 2015–16 made threes: JJ Redick (200) or James Harden (236) → James Harden by 36 threes
-61. Higher or lower — NBA 2008–09 points: Paul Pierce vs benchmark 1,450 → HIGHER (1,658, 208 away)
-62. Higher or lower — NBA 2004–05 assists: Mike Bibby vs benchmark 600 → LOWER (541, 59 away)
+56. Who had more — NBA 2005–06 assists: Baron Davis (480) or Tony Parker (460) → Baron Davis by 20 assists
+57. Who had more — NBA 2004–05 made threes: Damon Jones (225) or Ray Allen (209) → Damon Jones by 16 threes
+58. Who had more — NBA 2011–12 points: Deron Williams (1,154) or Ty Lawson (999) → Deron Williams by 155 points
+59. Who had more — NBA 2015–16 assists: Kemba Walker (421) or Reggie Jackson (492) → Reggie Jackson by 71 assists
+60. Who had more — NBA 2015–16 made threes: JR Smith (204) or James Harden (236) → James Harden by 32 threes
+61. Higher or lower — NBA 2008–09 points: Dwight Howard vs benchmark 1,450 → HIGHER (1,624, 174 away)
+62. Higher or lower — NBA 2004–05 assists: Dwyane Wade vs benchmark 575 → LOWER (520, 55 away)
 63. Higher or lower — NBA 2008–09 made threes: Ray Allen vs benchmark 180 → HIGHER (199, 19 away)
-64. Higher or lower — NBA 2012–13 points: O.J. Mayo vs benchmark 1,350 → LOWER (1,255, 95 away)
-65. Higher or lower — NBA 2014–15 assists: Deron Williams vs benchmark 500 → LOWER (448, 52 away)
-66. Higher or lower — NBA 2017–18 made threes: Paul George vs benchmark 230 → HIGHER (244, 14 away)
-67. Higher or lower — NBA 2025–26 points: Shai Gilgeous-Alexander vs benchmark 2,350 → LOWER (2,117, 233 away)
+64. Higher or lower — NBA 2012–13 points: Tim Duncan vs benchmark 1,300 → LOWER (1,227, 73 away)
+65. Higher or lower — NBA 2014–15 assists: Goran Dragic vs benchmark 375 → LOWER (350, 25 away)
+66. Higher or lower — NBA 2017–18 made threes: James Harden vs benchmark 240 → HIGHER (265, 25 away)
+67. Higher or lower — NBA 2025–26 points: Luka Doncic vs benchmark 2,300 → LOWER (2,143, 157 away)
 68. Higher or lower — NBA 2019–20 assists: Devin Booker vs benchmark 500 → LOWER (456, 44 away)
-69. Higher or lower — NBA 2025–26 made threes: Jamal Murray vs benchmark 270 → LOWER (245, 25 away)
-70. Higher or lower — NBA 2009–10 points: Dirk Nowitzki vs benchmark 2,100 → LOWER (2,027, 73 away)
-71. Higher or lower — NBA 2002–03 assists: Gary Payton vs benchmark 725 → LOWER (663, 62 away)
+69. Higher or lower — NBA 2025–26 made threes: Luka Doncic vs benchmark 280 → LOWER (254, 26 away)
+70. Higher or lower — NBA 2009–10 points: Dwyane Wade vs benchmark 2,250 → LOWER (2,045, 205 away)
+71. Higher or lower — NBA 2002–03 assists: Stephon Marbury vs benchmark 700 → LOWER (654, 46 away)
 72. Higher or lower — NBA 2008–09 made threes: Vince Carter vs benchmark 140 → HIGHER (151, 11 away)
-73. Higher or lower — NBA 2013–14 points: Kyle Lowry vs benchmark 1,300 → HIGHER (1,417, 117 away)
-74. Higher or lower — NBA 2011–12 assists: Jameer Nelson vs benchmark 300 → HIGHER (325, 25 away)
-75. Higher or lower — NBA 2016–17 made threes: Carmelo Anthony vs benchmark 140 → HIGHER (151, 11 away)
+73. Higher or lower — NBA 2013–14 points: Dwight Howard vs benchmark 1,250 → HIGHER (1,297, 47 away)
+74. Higher or lower — NBA 2012–13 assists: Goran Dragic vs benchmark 500 → HIGHER (569, 69 away)
+75. Higher or lower — NBA 2016–17 made threes: Tim Hardaway Jr. vs benchmark 130 → HIGHER (149, 19 away)
 76. Higher or lower — NBA 2024–25 points: Donovan Mitchell vs benchmark 1,550 → HIGHER (1,701, 151 away)
-77. Higher or lower — NBA 2025–26 assists: Jamal Murray vs benchmark 500 → HIGHER (535, 35 away)
+77. Higher or lower — NBA 2025–26 assists: LaMelo Ball vs benchmark 450 → HIGHER (514, 64 away)
 78. Higher or lower — NBA 2025–26 made threes: LaMelo Ball vs benchmark 240 → HIGHER (272, 32 away)
-79. Higher or lower — NBA 2001–02 points: Allen Iverson vs benchmark 1,950 → LOWER (1,883, 67 away)
-80. Higher or lower — NBA 2002–03 assists: Eric Snow vs benchmark 600 → LOWER (544, 56 away)
-81. Higher or lower — NBA 2003–04 made threes: Rashard Lewis vs benchmark 130 → HIGHER (145, 15 away)
-82. Higher or lower — NBA 2011–12 points: Carmelo Anthony vs benchmark 1,400 → LOWER (1,245, 155 away)
-83. Higher or lower — NBA 2017–18 assists: Ben Simmons vs benchmark 700 → LOWER (661, 39 away)
+79. Higher or lower — NBA 2001–02 points: Tracy McGrady vs benchmark 2,050 → LOWER (1,948, 102 away)
+80. Higher or lower — NBA 2002–03 assists: Gilbert Arenas vs benchmark 575 → LOWER (514, 61 away)
+81. Higher or lower — NBA 2003–04 made threes: Stephen Jackson vs benchmark 140 → HIGHER (145, 5 away)
+82. Higher or lower — NBA 2011–12 points: DeMarcus Cousins vs benchmark 1,300 → LOWER (1,160, 140 away)
+83. Higher or lower — NBA 2017–18 assists: James Harden vs benchmark 700 → LOWER (630, 70 away)
 84. Higher or lower — NBA 2017–18 made threes: Tobias Harris vs benchmark 170 → HIGHER (183, 13 away)
-85. Higher or lower — NBA 2023–24 points: Giannis Antetokounmpo vs benchmark 2,450 → LOWER (2,222, 228 away)
-86. Higher or lower — NBA 2022–23 assists: Russell Westbrook vs benchmark 575 → LOWER (551, 24 away)
-87. Higher or lower — NBA 2023–24 made threes: Jayson Tatum vs benchmark 220 → HIGHER (229, 9 away)
-88. Higher or lower — NBA 2003–04 points: Peja Stojakovic vs benchmark 1,750 → HIGHER (1,964, 214 away)
-89. Higher or lower — NBA 2004–05 assists: Dwyane Wade vs benchmark 500 → HIGHER (520, 20 away)
+85. Higher or lower — NBA 2023–24 points: Anthony Edwards vs benchmark 2,200 → LOWER (2,049, 151 away)
+86. Higher or lower — NBA 2022–23 assists: Mike Conley vs benchmark 475 → LOWER (450, 25 away)
+87. Higher or lower — NBA 2023–24 made threes: Malik Beasley vs benchmark 210 → HIGHER (224, 14 away)
+88. Higher or lower — NBA 2003–04 points: Tracy McGrady vs benchmark 1,750 → HIGHER (1,878, 128 away)
+89. Higher or lower — NBA 2004–05 assists: Rafer Alston vs benchmark 450 → HIGHER (514, 64 away)
 90. Higher or lower — NBA 2001–02 made threes: Baron Davis vs benchmark 160 → HIGHER (170, 10 away)
-91. Higher or lower — NBA 2017–18 points: Kemba Walker vs benchmark 1,550 → HIGHER (1,770, 220 away)
-92. Higher or lower — NBA 2015–16 assists: Rajon Rondo vs benchmark 875 → LOWER (839, 36 away)
-93. Higher or lower — NBA 2010–11 made threes: Manu Ginobili vs benchmark 160 → LOWER (154, 6 away)
+91. Higher or lower — NBA 2017–18 points: Kevin Durant vs benchmark 1,650 → HIGHER (1,792, 142 away)
+92. Higher or lower — NBA 2015–16 assists: Ricky Rubio vs benchmark 700 → LOWER (657, 43 away)
+93. Higher or lower — NBA 2010–11 made threes: Mike Bibby vs benchmark 160 → LOWER (153, 7 away)
 94. Higher or lower — NBA 2024–25 points: Anthony Edwards vs benchmark 2,350 → LOWER (2,177, 173 away)
-95. Higher or lower — NBA 2022–23 assists: Nikola Jokic vs benchmark 650 → HIGHER (678, 28 away)
-96. Higher or lower — NBA 2022–23 made threes: Julius Randle vs benchmark 240 → LOWER (218, 22 away)
-97. Higher or lower — NBA 2002–03 points: Ray Allen vs benchmark 1,850 → LOWER (1,713, 137 away)
-98. Higher or lower — NBA 2002–03 assists: Karl Malone vs benchmark 350 → HIGHER (379, 29 away)
-99. Higher or lower — NBA 2003–04 made threes: Mike Bibby vs benchmark 130 → HIGHER (148, 18 away)
-100. Higher or lower — NBA 2012–13 points: Ryan Anderson vs benchmark 1,450 → LOWER (1,309, 141 away)
-101. Closest guess — NBA 2002–03 points: Kevin Garnett → 1,650 / [1,850] / 2,050 (real 1,883, off by 33)
-102. Closest guess — NBA 2006–07 assists: Deron Williams → [720] / 830 / 940 (real 745, off by 25)
-103. Closest guess — NBA 2003–04 made threes: Eddie Jones → 150 / [180] / 210 (real 177, off by 3)
-104. Closest guess — NBA 2010–11 points: Amar'e Stoudemire → 1,650 / 1,800 / [1,950] (real 1,971, off by 21)
-105. Closest guess — NBA 2011–12 assists: Rajon Rondo → 480 / 550 / [620] (real 620, off by 0)
-106. Closest guess — NBA 2016–17 made threes: Eric Gordon → 175 / [230] / 285 (real 246, off by 16)
-107. Closest guess — NBA 2018–19 points: Blake Griffin → 1,525 / 1,675 / [1,825] (real 1,841, off by 16)
-108. Closest guess — NBA 2024–25 assists: Tyrese Haliburton → [660] / 730 / 800 (real 673, off by 13)
+95. Higher or lower — NBA 2022–23 assists: Domantas Sabonis vs benchmark 550 → HIGHER (573, 23 away)
+96. Higher or lower — NBA 2022–23 made threes: Jordan Poole vs benchmark 240 → LOWER (214, 26 away)
+97. Higher or lower — NBA 2002–03 points: Gary Payton vs benchmark 1,700 → LOWER (1,634, 66 away)
+98. Higher or lower — NBA 2003–04 assists: Stephon Marbury vs benchmark 650 → HIGHER (719, 69 away)
+99. Higher or lower — NBA 2003–04 made threes: Ray Allen vs benchmark 130 → HIGHER (148, 18 away)
+100. Higher or lower — NBA 2012–13 points: Rudy Gay vs benchmark 1,500 → LOWER (1,366, 134 away)
+101. Closest guess — NBA 2002–03 points: Allan Houston → 1,600 / [1,850] / 2,100 (real 1,845, off by 5)
+102. Closest guess — NBA 2006–07 assists: Jason Kidd → [760] / 840 / 920 (real 736, off by 24)
+103. Closest guess — NBA 2003–04 made threes: Tracy McGrady → 145 / [175] / 205 (real 174, off by 1)
+104. Closest guess — NBA 2010–11 points: Derrick Rose → 1,575 / 1,800 / [2,025] (real 2,026, off by 1)
+105. Closest guess — NBA 2011–12 assists: John Wall → 370 / 450 / [530] (real 530, off by 0)
+106. Closest guess — NBA 2016–17 made threes: Isaiah Thomas → 195 / [250] / 305 (real 245, off by 5)
+107. Closest guess — NBA 2018–19 points: Joel Embiid → 1,200 / 1,450 / [1,700] (real 1,761, off by 61)
+108. Closest guess — NBA 2024–25 assists: Cade Cunningham → [630] / 700 / 770 (real 638, off by 8)
 109. Closest guess — NBA 2018–19 made threes: Eric Gordon → [220] / 250 / 280 (real 216, off by 4)
-110. Closest guess — NBA 2006–07 points: Carmelo Anthony → [1,900] / 2,100 / 2,300 (real 1,881, off by 19)
+110. Closest guess — NBA 2006–07 points: Gilbert Arenas → [2,150] / 2,450 / 2,750 (real 2,105, off by 45)
 111. Closest guess — NBA 2008–09 assists: Steve Nash → 550 / [690] / 830 (real 717, off by 27)
-112. Closest guess — NBA 2008–09 made threes: Al Harrington → [170] / 200 / 230 (real 171, off by 1)
-113. Closest guess — NBA 2013–14 points: DeMar DeRozan → 1,450 / 1,600 / [1,750] (real 1,791, off by 41)
-114. Closest guess — NBA 2013–14 assists: Kyle Lowry → 450 / 510 / [570] (real 586, off by 16)
+112. Closest guess — NBA 2008–09 made threes: Jason Terry → [165] / 195 / 225 (real 167, off by 2)
+113. Closest guess — NBA 2013–14 points: LeBron James → 1,525 / 1,825 / [2,125] (real 2,089, off by 36)
+114. Closest guess — NBA 2013–14 assists: John Wall → 510 / 620 / [730] (real 721, off by 9)
 115. Closest guess — NBA 2012–13 made threes: Jamal Crawford → 130 / [150] / 170 (real 149, off by 1)
-116. Closest guess — NBA 2020–21 points: Paul George → [1,250] / 1,375 / 1,500 (real 1,259, off by 9)
-117. Closest guess — NBA 2018–19 assists: Kevin Durant → 320 / 390 / [460] (real 457, off by 3)
-118. Closest guess — NBA 2025–26 made threes: Duncan Robinson → 180 / [215] / 250 (real 220, off by 5)
-119. Closest guess — NBA 2004–05 points: Tracy McGrady → [2,050] / 2,325 / 2,600 (real 2,003, off by 47)
-120. Closest guess — NBA 2003–04 assists: Chauncey Billups → 380 / [450] / 520 (real 446, off by 4)
+116. Closest guess — NBA 2020–21 points: Jordan Clarkson → [1,225] / 1,400 / 1,575 (real 1,251, off by 26)
+117. Closest guess — NBA 2018–19 assists: Kyrie Irving → 290 / 380 / [470] (real 464, off by 6)
+118. Closest guess — NBA 2025–26 made threes: Tim Hardaway Jr. → 195 / [225] / 255 (real 224, off by 1)
+119. Closest guess — NBA 2004–05 points: Amar'e Stoudemire → [2,050] / 2,275 / 2,500 (real 2,080, off by 30)
+120. Closest guess — NBA 2003–04 assists: Paul Pierce → 370 / [420] / 470 (real 410, off by 10)
 
 **NFL**
 
-1. Who had more — NFL 2014 passing yards: Peyton Manning (4,727) or Tom Brady (4,109) → Peyton Manning by 618 yards
-2. Who had more — NFL 2011 rushing yards: Matt Forte (997) or Reggie Bush (1,086) → Reggie Bush by 89 yards
+1. Who had more — NFL 2014 passing yards: Peyton Manning (4,727) or Ryan Tannehill (4,045) → Peyton Manning by 682 yards
+2. Who had more — NFL 2011 rushing yards: Matt Forte (997) or Chris Johnson (1,047) → Chris Johnson by 50 yards
 3. Who had more — NFL 2015 receiving touchdowns: Jeremy Maclin (8) or Sammy Watkins (9) → Sammy Watkins by 1 touchdown
-4. Who had more — NFL 2018 passing yards: Kirk Cousins (4,298) or Derek Carr (4,049) → Kirk Cousins by 249 yards
-5. Who had more — NFL 2018 rushing yards: Christian McCaffrey (1,098) or Derrick Henry (1,059) → Christian McCaffrey by 39 yards
-6. Who had more — NFL 2018 receiving touchdowns: DeAndre Hopkins (11) or Tyreek Hill (12) → Tyreek Hill by 1 touchdown
+4. Who had more — NFL 2018 passing yards: Kirk Cousins (4,298) or Drew Brees (3,992) → Kirk Cousins by 306 yards
+5. Who had more — NFL 2018 rushing yards: Christian McCaffrey (1,098) or James Conner (973) → Christian McCaffrey by 125 yards
+6. Who had more — NFL 2018 receiving touchdowns: DeAndre Hopkins (11) or Davante Adams (13) → Davante Adams by 2 touchdowns
 7. Who had more — NFL 2021 passing yards: Patrick Mahomes (4,839) or Josh Allen (4,407) → Patrick Mahomes by 432 yards
-8. Who had more — NFL 2022 rushing yards: Alvin Kamara (897) or Jamaal Williams (1,066) → Jamaal Williams by 169 yards
-9. Who had more — NFL 2021 receiving touchdowns: Adam Thielen (10) or Tyreek Hill (9) → Adam Thielen by 1 touchdown
-10. Who had more — NFL 2011 passing yards: Matt Ryan (4,177) or Aaron Rodgers (4,636) → Aaron Rodgers by 459 yards
+8. Who had more — NFL 2022 rushing yards: Kenneth Walker III (1,050) or Aaron Jones (1,121) → Aaron Jones by 71 yards
+9. Who had more — NFL 2021 receiving touchdowns: Adam Thielen (10) or Mike Williams (9) → Adam Thielen by 1 touchdown
+10. Who had more — NFL 2011 passing yards: Ben Roethlisberger (4,077) or Aaron Rodgers (4,636) → Aaron Rodgers by 559 yards
 11. Who had more — NFL 2011 rushing yards: Willis McGahee (1,199) or Ray Rice (1,364) → Ray Rice by 165 yards
 12. Who had more — NFL 2012 receiving touchdowns: James Jones (14) or Eric Decker (13) → James Jones by 1 touchdown
 13. Who had more — NFL 2017 passing yards: Dak Prescott (3,324) or Derek Carr (3,496) → Derek Carr by 172 yards
-14. Who had more — NFL 2018 rushing yards: Nick Chubb (996) or Adrian Peterson (1,042) → Adrian Peterson by 46 yards
+14. Who had more — NFL 2018 rushing yards: Alvin Kamara (883) or Derrick Henry (1,059) → Derrick Henry by 176 yards
 15. Who had more — NFL 2017 receiving touchdowns: Doug Baldwin (8) or Tyreek Hill (7) → Doug Baldwin by 1 touchdown
 16. Who had more — NFL 2024 passing yards: Caleb Williams (3,541) or Patrick Mahomes (3,928) → Patrick Mahomes by 387 yards
-17. Who had more — NFL 2025 rushing yards: Bijan Robinson (1,478) or De'Von Achane (1,350) → Bijan Robinson by 128 yards
-18. Who had more — NFL 2021 receiving touchdowns: Davante Adams (11) or DK Metcalf (12) → DK Metcalf by 1 touchdown
+17. Who had more — NFL 2025 rushing yards: Jonathan Taylor (1,585) or De'Von Achane (1,350) → Jonathan Taylor by 235 yards
+18. Who had more — NFL 2021 receiving touchdowns: Stefon Diggs (10) or DK Metcalf (12) → DK Metcalf by 2 touchdowns
 19. Who had more — NFL 2012 passing yards: Matthew Stafford (4,967) or Drew Brees (5,177) → Drew Brees by 210 yards
 20. Who had more — NFL 2011 rushing yards: Frank Gore (1,211) or LeSean McCoy (1,309) → LeSean McCoy by 98 yards
-21. Who had more — NFL 2014 receiving touchdowns: Demaryius Thomas (11) or Antonio Brown (13) → Antonio Brown by 2 touchdowns
+21. Who had more — NFL 2014 receiving touchdowns: Mike Evans (12) or Antonio Brown (13) → Antonio Brown by 1 touchdown
 22. Who had more — NFL 2016 passing yards: Sam Bradford (3,877) or Philip Rivers (4,386) → Philip Rivers by 509 yards
-23. Who had more — NFL 2017 rushing yards: Jordan Howard (1,122) or Le'Veon Bell (1,291) → Le'Veon Bell by 169 yards
-24. Who had more — NFL 2018 receiving touchdowns: Tyler Lockett (10) or Stefon Diggs (9) → Tyler Lockett by 1 touchdown
-25. Who had more — NFL 2025 passing yards: Matthew Stafford (4,707) or Bo Nix (3,931) → Matthew Stafford by 776 yards
-26. Who had more — NFL 2023 rushing yards: Chuba Hubbard (902) or Najee Harris (1,035) → Najee Harris by 133 yards
-27. Who had more — NFL 2025 receiving touchdowns: Amon-Ra St. Brown (11) or Jaxon Smith-Njigba (10) → Amon-Ra St. Brown by 1 touchdown
-28. Who had more — NFL 2011 passing yards: Matthew Stafford (5,091) or Tony Romo (4,184) → Matthew Stafford by 907 yards
-29. Who had more — NFL 2012 rushing yards: Alfred Morris (1,613) or Marshawn Lynch (1,590) → Alfred Morris by 23 yards
-30. Who had more — NFL 2015 receiving touchdowns: Eric Decker (12) or Antonio Brown (10) → Eric Decker by 2 touchdowns
+23. Who had more — NFL 2017 rushing yards: Mark Ingram (1,124) or LeSean McCoy (1,138) → LeSean McCoy by 14 yards
+24. Who had more — NFL 2018 receiving touchdowns: Calvin Ridley (10) or Adam Thielen (9) → Calvin Ridley by 1 touchdown
+25. Who had more — NFL 2025 passing yards: Jared Goff (4,564) or Dak Prescott (4,552) → Jared Goff by 12 yards
+26. Who had more — NFL 2023 rushing yards: Travis Etienne (1,008) or David Montgomery (1,015) → David Montgomery by 7 yards
+27. Who had more — NFL 2025 receiving touchdowns: Tee Higgins (11) or Puka Nacua (10) → Tee Higgins by 1 touchdown
+28. Who had more — NFL 2011 passing yards: Matthew Stafford (5,091) or Matt Ryan (4,177) → Matthew Stafford by 914 yards
+29. Who had more — NFL 2012 rushing yards: Alfred Morris (1,613) or Jamaal Charles (1,509) → Alfred Morris by 104 yards
+30. Who had more — NFL 2015 receiving touchdowns: Eric Decker (12) or Ted Ginn (10) → Eric Decker by 2 touchdowns
 31. Who had more — NFL 2016 passing yards: Carson Palmer (4,233) or Kirk Cousins (4,917) → Kirk Cousins by 684 yards
-32. Who had more — NFL 2018 rushing yards: Ezekiel Elliott (1,434) or Todd Gurley (1,251) → Ezekiel Elliott by 183 yards
-33. Who had more — NFL 2019 receiving touchdowns: Tyler Lockett (8) or Calvin Ridley (7) → Tyler Lockett by 1 touchdown
+32. Who had more — NFL 2018 rushing yards: Todd Gurley (1,251) or Joe Mixon (1,168) → Todd Gurley by 83 yards
+33. Who had more — NFL 2019 receiving touchdowns: A.J. Brown (8) or DeAndre Hopkins (7) → A.J. Brown by 1 touchdown
 34. Who had more — NFL 2021 passing yards: Derek Carr (4,804) or Tom Brady (5,316) → Tom Brady by 512 yards
-35. Who had more — NFL 2021 rushing yards: Antonio Gibson (1,037) or Dalvin Cook (1,159) → Dalvin Cook by 122 yards
-36. Who had more — NFL 2024 receiving touchdowns: Keenan Allen (7) or Davante Adams (8) → Davante Adams by 1 touchdown
-37. Who had more — NFL 2015 passing yards: Jameis Winston (4,042) or Carson Palmer (4,671) → Carson Palmer by 629 yards
-38. Who had more — NFL 2014 rushing yards: Le'Veon Bell (1,361) or Marshawn Lynch (1,306) → Le'Veon Bell by 55 yards
+35. Who had more — NFL 2021 rushing yards: Ezekiel Elliott (1,002) or Dalvin Cook (1,159) → Dalvin Cook by 157 yards
+36. Who had more — NFL 2024 receiving touchdowns: Davante Adams (8) or Jordan Addison (9) → Jordan Addison by 1 touchdown
+37. Who had more — NFL 2015 passing yards: Ryan Tannehill (4,208) or Carson Palmer (4,671) → Carson Palmer by 463 yards
+38. Who had more — NFL 2014 rushing yards: Le'Veon Bell (1,361) or Justin Forsett (1,266) → Le'Veon Bell by 95 yards
 39. Who had more — NFL 2015 receiving touchdowns: Doug Baldwin (14) or Odell Beckham Jr. (13) → Doug Baldwin by 1 touchdown
 40. Who had more — NFL 2017 passing yards: Drew Brees (4,334) or Jared Goff (3,804) → Drew Brees by 530 yards
-41. Who had more — NFL 2020 rushing yards: Jonathan Taylor (1,169) or Josh Jacobs (1,065) → Jonathan Taylor by 104 yards
+41. Who had more — NFL 2020 rushing yards: Jonathan Taylor (1,169) or Melvin Gordon (986) → Jonathan Taylor by 183 yards
 42. Who had more — NFL 2017 receiving touchdowns: Stefon Diggs (8) or Marvin Jones (9) → Marvin Jones by 1 touchdown
-43. Who had more — NFL 2023 passing yards: Trevor Lawrence (4,016) or Brock Purdy (4,280) → Brock Purdy by 264 yards
-44. Who had more — NFL 2023 rushing yards: Jahmyr Gibbs (945) or Isiah Pacheco (935) → Jahmyr Gibbs by 10 yards
-45. Who had more — NFL 2025 receiving touchdowns: Puka Nacua (10) or Tee Higgins (11) → Tee Higgins by 1 touchdown
-46. Who had more — NFL 2015 passing yards: Russell Wilson (4,024) or Drew Brees (4,870) → Drew Brees by 846 yards
-47. Who had more — NFL 2014 rushing yards: Lamar Miller (1,099) or Justin Forsett (1,266) → Justin Forsett by 167 yards
+43. Who had more — NFL 2023 passing yards: Baker Mayfield (4,044) or Brock Purdy (4,280) → Brock Purdy by 236 yards
+44. Who had more — NFL 2024 rushing yards: Bijan Robinson (1,456) or Jonathan Taylor (1,431) → Bijan Robinson by 25 yards
+45. Who had more — NFL 2025 receiving touchdowns: Jaxon Smith-Njigba (10) or Amon-Ra St. Brown (11) → Amon-Ra St. Brown by 1 touchdown
+46. Who had more — NFL 2015 passing yards: Jameis Winston (4,042) or Drew Brees (4,870) → Drew Brees by 828 yards
+47. Who had more — NFL 2014 rushing yards: Frank Gore (1,106) or Arian Foster (1,246) → Arian Foster by 140 yards
 48. Who had more — NFL 2013 receiving touchdowns: Marvin Jones (10) or Brandon Marshall (12) → Brandon Marshall by 2 touchdowns
-49. Who had more — NFL 2020 passing yards: Kyler Murray (3,971) or Tom Brady (4,633) → Tom Brady by 662 yards
-50. Who had more — NFL 2019 rushing yards: Dalvin Cook (1,135) or Phillip Lindsay (1,011) → Dalvin Cook by 124 yards
-51. Who had more — NFL 2019 receiving touchdowns: Amari Cooper (8) or Tyreek Hill (7) → Amari Cooper by 1 touchdown
-52. Who had more — NFL 2023 passing yards: Derek Carr (3,878) or Tua Tagovailoa (4,624) → Tua Tagovailoa by 746 yards
-53. Who had more — NFL 2024 rushing yards: James Conner (1,094) or James Cook (1,009) → James Conner by 85 yards
-54. Who had more — NFL 2024 receiving touchdowns: Terry McLaurin (13) or Amon-Ra St. Brown (12) → Terry McLaurin by 1 touchdown
-55. Who had more — NFL 2012 passing yards: Sam Bradford (3,702) or Andy Dalton (3,669) → Sam Bradford by 33 yards
+49. Who had more — NFL 2020 passing yards: Jared Goff (3,952) or Tom Brady (4,633) → Tom Brady by 681 yards
+50. Who had more — NFL 2019 rushing yards: Marlon Mack (1,091) or Aaron Jones (1,084) → Marlon Mack by 7 yards
+51. Who had more — NFL 2019 receiving touchdowns: Amari Cooper (8) or Terry McLaurin (7) → Amari Cooper by 1 touchdown
+52. Who had more — NFL 2023 passing yards: Matthew Stafford (3,965) or Tua Tagovailoa (4,624) → Tua Tagovailoa by 659 yards
+53. Who had more — NFL 2024 rushing yards: D'Andre Swift (959) or De'Von Achane (907) → D'Andre Swift by 52 yards
+54. Who had more — NFL 2023 receiving touchdowns: Calvin Ridley (8) or DeAndre Hopkins (7) → Calvin Ridley by 1 touchdown
+55. Who had more — NFL 2013 passing yards: Peyton Manning (5,477) or Matthew Stafford (4,650) → Peyton Manning by 827 yards
 56. Who had more — NFL 2011 rushing yards: Maurice Jones-Drew (1,606) or Michael Turner (1,340) → Maurice Jones-Drew by 266 yards
-57. Who had more — NFL 2011 receiving touchdowns: Wes Welker (9) or Marques Colston (8) → Wes Welker by 1 touchdown
-58. Who had more — NFL 2019 passing yards: Matt Ryan (4,466) or Dak Prescott (4,902) → Dak Prescott by 436 yards
-59. Who had more — NFL 2019 rushing yards: Christian McCaffrey (1,387) or Chris Carson (1,230) → Christian McCaffrey by 157 yards
-60. Who had more — NFL 2020 receiving touchdowns: Mike Evans (13) or A.J. Brown (11) → Mike Evans by 2 touchdowns
+57. Who had more — NFL 2011 receiving touchdowns: Wes Welker (9) or Eric Decker (8) → Wes Welker by 1 touchdown
+58. Who had more — NFL 2019 passing yards: Patrick Mahomes (4,031) or Jared Goff (4,638) → Jared Goff by 607 yards
+59. Who had more — NFL 2019 rushing yards: Christian McCaffrey (1,387) or Leonard Fournette (1,152) → Christian McCaffrey by 235 yards
+60. Who had more — NFL 2020 receiving touchdowns: Adam Thielen (14) or Mike Evans (13) → Adam Thielen by 1 touchdown
 61. Higher or lower — NFL 2015 passing yards: Aaron Rodgers vs benchmark 3,400 → HIGHER (3,821, 421 away)
 62. Higher or lower — NFL 2015 rushing yards: Doug Martin vs benchmark 1,250 → HIGHER (1,402, 152 away)
 63. Higher or lower — NFL 2014 receiving touchdowns: Jordy Nelson vs benchmark 12 → HIGHER (13, 1 away)
-64. Higher or lower — NFL 2020 passing yards: Deshaun Watson vs benchmark 5,300 → LOWER (4,823, 477 away)
-65. Higher or lower — NFL 2019 rushing yards: Josh Jacobs vs benchmark 1,250 → LOWER (1,150, 100 away)
+64. Higher or lower — NFL 2020 passing yards: Patrick Mahomes vs benchmark 5,300 → LOWER (4,740, 560 away)
+65. Higher or lower — NFL 2019 rushing yards: Ezekiel Elliott vs benchmark 1,400 → LOWER (1,357, 43 away)
 66. Higher or lower — NFL 2016 receiving touchdowns: Mike Evans vs benchmark 10 → HIGHER (12, 2 away)
 67. Higher or lower — NFL 2024 passing yards: Baker Mayfield vs benchmark 4,200 → HIGHER (4,500, 300 away)
 68. Higher or lower — NFL 2025 rushing yards: Derrick Henry vs benchmark 1,750 → LOWER (1,595, 155 away)
-69. Higher or lower — NFL 2025 receiving touchdowns: George Pickens vs benchmark 8 → HIGHER (9, 1 away)
-70. Higher or lower — NFL 2014 passing yards: Russell Wilson vs benchmark 3,300 → HIGHER (3,475, 175 away)
+69. Higher or lower — NFL 2025 receiving touchdowns: Jauan Jennings vs benchmark 8 → HIGHER (9, 1 away)
+70. Higher or lower — NFL 2015 passing yards: Matt Ryan vs benchmark 4,100 → HIGHER (4,591, 491 away)
 71. Higher or lower — NFL 2015 rushing yards: Darren McFadden vs benchmark 1,000 → HIGHER (1,089, 89 away)
-72. Higher or lower — NFL 2011 receiving touchdowns: Vincent Jackson vs benchmark 8 → HIGHER (9, 1 away)
-73. Higher or lower — NFL 2020 passing yards: Patrick Mahomes vs benchmark 5,300 → LOWER (4,740, 560 away)
+72. Higher or lower — NFL 2011 receiving touchdowns: Jimmy Graham vs benchmark 10 → HIGHER (11, 1 away)
+73. Higher or lower — NFL 2020 passing yards: Matt Ryan vs benchmark 5,000 → LOWER (4,581, 419 away)
 74. Higher or lower — NFL 2016 rushing yards: Ezekiel Elliott vs benchmark 1,750 → LOWER (1,631, 119 away)
 75. Higher or lower — NFL 2020 receiving touchdowns: Tyler Lockett vs benchmark 9 → HIGHER (10, 1 away)
-76. Higher or lower — NFL 2023 passing yards: Russell Wilson vs benchmark 3,400 → LOWER (3,070, 330 away)
-77. Higher or lower — NFL 2022 rushing yards: Nick Chubb vs benchmark 1,650 → LOWER (1,525, 125 away)
+76. Higher or lower — NFL 2023 passing yards: Justin Herbert vs benchmark 3,500 → LOWER (3,134, 366 away)
+77. Higher or lower — NFL 2022 rushing yards: Miles Sanders vs benchmark 1,350 → LOWER (1,269, 81 away)
 78. Higher or lower — NFL 2022 receiving touchdowns: Stefon Diggs vs benchmark 13 → LOWER (11, 2 away)
-79. Higher or lower — NFL 2013 passing yards: Ben Roethlisberger vs benchmark 4,100 → HIGHER (4,261, 161 away)
+79. Higher or lower — NFL 2013 passing yards: Andrew Luck vs benchmark 3,500 → HIGHER (3,822, 322 away)
 80. Higher or lower — NFL 2013 rushing yards: Eddie Lacy vs benchmark 1,050 → HIGHER (1,178, 128 away)
-81. Higher or lower — NFL 2011 receiving touchdowns: Antonio Gates vs benchmark 9 → LOWER (7, 2 away)
-82. Higher or lower — NFL 2018 passing yards: Ben Roethlisberger vs benchmark 4,500 → HIGHER (5,129, 629 away)
-83. Higher or lower — NFL 2019 rushing yards: Devin Singletary vs benchmark 850 → LOWER (775, 75 away)
-84. Higher or lower — NFL 2018 receiving touchdowns: Adam Thielen vs benchmark 11 → LOWER (9, 2 away)
-85. Higher or lower — NFL 2025 passing yards: Justin Herbert vs benchmark 4,000 → LOWER (3,727, 273 away)
-86. Higher or lower — NFL 2024 rushing yards: Najee Harris vs benchmark 1,150 → LOWER (1,043, 107 away)
-87. Higher or lower — NFL 2023 receiving touchdowns: A.J. Brown vs benchmark 9 → LOWER (7, 2 away)
-88. Higher or lower — NFL 2013 passing yards: Matt Ryan vs benchmark 5,100 → LOWER (4,515, 585 away)
-89. Higher or lower — NFL 2014 rushing yards: Alfred Morris vs benchmark 950 → HIGHER (1,074, 124 away)
-90. Higher or lower — NFL 2015 receiving touchdowns: Larry Fitzgerald vs benchmark 7 → HIGHER (9, 2 away)
-91. Higher or lower — NFL 2019 passing yards: Philip Rivers vs benchmark 4,100 → HIGHER (4,615, 515 away)
+81. Higher or lower — NFL 2012 receiving touchdowns: Dez Bryant vs benchmark 14 → LOWER (12, 2 away)
+82. Higher or lower — NFL 2017 passing yards: Cam Newton vs benchmark 3,000 → HIGHER (3,302, 302 away)
+83. Higher or lower — NFL 2019 rushing yards: Alvin Kamara vs benchmark 900 → LOWER (797, 103 away)
+84. Higher or lower — NFL 2018 receiving touchdowns: Tyreek Hill vs benchmark 14 → LOWER (12, 2 away)
+85. Higher or lower — NFL 2025 passing yards: Baker Mayfield vs benchmark 3,900 → LOWER (3,693, 207 away)
+86. Higher or lower — NFL 2024 rushing yards: James Conner vs benchmark 1,150 → LOWER (1,094, 56 away)
+87. Higher or lower — NFL 2023 receiving touchdowns: Romeo Doubs vs benchmark 10 → LOWER (8, 2 away)
+88. Higher or lower — NFL 2013 passing yards: Ben Roethlisberger vs benchmark 4,700 → LOWER (4,261, 439 away)
+89. Higher or lower — NFL 2014 rushing yards: Lamar Miller vs benchmark 1,000 → HIGHER (1,099, 99 away)
+90. Higher or lower — NFL 2015 receiving touchdowns: Calvin Johnson vs benchmark 8 → HIGHER (9, 1 away)
+91. Higher or lower — NFL 2019 passing yards: Matt Ryan vs benchmark 3,900 → HIGHER (4,466, 566 away)
 92. Higher or lower — NFL 2016 rushing yards: Le'Veon Bell vs benchmark 1,350 → LOWER (1,268, 82 away)
-93. Higher or lower — NFL 2016 receiving touchdowns: Kyle Rudolph vs benchmark 9 → LOWER (7, 2 away)
+93. Higher or lower — NFL 2016 receiving touchdowns: Hunter Henry vs benchmark 10 → LOWER (8, 2 away)
 94. Higher or lower — NFL 2022 passing yards: Aaron Rodgers vs benchmark 4,100 → LOWER (3,695, 405 away)
-95. Higher or lower — NFL 2023 rushing yards: D'Andre Swift vs benchmark 1,150 → LOWER (1,049, 101 away)
-96. Higher or lower — NFL 2022 receiving touchdowns: Adam Thielen vs benchmark 5 → HIGHER (6, 1 away)
-97. Higher or lower — NFL 2014 passing yards: Andy Dalton vs benchmark 3,600 → LOWER (3,398, 202 away)
-98. Higher or lower — NFL 2011 rushing yards: Arian Foster vs benchmark 1,100 → HIGHER (1,224, 124 away)
+95. Higher or lower — NFL 2023 rushing yards: James Cook vs benchmark 1,200 → LOWER (1,122, 78 away)
+96. Higher or lower — NFL 2023 receiving touchdowns: Mike Evans vs benchmark 12 → HIGHER (13, 1 away)
+97. Higher or lower — NFL 2015 passing yards: Philip Rivers vs benchmark 5,000 → LOWER (4,792, 208 away)
+98. Higher or lower — NFL 2011 rushing yards: Marshawn Lynch vs benchmark 1,050 → HIGHER (1,204, 154 away)
 99. Higher or lower — NFL 2011 receiving touchdowns: Rob Gronkowski vs benchmark 16 → HIGHER (17, 1 away)
-100. Higher or lower — NFL 2020 passing yards: Russell Wilson vs benchmark 3,700 → HIGHER (4,212, 512 away)
-101. Closest guess — NFL 2013 passing yards: Philip Rivers → 3,800 / 4,100 / [4,400] (real 4,478, off by 78)
-102. Closest guess — NFL 2013 rushing yards: Matt Forte → [1,325] / 1,450 / 1,575 (real 1,339, off by 14)
-103. Closest guess — NFL 2011 receiving touchdowns: Jimmy Graham → 4 / 7 / [10] (real 11, off by 1)
+100. Higher or lower — NFL 2020 passing yards: Philip Rivers vs benchmark 3,900 → HIGHER (4,169, 269 away)
+101. Closest guess — NFL 2013 passing yards: Carson Palmer → 3,400 / 3,800 / [4,200] (real 4,274, off by 74)
+102. Closest guess — NFL 2013 rushing yards: Jamaal Charles → [1,350] / 1,575 / 1,800 (real 1,287, off by 63)
+103. Closest guess — NFL 2011 receiving touchdowns: Laurent Robinson → 4 / 8 / [12] (real 11, off by 1)
 104. Closest guess — NFL 2017 passing yards: Tom Brady → 4,100 / [4,650] / 5,200 (real 4,577, off by 73)
-105. Closest guess — NFL 2018 rushing yards: Jordan Howard → 850 / [950] / 1,050 (real 935, off by 15)
-106. Closest guess — NFL 2018 receiving touchdowns: Davante Adams → [12] / 16 / 20 (real 13, off by 1)
-107. Closest guess — NFL 2021 passing yards: Carson Wentz → 3,050 / 3,350 / [3,650] (real 3,563, off by 87)
-108. Closest guess — NFL 2024 rushing yards: Jahmyr Gibbs → [1,450] / 1,600 / 1,750 (real 1,412, off by 38)
-109. Closest guess — NFL 2024 receiving touchdowns: Rashod Bateman → 6 / [10] / 14 (real 9, off by 1)
+105. Closest guess — NFL 2018 rushing yards: Saquon Barkley → 1,150 / [1,325] / 1,500 (real 1,307, off by 18)
+106. Closest guess — NFL 2017 receiving touchdowns: Rob Gronkowski → [7] / 10 / 13 (real 8, off by 1)
+107. Closest guess — NFL 2022 passing yards: Justin Herbert → 3,750 / 4,300 / [4,850] (real 4,739, off by 111)
+108. Closest guess — NFL 2024 rushing yards: Derrick Henry → [1,875] / 2,075 / 2,275 (real 1,921, off by 46)
+109. Closest guess — NFL 2024 receiving touchdowns: Brian Thomas Jr. → 8 / [11] / 14 (real 10, off by 1)
 110. Closest guess — NFL 2011 passing yards: Eli Manning → 4,200 / 4,550 / [4,900] (real 4,933, off by 33)
 111. Closest guess — NFL 2014 rushing yards: DeMarco Murray → 1,625 / [1,875] / 2,125 (real 1,845, off by 30)
-112. Closest guess — NFL 2013 receiving touchdowns: Eddie Royal → 5 / [8] / 11 (real 8, off by 0)
-113. Closest guess — NFL 2016 passing yards: Matthew Stafford → [4,350] / 4,850 / 5,350 (real 4,327, off by 23)
-114. Closest guess — NFL 2017 rushing yards: Jay Ajayi → 675 / 775 / [875] (real 873, off by 2)
-115. Closest guess — NFL 2019 receiving touchdowns: Jared Cook → 6 / [9] / 12 (real 9, off by 0)
-116. Closest guess — NFL 2021 passing yards: Kyler Murray → 2,900 / 3,350 / [3,800] (real 3,787, off by 13)
-117. Closest guess — NFL 2023 rushing yards: Kyren Williams → [1,175] / 1,300 / 1,425 (real 1,144, off by 31)
-118. Closest guess — NFL 2024 receiving touchdowns: Tee Higgins → [11] / 15 / 19 (real 10, off by 1)
+112. Closest guess — NFL 2013 receiving touchdowns: Jason Witten → 4 / [7] / 10 (real 8, off by 1)
+113. Closest guess — NFL 2016 passing yards: Andy Dalton → [4,200] / 4,600 / 5,000 (real 4,206, off by 6)
+114. Closest guess — NFL 2017 rushing yards: Ezekiel Elliott → 750 / 875 / [1,000] (real 983, off by 17)
+115. Closest guess — NFL 2019 receiving touchdowns: Mark Andrews → 6 / [9] / 12 (real 10, off by 1)
+116. Closest guess — NFL 2021 passing yards: Ben Roethlisberger → 2,950 / 3,300 / [3,650] (real 3,740, off by 90)
+117. Closest guess — NFL 2023 rushing yards: Derrick Henry → [1,150] / 1,350 / 1,550 (real 1,167, off by 17)
+118. Closest guess — NFL 2024 receiving touchdowns: Mark Andrews → [10] / 13 / 16 (real 11, off by 1)
 119. Closest guess — NFL 2015 passing yards: Alex Smith → 3,300 / [3,550] / 3,800 (real 3,486, off by 64)
-120. Closest guess — NFL 2014 rushing yards: Frank Gore → [1,125] / 1,325 / 1,525 (real 1,106, off by 19)
+120. Closest guess — NFL 2014 rushing yards: Jeremy Hill → [1,150] / 1,250 / 1,350 (real 1,124, off by 26)
 
 ## Mystery players
 

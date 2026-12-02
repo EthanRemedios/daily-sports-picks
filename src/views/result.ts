@@ -8,7 +8,7 @@ import { icon } from '../sprites';
 import { results, score, type Attempt } from '../state';
 import { lineupLink, roundTile, shareBox, squares, tierBadge, topBar, type App } from './common';
 
-const SCORE_LINE = ['Nothing landed this time.', 'One on the board.', 'One away from a hat trick.', 'Hat trick. A perfect round.'];
+const SCORE_LINE = ['Nothing landed this time.', 'One on the board.', 'Two on the board.', 'A hat trick.', 'One away from a perfect round.', 'Five for five. A perfect round.'];
 
 export function resultView(attempt: Attempt, today: string, app: App): HTMLElement {
   const hits = results(attempt);
@@ -36,7 +36,7 @@ export function resultView(attempt: Attempt, today: string, app: App): HTMLEleme
         h('span', { class: 'score__number' }, `${total} of ${QUESTIONS_PER_ROUND}`),
       ),
       squares(hits, QUESTIONS_PER_ROUND, 'Your answers, in order'),
-      tierBadge(roundTier(total)),
+      tierBadge(roundTier(total, QUESTIONS_PER_ROUND)),
       h('p', { class: 'score__line' }, SCORE_LINE[total] ?? ''),
       shareBox(text),
     ),

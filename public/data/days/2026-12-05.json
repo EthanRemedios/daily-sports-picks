@@ -22,60 +22,35 @@
     "nhl": [
       {
         "id": "2026-12-05:nhl:1",
-        "key": "nhl|assists|regular|2012|8466148",
-        "league": "nhl",
-        "stat": "assists",
-        "unit": "assists",
-        "season": 2012,
-        "seasonLabel": "2011–12",
-        "scope": "regular",
-        "source": "fastrhockey-nhl-player-box",
-        "mechanic": "closest",
-        "subject": {
-          "id": "8466148",
-          "name": "Marian Hossa",
-          "value": 48,
-          "teams": [
-            "CHI"
-          ]
-        },
-        "options": [
-          38,
-          49,
-          60
-        ]
-      },
-      {
-        "id": "2026-12-05:nhl:2",
-        "key": "nhl|points|regular|2025|8478402+8480018",
+        "key": "nhl|points|regular|2018|8471215+8478402",
         "league": "nhl",
         "stat": "points",
         "unit": "points",
-        "season": 2025,
-        "seasonLabel": "2024–25",
+        "season": 2018,
+        "seasonLabel": "2017–18",
         "scope": "regular",
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "more",
         "a": {
-          "id": "8480018",
-          "name": "Nick Suzuki",
-          "value": 89,
+          "id": "8478402",
+          "name": "Connor McDavid",
+          "value": 108,
           "teams": [
-            "MTL"
+            "EDM"
           ]
         },
         "b": {
-          "id": "8478402",
-          "name": "Connor McDavid",
-          "value": 100,
+          "id": "8471215",
+          "name": "Evgeni Malkin",
+          "value": 98,
           "teams": [
-            "EDM"
+            "PIT"
           ]
         }
       },
       {
-        "id": "2026-12-05:nhl:3",
-        "key": "nhl|goals|regular|2021|8477934",
+        "id": "2026-12-05:nhl:2",
+        "key": "nhl|goals|regular|2021|8479318",
         "league": "nhl",
         "stat": "goals",
         "unit": "goals",
@@ -86,20 +61,138 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "line",
         "subject": {
-          "id": "8477934",
-          "name": "Leon Draisaitl",
-          "value": 31,
+          "id": "8479318",
+          "name": "Auston Matthews",
+          "value": 41,
           "teams": [
-            "EDM"
+            "TOR"
           ]
         },
-        "benchmark": 25
+        "benchmark": 45
+      },
+      {
+        "id": "2026-12-05:nhl:3",
+        "key": "nhl|assists|regular|2016|8474578",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2016,
+        "seasonLabel": "2015–16",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8474578",
+          "name": "Erik Karlsson",
+          "value": 66,
+          "teams": [
+            "OTT"
+          ]
+        },
+        "options": [
+          53,
+          68,
+          83
+        ]
+      },
+      {
+        "id": "2026-12-05:nhl:4",
+        "key": "nhl|goals|regular|2024|8476539+8478010",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2024,
+        "seasonLabel": "2023–24",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8476539",
+          "name": "Jonathan Marchessault",
+          "value": 42,
+          "teams": [
+            "VGK"
+          ]
+        },
+        "b": {
+          "id": "8478010",
+          "name": "Brayden Point",
+          "value": 46,
+          "teams": [
+            "TBL"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-05:nhl:5",
+        "key": "nhl|points|regular|2022|8479337",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8479337",
+          "name": "Alex DeBrincat",
+          "value": 78,
+          "teams": [
+            "CHI"
+          ]
+        },
+        "benchmark": 70
       }
     ],
     "nba": [
       {
         "id": "2026-12-05:nba:1",
-        "key": "nba|threes|regular|2024|3975",
+        "key": "nba|assists|regular|2015|2178",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2015,
+        "seasonLabel": "2014–15",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "2178",
+          "name": "Mo Williams",
+          "value": 424,
+          "combined": true
+        },
+        "options": [
+          240,
+          320,
+          400
+        ]
+      },
+      {
+        "id": "2026-12-05:nba:2",
+        "key": "nba|points|regular|2016|3978",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2016,
+        "seasonLabel": "2015–16",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "3978",
+          "name": "DeMar DeRozan",
+          "value": 1830,
+          "teams": [
+            "Toronto Raptors"
+          ]
+        },
+        "benchmark": 1950
+      },
+      {
+        "id": "2026-12-05:nba:3",
+        "key": "nba|threes|regular|2024|3136776+4066259",
         "league": "nba",
         "stat": "threes",
         "unit": "threes",
@@ -107,63 +200,119 @@
         "seasonLabel": "2023–24",
         "scope": "regular",
         "source": "hoopr-nba-player-season-stats",
-        "mechanic": "closest",
-        "subject": {
-          "id": "3975",
-          "name": "Stephen Curry",
-          "value": 357
+        "mechanic": "more",
+        "a": {
+          "id": "3136776",
+          "name": "D'Angelo Russell",
+          "value": 226,
+          "teams": [
+            "Los Angeles Lakers"
+          ]
         },
-        "options": [
-          350,
-          395,
-          440
-        ]
+        "b": {
+          "id": "4066259",
+          "name": "De'Aaron Fox",
+          "value": 214,
+          "teams": [
+            "Sacramento Kings"
+          ]
+        }
       },
       {
-        "id": "2026-12-05:nba:2",
-        "key": "nba|points|regular|2015|6583",
+        "id": "2026-12-05:nba:4",
+        "key": "nba|points|regular|2007|385",
         "league": "nba",
         "stat": "points",
         "unit": "points",
-        "season": 2015,
-        "seasonLabel": "2014–15",
+        "season": 2007,
+        "seasonLabel": "2006–07",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "385",
+          "name": "Antawn Jamison",
+          "value": 1388,
+          "teams": [
+            "Washington Wizards"
+          ]
+        },
+        "options": [
+          1400,
+          1525,
+          1650
+        ]
+      },
+      {
+        "id": "2026-12-05:nba:5",
+        "key": "nba|assists|regular|2010|2806",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2010,
+        "seasonLabel": "2009–10",
         "scope": "regular",
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "line",
         "subject": {
-          "id": "6583",
-          "name": "Anthony Davis",
-          "value": 1656
+          "id": "2806",
+          "name": "Jose Calderon",
+          "value": 404,
+          "teams": [
+            "Toronto Raptors"
+          ]
         },
-        "benchmark": 1800
-      },
-      {
-        "id": "2026-12-05:nba:3",
-        "key": "nba|assists|regular|2006|1981+974",
-        "league": "nba",
-        "stat": "assists",
-        "unit": "assists",
-        "season": 2006,
-        "seasonLabel": "2005–06",
-        "scope": "regular",
-        "source": "hoopr-nba-player-season-stats",
-        "mechanic": "more",
-        "a": {
-          "id": "974",
-          "name": "Gilbert Arenas",
-          "value": 484
-        },
-        "b": {
-          "id": "1981",
-          "name": "Kirk Hinrich",
-          "value": 514
-        }
+        "benchmark": 375
       }
     ],
     "nfl": [
       {
         "id": "2026-12-05:nfl:1",
-        "key": "nfl|passing_yards|regular|2018|00-0029604+00-0033106",
+        "key": "nfl|rushing_yards|regular|2012|00-0022821+00-0024242",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2012,
+        "seasonLabel": "2012",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0022821",
+          "name": "Michael Turner",
+          "value": 800
+        },
+        "b": {
+          "id": "00-0024242",
+          "name": "DeAngelo Williams",
+          "value": 737
+        }
+      },
+      {
+        "id": "2026-12-05:nfl:2",
+        "key": "nfl|receiving_tds|regular|2014|00-0027696",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2014,
+        "seasonLabel": "2014",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0027696",
+          "name": "Jimmy Graham",
+          "value": 10
+        },
+        "options": [
+          6,
+          10,
+          14
+        ]
+      },
+      {
+        "id": "2026-12-05:nfl:3",
+        "key": "nfl|passing_yards|regular|2018|00-0022942",
         "league": "nfl",
         "stat": "passing_yards",
         "unit": "yards",
@@ -171,39 +320,39 @@
         "seasonLabel": "2018",
         "scope": "regular",
         "source": "nflverse-stats-player",
-        "mechanic": "more",
-        "a": {
-          "id": "00-0033106",
-          "name": "Jared Goff",
-          "value": 4688
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0022942",
+          "name": "Philip Rivers",
+          "value": 4308
         },
-        "b": {
-          "id": "00-0029604",
-          "name": "Kirk Cousins",
-          "value": 4298
-        }
+        "benchmark": 3900
       },
       {
-        "id": "2026-12-05:nfl:2",
-        "key": "nfl|rushing_yards|regular|2014|00-0025399",
+        "id": "2026-12-05:nfl:4",
+        "key": "nfl|rushing_yards|regular|2021|00-0033293",
         "league": "nfl",
         "stat": "rushing_yards",
         "unit": "yards",
-        "season": 2014,
-        "seasonLabel": "2014",
+        "season": 2021,
+        "seasonLabel": "2021",
         "scope": "regular",
         "source": "nflverse-stats-player",
-        "mechanic": "line",
+        "mechanic": "closest",
         "subject": {
-          "id": "00-0025399",
-          "name": "Marshawn Lynch",
-          "value": 1306
+          "id": "00-0033293",
+          "name": "Aaron Jones",
+          "value": 799
         },
-        "benchmark": 1350
+        "options": [
+          650,
+          775,
+          900
+        ]
       },
       {
-        "id": "2026-12-05:nfl:3",
-        "key": "nfl|receiving_tds|regular|2023|00-0036963",
+        "id": "2026-12-05:nfl:5",
+        "key": "nfl|receiving_tds|regular|2023|00-0030564+00-0031588",
         "league": "nfl",
         "stat": "receiving_tds",
         "unit": "touchdowns",
@@ -211,23 +360,116 @@
         "seasonLabel": "2023",
         "scope": "regular",
         "source": "nflverse-stats-player",
-        "mechanic": "closest",
-        "subject": {
-          "id": "00-0036963",
-          "name": "Amon-Ra St. Brown",
-          "value": 10
+        "mechanic": "more",
+        "a": {
+          "id": "00-0030564",
+          "name": "DeAndre Hopkins",
+          "value": 7
         },
-        "options": [
-          5,
-          8,
-          11
-        ]
+        "b": {
+          "id": "00-0031588",
+          "name": "Stefon Diggs",
+          "value": 8
+        }
       }
     ],
     "mixed": [
       {
         "id": "2026-12-05:mixed:1",
-        "key": "nba|threes|regular|2002|349+429",
+        "key": "nhl|assists|regular|2023|8476454+8481559",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2023,
+        "seasonLabel": "2022–23",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8476454",
+          "name": "Ryan Nugent-Hopkins",
+          "value": 67,
+          "teams": [
+            "EDM"
+          ]
+        },
+        "b": {
+          "id": "8481559",
+          "name": "Jack Hughes",
+          "value": 56,
+          "teams": [
+            "NJD"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-05:mixed:2",
+        "key": "nba|assists|regular|2020|3907387",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2020,
+        "seasonLabel": "2019–20",
+        "seasonNote": "shortened season",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "3907387",
+          "name": "Ben Simmons",
+          "value": 455,
+          "teams": [
+            "Philadelphia 76ers"
+          ]
+        },
+        "benchmark": 500
+      },
+      {
+        "id": "2026-12-05:mixed:3",
+        "key": "nfl|passing_yards|regular|2016|00-0031407",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2016,
+        "seasonLabel": "2016",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0031407",
+          "name": "Blake Bortles",
+          "value": 3905
+        },
+        "options": [
+          3950,
+          4200,
+          4450
+        ]
+      },
+      {
+        "id": "2026-12-05:mixed:4",
+        "key": "nhl|points|regular|2015|8473994",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2015,
+        "seasonLabel": "2014–15",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8473994",
+          "name": "Jamie Benn",
+          "value": 87,
+          "teams": [
+            "DAL"
+          ]
+        },
+        "benchmark": 90
+      },
+      {
+        "id": "2026-12-05:mixed:5",
+        "key": "nba|threes|regular|2002|566+841",
         "league": "nba",
         "stat": "threes",
         "unit": "threes",
@@ -237,58 +479,21 @@
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "more",
         "a": {
-          "id": "349",
-          "name": "Allan Houston",
-          "value": 136
-        },
-        "b": {
-          "id": "429",
-          "name": "Jason Kidd",
-          "value": 117
-        }
-      },
-      {
-        "id": "2026-12-05:mixed:2",
-        "key": "nhl|points|regular|2022|8478427",
-        "league": "nhl",
-        "stat": "points",
-        "unit": "points",
-        "season": 2022,
-        "seasonLabel": "2021–22",
-        "scope": "regular",
-        "source": "fastrhockey-nhl-player-box",
-        "mechanic": "closest",
-        "subject": {
-          "id": "8478427",
-          "name": "Sebastian Aho",
-          "value": 81,
+          "id": "566",
+          "name": "Cuttino Mobley",
+          "value": 149,
           "teams": [
-            "CAR"
+            "Houston Rockets"
           ]
         },
-        "options": [
-          80,
-          92,
-          104
-        ]
-      },
-      {
-        "id": "2026-12-05:mixed:3",
-        "key": "nfl|receiving_tds|regular|2017|00-0027793",
-        "league": "nfl",
-        "stat": "receiving_tds",
-        "unit": "touchdowns",
-        "season": 2017,
-        "seasonLabel": "2017",
-        "scope": "regular",
-        "source": "nflverse-stats-player",
-        "mechanic": "line",
-        "subject": {
-          "id": "00-0027793",
-          "name": "Antonio Brown",
-          "value": 9
-        },
-        "benchmark": 7
+        "b": {
+          "id": "841",
+          "name": "Jason Terry",
+          "value": 172,
+          "teams": [
+            "Atlanta Hawks"
+          ]
+        }
       }
     ]
   }

@@ -55,7 +55,7 @@ test.describe('keyboard play', () => {
       // focus moves to the next button, ring visible, and Enter advances
       const ring = await focusRing(page);
       expect(ring.tag).toBe('button');
-      expect(ring.text).toBe(i === 2 ? 'See your score' : 'Next question');
+      expect(ring.text).toBe(i === questions.length - 1 ? 'See your score' : 'Next question');
       expect(ring.visible).toBe(true);
       expect(ring.style).toBe('solid');
       expect(ring.width).toBeGreaterThanOrEqual(3);
@@ -63,7 +63,7 @@ test.describe('keyboard play', () => {
       await page.keyboard.press('Enter');
     }
 
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(questions.length - 1)); // one miss, on question two
     expect(await page.evaluate(() => document.activeElement?.classList.contains('score'))).toBe(true);
     // Tab to the copy button and press it
     for (let i = 0; i < 6; i += 1) {
@@ -98,7 +98,7 @@ test.describe('keyboard play', () => {
       await page.clock.fastForward(500);
       await page.keyboard.press(i === 0 ? 'n' : 'ArrowRight');
     }
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(questions.length));
   });
 
   test('holding Enter down cannot race through a reveal', async ({ page }) => {

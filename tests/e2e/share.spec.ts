@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { formatDayShort } from '../../src/shared/dates';
-import { NOW, TODAY, openAt, playRound, questionsOf, roundPath } from './helpers';
+import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, TODAY, openAt, playRound, questionsOf, roundPath, shareScore, shareSquares } from './helpers';
 
-function expectedText(baseURL: string, round: string, name: string, squares: string, score: string): string {
-  return [`Daily Sports Picks: ${name}`, formatDayShort(TODAY), `${squares} ${score}`, `${baseURL}?day=${TODAY}&round=${round}`].join('\n');
+/** League, date, one square per question and the score, then the exact challenge link. */
+function expectedText(baseURL: string, round: string, name: string, picks: readonly boolean[]): string {
+  return [`Daily Sports Picks: ${name}`, formatDayShort(TODAY), `${shareSquares(picks)} ${shareScore(picks)}`, `${baseURL}?day=${TODAY}&round=${round}`].join('\n');
 }
 
 test.describe('sharing a result', () => {
@@ -14,7 +15,7 @@ test.describe('sharing a result', () => {
       Object.defineProperty(Navigator.prototype, 'share', { value: undefined, configurable: true });
     });
     await openAt(page, NOW, roundPath(TODAY, 'nba'));
-    await playRound(page, questionsOf(TODAY, 'nba'), [true, false, true]);
+    await playRound(page, questionsOf(TODAY, 'nba'), MIXED_PICKS);
 
     await expect(page.locator('[data-share="native"]')).toHaveCount(0);
     const copy = page.getByRole('button', { name: 'Copy result' });
@@ -22,7 +23,8 @@ test.describe('sharing a result', () => {
     await expect(page.locator('.share__status')).toHaveText('Copied. Paste it into your group chat.');
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     // league, date, spoiler-free squares, and the exact challenge link
-    expect(copied).toBe(expectedText(baseURL!, 'nba', 'NBA', '🟩⬛🟩', '2/3'));
+    expect(copied).toBe(expectedText(baseURL!, 'nba', 'NBA', MIXED_PICKS));
+    expect(copied).toContain('🟩⬛🟩🟩⬛ 3/5');
     expect(copied).not.toMatch(/points|assists|threes/);
     await expect(page.locator('.share__manual')).toBeHidden();
   });
@@ -39,7 +41,8 @@ test.describe('sharing a result', () => {
       });
     });
     await openAt(page, NOW, roundPath(TODAY, 'mixed'));
-    await playRound(page, questionsOf(TODAY, 'mixed'), [false, true, true]);
+    const picks = [false, true, true, false, true];
+    await playRound(page, questionsOf(TODAY, 'mixed'), picks);
 
     const share = page.getByRole('button', { name: 'Share result' });
     await expect(share).toBeVisible();
@@ -47,7 +50,7 @@ test.describe('sharing a result', () => {
     await share.tap();
     await expect(page.locator('.share__status')).toHaveText('Shared.');
     const shared = await page.evaluate(() => (window as unknown as { __shared: Array<{ text: string }> }).__shared);
-    expect(shared).toEqual([{ text: expectedText(baseURL!, 'mixed', 'Mixed', '⬛🟩🟩', '2/3') }]);
+    expect(shared).toEqual([{ text: expectedText(baseURL!, 'mixed', 'Mixed', picks) }]);
   });
 
   test('closing the share sheet is not an error and copies nothing', async ({ page, context }) => {
@@ -60,7 +63,7 @@ test.describe('sharing a result', () => {
     });
     await openAt(page, NOW, roundPath(TODAY, 'nhl'));
     await page.evaluate(() => navigator.clipboard.writeText('untouched'));
-    await playRound(page, questionsOf(TODAY, 'nhl'), [true, true, true]);
+    await playRound(page, questionsOf(TODAY, 'nhl'), ALL_RIGHT);
     await page.getByRole('button', { name: 'Share result' }).tap();
     await expect(page.locator('.share__status')).toHaveText('');
     await expect(page.locator('.share__manual')).toBeHidden();
@@ -76,10 +79,10 @@ test.describe('sharing a result', () => {
       });
     });
     await openAt(page, NOW, roundPath(TODAY, 'nfl'));
-    await playRound(page, questionsOf(TODAY, 'nfl'), [false, false, false]);
+    await playRound(page, questionsOf(TODAY, 'nfl'), ALL_WRONG);
     await page.getByRole('button', { name: 'Share result' }).tap();
     await expect(page.locator('.share__status')).toHaveText('Copied. Paste it into your group chat.');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expectedText(baseURL!, 'nfl', 'NFL', '⬛⬛⬛', '0/3'));
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expectedText(baseURL!, 'nfl', 'NFL', ALL_WRONG));
   });
 
   test('with no share sheet and no clipboard, the text is shown selected, ready to copy by hand', async ({ page, baseURL }) => {
@@ -90,12 +93,13 @@ test.describe('sharing a result', () => {
       document.execCommand = () => false;
     });
     await openAt(page, NOW, roundPath(TODAY, 'nba'));
-    await playRound(page, questionsOf(TODAY, 'nba'), [true, true, false]);
+    const picks = [true, true, false, true, true];
+    await playRound(page, questionsOf(TODAY, 'nba'), picks);
     await page.getByRole('button', { name: 'Copy result' }).tap();
     const box = page.locator('.share__text');
     await expect(page.locator('.share__manual')).toBeVisible();
     await expect(page.locator('.share__manual')).toContainText('Select the text and copy it yourself');
-    const expected = expectedText(baseURL!, 'nba', 'NBA', '🟩🟩⬛', '2/3');
+    const expected = expectedText(baseURL!, 'nba', 'NBA', picks);
     await expect(box).toHaveValue(expected);
     await expect(box).toBeFocused();
     const selected = await box.evaluate((el: HTMLTextAreaElement) => el.value.slice(el.selectionStart ?? 0, el.selectionEnd ?? 0));
@@ -114,7 +118,7 @@ test.describe('sharing a result', () => {
       };
     });
     await openAt(page, NOW, roundPath(TODAY, 'nba'));
-    await playRound(page, questionsOf(TODAY, 'nba'), [true, true, true]);
+    await playRound(page, questionsOf(TODAY, 'nba'), ALL_RIGHT);
     await page.getByRole('button', { name: 'Copy result' }).tap();
     await expect(page.locator('.share__status')).toHaveText('Copied. Paste it into your group chat.');
     expect(await page.evaluate(() => (window as unknown as { __commands: string[] }).__commands)).toEqual(['copy']);
