@@ -1,0 +1,73 @@
+name: Deploy
+
+# Builds the site and publishes dist/ to GitHub Pages.
+# Runs on every push to main, on demand, and once a week. The weekly run also
+# publishes the next batch of days when fewer than two weeks are left, so the
+# game never runs out of questions.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Publish more days when coverage is running short
+        if: github.event_name != 'push'
+        run: |
+          left=$(node -e "
+            const days = require('./public/data/index.json').days;
+            const last = Date.parse(days[days.length - 1] + 'T00:00:00Z');
+            console.log(Math.floor((last - Date.now()) / 86400000));
+          ")
+          echo "Days of questions left: $left"
+          if [ "$left" -lt 14 ]; then
+            npm run content:append -- --days 14 --summary
+            npm run content:validate
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content public/data
+            git commit -m "Publish the next 14 days of questions"
+            git push
+          fi
+
+      - run: npm test
+      - run: npm run build
+
+      - name: Point the not-found page at the site's folder
+        run: sed -i 's|href="/"|href="/${{ github.event.repository.name }}/"|' dist/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

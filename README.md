@@ -258,6 +258,8 @@ How the site behaves:
 
 ## Hosting
 
+The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The same job runs every Monday and publishes the next 14 days of questions when fewer than 14 are left. It also rewrites the link in `404.html` for the site's folder. The notes below apply to any other host.
+
 Upload `dist/`. It works at a domain root or in a sub-folder (all paths are relative).
 
 - Let `index.html` and `data/index.json` revalidate (short or no cache). Everything under `assets/`, `data/days/` and `data/extras/` never changes and can be cached for a long time.
