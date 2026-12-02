@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
 import { askLine } from '../../src/copy';
 import { formatDayLong, formatDayShort } from '../../src/shared/dates';
 import { EXTRAS_FILES } from '../../src/shared/extras';
-import { MIXED_PICKS, NOW, TODAY, index, playRound, questionsOf } from './helpers';
+import { MIXED_PICKS, NOW, TODAY, index, playRound, questionsOf, tab } from './helpers';
 
 /**
  * `npm run preview:single` packs the build and its published days into one
@@ -69,6 +69,7 @@ test.describe('single-file preview copy', () => {
     await page.clock.install({ time: new Date(NOW) });
     await page.goto(pathToFileURL(file).href);
 
+    await tab(page, 'arcade');
     await page.locator('.mode[data-mode="streak"]').tap();
     await expect(page.locator('.round--streak')).toHaveAttribute('data-question', '1');
     await page.locator('.choice').first().tap();
@@ -81,6 +82,7 @@ test.describe('single-file preview copy', () => {
     await expect(page.locator('.mystery')).toHaveAttribute('data-points', '90');
 
     await page.locator('.bar .back').tap();
+    await tab(page, 'party');
     await page.locator('.mode[data-mode="imposter"]').tap();
     await page.locator('[data-deal]').tap();
     await expect(page.locator('.party--pass .seat')).toHaveCount(4);
@@ -104,10 +106,12 @@ test.describe('single-file preview copy', () => {
     await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '1');
 
     for (const [mode, landmark] of [['cuts', '[data-guess]'], ['squads', '.grid__tile'], ['bust', '[data-take]'], ['nameplate', '.key'], ['special', '.choice'], ['closest', '[data-start]']] as const) {
+      if (mode === 'closest') await tab(page, 'party');
       await page.locator(`.mode[data-mode="${mode}"]`).tap();
       await expect(page.locator(landmark).first()).toBeVisible();
       await page.locator('.bar .back').tap();
     }
+    await tab(page, 'arcade');
     await page.locator('.mode[data-mode="pack"]').tap();
     await expect(page.locator('.packcard')).toHaveCount(7);
     await page.locator('.packcard').first().tap();

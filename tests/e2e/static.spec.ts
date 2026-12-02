@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { ROUNDS } from '../../src/shared/catalog';
-import { ALL_RIGHT, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, distHtml, index, openAt, playRound, questionsOf, saved } from './helpers';
+import { ALL_RIGHT, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, distHtml, index, openAt, playRound, questionsOf, saved, tab } from './helpers';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
 
@@ -85,6 +85,7 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     await playRound(page, questionsOf(TODAY, 'nhl'), ALL_RIGHT);
     // and a Sudden Death run that ends at once, without leaving the page (so it is also held in memory)
     await page.locator('.bar .back').tap();
+    await tab(page, 'arcade');
     await page.locator('.mode[data-mode="streak"]').tap();
     const first = await page.locator('.sheet[data-qid]').getAttribute('data-qid');
     for (let i = 0; i < 40 && (await page.locator('.result--streak').count()) === 0; i += 1) {
@@ -120,6 +121,7 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     await expect(page.locator('.sheet[data-qid]')).toHaveAttribute('data-qid', first!);
     expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
     await page.locator('.bar .back').tap();
+    await tab(page, 'daily');
     await page.locator('.tile[data-round="nhl"]').tap();
     await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
   });

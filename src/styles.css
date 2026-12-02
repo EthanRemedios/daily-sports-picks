@@ -433,6 +433,69 @@ textarea {
   text-transform: uppercase;
 }
 
+/* ---------- tabs over the kinds of game */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 18px;
+  padding: var(--px);
+}
+.tab {
+  --edge: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-height: 52px;
+  padding: 4px 6px 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 400 1.625rem/0.9 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge),
+    0 calc(var(--px) * 2) 0 0 var(--shade);
+}
+/* The open tab is filled and sits pressed down: a shape change, not only a color. */
+.tab[aria-selected='true'] {
+  background: var(--gold);
+  color: var(--gold-ink);
+  transform: translateY(var(--px));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge);
+}
+.tab[aria-selected='true'] .tab__name {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.tab__badge {
+  font: 600 0.8125rem/1 var(--font-text);
+  letter-spacing: 0;
+}
+.tabpanel__lede {
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.tabpanel > .tiles:first-child {
+  margin-top: 0;
+}
+
 /* ---------- back link and top bar */
 
 .back {
@@ -2469,50 +2532,8 @@ textarea {
   font: 400 1.5rem/0.9 var(--font-display);
 }
 
-.meter {
-  margin-top: 18px;
-  padding: 0 var(--px);
-}
-.meter__text {
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-.meter__total {
-  display: inline-block;
-  margin-right: 4px;
-  font: 400 3rem/0.75 var(--font-display);
-  letter-spacing: 0.02em;
-}
-.meter__bar {
-  height: 16px;
-  margin-top: 10px;
-  background: rgb(255 255 255 / 0.4);
-  box-shadow:
-    0 calc(var(--px) * -1) 0 0 var(--surface-ink),
-    0 var(--px) 0 0 var(--surface-ink),
-    calc(var(--px) * -1) 0 0 0 var(--surface-ink),
-    var(--px) 0 0 0 var(--surface-ink);
-}
-.meter__fill {
-  display: block;
-  width: var(--fill, 0%);
-  height: 100%;
-  background: var(--gold);
-  box-shadow: inset calc(var(--px) * -1) 0 0 0 var(--gold-deep);
-  transition: width 0.45s steps(9);
-}
-.log__row.is-new {
-  animation: rise 0.2s steps(4) both;
-}
 .slot.is-new {
   animation: slam 0.25s steps(4) both;
-}
-.meter__fill.is-over {
-  background: var(--miss);
-  box-shadow: none;
-}
-.meter.is-bumped .meter__total {
-  animation: pop 0.3s steps(5);
 }
 @keyframes pop {
   0%,
@@ -2523,35 +2544,275 @@ textarea {
     transform: scale(1.22);
   }
 }
+
+/* ---------- Bust: a card table */
+
+/* Green felt with a brass rail, whatever the league. */
+.sheet--bust {
+  --surface: #14664a;
+  --surface-ink: #ffffff;
+  --surface-soft: #cdeedd;
+  --felt-line: #f2c14e;
+  padding: 18px 14px 18px;
+  background-color: var(--surface);
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.5px);
+  background-size: 8px 8px;
+  outline: var(--px) solid var(--felt-line);
+  outline-offset: calc(var(--px) * -2);
+}
+
+/* The result keeps the same margin inside the rail. */
+.sheet.sheet--bust {
+  padding: 18px 16px 18px;
+}
+
+/* The scoreboard on the felt: your hand against the target. */
+.meter {
+  margin-top: 16px;
+  padding: 0 var(--px);
+}
+.meter__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meter__side {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.meter__side--target {
+  justify-items: end;
+  text-align: right;
+}
+.meter__label {
+  color: var(--felt-line);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.meter__total,
+.meter__goal {
+  display: inline-block;
+  font: 400 3rem/0.75 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.meter__goal {
+  color: var(--felt-line);
+}
+.meter__bar {
+  height: 16px;
+  margin-top: 12px;
+  background: rgb(0 0 0 / 0.3);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--navy),
+    0 var(--px) 0 0 var(--navy),
+    calc(var(--px) * -1) 0 0 0 var(--navy),
+    var(--px) 0 0 0 var(--navy);
+}
+.meter__fill {
+  display: block;
+  width: var(--fill, 0%);
+  height: 100%;
+  background: var(--gold);
+  box-shadow: inset calc(var(--px) * -1) 0 0 0 var(--gold-deep);
+  transition: width 0.45s steps(9);
+}
+.meter__fill.is-over {
+  background: var(--miss);
+  box-shadow: none;
+}
+.meter__text {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.meter.is-bumped .meter__total {
+  animation: pop 0.3s steps(5);
+}
+
+/* A playing card: cream face, a corner index top and bottom. */
+.pcard {
+  --edge: var(--navy);
+  position: relative;
+  background: #fffdf2;
+  color: var(--navy);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge),
+    0 calc(var(--px) * 2) 0 0 rgb(0 0 0 / 0.35);
+}
+.pcard__corner {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  color: var(--miss);
+  font: 400 1.75rem/1 var(--font-display);
+}
+.pcard__corner--foot {
+  top: auto;
+  right: 10px;
+  bottom: 6px;
+  left: auto;
+  transform: rotate(180deg);
+}
+
+/* The card on offer sits on top of what is left of the deck. */
+.deal {
+  display: grid;
+  justify-items: center;
+  margin-top: 22px;
+}
+.sheet--bust .dealt {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: min(100% - 28px, 15rem);
+  min-height: 13.5rem;
+  margin: 0;
+  padding: 38px 14px;
+  background: #fffdf2;
+  color: var(--navy);
+  text-align: center;
+  /* Two card backs peek out behind it. */
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--navy),
+    0 var(--px) 0 0 var(--navy),
+    calc(var(--px) * -1) 0 0 0 var(--navy),
+    var(--px) 0 0 0 var(--navy),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 #b3263a,
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--px) var(--navy),
+    calc(var(--px) * 4) calc(var(--px) * 4) 0 0 #b3263a,
+    calc(var(--px) * 4) calc(var(--px) * 4) 0 var(--px) var(--navy);
+  animation: dealcard 0.3s steps(6) both;
+}
+@keyframes dealcard {
+  from {
+    transform: translateY(-26px) rotate(-5deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet--bust .dealt__label {
+  color: var(--miss);
+}
+.sheet--bust .dealt__name {
+  margin-top: 0;
+  font-size: clamp(2rem, 10vw, 2.625rem);
+  overflow-wrap: anywhere;
+}
+.sheet--bust .dealt__season {
+  margin-top: 0;
+}
+.dealt__hidden {
+  margin-top: 4px;
+  padding: 1px 8px 3px;
+  border: 2px dashed currentColor;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.deal__left {
+  margin-top: 26px;
+  color: var(--surface-soft);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.sheet--bust .bust__actions {
+  margin-top: 16px;
+}
+
+/* The hand: every card played, face up. Passed cards are turned aside. */
+.hand {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: var(--px) dashed var(--felt-line);
+}
+.hand__title {
+  color: var(--felt-line);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .log {
   display: grid;
-  gap: 8px;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: var(--px) dashed var(--surface-ink);
-  font-size: 0.9375rem;
+  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  gap: 16px 12px;
+  margin-top: 12px;
+  padding: 0 var(--px) var(--px);
 }
 .log__row {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 8px;
+  align-content: start;
+  gap: 3px;
+  min-height: 6.5rem;
+  padding: 8px 8px 10px;
 }
-.log__tag {
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.log__row.is-new {
+  animation: turnover 0.3s steps(6) both;
+}
+@keyframes turnover {
+  0% {
+    transform: scaleX(0.05);
+    background: #b3263a;
+    color: transparent;
+  }
+  49% {
+    transform: scaleX(0.05);
+    background: #b3263a;
+    color: transparent;
+  }
+  50% {
+    transform: scaleX(0.05);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.log__value {
+  font: 400 2rem/0.8 var(--font-display);
+  letter-spacing: 0.02em;
 }
 .log__name {
   font-weight: 600;
-  line-height: 1.25;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
-.log__value {
-  font: 400 1.5rem/0.9 var(--font-display);
+.log__season {
+  font-size: 0.75rem;
 }
+.log__tag {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 0 4px 2px;
+  background: var(--navy);
+  color: #fffdf2;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* A passed card: greyed and hatched, so it is not read as part of the total. */
 .log__row--pass {
-  color: var(--surface-soft);
+  background: repeating-linear-gradient(135deg, #dcd9c8 0 6px, #cfccba 6px 12px);
+  color: #3b3852;
+}
+.log__row--pass .log__value {
+  text-decoration: line-through;
+}
+.sheet--bust .truth,
+.sheet--bust .note,
+.sheet--bust .reveal__source {
+  color: var(--surface-ink);
 }
 .bust__best {
   margin-top: 14px;

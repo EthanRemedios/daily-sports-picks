@@ -11,7 +11,7 @@ import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import { ROUNDS } from '../../src/shared/catalog';
 import type { Question } from '../../src/shared/types';
-import { NOW, TODAY, index, next, openAt, questionsOf, saved } from './helpers';
+import { NOW, TODAY, index, next, openAt, questionsOf, saved, tab } from './helpers';
 
 /** The arcade: Sudden Death, Blitz, Mystery Player and Imposter. Expected values come from the published files. */
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
@@ -38,7 +38,18 @@ test.describe('arcade shelf', () => {
     const requests: string[] = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
     await openAt(page, NOW);
-    await expect(page.locator('h2.shelf')).toHaveText(['Today’s games', 'Arcade', 'Party']);
+    // three tabs: the daily card first, with its progress
+    await expect(page.locator('.tabs .tab__name')).toHaveText(['Daily', 'Arcade', 'Party']);
+    await expect(page.locator('[data-tab="daily"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('[data-tab="daily"] .tab__badge')).toHaveText('0/10');
+    await expect(page.locator('[data-panel="daily"] .tile')).toHaveCount(4);
+    await expect(page.locator('[data-panel="arcade"]')).toBeHidden();
+    await tab(page, 'party');
+    await expect(page.locator('[data-panel="daily"]')).toBeHidden();
+    await expect(page.locator('.mode[data-mode="imposter"]')).toBeVisible();
+    await tab(page, 'arcade');
+    await expect(page.locator('[data-tab="arcade"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.mode[data-mode="imposter"]')).toBeHidden();
     await expect(page.locator('nav[aria-label="Arcade modes"] a.mode')).toHaveCount(4);
     await expect(page.locator('nav[aria-label="Party games"] a.mode')).toHaveCount(2);
     await expect(page.locator('.mode[data-mode="pack"]')).toContainText('Packs');

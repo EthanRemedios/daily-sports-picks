@@ -55,6 +55,12 @@ export async function saved(page: Page): Promise<{ days: Record<string, { done?:
   return page.evaluate(() => JSON.parse(window.localStorage.getItem('dsp.v1') ?? 'null'));
 }
 
+/** Open one of the lineup's tabs: daily, arcade or party. */
+export async function tab(page: Page, id: 'daily' | 'arcade' | 'party'): Promise<void> {
+  await page.locator(`[data-tab="${id}"]`).click();
+  await expect(page.locator(`[data-panel="${id}"]`)).toBeVisible();
+}
+
 export function right(question: Question): number {
   return correctChoice(question);
 }

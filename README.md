@@ -6,7 +6,7 @@ A mobile-first daily sports trivia site. Four rounds a day (NHL, NBA, NFL, Mixed
 - **Arcade**: Sudden Death, Blitz, Mystery Player, and seven themed packs of questions.
 - **Party**: Imposter and Closest Wins, both played by passing one phone around.
 
-A streak counts the days in a row you finished something, and a record book keeps your results.
+On today's lineup these are three tabs, Daily, Arcade and Party, and the lineup comes back on the tab the last game was opened from. A streak counts the days in a row you finished something, and a record book keeps your results.
 
 It is a static site. The browser downloads HTML, CSS, one script and one small JSON file for the day being played, plus one data file when a game outside the rounds is opened. There is no backend, login, cookie, database, tracker or runtime API. Questions and puzzles are prepared ahead of time from open datasets and committed to this repository. The only thing kept anywhere is the player's own results, in their own browser (see [What is saved on the device](#what-is-saved-on-the-device)).
 
@@ -92,7 +92,7 @@ Six cards sit under the four rounds. Each is one puzzle a day, the same for ever
 | Deep Cuts | `/?mode=cuts` | Three season leaderboards, one per league. Name anyone in the top ten. The leader is worth 10 points and each place down is worth 10 more, up to 100, so the obvious name is the cheap one. One answer per board, 300 points at most. The whole board is shown after each answer. |
 | Squads | `/?mode=squads` | Sixteen players in four hidden groups of four: a shared first name, surnames that are colors, a 750-assist season, the top five in one season. Four mistakes end the grid. A guess that is one away says so, and the same four are never charged twice. |
 | Blind Rank | `/?mode=rank` | Five season totals for one stat, dealt one at a time. Each goes into a slot from most to fewest before the next is seen, and stays there. One point per card in the right slot. |
-| Bust | `/?mode=bust` | A target and eight cards, each one player's total in one season. The player and season show, the number does not. Take a card to add it, pass up to three times, stop whenever. Over the target scores nothing. Every target can be hit exactly. |
+| Bust | `/?mode=bust` | Blackjack with season totals, on a felt table. A target and eight cards, each one player's total in one season. The player and season show, the number stays face down. Hit to add a card to your hand, pass up to three times, stand whenever. Over the target scores nothing. Every target can be hit exactly. |
 | Nameplate | `/?mode=nameplate` | Spell a player's surname in six guesses. Each letter is marked right place, wrong place or not in the name, and every miss opens a clue: position, seasons, teams, best season, first name. |
 
 What holds for all of them, each covered by tests:
@@ -280,7 +280,7 @@ The experiment is whether people come back on their own and bring friends. The s
 Recorded on 2026-12-02 (UTC), on the finished project.
 
 - `npm test`: 275 passed (16 files).
-- `npm run test:e2e`: 130 passed.
+- `npm run test:e2e`: 131 passed.
 - `npm run content:validate`: 14 days, 280 questions, arcade and daily-game data v1 with 360 arcade questions, all rules pass. This includes all 90 days of each daily game, every pack, and the special for each published day.
 - `npm run content:verify-sources`: all 374 published numbers match the source files downloaded on 2026-12-02 (126 NHL, 125 NBA, 123 NFL).
 - Import: 5,320 fact records; 68 independent spot-check totals reproduced exactly.

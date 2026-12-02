@@ -16,7 +16,7 @@ import type { ArcadePool } from '../../src/shared/extras';
 import { formatNumber } from '../../src/shared/format';
 import { onBoard, type BustSet, type CutsSet, type NameplateSet, type RankSet, type SquadSet } from '../../src/shared/games';
 import { PACKS, PACK_SETS, packById, packForDay, packSets, specialQuestions } from '../../src/shared/packs';
-import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, index, openAt, playRound, questionsOf, readDay, saved } from './helpers';
+import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, index, openAt, playRound, questionsOf, readDay, saved, tab } from './helpers';
 
 /**
  * The daily games, the special, the packs, Closest Wins and the record book.
@@ -67,6 +67,30 @@ test.describe('the daily shelf', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(`This Squads opens ${formatDayShort(tomorrow)}`);
     await page.goto(`./?mode=special&day=${tomorrow}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(`This special opens ${formatDayShort(tomorrow)}`);
+  });
+});
+
+test.describe('tabs', () => {
+  test('the lineup comes back on the tab the last game was opened from', async ({ page }) => {
+    await openAt(page, NOW);
+    await tab(page, 'party');
+    await page.locator('.mode[data-mode="closest"]').tap();
+    await expect(page.locator('.party--setup')).toBeVisible();
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('[data-tab="party"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.mode[data-mode="imposter"]')).toBeVisible();
+    // a link straight to a game counts too
+    await page.goto('./?mode=blitz');
+    await expect(page.locator('.blitz')).toBeVisible();
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('[data-tab="arcade"]')).toHaveAttribute('aria-selected', 'true');
+    await page.goto('./?mode=rank');
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('[data-tab="daily"]')).toHaveAttribute('aria-selected', 'true');
+    // an earlier day has only its own rounds and games: no tabs
+    await page.goto(`./?day=${index.days[index.days.indexOf(TODAY) - 1]}`);
+    await expect(page.locator('.tile')).toHaveCount(4);
+    await expect(page.locator('.tabs')).toHaveCount(0);
   });
 });
 
@@ -278,6 +302,11 @@ test.describe('Bust', () => {
   test('a perfect line lands right on the number', async ({ page }) => {
     await openAt(page, NOW, './?mode=bust');
     await expect(page.locator('.sheet__ask')).toHaveText(`Reach ${formatNumber(puzzle.target)} without going over`);
+    // it plays like blackjack: a face-down number, hit, pass or stand
+    await expect(page.locator('[data-take]')).toHaveText('Hit');
+    await expect(page.locator('[data-stop]')).toHaveText('Stand on 0');
+    await expect(page.locator('.dealt__hidden')).toContainText('?');
+    await expect(page.locator('.meter__goal')).toHaveText(formatNumber(puzzle.target));
     let total = 0;
     for (let at = 0; at <= line.at(-1)!; at += 1) {
       await expect(page.locator('.bust')).toHaveAttribute('data-card', String(at + 1));
@@ -297,7 +326,7 @@ test.describe('Bust', () => {
     const result = page.locator('.result--bust');
     await expect(result).toHaveAttribute('data-score', String(puzzle.target));
     await expect(result).toHaveAttribute('data-bust', 'false');
-    await expect(page.locator('.verdict__text')).toHaveText('Right on the number');
+    await expect(page.locator('.verdict__text')).toHaveText('Blackjack');
     await expect(page.locator('.tier')).toContainText('Hall of Famer');
     await expect(page.locator('.bust__best')).toHaveCount(0);
     expect((await shareText(page)).split('\n')[2]).toBe(`🎯 ${formatNumber(total)} of ${formatNumber(puzzle.target)} with ${line.length} cards`);
@@ -455,6 +484,7 @@ test.describe('the day’s special', () => {
 test.describe('packs', () => {
   test('lists the seven themes, marks today’s, and plays a set at a time', async ({ page }) => {
     await openAt(page, NOW);
+    await tab(page, 'arcade');
     await page.locator('.mode[data-mode="pack"]').tap();
     expect(new URL(page.url()).search).toBe('?view=packs');
     await expect(page.locator('.packcard')).toHaveCount(PACKS.length);

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ROUNDS } from '../../src/shared/catalog';
 import { PACKS, packForDay } from '../../src/shared/packs';
-import { NOW, TODAY, choose, index, next, openAt, questionsOf, right, roundPath, settled, wrong } from './helpers';
+import { NOW, TODAY, choose, index, next, openAt, questionsOf, right, roundPath, settled, tab, wrong } from './helpers';
 
 /** Runs on a 360×740 phone and again on a 320×568 one (see playwright.config.ts). */
 
@@ -106,8 +106,12 @@ test.describe('small screens', () => {
 test.describe('small screens, arcade', () => {
   test('the arcade shelf and every Sudden Death and Blitz screen fit', async ({ page }) => {
     await openAt(page, NOW);
-    await expectNoSidewaysScroll(page, 'lineup with arcade');
-    await expectTapTargets(page, '.mode', 64);
+    await expectTapTargets(page, '.tab', 44);
+    for (const id of ['party', 'arcade', 'daily'] as const) {
+      await tab(page, id);
+      await expectNoSidewaysScroll(page, `lineup, ${id} tab`);
+      await expectTapTargets(page, `[data-panel="${id}"] .mode`, 64);
+    }
     // names never break in the middle of a word
     for (const name of await page.locator('.mode__name').all()) {
       const lines = await name.evaluate((el) => Math.round(el.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(el).lineHeight)));
@@ -283,8 +287,11 @@ test.describe('small screens, daily games and the rest', () => {
       const shelf = (await page.locator('.modes--daily').boundingBox())!;
       const card = (await special.boundingBox())!;
       expect(card.width).toBeGreaterThan(shelf.width * 0.9);
+      for (const id of ['arcade', 'party', 'daily'] as const) await tab(page, id), await fits(page, `${id} tab on ${day}`);
       const overflowing = await page.locator('.mode').evaluateAll((cards) =>
         cards
+          // hidden tabs are checked on their own days above; measure what is drawn
+          .filter((element) => (element as HTMLElement).offsetParent !== null)
           .filter((element) => {
             const name = element.querySelector<HTMLElement>('.mode__name')!;
             const range = document.createRange();

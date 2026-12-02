@@ -94,7 +94,7 @@ const MODE_COPY: Record<ModeId, string> = {
   cuts: 'Name a top-ten finisher',
   squads: 'Find four groups of four',
   rank: 'Order five seasons, sight unseen',
-  bust: 'Get close, never over',
+  bust: 'Blackjack with season totals',
   nameplate: 'Spell the surname',
   special: 'Five themed questions',
   pack: 'Themed question packs',

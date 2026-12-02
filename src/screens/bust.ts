@@ -20,7 +20,7 @@ function seasonOf(card: StatCard): string {
   return card.note ? `${card.seasonLabel} (${card.note})` : card.seasonLabel;
 }
 
-/** A target and eight cards. Take or pass, and stop before you go over. */
+/** A target and eight cards, played like blackjack: hit, pass, and stand before you go over. */
 export function openBust(stage: Stage, set: BustSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
   const puzzle = bustPuzzle(set, day, from, shown);
   const game = newBust(day, puzzle, store.state<BustSaved>(day, 'bust'));
@@ -47,10 +47,10 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
     draw(over);
     const total = formatNumber(bustTotal(game));
     if (isBust(game)) {
-      stage.announce(`Bust. ${card.name} had ${formatNumber(card.value)}, taking you to ${total}, over ${target}.`);
+      stage.announce(`Bust. ${card.name} had ${formatNumber(card.value)}, taking your hand to ${total}, over ${target}.`);
       replay(stage.root.querySelector('.sheet'), 'is-shaking');
     } else if (took) {
-      stage.announce(`${card.name} had ${formatNumber(card.value)}. Your total is ${total} of ${target}.`);
+      stage.announce(`${card.name} had ${formatNumber(card.value)}. Your hand is ${total} of ${target}.`);
       replay(stage.root.querySelector('.meter'), 'is-bumped');
     } else {
       stage.announce(`You passed on ${card.name}, who had ${formatNumber(card.value)}.`);
@@ -78,7 +78,7 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
     if (!stopBust(game)) return;
     keep();
     draw(true);
-    stage.announce(`You stopped at ${formatNumber(bustTotal(game))} of ${target}.`);
+    stage.announce(`You stood on ${formatNumber(bustTotal(game))} of ${target}.`);
     window.scrollTo(0, 0);
   }
 
@@ -93,31 +93,44 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
     // Set through the CSSOM so a strict style policy allows it. The bar starts where it was and grows to the new total.
     fill.style.setProperty('--fill', share(from));
     if (from !== total) window.requestAnimationFrame(() => window.requestAnimationFrame(() => fill.style.setProperty('--fill', share(total))));
+    const left = puzzle.target - total;
     return h(
       'div',
       { class: 'meter', 'data-total': total, 'data-target': puzzle.target },
-      h('p', { class: 'meter__text' }, h('strong', { class: 'meter__total' }, from === total ? formatNumber(total) : counted(total, from)), ` of ${target} ${stat.name}`),
+      h(
+        'div',
+        { class: 'meter__row' },
+        h('p', { class: 'meter__side' }, h('span', { class: 'meter__label' }, 'Your hand'), h('strong', { class: 'meter__total' }, from === total ? formatNumber(total) : counted(total, from))),
+        h('p', { class: 'meter__side meter__side--target' }, h('span', { class: 'meter__label' }, 'Target'), h('strong', { class: 'meter__goal' }, target)),
+      ),
       h('div', { class: 'meter__bar', 'aria-hidden': 'true' }, fill),
+      h('p', { class: 'meter__text' }, left === 0 ? `Right on ${target}.` : left > 0 ? `${formatUnits(left, stat)} to go.` : `${formatUnits(-left, stat)} over.`),
     );
   }
 
-  /** Every card already dealt with, oldest first. */
+  /** Every card already dealt with, oldest first, face up: the hand, with the passed cards turned aside. */
   function log(): HTMLElement | null {
     if (game.moves.length === 0) return null;
     const justMoved = moved;
     return h(
-      'ol',
-      { class: 'log', 'aria-label': 'Cards so far' },
-      ...game.moves.map((move, at) => {
-        const card = puzzle.cards[at] as StatCard;
-        return h(
-          'li',
-          { class: `log__row log__row--${move}${at === game.moves.length - 1 && justMoved ? ' is-new' : ''}` },
-          h('span', { class: 'log__tag' }, move === 'take' ? 'Took' : 'Passed'),
-          h('span', { class: 'log__name' }, showName(card.name), ` ${seasonOf(card)}`),
-          h('span', { class: 'log__value' }, move === 'take' ? `+${formatNumber(card.value)}` : formatNumber(card.value)),
-        );
-      }),
+      'div',
+      { class: 'hand' },
+      h('h2', { class: 'hand__title' }, 'Your hand'),
+      h(
+        'ol',
+        { class: 'log', 'aria-label': 'Cards so far' },
+        ...game.moves.map((move, at) => {
+          const card = puzzle.cards[at] as StatCard;
+          return h(
+            'li',
+            { class: `log__row log__row--${move} pcard pcard--mini${at === game.moves.length - 1 && justMoved ? ' is-new' : ''}` },
+            h('span', { class: 'log__value' }, move === 'take' ? `+${formatNumber(card.value)}` : formatNumber(card.value)),
+            h('span', { class: 'log__name' }, showName(card.name)),
+            h('span', { class: 'log__season' }, seasonOf(card)),
+            move === 'pass' ? h('span', { class: 'log__tag' }, 'Passed') : null,
+          );
+        }),
+      ),
     );
   }
 
@@ -125,6 +138,7 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
     const card = bustCard(game) as StatCard;
     const passes = bustPassesLeft(game);
     const total = bustTotal(game);
+    const left = puzzle.cards.length - game.moves.length - 1;
     return h(
       'section',
       { class: 'bust', 'data-mode': 'bust', 'data-day': day, 'data-card': game.moves.length + 1, 'data-total': total },
@@ -132,23 +146,37 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
       h('div', { class: 'hud' }, h('p', { class: 'hud__count' }, icon('card', { scale: 2 }), 'Card ', h('strong', { class: 'hud__number' }, String(game.moves.length + 1)), ` of ${puzzle.cards.length}`), h('p', { class: 'hud__note' }, passes === 1 ? '1 pass left' : `${passes} passes left`)),
       h(
         'article',
-        { class: 'sheet sheet--bust', 'data-surface': puzzle.league },
+        { class: 'sheet sheet--bust' },
         h('p', { class: 'sheet__context' }, `${league} regular seasons, ${stat.name}`),
         h('h1', { class: 'sheet__ask', tabindex: -1, 'data-focus': true }, `Reach ${target} without going over`),
-        game.moves.length === 0 ? h('p', { class: 'sheet__hint' }, `Each card is one player’s ${stat.name} in one season. Take it to add his total, or let it go by. You can pass ${BUST_PASSES} times, and stop whenever you like.`) : null,
+        game.moves.length === 0 ? h('p', { class: 'sheet__hint' }, `Each card is one player’s ${stat.name} in one season, and its number stays face down until you play it. Hit to add it to your hand, or pass. You get ${BUST_PASSES} passes, and you can stand whenever you like.`) : null,
         stat.explain && game.moves.length === 0 ? h('p', { class: 'sheet__explain' }, stat.explain) : null,
         meter(),
-        h('div', { class: 'dealt', 'data-card': game.moves.length + 1 }, h('p', { class: 'dealt__label' }, 'On the table'), h('p', { class: 'dealt__name' }, showName(card.name)), h('p', { class: 'dealt__season' }, seasonOf(card))),
+        h(
+          'div',
+          { class: 'deal' },
+          h(
+            'div',
+            { class: 'dealt pcard', 'data-card': game.moves.length + 1 },
+            h('span', { class: 'pcard__corner', 'aria-hidden': 'true' }, '?'),
+            h('p', { class: 'dealt__label' }, 'The next card'),
+            h('p', { class: 'dealt__name' }, showName(card.name)),
+            h('p', { class: 'dealt__season' }, seasonOf(card)),
+            h('p', { class: 'dealt__hidden' }, `? ${stat.name}`),
+            h('span', { class: 'pcard__corner pcard__corner--foot', 'aria-hidden': 'true' }, '?'),
+          ),
+          h('p', { class: 'deal__left' }, left === 0 ? 'The last card in the deck' : `${left} more in the deck`),
+        ),
         h(
           'div',
           { class: 'bust__actions' },
-          h('button', { class: 'button button--primary', type: 'button', 'data-take': true, onclick: take }, 'Take it'),
+          h('button', { class: 'button button--primary', type: 'button', 'data-take': true, onclick: take }, 'Hit'),
           h('button', { class: 'button button--quiet', type: 'button', 'data-pass': true, ...(passes > 0 ? {} : { disabled: true }), onclick: pass }, passes > 0 ? `Pass (${passes} left)` : 'No passes left'),
-          h('button', { class: 'button button--quiet', type: 'button', 'data-stop': true, onclick: stop }, `Stop at ${formatNumber(total)}`),
+          h('button', { class: 'button button--quiet', type: 'button', 'data-stop': true, onclick: stop }, `Stand on ${formatNumber(total)}`),
         ),
         log(),
       ),
-      h('p', { class: 'keys' }, 'Keyboard: 1 takes the card, 2 passes, 3 stops.'),
+      h('p', { class: 'keys' }, 'Keyboard: 1 hits, 2 passes, 3 stands.'),
     );
   }
 
@@ -168,13 +196,13 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
       h(
         'article',
-        { class: 'sheet sheet--result', 'data-surface': puzzle.league },
+        { class: 'sheet sheet--result sheet--bust' },
         perfect ? h('div', { class: 'prize' }, icon('trophy', { scale: 4 })) : null,
-        h('p', { class: `verdict verdict--${bust ? 'miss' : 'hit'}` }, h('span', { class: 'verdict__mark' }, mark(bust ? 'cross' : 'check', 3)), h('span', { class: 'verdict__text' }, bust ? 'Bust' : perfect ? 'Right on the number' : 'Safe')),
+        h('p', { class: `verdict verdict--${bust ? 'miss' : 'hit'}` }, h('span', { class: 'verdict__mark' }, mark(bust ? 'cross' : 'check', 3)), h('span', { class: 'verdict__text' }, bust ? 'Bust' : perfect ? 'Blackjack' : 'You stood')),
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__number score__number--small' }, `${formatNumber(total)} of ${target}`)),
         tierBadge(bustTier(game)),
         newsBanner(takeNews(day, 'bust'), { best: false }),
-        h('p', { class: 'score__line' }, bust ? `${formatUnits(total - puzzle.target, stat)} over. A bust scores nothing.` : perfect ? 'Not one to spare.' : `${formatUnits(short, stat)} short.`),
+        h('p', { class: 'score__line' }, bust ? `${formatUnits(total - puzzle.target, stat)} over. A bust scores nothing.` : perfect ? 'Right on the number, not one to spare.' : `${formatUnits(short, stat)} short.`),
         meter(),
         log(),
         unseen.length > 0

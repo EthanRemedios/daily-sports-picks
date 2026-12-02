@@ -28,7 +28,7 @@ import type { DayIndex, DayManifest } from './shared/types';
 import { SITE_NAME } from './share';
 import { archiveView } from './views/archive';
 import { noticeView, type App } from './views/common';
-import { lineupView } from './views/lineup';
+import { lineupView, rememberTab } from './views/lineup';
 import { packView, packsView } from './views/packs';
 import { recordsView } from './views/records';
 
@@ -178,6 +178,7 @@ async function render(focus: boolean): Promise<void> {
   }
 
   if (route.view === 'packs') {
+    rememberTab('packs');
     const ref = extrasFor(index.extras, today);
     if (!ref) mount(noticeView({ title: 'Packs are not available yet', body: ['The themed packs have not been published on this site.'], today }), 'Packs', focus);
     else mount(packsView({ today, poolId: ref.id }), 'Packs', focus);
@@ -185,6 +186,7 @@ async function render(focus: boolean): Promise<void> {
   }
 
   if (route.view === 'mode') {
+    rememberTab(route.mode);
     await renderMode(route, index, today, token, focus);
     return;
   }

@@ -29,6 +29,19 @@ test.describe('keyboard play', () => {
     expect((await focusRing(page)).text).toBe('Skip to the game');
     await page.keyboard.press('Tab');
     expect((await focusRing(page)).text).toBe('Start a streak: finish any game today');
+    // one stop for the tabs: the open one. Arrows move between them.
+    await page.keyboard.press('Tab');
+    expect((await focusRing(page)).text).toContain('Daily');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-tab="arcade"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('[data-tab="arcade"]')).toBeFocused();
+    await expect(page.locator('.mode[data-mode="blitz"]')).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('[data-tab="daily"]')).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('[data-tab="party"]')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-panel="daily"]')).toBeVisible();
     for (const name of ['NHL', 'NBA']) {
       await page.keyboard.press('Tab');
       const ring = await focusRing(page);
@@ -132,6 +145,7 @@ test.describe('keyboard play', () => {
 test.describe('keyboard play in the arcade', () => {
   test('mode cards take focus with a clear ring, and Sudden Death plays with number keys and Enter', async ({ page }) => {
     await openAt(page, NOW);
+    await page.locator('[data-tab="arcade"]').click();
     await page.locator('.mode[data-mode="streak"]').focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');

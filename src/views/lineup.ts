@@ -60,6 +60,60 @@ function dayMeter(day: string, special: boolean): HTMLElement {
   );
 }
 
+/** The kinds of game on the home screen, one tab each. */
+export const TABS = ['daily', 'arcade', 'party'] as const;
+export type TabId = (typeof TABS)[number];
+const TAB_NAME: Record<TabId, string> = { daily: 'Daily', arcade: 'Arcade', party: 'Party' };
+
+/** The tab that is open. Kept for the visit, so coming back from a game lands on the tab it was opened from. */
+let openTab: TabId = 'daily';
+
+/** Note which kind of game was last opened, so the lineup comes back on its tab. */
+export function rememberTab(mode: ModeId | 'round' | 'packs'): void {
+  openTab = mode === 'imposter' || mode === 'closest' ? 'party' : mode === 'streak' || mode === 'blitz' || mode === 'mystery' || mode === 'pack' || mode === 'packs' ? 'arcade' : 'daily';
+}
+
+/**
+ * Tabs over the three kinds of game. The panels are all in the page; a tab
+ * shows one and hides the others, without redrawing anything. Left and right
+ * arrows move between tabs, as tabs usually do.
+ */
+function tabbed(panels: Record<TabId, Array<HTMLElement | null>>, badges: Partial<Record<TabId, string>>): HTMLElement[] {
+  const buttons = new Map<TabId, HTMLButtonElement>();
+  const boxes = new Map<TabId, HTMLElement>();
+  const show = (tab: TabId, focus: boolean): void => {
+    openTab = tab;
+    for (const id of TABS) {
+      const on = id === tab;
+      const button = buttons.get(id) as HTMLButtonElement;
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+      (boxes.get(id) as HTMLElement).hidden = !on;
+    }
+    if (focus) (buttons.get(tab) as HTMLButtonElement).focus({ preventScroll: true });
+  };
+  for (const id of TABS) {
+    const button = h(
+      'button',
+      { class: 'tab', type: 'button', role: 'tab', id: `tab-${id}`, 'aria-controls': `panel-${id}`, 'data-tab': id, onclick: () => show(id, false) },
+      h('span', { class: 'tab__name' }, TAB_NAME[id]),
+      badges[id] ? h('span', { class: 'tab__badge' }, badges[id] as string) : null,
+    ) as HTMLButtonElement;
+    button.addEventListener('keydown', (event) => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (step === 0) return;
+      event.preventDefault();
+      // Keep the arrow from also reaching the page's own shortcuts.
+      event.stopPropagation();
+      show(TABS[(TABS.indexOf(id) + step + TABS.length) % TABS.length] as TabId, true);
+    });
+    buttons.set(id, button);
+    boxes.set(id, h('div', { class: 'tabpanel', role: 'tabpanel', id: `panel-${id}`, 'aria-labelledby': `tab-${id}`, 'data-panel': id }, ...panels[id]));
+  }
+  show(openTab, false);
+  return [h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Kinds of game' }, ...TABS.map((id) => buttons.get(id) as HTMLElement)), ...TABS.map((id) => boxes.get(id) as HTMLElement)];
+}
+
 /** What an arcade card says once the day's run is on the books. */
 function arcadeStatus(mode: ModeId, day: string): string | null {
   if (mode === 'streak') {
@@ -103,11 +157,7 @@ export function lineupView(options: LineupOptions): HTMLElement {
 
   const dailyLabel = home ? 'Today’s games' : `Games for ${formatDayShort(day)}`;
   const packs = home && options.arcade && options.pool ? allPacksProgress(options.pool) : null;
-  return h(
-    'section',
-    { class: 'lineup', 'data-day': day },
-    head,
-    options.justRolledOver ? h('p', { class: 'flash', role: 'status' }, 'A new day just started. This is the new lineup.') : null,
+  const daily: Array<HTMLElement | null> = [
     h(
       'nav',
       { class: 'tiles', 'aria-label': home ? 'Today’s rounds' : `Rounds for ${formatDayShort(day)}` },
@@ -117,19 +167,35 @@ export function lineupView(options: LineupOptions): HTMLElement {
     options.extras
       ? h('nav', { class: 'modes modes--daily', 'aria-label': dailyLabel }, special ? specialCard(day, options.today) : null, ...DAILY_MODES.map((mode) => dailyCard(mode, day, options.today)))
       : null,
-    home && options.arcade ? h('h2', { class: 'shelf' }, 'Arcade') : null,
-    home && options.arcade
-      ? h(
-          'nav',
-          { class: 'modes', 'aria-label': 'Arcade modes' },
-          ...ARCADE_MODES.map((mode) => modeCard(mode, { status: arcadeStatus(mode, day), done: arcadeStatus(mode, day) !== null })),
-          packs ? modeCard('pack', { search: PACKS_SEARCH, status: packs.played > 0 ? `${packs.played} of ${packs.total} sets` : null, done: packs.played === packs.total }) : null,
-        )
-      : null,
-    home && options.arcade ? h('h2', { class: 'shelf' }, 'Party') : null,
-    home && options.arcade ? h('nav', { class: 'modes', 'aria-label': 'Party games' }, ...PARTY_MODES.map((mode) => modeCard(mode))) : null,
     home ? h('p', { class: 'lineup__next' }, `The next lineup arrives at ${nextAt} your time.`) : null,
     keyboardHint('Keyboard: press 1 to 4 to start a round.'),
+  ];
+  const tabs = home && options.arcade;
+  const progress = tabs && options.extras ? dayProgress(day, special) : null;
+  return h(
+    'section',
+    { class: 'lineup', 'data-day': day },
+    head,
+    options.justRolledOver ? h('p', { class: 'flash', role: 'status' }, 'A new day just started. This is the new lineup.') : null,
+    // Today's lineup sorts its games into tabs. An earlier day has only its own rounds and games, so it needs none.
+    ...(tabs
+      ? tabbed(
+          {
+            daily,
+            arcade: [
+              h('p', { class: 'tabpanel__lede' }, 'Play as much as you like. The first run of the day is the same for everyone.'),
+              h(
+                'nav',
+                { class: 'modes', 'aria-label': 'Arcade modes' },
+                ...ARCADE_MODES.map((mode) => modeCard(mode, { status: arcadeStatus(mode, day), done: arcadeStatus(mode, day) !== null })),
+                packs ? modeCard('pack', { search: PACKS_SEARCH, status: packs.played > 0 ? `${packs.played} of ${packs.total} sets` : null, done: packs.played === packs.total }) : null,
+              ),
+            ],
+            party: [h('p', { class: 'tabpanel__lede' }, 'One phone, passed around the table.'), h('nav', { class: 'modes', 'aria-label': 'Party games' }, ...PARTY_MODES.map((mode) => modeCard(mode)))],
+          },
+          progress ? { daily: `${progress.count}/${progress.total}` } : {},
+        )
+      : daily),
     h('p', { class: 'lineup__links' }, recordsLink('Your records'), archiveLink('Earlier lineups'), h('a', { class: 'link', href: '#how' }, 'How it works')),
   );
 }
