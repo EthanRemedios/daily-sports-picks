@@ -5,6 +5,7 @@ import { formatNumber, formatUnits } from '../../src/shared/format';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import type { DayManifest, Question } from '../../src/shared/types';
 import type { FactStore } from './facts';
+import type { ExtrasBundle } from './extras';
 import type { Relaxation } from './generate';
 import { allQuestions } from './ledger';
 import { eraOfSeason } from './rotation';
@@ -277,5 +278,68 @@ export function batchReport(input: ReportInput): string {
 
   lines.push('## Distribution', '', summary.text);
   lines.push('## Preview', '', 'Answers are shown. The correct closest-guess option is in [brackets].', '', preview(manifests));
+  return `${lines.join('\n').trimEnd()}\n`;
+}
+
+/** The review document for a version of the arcade data. */
+export function extrasReport(id: string, from: string, bundle: ExtrasBundle, issues: readonly Issue[]): string {
+  const { arcade, mystery, party } = bundle;
+  const lines: string[] = [];
+  lines.push(`# Arcade data ${id}`, '');
+  lines.push(
+    `Applies from ${from} (UTC). Built from seasons through ${LEAGUES.map((league) => `${LEAGUE_INFO[league].name} ${bundle.through[league]}`).join(', ')}.`,
+    '',
+  );
+  lines.push('## Checks', '');
+  if (issues.length === 0) {
+    lines.push(
+      '- All rules pass: every arcade question has one correct answer and complete sources, no meaning repeats inside the pool or matches a daily question, no total is used twice, every mystery clue equals what the fact records say, and no party hint gives its word away.',
+    );
+  } else {
+    lines.push(`- ${issues.length} problems found:`);
+    for (const issue of issues.slice(0, 40)) lines.push(`  - [${issue.rule}] ${issue.where}: ${issue.detail}`);
+  }
+  lines.push('');
+
+  lines.push('## Sudden Death and Blitz questions', '');
+  lines.push(
+    table(
+      ['League', ...MECHANICS.map((mechanic) => MECHANIC_NAME[mechanic]), 'Total'],
+      LEAGUES.map((league) => {
+        const own = arcade.questions.filter((question) => question.league === league);
+        return [LEAGUE_INFO[league].name, ...MECHANICS.map((mechanic) => own.filter((question) => question.mechanic === mechanic).length), own.length];
+      }),
+    ),
+    '',
+  );
+  const players = new Map<string, number>();
+  for (const question of arcade.questions) for (const subject of subjectsOf(question)) players.set(`${question.league}|${subject.name}`, (players.get(`${question.league}|${subject.name}`) ?? 0) + 1);
+  lines.push(
+    `${arcade.questions.length} questions, ${players.size} different players, nobody more than ${Math.max(0, ...players.values())} times. Blitz uses the ${arcade.questions.filter((question) => question.mechanic !== 'closest').length} two-choice questions.`,
+    '',
+  );
+  for (const league of LEAGUES) {
+    lines.push(`**${LEAGUE_INFO[league].name}**`, '');
+    arcade.questions.filter((question) => question.league === league).forEach((question, i) => lines.push(`${i + 1}. ${describeQuestion(question)}`));
+    lines.push('');
+  }
+
+  lines.push('## Mystery players', '');
+  for (const league of LEAGUES) {
+    const data = mystery.leagues[league];
+    lines.push(`**${LEAGUE_INFO[league].name}** (${data.players.length} mystery players, ${data.names.length} names can be guessed)`, '');
+    for (const player of data.players) {
+      const best = player.best.line.map((entry) => `${formatNumber(entry.value)} ${statInfo(league, entry.stat).name}`).join(', ');
+      const leads = player.leads.map((entry) => `${statInfo(league, entry.stat).name} ×${entry.times}`).join(', ') || 'none';
+      lines.push(`- ${player.name} (${player.initials}): ${player.position}; ${player.first} to ${player.last}, ${player.seasons} seasons; ${player.teams.join(', ')}; best ${player.best.season}: ${best}; led: ${leads}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Imposter words', '');
+  const groups = new Map<string, string[]>();
+  for (const entry of party.words) groups.set(`${entry.group} (hint: ${entry.hint})`, [...(groups.get(`${entry.group} (hint: ${entry.hint})`) ?? []), entry.word]);
+  for (const [group, words] of groups) lines.push(`- ${group}: ${words.join(', ')}`);
+  lines.push('');
   return `${lines.join('\n').trimEnd()}\n`;
 }

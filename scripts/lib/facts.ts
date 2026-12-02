@@ -46,9 +46,15 @@ export interface FactRecord {
   value: number;
   /** Rank within this league, season and stat among the records kept (1 = highest). */
   rank: number;
+  /**
+   * Teams the total was earned with, when the source says. NHL: team codes in
+   * order of appearance. NBA: the one team's name (absent for a split season).
+   */
   teams?: string[];
   /** True when the total spans two or more teams. */
   combined?: true;
+  /** NFL only: the franchise code the source lists for the player's most recent game that season. */
+  endTeam?: string;
   /** Key into FactsFile.sources. */
   source: string;
   /** The exact file the value was read from. */

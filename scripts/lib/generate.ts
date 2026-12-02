@@ -6,7 +6,7 @@ import type { ClosestQuestion, DayManifest, LineQuestion, MoreQuestion, Question
 import { recordKey, type FactRecord, type FactStore } from './facts';
 import { History, playerRef, type Ledger } from './ledger';
 import { eraOfSeason, planDay, type Slot } from './rotation';
-import { rngFor, unitFor, weightedIndex } from './rng';
+import { rngFor, unitFor, weightedIndex } from '../../src/shared/rng';
 import { TUNING, familiarity, rankWeight, tuningFor } from './tuning';
 
 /**
@@ -92,7 +92,7 @@ interface Candidate {
   records: FactRecord[];
 }
 
-interface Band {
+export interface Band {
   low: number;
   high: number;
 }
@@ -103,7 +103,8 @@ interface DayState {
   seasons: Map<League, Set<number>>;
 }
 
-class Pool {
+/** The fact records, indexed the ways the generators need them. */
+export class Pool {
   readonly byLeagueStat = new Map<string, FactRecord[]>();
   readonly bySeasonStat = new Map<string, FactRecord[]>();
   readonly seasons = new Map<League, number[]>();
@@ -277,7 +278,7 @@ export function comparable(x: FactRecord, y: FactRecord): boolean {
   return (high - Math.min(x.value, y.value)) / high <= TUNING.moreMaxGap;
 }
 
-function relativeGap(x: FactRecord, y: FactRecord): number {
+export function relativeGap(x: FactRecord, y: FactRecord): number {
   const high = Math.max(x.value, y.value);
   return (high - Math.min(x.value, y.value)) / high;
 }

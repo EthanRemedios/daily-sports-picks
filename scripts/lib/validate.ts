@@ -6,8 +6,11 @@ import { problemsWith } from '../../src/shared/evaluate';
 import { factKeysOf, keyOf, matchupOf, subjectsOf } from '../../src/shared/keys';
 import type { DayIndex, DayManifest, Question } from '../../src/shared/types';
 import { factProblems, type FactRecord, type FactStore } from './facts';
-import { ledgerDay, type Ledger } from './ledger';
-import { readJsonIfExists, sha256, type ContentPaths } from './paths';
+import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
+import { EXTRAS_FILES } from '../../src/shared/extras';
+import { checkExtras } from './extras';
+import { arcadeKeys, latestExtras, ledgerDay, type Ledger } from './ledger';
+import { extrasFile, readJsonIfExists, sha256, type ContentPaths } from './paths';
 import { TUNING } from './tuning';
 
 /**
@@ -24,11 +27,19 @@ export interface PublishedDay {
   manifest: DayManifest;
 }
 
+/** One published version of the arcade data: file name ('arcade', 'mystery', 'party') -> exact bytes. */
+export interface PublishedExtras {
+  id: string;
+  files: Record<string, string>;
+}
+
 export interface ContentSnapshot {
   days: PublishedDay[];
   index: DayIndex | null;
   ledger: Ledger;
   facts: FactStore;
+  /** Omit when there are no arcade modes. */
+  extras?: PublishedExtras[];
 }
 
 export interface Issue {
@@ -58,6 +69,22 @@ export function readPublished(paths: ContentPaths): PublishedDay[] {
 
 export function readIndex(paths: ContentPaths): DayIndex | null {
   return readJsonIfExists<DayIndex>(paths.index);
+}
+
+/** Read every published version of the arcade data from disk. */
+export function readPublishedExtras(paths: ContentPaths): PublishedExtras[] {
+  if (!existsSync(paths.extrasDir)) return [];
+  return readdirSync(paths.extrasDir)
+    .filter((id) => /^v\d+$/.test(id))
+    .sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)))
+    .map((id) => {
+      const files: Record<string, string> = {};
+      for (const name of EXTRAS_FILES) {
+        const file = extrasFile(paths, id, name);
+        if (existsSync(file)) files[name] = readFileSync(file, 'utf8');
+      }
+      return { id, files };
+    });
 }
 
 export function validateContent(snapshot: ContentSnapshot): ValidationResult {
@@ -184,7 +211,61 @@ export function validateContent(snapshot: ContentSnapshot): ValidationResult {
     if (gap !== 1) add(published[i] as string, 'coverage', `gap of ${gap} days after ${published[i - 1]}`);
   }
 
+  checkPublishedExtras(snapshot, new Set(keyOwner.keys()), add);
+
   return { issues, days: days.length, questions: questionCount, factsChecked };
+}
+
+/** Arcade data: every version is unchanged since it was published, and the current one meets every rule. */
+function checkPublishedExtras(
+  snapshot: ContentSnapshot,
+  dailyKeys: ReadonlySet<string>,
+  add: (where: string, rule: string, detail: string) => void,
+): void {
+  const { ledger, facts } = snapshot;
+  const recorded = ledger.extras ?? {};
+  const published = snapshot.extras ?? [];
+
+  for (const version of published) {
+    const entry = recorded[version.id];
+    if (!entry) {
+      add(`extras ${version.id}`, 'ledger', 'published arcade data is missing from content/ledger.json');
+      continue;
+    }
+    for (const name of EXTRAS_FILES) {
+      const text = version.files[name];
+      if (text === undefined) add(`extras ${version.id}`, 'files', `${name}.json is missing`);
+      else if (sha256(text) !== entry.files[name]) add(`extras ${version.id} ${name}.json`, 'immutability', 'file differs from the version recorded when it was published');
+    }
+  }
+  for (const id of Object.keys(recorded)) {
+    if (!published.some((version) => version.id === id)) add(`extras ${id}`, 'ledger', 'ledger lists arcade data that has no published files');
+  }
+
+  // No daily question may share a meaning with any arcade question, in any version.
+  const arcade = arcadeKeys(ledger);
+  for (const key of dailyKeys) if (arcade.has(key)) add('extras', 'semantic duplicate', `a daily question and an arcade question share the meaning ${key}`);
+
+  // The index must point the site at exactly the recorded versions.
+  const listed = (snapshot.index?.extras ?? []).map((ref) => `${ref.id}@${ref.from}`).sort();
+  const expected = Object.entries(recorded).map(([id, entry]) => `${id}@${entry.from}`).sort();
+  if (JSON.stringify(listed) !== JSON.stringify(expected)) add('index.json', 'index', 'does not list exactly the published arcade data versions');
+
+  const latest = latestExtras(ledger);
+  const files = latest ? published.find((version) => version.id === latest.id)?.files : undefined;
+  if (!latest || !files) return;
+  const parsed: Record<string, unknown> = {};
+  for (const name of EXTRAS_FILES) {
+    const text = files[name];
+    if (text === undefined) return;
+    if (!text.endsWith('\n') || text.includes('\r')) add(`extras ${latest.id} ${name}.json`, 'bytes', 'file must use LF line endings and end with a newline');
+    parsed[name] = JSON.parse(text);
+  }
+  const bundle = { arcade: parsed.arcade as ArcadePool, mystery: parsed.mystery as MysterySet, party: parsed.party as PartySet };
+  for (const issue of checkExtras(bundle, facts, dailyKeys, latest.entry.through)) add(`extras ${latest.id} ${issue.where}`, issue.rule, issue.detail);
+  const stored = latest.entry.arcade.map((question) => `${question.id}|${question.key}`);
+  const actual = bundle.arcade.questions.map((question) => `${question.id}|${question.key}`);
+  if (JSON.stringify(stored) !== JSON.stringify(actual)) add(`extras ${latest.id}`, 'ledger', 'ledger entry does not match the arcade questions in the file');
 }
 
 function safeKey(question: Question): string | null {

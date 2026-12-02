@@ -6,7 +6,7 @@ import { contentPaths, dayFile, sha256 } from '../../scripts/lib/paths';
 import { loadConfig } from '../../scripts/lib/publish';
 import { summarize } from '../../scripts/lib/report';
 import { TUNING } from '../../scripts/lib/tuning';
-import { readIndex, readPublished, validateContent } from '../../scripts/lib/validate';
+import { readIndex, readPublished, readPublishedExtras, validateContent } from '../../scripts/lib/validate';
 import { LEAGUES, MECHANICS, ROUNDS, STATS, statInfo } from '../../src/shared/catalog';
 import { addDays, daysBetween } from '../../src/shared/dates';
 import { correctChoice, distances, problemsWith } from '../../src/shared/evaluate';
@@ -23,6 +23,7 @@ const facts = loadFacts(paths);
 const ledger = loadLedger(paths);
 const published = readPublished(paths);
 const index = readIndex(paths);
+const extras = readPublishedExtras(paths);
 const config = loadConfig(paths);
 const launch = published.filter((day) => day.day >= config.launchDay && day.day < addDays(config.launchDay, 14));
 const launchQuestions: Array<{ day: string; question: Question }> = launch.flatMap((day) =>
@@ -51,7 +52,7 @@ describe('launch coverage', () => {
 
 describe('every published question', () => {
   it('passes every content rule', () => {
-    const result = validateContent({ days: published, index, ledger, facts });
+    const result = validateContent({ days: published, index, ledger, facts, extras });
     expect(result.issues).toEqual([]);
     expect(result.questions).toBe(published.length * 12);
   });
@@ -239,7 +240,7 @@ describe('immutability', () => {
   it('is caught if a published file changes by even one number', () => {
     const tampered = published.map((day, i) => (i === 0 ? { ...day, text: day.text.replace(/"value": (\d+)/, (_, n: string) => `"value": ${Number(n) + 1}`) } : day));
     expect(tampered[0]!.text).not.toBe(published[0]!.text);
-    const result = validateContent({ days: tampered, index, ledger, facts });
+    const result = validateContent({ days: tampered, index, ledger, facts, extras });
     expect(result.issues.map((issue) => issue.rule)).toContain('immutability');
   });
 });
@@ -247,7 +248,7 @@ describe('immutability', () => {
 describe('the validator catches what it claims to', () => {
   const rulesFor = (mutate: (days: typeof published) => typeof published): string[] => {
     const copy = structuredClone(published);
-    return [...new Set(validateContent({ days: mutate(copy), index, ledger, facts }).issues.map((issue) => issue.rule))];
+    return [...new Set(validateContent({ days: mutate(copy), index, ledger, facts, extras }).issues.map((issue) => issue.rule))];
   };
   const firstOf = (days: typeof published, mechanic: Question['mechanic'], dayIndex = 0): Question =>
     allQuestions(days[dayIndex]!.manifest).find((question) => question.mechanic === mechanic)!;

@@ -15,6 +15,7 @@ export interface ContentPaths {
   /** Served to the browser. */
   daysDir: string;
   index: string;
+  extrasDir: string;
 }
 
 export function contentPaths(root: string = REPO_ROOT): ContentPaths {
@@ -26,11 +27,16 @@ export function contentPaths(root: string = REPO_ROOT): ContentPaths {
     batchesDir: join(root, 'content', 'batches'),
     daysDir: join(root, 'public', 'data', 'days'),
     index: join(root, 'public', 'data', 'index.json'),
+    extrasDir: join(root, 'public', 'data', 'extras'),
   };
 }
 
 export function dayFile(paths: ContentPaths, day: string): string {
   return join(paths.daysDir, `${day}.json`);
+}
+
+export function extrasFile(paths: ContentPaths, id: string, name: string): string {
+  return join(paths.extrasDir, id, `${name}.json`);
 }
 
 export function sha256(data: string | Uint8Array): string {

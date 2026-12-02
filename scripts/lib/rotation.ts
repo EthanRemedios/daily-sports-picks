@@ -1,6 +1,6 @@
 import { LEAGUES, MECHANICS, ROUNDS, STATS, type League, type Mechanic, type RoundId } from '../../src/shared/catalog';
 import { dayNumber } from '../../src/shared/dates';
-import { rngFor, shuffled } from './rng';
+import { rngFor, shuffled } from '../../src/shared/rng';
 
 /**
  * The plan for a day is a pure function of its calendar date (plus the seed

@@ -25,9 +25,22 @@ export interface LedgerDay {
   questions: LedgerQuestion[];
 }
 
+/** One published version of the arcade data (see scripts/lib/extras.ts). */
+export interface LedgerExtras {
+  /** First UTC day this version applies to. */
+  from: string;
+  /** Latest season per league the version was built from. */
+  through: Record<League, number>;
+  /** File name -> SHA-256 of the published file. */
+  files: Record<string, string>;
+  /** Meaning keys of the arcade questions, so daily lineups never repeat one. */
+  arcade: Array<{ id: string; key: string }>;
+}
+
 export interface Ledger {
   v: 1;
   days: Record<string, LedgerDay>;
+  extras?: Record<string, LedgerExtras>;
 }
 
 export function emptyLedger(): Ledger {
@@ -64,7 +77,34 @@ export function serializeLedger(ledger: Ledger): string {
     const questions = entry.questions.map((question) => `        ${JSON.stringify(question)}`).join(',\n');
     return `    ${JSON.stringify(day)}: {\n      "sha256": ${JSON.stringify(entry.sha256)},\n      "questions": [\n${questions}\n      ]\n    }`;
   });
-  return `{\n  "v": 1,\n  "days": {\n${blocks.join(',\n')}\n  }\n}\n`;
+  const versions = Object.keys(ledger.extras ?? {}).sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+  const extras = versions.map((id) => {
+    const entry = (ledger.extras as Record<string, LedgerExtras>)[id] as LedgerExtras;
+    const keys = entry.arcade.map((question) => `        ${JSON.stringify(question)}`).join(',\n');
+    return `    ${JSON.stringify(id)}: {\n      "from": ${JSON.stringify(entry.from)},\n      "through": ${JSON.stringify(entry.through)},\n      "files": ${JSON.stringify(entry.files)},\n      "arcade": [\n${keys}\n      ]\n    }`;
+  });
+  const tail = versions.length > 0 ? `,\n  "extras": {\n${extras.join(',\n')}\n  }` : '';
+  return `{\n  "v": 1,\n  "days": {\n${blocks.join(',\n')}\n  }${tail}\n}\n`;
+}
+
+/** Every meaning used by a daily lineup. */
+export function dailyKeys(ledger: Ledger): Set<string> {
+  const keys = new Set<string>();
+  for (const day of Object.values(ledger.days)) for (const question of day.questions) keys.add(question.key);
+  return keys;
+}
+
+/** Every meaning used by any version of the arcade pool. */
+export function arcadeKeys(ledger: Ledger): Set<string> {
+  const keys = new Set<string>();
+  for (const version of Object.values(ledger.extras ?? {})) for (const question of version.arcade) keys.add(question.key);
+  return keys;
+}
+
+export function latestExtras(ledger: Ledger): { id: string; entry: LedgerExtras } | null {
+  const ids = Object.keys(ledger.extras ?? {}).sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+  const id = ids.at(-1);
+  return id ? { id, entry: (ledger.extras as Record<string, LedgerExtras>)[id] as LedgerExtras } : null;
 }
 
 export function playerRef(league: League, playerId: string): string {
@@ -94,6 +134,8 @@ export class History {
         });
       }
     }
+    // Arcade questions are published content too: a daily lineup must not repeat their meaning.
+    for (const key of arcadeKeys(ledger)) history.usedKeys.add(key);
     return history;
   }
 

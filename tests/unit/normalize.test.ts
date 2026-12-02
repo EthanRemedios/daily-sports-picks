@@ -80,7 +80,7 @@ describe('NBA import', () => {
       `2024,${id},${name},${position},${team},${team},averages,avgPoints,25.1,25.1`,
     ];
   }
-  const body = Array.from({ length: 45 }, (_, i) => rowsFor(100 + i, `Guard ${i}`, i === 3 ? '2023-24 Totals' : 'some-team', 2400 - i * 20, i === 7 ? 'NA' : 'PG')).flat();
+  const body = Array.from({ length: 45 }, (_, i) => rowsFor(100 + i, `Guard ${i}`, i === 3 ? '2023-24 Totals' : 'dallas-mavericks', 2400 - i * 20, i === 7 ? 'NA' : 'PG')).flat();
   const spec = SEASONS.nba.find((season) => season.id === 2024)!;
 
   it('reads season totals as published, takes made threes from the made-attempted pair, and flags combined totals', () => {
@@ -90,15 +90,23 @@ describe('NBA import', () => {
     expect(records.find((entry) => entry.stat === 'threes' && entry.playerId === '100')!.value).toBe(240);
     expect(records.find((entry) => entry.playerId === '103' && entry.stat === 'points')!.combined).toBe(true);
     expect(top.combined).toBeUndefined();
+    // a single-team season names its team; a split season names none
+    expect(top.teams).toEqual(['Dallas Mavericks']);
+    expect(records.find((entry) => entry.playerId === '103' && entry.stat === 'points')!.teams).toBeUndefined();
     expect(records.find((entry) => entry.playerId === '107' && entry.stat === 'points')!.role).toBe('unknown');
   });
 
+  it('rejects a team identifier it does not know', () => {
+    const unknown = body.map((row) => row.replaceAll('dallas-mavericks', 'springfield-atoms'));
+    expect(() => normalizeNbaSeason(spec, file(`${header}\n${unknown.join('\n')}\n`))).toThrow(/Unknown NBA team identifier/);
+  });
+
   it('rejects a player with two totals for one stat, and totals that disagree with their display value', () => {
-    const twice = [...body, ...rowsFor(100, 'Guard 0', 'other-team', 900)];
+    const twice = [...body, ...rowsFor(100, 'Guard 0', 'utah-jazz', 900)];
     expect(() => normalizeNbaSeason(spec, file(`${header}\n${twice.join('\n')}\n`))).toThrow(/more than one points total/);
-    const off = [...body.slice(1), '2024,100,Guard 0,PG,some-team,some-team,totals,points,2400,2399.0'];
+    const off = [...body.slice(1), '2024,100,Guard 0,PG,dallas-mavericks,dallas-mavericks,totals,points,2400,2399.0'];
     expect(() => normalizeNbaSeason(spec, file(`${header}\n${off.join('\n')}\n`))).toThrow(/disagree/);
-    const half = [...body.slice(1), '2024,100,Guard 0,PG,some-team,some-team,totals,points,2400.5,2400.5'];
+    const half = [...body.slice(1), '2024,100,Guard 0,PG,dallas-mavericks,dallas-mavericks,totals,points,2400.5,2400.5'];
     expect(() => normalizeNbaSeason(spec, file(`${header}\n${half.join('\n')}\n`))).toThrow(/whole number/);
   });
 
@@ -108,14 +116,14 @@ describe('NBA import', () => {
 });
 
 describe('NFL import', () => {
-  const header = 'player_id,player_display_name,position,season,season_type,passing_yards,rushing_yards,receiving_tds';
+  const header = 'player_id,player_display_name,position,season,season_type,recent_team,passing_yards,rushing_yards,receiving_tds';
   const rows = [
-    ...Array.from({ length: 22 }, (_, i) => `00-00${String(10000 + i)},Passer ${i},QB,2024,REG,${4900 - i * 90},${200 - i},0`),
-    ...Array.from({ length: 26 }, (_, i) => `00-00${String(20000 + i)},Runner ${i},RB,2024,REG,0,${2000 - i * 50},1`),
-    ...Array.from({ length: 20 }, (_, i) => `00-00${String(30000 + i)},Catcher ${i},WR,2024,REG,0,10,${17 - Math.floor(i / 2)}`),
-    ...Array.from({ length: 8 }, (_, i) => `00-00${String(40000 + i)},Tight End ${i},TE,2024,REG,0,0,${11 - i}`),
-    ',,,2024,REG,0,0,0', // team-level filler row without a player id
-    '00-0050000,Scrambler,QB,2024,REG,3000,1900,0', // a quarterback's rushing yards never enter the running-back pool
+    ...Array.from({ length: 22 }, (_, i) => `00-00${String(10000 + i)},Passer ${i},QB,2024,REG,KC,${4900 - i * 90},${200 - i},0`),
+    ...Array.from({ length: 26 }, (_, i) => `00-00${String(20000 + i)},Runner ${i},RB,2024,REG,SF,0,${2000 - i * 50},1`),
+    ...Array.from({ length: 20 }, (_, i) => `00-00${String(30000 + i)},Catcher ${i},WR,2024,REG,LV,0,10,${17 - Math.floor(i / 2)}`),
+    ...Array.from({ length: 8 }, (_, i) => `00-00${String(40000 + i)},Tight End ${i},TE,2024,REG,GB,0,0,${11 - i}`),
+    ',,,2024,REG,DET,0,0,0', // team-level filler row without a player id
+    '00-0050000,Scrambler,QB,2024,REG,BAL,3000,1900,0', // a quarterback's rushing yards never enter the running-back pool
   ];
   const spec = SEASONS.nfl.find((season) => season.id === 2024)!;
 
@@ -127,14 +135,15 @@ describe('NFL import', () => {
     expect(byStat('receiving_tds').every((entry) => entry.role === 'WR' || entry.role === 'TE')).toBe(true);
     expect(byStat('rushing_yards').some((entry) => entry.player === 'Scrambler')).toBe(false);
     expect(byStat('passing_yards')).toHaveLength(POOL_DEPTH.nfl.passing_yards!);
-    expect(byStat('passing_yards')[0]).toMatchObject({ player: 'Passer 0', value: 4900, rank: 1, unit: 'yards', seasonLabel: '2024' });
+    expect(byStat('passing_yards')[0]).toMatchObject({ player: 'Passer 0', value: 4900, rank: 1, unit: 'yards', seasonLabel: '2024', endTeam: 'KC' });
     // ties are cut the same way every time: by value, then by player id
     const again = normalizeNflSeason(spec, file(`${header}\n${[...rows].reverse().join('\n')}\n`));
     expect(again.map(recordKey)).toEqual(records.map(recordKey));
   });
 
   it('rejects postseason rows, duplicate players and two same-named players in one pool', () => {
-    expect(() => normalizeNflSeason(spec, file(`${header}\n${rows.join('\n')}\n00-0060000,Extra,QB,2024,POST,300,0,0\n`))).toThrow(/2024 POST row/);
+    expect(() => normalizeNflSeason(spec, file(`${header}\n${rows.join('\n')}\n00-0060000,Extra,QB,2024,POST,KC,300,0,0\n`))).toThrow(/2024 POST row/);
+    expect(() => normalizeNflSeason(spec, file(`${header}\n${rows.join('\n')}\n00-0060000,Extra,QB,2024,REG,XYZ,300,0,0\n`))).toThrow(/Unknown NFL team code/);
     expect(() => normalizeNflSeason(spec, file(`${header}\n${rows.join('\n')}\n${rows[0]}\n`))).toThrow(/appears twice/);
     const clash = rows.map((row, i) => (i === 1 ? row.replace('Passer 1', 'Passer 0') : row));
     expect(() => normalizeNflSeason(spec, file(`${header}\n${clash.join('\n')}\n`))).toThrow(/both named "Passer 0"/);

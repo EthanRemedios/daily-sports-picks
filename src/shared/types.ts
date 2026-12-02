@@ -1,4 +1,5 @@
 import type { League, RoundId, Scope } from './catalog';
+import type { ExtrasRef } from './extras';
 
 /**
  * Shapes of the files the browser downloads. A published day file is
@@ -79,4 +80,6 @@ export interface DayIndex {
   v: 1;
   /** Published UTC dates, ascending. */
   days: string[];
+  /** Versions of the arcade data, and the day each takes over. Absent on a site without arcade modes. */
+  extras?: ExtrasRef[];
 }

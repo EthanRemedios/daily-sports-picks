@@ -1,0 +1,51 @@
+/**
+ * npm run content:extras [-- --from 2027-03-01] [--dry-run]
+ *
+ * Publishes the next version of the arcade data: the question pool for Sudden
+ * Death and Blitz, the Mystery Player set and the Imposter word list. All
+ * three are built from content/facts.
+ *
+ * A published version never changes. Run this again after importing a new
+ * season; the new version takes over from --from and earlier dates keep the
+ * version they had.
+ *
+ *   --from DAY   first UTC day the new version applies to
+ *                (first version: the launch day; later versions: tomorrow)
+ *   --dry-run    build and check everything, print the report, write nothing
+ */
+import { addDays, utcDay } from '../src/shared/dates';
+import { loadLedger } from './lib/ledger';
+import { REPO_ROOT, contentPaths } from './lib/paths';
+import { publishExtras } from './lib/publish';
+
+function main(): void {
+  const argv = process.argv.slice(2);
+  let from: string | undefined;
+  let dryRun = false;
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--dry-run') dryRun = true;
+    else if (argv[i] === '--from') {
+      from = argv[i + 1];
+      i += 1;
+    } else throw new Error(`Unknown option: ${argv[i]}`);
+  }
+  const paths = contentPaths();
+  const hasEarlier = Object.keys(loadLedger(paths).extras ?? {}).length > 0;
+  if (!from && hasEarlier) from = addDays(utcDay(Date.now()), 1);
+
+  const result = publishExtras({ paths, from, dryRun });
+  console.log(result.report);
+  if (dryRun) {
+    console.log(`Preview only: arcade data ${result.id} would apply from ${result.from}. Nothing was written.`);
+  } else {
+    console.log(`Published arcade data ${result.id}, applying from ${result.from} (UTC).`);
+    for (const file of result.written) console.log(`  wrote ${file.replace(`${REPO_ROOT}/`, '')}`);
+  }
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`\n${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+}

@@ -20,7 +20,8 @@
     "content:append": "tsx scripts/generate.ts",
     "content:validate": "tsx scripts/validate.ts",
     "content:verify-sources": "tsx scripts/verify-sources.ts",
-    "preview:single": "node scripts/single-file.mjs dist daily-sports-picks-preview.html"
+    "preview:single": "node scripts/single-file.mjs dist daily-sports-picks-preview.html",
+    "content:extras": "tsx scripts/extras.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

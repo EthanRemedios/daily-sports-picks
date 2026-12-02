@@ -1,6 +1,7 @@
 import { SCOPE, STATS, type League } from '../../src/shared/catalog';
 import { readCsv, wholeNumber } from '../lib/csv';
 import type { FactRecord } from '../lib/facts';
+import { nbaTeamName, nflTeamName, nhlTeamName } from '../lib/teams';
 import { NFL_POSITIONS, POOL_DEPTH, SOURCES, type SeasonSpec } from './config';
 
 /**
@@ -25,6 +26,7 @@ interface Tally {
   values: Record<string, number>;
   teams?: string[];
   combined?: true;
+  endTeam?: string;
 }
 
 function unitOf(league: League, stat: string): string {
@@ -85,6 +87,7 @@ function topRecords(
     if (spec.note) record.seasonNote = spec.note;
     if (tally.teams && tally.teams.length > 0) record.teams = tally.teams;
     if (tally.combined) record.combined = true;
+    if (tally.endTeam) record.endTeam = tally.endTeam;
     return record;
   });
 }
@@ -136,7 +139,10 @@ export function normalizeNhlSeason(spec: SeasonSpec, box: SeasonFile, rosters: S
     tally.values.assists = (tally.values.assists as number) + assists;
     tally.values.points = (tally.values.points as number) + points;
     const team = row.team_abbrev ?? '';
-    if (team && !tally.teams!.includes(team)) tally.teams!.push(team);
+    if (team && !tally.teams!.includes(team)) {
+      nhlTeamName(team); // an unknown team code stops the import
+      tally.teams!.push(team);
+    }
     const position = row.position ?? '';
     tally.positions.set(position, (tally.positions.get(position) ?? 0) + 1);
   }
@@ -226,14 +232,16 @@ export function normalizeNbaSeason(spec: SeasonSpec, file: SeasonFile): FactReco
 
     let tally = tallies.get(playerId);
     if (!tally) {
-      const combined = /totals$/i.test(row.team_display_name ?? '') || /totals$/i.test(row.team_slug ?? '');
+      // The team identifier is reliable; the display name is not (it is an All-Star team for a few rows).
+      const slug = row.team_slug ?? '';
+      const combined = /totals$/i.test(slug) || /totals$/i.test(row.team_display_name ?? '');
       tally = {
         playerId,
         player: row.athlete_display_name ?? '',
         // A player the source lists without a position is kept, but is never paired in a comparison.
         role: NBA_ROLES[row.athlete_position_abbreviation ?? ''] ?? UNKNOWN_ROLE,
         values: {},
-        ...(combined ? { combined: true as const } : {}),
+        ...(combined ? { combined: true as const } : { teams: [nbaTeamName(slug)] }),
       };
       tallies.set(playerId, tally);
     }
@@ -272,11 +280,14 @@ export function normalizeNflSeason(spec: SeasonSpec, file: SeasonFile): FactReco
       if (cell === undefined) throw new Error(`nfl ${spec.label}: column ${stat.key} is missing`);
       if (cell !== '' && cell !== 'NA') values[stat.key] = wholeNumber(cell, `${stat.key} of ${playerId}`);
     }
+    const endTeam = row.recent_team ?? '';
+    if (endTeam) nflTeamName(endTeam); // an unknown franchise code stops the import
     tallies.set(playerId, {
       playerId,
       player: row.player_display_name ?? '',
       role: row.position ?? '',
       values,
+      ...(endTeam ? { endTeam } : {}),
     });
   }
 

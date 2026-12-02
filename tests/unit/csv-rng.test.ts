@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readCsv, readCsvRows, wholeNumber } from '../../scripts/lib/csv';
-import { hash32, mulberry32, rngFor, shuffled, unitFor, weightedIndex } from '../../scripts/lib/rng';
+import { hash32, mulberry32, rngFor, shuffled, unitFor, weightedIndex } from '../../src/shared/rng';
 
 describe('CSV reader', () => {
   it('reads quoted fields, doubled quotes, embedded commas and newlines', () => {
