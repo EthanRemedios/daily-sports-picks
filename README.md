@@ -273,7 +273,7 @@ After 90 days the lists start again unless a new version is published with `npm 
 
 ## Hosting
 
-The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The same job runs every Monday and publishes the next 14 days of questions when fewer than 14 are left. It also rewrites the link in `404.html` for the site's folder. The notes below apply to any other host.
+The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The same job runs every Monday and publishes the next 14 days of questions when fewer than 14 are left. The site's address is `thedailytally.dev` (`public/CNAME`, and the custom domain in the repository's Pages settings); it is served from the root of that domain, so the link in `404.html` is right as it is. The notes below apply to any other host.
 
 Upload `dist/`. It works at a domain root or in a sub-folder (all paths are relative).
 
