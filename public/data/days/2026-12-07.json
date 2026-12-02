@@ -37,7 +37,8 @@
           "value": 87,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 20
         },
         "b": {
           "id": "8479420",
@@ -45,7 +46,8 @@
           "value": 94,
           "teams": [
             "BUF"
-          ]
+          ],
+          "place": 15
         }
       },
       {
@@ -65,7 +67,9 @@
           "value": 50,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 28,
+          "tied": true
         },
         "options": [
           45,
@@ -91,7 +95,9 @@
           "value": 25,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 11,
+          "tied": true
         },
         "benchmark": 30
       },
@@ -112,7 +118,8 @@
           "value": 70,
           "teams": [
             "CAR"
-          ]
+          ],
+          "place": 21
         },
         "options": [
           68,
@@ -137,7 +144,8 @@
           "value": 57,
           "teams": [
             "WSH"
-          ]
+          ],
+          "place": 4
         },
         "b": {
           "id": "8471685",
@@ -145,7 +153,9 @@
           "value": 49,
           "teams": [
             "LAK"
-          ]
+          ],
+          "place": 9,
+          "tied": true
         }
       }
     ],
@@ -167,7 +177,8 @@
           "value": 1775,
           "teams": [
             "Indiana Pacers"
-          ]
+          ],
+          "place": 20
         },
         "b": {
           "id": "3059319",
@@ -175,7 +186,8 @@
           "value": 1933,
           "teams": [
             "Minnesota Timberwolves"
-          ]
+          ],
+          "place": 11
         }
       },
       {
@@ -195,7 +207,9 @@
           "value": 190,
           "teams": [
             "Minnesota Timberwolves"
-          ]
+          ],
+          "place": 8,
+          "tied": true
         },
         "benchmark": 210
       },
@@ -216,7 +230,8 @@
           "value": 432,
           "teams": [
             "New Orleans Hornets"
-          ]
+          ],
+          "place": 17
         },
         "options": [
           310,
@@ -241,7 +256,8 @@
           "value": 2002,
           "teams": [
             "Milwaukee Bucks"
-          ]
+          ],
+          "place": 6
         },
         "benchmark": 1800
       },
@@ -263,7 +279,8 @@
           "value": 250,
           "teams": [
             "Miami Heat"
-          ]
+          ],
+          "place": 4
         },
         "b": {
           "id": "2528794",
@@ -271,7 +288,8 @@
           "value": 211,
           "teams": [
             "Brooklyn Nets"
-          ]
+          ],
+          "place": 6
         }
       }
     ],
@@ -290,7 +308,8 @@
         "subject": {
           "id": "00-0026143",
           "name": "Matt Ryan",
-          "value": 4719
+          "value": 4719,
+          "place": 5
         },
         "benchmark": 5300
       },
@@ -308,7 +327,8 @@
         "subject": {
           "id": "00-0023500",
           "name": "Frank Gore",
-          "value": 1128
+          "value": 1128,
+          "place": 9
         },
         "options": [
           1000,
@@ -330,12 +350,15 @@
         "a": {
           "id": "00-0038994",
           "name": "Jordan Addison",
-          "value": 10
+          "value": 10,
+          "place": 4,
+          "tied": true
         },
         "b": {
           "id": "00-0036358",
           "name": "CeeDee Lamb",
-          "value": 12
+          "value": 12,
+          "place": 3
         }
       },
       {
@@ -352,7 +375,8 @@
         "subject": {
           "id": "00-0033897",
           "name": "Joe Mixon",
-          "value": 1137
+          "value": 1137,
+          "place": 8
         },
         "benchmark": 1100
       },
@@ -370,7 +394,8 @@
         "subject": {
           "id": "00-0033077",
           "name": "Dak Prescott",
-          "value": 3667
+          "value": 3667,
+          "place": 19
         },
         "options": [
           3700,
@@ -394,12 +419,14 @@
         "a": {
           "id": "00-0023459",
           "name": "Aaron Rodgers",
-          "value": 3897
+          "value": 3897,
+          "place": 8
         },
         "b": {
           "id": "00-0026498",
           "name": "Matthew Stafford",
-          "value": 3762
+          "value": 3762,
+          "place": 13
         }
       },
       {
@@ -419,7 +446,9 @@
           "value": 33,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 26,
+          "tied": true
         },
         "options": [
           20,
@@ -444,7 +473,8 @@
           "value": 376,
           "teams": [
             "New Jersey Nets"
-          ]
+          ],
+          "place": 30
         },
         "benchmark": 350
       },
@@ -466,7 +496,8 @@
           "value": 84,
           "teams": [
             "CHI"
-          ]
+          ],
+          "place": 8
         },
         "b": {
           "id": "8473419",
@@ -474,7 +505,8 @@
           "value": 87,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 6
         }
       },
       {
@@ -491,7 +523,9 @@
         "subject": {
           "id": "00-0027656",
           "name": "Rob Gronkowski",
-          "value": 7
+          "value": 7,
+          "place": 22,
+          "tied": true
         },
         "options": [
           5,

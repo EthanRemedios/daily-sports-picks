@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { askLine } from '../../src/copy';
 import { formatDayLong, formatDayShort } from '../../src/shared/dates';
+import { EXTRAS_FILES } from '../../src/shared/extras';
 import { MIXED_PICKS, NOW, TODAY, index, playRound, questionsOf } from './helpers';
 
 /**
@@ -26,7 +27,7 @@ test.describe('single-file preview copy', () => {
   test('is one file with every published day inside and no references to other local files', () => {
     const html = readFileSync(file, 'utf8');
     for (const day of index.days) expect(html).toContain(`data/days/${day}.json`);
-    for (const version of index.extras ?? []) for (const name of ['arcade', 'mystery', 'party']) expect(html).toContain(`data/extras/${version.id}/${name}.json`);
+    for (const version of index.extras ?? []) for (const name of EXTRAS_FILES) expect(html).toContain(`data/extras/${version.id}/${name}.json`);
     expect(html).not.toMatch(/(src|href)="\.\//);
     expect(html).not.toMatch(/url\((?!["']?data:)/); // fonts travel inside the file
     expect(html).not.toContain('Content-Security-Policy');
@@ -85,5 +86,37 @@ test.describe('single-file preview copy', () => {
     await expect(page.locator('.party--pass .seat')).toHaveCount(4);
 
     expect(requests.filter((url) => url.startsWith('file:'))).toHaveLength(1);
+  });
+
+  test('the daily games, the special, the packs and Closest Wins play from disk, and progress is kept', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await page.route(/^https?:\/\//, (route) => route.abort());
+    await page.clock.install({ time: new Date(NOW) });
+    await page.goto(pathToFileURL(file).href);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
+
+    await page.locator('.mode[data-mode="rank"]').tap();
+    for (let slot = 1; slot <= 5; slot += 1) await page.locator(`.slot--open[data-slot="${slot}"]`).click();
+    await expect(page.locator('.result--rank')).toBeVisible();
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('.mode[data-mode="rank"]')).toHaveClass(/is-done/);
+    await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '1');
+
+    for (const [mode, landmark] of [['cuts', '[data-guess]'], ['squads', '.grid__tile'], ['bust', '[data-take]'], ['nameplate', '.key'], ['special', '.choice'], ['closest', '[data-start]']] as const) {
+      await page.locator(`.mode[data-mode="${mode}"]`).tap();
+      await expect(page.locator(landmark).first()).toBeVisible();
+      await page.locator('.bar .back').tap();
+    }
+    await page.locator('.mode[data-mode="pack"]').tap();
+    await expect(page.locator('.packcard')).toHaveCount(7);
+    await page.locator('.packcard').first().tap();
+    await page.locator('.setrow').first().tap();
+    await expect(page.locator('.round--quiz')).toHaveAttribute('data-question', '1');
+
+    // opened again from disk, the finished game is still finished
+    await page.goto(pathToFileURL(file).href);
+    await expect(page.locator('.mode[data-mode="rank"]')).toHaveClass(/is-done/);
+    expect(requests.filter((url) => url.startsWith('file:'))).toHaveLength(2);
   });
 });

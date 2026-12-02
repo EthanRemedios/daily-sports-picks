@@ -113,6 +113,24 @@ export const STATS: Record<League, readonly [StatInfo, StatInfo, StatInfo]> = {
   ],
 };
 
+/**
+ * Who a place in a stat is counted among. NFL rushing and receiving totals are
+ * kept within the position, so a rank there is a rank among those players.
+ */
+export function rankedAmong(league: League, stat: string): string {
+  if (league === 'nfl' && stat === 'rushing_yards') return 'among running backs';
+  if (league === 'nfl' && stat === 'receiving_tds') return 'among wide receivers and tight ends';
+  return `in the ${LEAGUE_INFO[league].name}`;
+}
+
+/** What to call the players a stat's leaders are drawn from. */
+export function leaderNoun(league: League, stat: string): { one: string; many: string } {
+  if (league === 'nfl' && stat === 'passing_yards') return { one: 'quarterback', many: 'quarterbacks' };
+  if (league === 'nfl' && stat === 'rushing_yards') return { one: 'running back', many: 'running backs' };
+  if (league === 'nfl' && stat === 'receiving_tds') return { one: 'receiver', many: 'receivers' };
+  return { one: 'player', many: 'players' };
+}
+
 export function isLeague(value: unknown): value is League {
   return typeof value === 'string' && (LEAGUES as readonly string[]).includes(value);
 }

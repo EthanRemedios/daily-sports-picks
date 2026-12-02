@@ -38,7 +38,9 @@
           "value": 18,
           "teams": [
             "MIN"
-          ]
+          ],
+          "place": 18,
+          "tied": true
         },
         "benchmark": 15
       },
@@ -59,7 +61,9 @@
           "value": 45,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 21,
+          "tied": true
         },
         "b": {
           "id": "8460542",
@@ -67,7 +71,8 @@
           "value": 52,
           "teams": [
             "NJD"
-          ]
+          ],
+          "place": 7
         }
       },
       {
@@ -88,7 +93,9 @@
           "value": 57,
           "teams": [
             "CAR"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         },
         "options": [
           56,
@@ -113,7 +120,8 @@
           "value": 66,
           "teams": [
             "MTL"
-          ]
+          ],
+          "place": 10
         },
         "benchmark": 70
       },
@@ -134,7 +142,9 @@
           "value": 34,
           "teams": [
             "WPG"
-          ]
+          ],
+          "place": 23,
+          "tied": true
         },
         "b": {
           "id": "8482740",
@@ -142,7 +152,9 @@
           "value": 32,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 34,
+          "tied": true
         }
       }
     ],
@@ -164,7 +176,8 @@
           "value": 255,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 5
         },
         "options": [
           180,
@@ -189,7 +202,8 @@
           "value": 433,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 22
         },
         "benchmark": 450
       },
@@ -208,7 +222,8 @@
           "id": "378",
           "name": "Stephen Jackson",
           "value": 1667,
-          "combined": true
+          "combined": true,
+          "place": 10
         },
         "b": {
           "id": "1017",
@@ -216,7 +231,8 @@
           "value": 1681,
           "teams": [
             "Memphis Grizzlies"
-          ]
+          ],
+          "place": 8
         }
       },
       {
@@ -236,7 +252,8 @@
           "value": 186,
           "teams": [
             "LA Clippers"
-          ]
+          ],
+          "place": 17
         },
         "benchmark": 170
       },
@@ -257,7 +274,8 @@
           "value": 433,
           "teams": [
             "Memphis Grizzlies"
-          ]
+          ],
+          "place": 20
         },
         "options": [
           380,
@@ -281,7 +299,8 @@
         "subject": {
           "id": "00-0032950",
           "name": "Carson Wentz",
-          "value": 4039
+          "value": 4039,
+          "place": 9
         },
         "options": [
           4150,
@@ -303,12 +322,16 @@
         "a": {
           "id": "00-0035640",
           "name": "DK Metcalf",
-          "value": 10
+          "value": 10,
+          "place": 8,
+          "tied": true
         },
         "b": {
           "id": "00-0029293",
           "name": "Marvin Jones",
-          "value": 9
+          "value": 9,
+          "place": 10,
+          "tied": true
         }
       },
       {
@@ -325,7 +348,8 @@
         "subject": {
           "id": "00-0036223",
           "name": "Jonathan Taylor",
-          "value": 1811
+          "value": 1811,
+          "place": 1
         },
         "benchmark": 1750
       },
@@ -343,12 +367,14 @@
         "a": {
           "id": "00-0023436",
           "name": "Alex Smith",
-          "value": 3144
+          "value": 3144,
+          "place": 19
         },
         "b": {
           "id": "00-0026993",
           "name": "Josh Freeman",
-          "value": 3592
+          "value": 3592,
+          "place": 13
         }
       },
       {
@@ -365,7 +391,9 @@
         "subject": {
           "id": "00-0024334",
           "name": "Brandon Marshall",
-          "value": 12
+          "value": 12,
+          "place": 5,
+          "tied": true
         },
         "options": [
           7,
@@ -393,7 +421,8 @@
           "value": 218,
           "teams": [
             "Charlotte Hornets"
-          ]
+          ],
+          "place": 5
         },
         "options": [
           140,
@@ -418,7 +447,9 @@
           "value": 109,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 6,
+          "tied": true
         },
         "benchmark": 115
       },
@@ -436,12 +467,14 @@
         "a": {
           "id": "00-0033045",
           "name": "Ezekiel Elliott",
-          "value": 1434
+          "value": 1434,
+          "place": 1
         },
         "b": {
           "id": "00-0034844",
           "name": "Saquon Barkley",
-          "value": 1307
+          "value": 1307,
+          "place": 2
         }
       },
       {
@@ -461,7 +494,8 @@
           "value": 1989,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 4
         },
         "benchmark": 2050
       },
@@ -482,7 +516,8 @@
           "value": 43,
           "teams": [
             "ANA"
-          ]
+          ],
+          "place": 2
         },
         "options": [
           22,

@@ -38,7 +38,9 @@
           "value": 20,
           "teams": [
             "BUF"
-          ]
+          ],
+          "place": 13,
+          "tied": true
         },
         "b": {
           "id": "8466378",
@@ -46,7 +48,9 @@
           "value": 17,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 28,
+          "tied": true
         }
       },
       {
@@ -66,7 +70,8 @@
           "value": 87,
           "teams": [
             "ANA"
-          ]
+          ],
+          "place": 2
         },
         "benchmark": 90
       },
@@ -88,7 +93,9 @@
           "value": 38,
           "teams": [
             "PIT"
-          ]
+          ],
+          "place": 14,
+          "tied": true
         },
         "options": [
           39,
@@ -113,7 +120,8 @@
           "value": 43,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 5
         },
         "benchmark": 50
       },
@@ -134,7 +142,8 @@
           "value": 99,
           "teams": [
             "VAN"
-          ]
+          ],
+          "place": 9
         },
         "b": {
           "id": "8475168",
@@ -142,7 +151,9 @@
           "value": 86,
           "teams": [
             "NSH"
-          ]
+          ],
+          "place": 20,
+          "tied": true
         }
       }
     ],
@@ -164,7 +175,8 @@
           "value": 1914,
           "teams": [
             "Atlanta Hawks"
-          ]
+          ],
+          "place": 9
         },
         "benchmark": 1750
       },
@@ -186,7 +198,8 @@
           "value": 570,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 2
         },
         "options": [
           550,
@@ -211,7 +224,8 @@
           "value": 176,
           "teams": [
             "Los Angeles Lakers"
-          ]
+          ],
+          "place": 9
         },
         "b": {
           "id": "1007",
@@ -219,7 +233,8 @@
           "value": 177,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 8
         }
       },
       {
@@ -237,7 +252,8 @@
           "id": "3026",
           "name": "Rajon Rondo",
           "value": 538,
-          "combined": true
+          "combined": true,
+          "place": 7
         },
         "benchmark": 500
       },
@@ -258,7 +274,8 @@
           "value": 1837,
           "teams": [
             "Portland Trail Blazers"
-          ]
+          ],
+          "place": 13
         },
         "options": [
           1425,
@@ -282,12 +299,16 @@
         "a": {
           "id": "00-0026986",
           "name": "Michael Crabtree",
-          "value": 9
+          "value": 9,
+          "place": 11,
+          "tied": true
         },
         "b": {
           "id": "00-0027944",
           "name": "Julio Jones",
-          "value": 10
+          "value": 10,
+          "place": 7,
+          "tied": true
         }
       },
       {
@@ -304,7 +325,8 @@
         "subject": {
           "id": "00-0029141",
           "name": "Alfred Morris",
-          "value": 751
+          "value": 751,
+          "place": 21
         },
         "options": [
           600,
@@ -326,7 +348,8 @@
         "subject": {
           "id": "00-0036212",
           "name": "Tua Tagovailoa",
-          "value": 4624
+          "value": 4624,
+          "place": 1
         },
         "benchmark": 5000
       },
@@ -344,12 +367,14 @@
         "a": {
           "id": "00-0032780",
           "name": "Jordan Howard",
-          "value": 1313
+          "value": 1313,
+          "place": 2
         },
         "b": {
           "id": "00-0028009",
           "name": "DeMarco Murray",
-          "value": 1287
+          "value": 1287,
+          "place": 3
         }
       },
       {
@@ -366,7 +391,9 @@
         "subject": {
           "id": "00-0032765",
           "name": "Michael Thomas",
-          "value": 9
+          "value": 9,
+          "place": 10,
+          "tied": true
         },
         "options": [
           4,
@@ -393,7 +420,8 @@
           "value": 1341,
           "teams": [
             "San Antonio Spurs"
-          ]
+          ],
+          "place": 26
         },
         "b": {
           "id": "1987",
@@ -401,7 +429,8 @@
           "value": 1463,
           "teams": [
             "Miami Heat"
-          ]
+          ],
+          "place": 13
         }
       },
       {
@@ -421,7 +450,9 @@
           "value": 42,
           "teams": [
             "PIT"
-          ]
+          ],
+          "place": 4,
+          "tied": true
         },
         "benchmark": 45
       },
@@ -439,7 +470,8 @@
         "subject": {
           "id": "00-0037248",
           "name": "James Cook",
-          "value": 1621
+          "value": 1621,
+          "place": 1
         },
         "options": [
           1650,
@@ -464,7 +496,8 @@
           "value": 83,
           "teams": [
             "NJD"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "8475166",
@@ -472,7 +505,9 @@
           "value": 81,
           "teams": [
             "NYI"
-          ]
+          ],
+          "place": 7,
+          "tied": true
         }
       },
       {
@@ -492,7 +527,8 @@
           "value": 199,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 2
         },
         "benchmark": 180
       }

@@ -5,10 +5,10 @@ import { daysBetween, isDay } from '../../src/shared/dates';
 import { problemsWith } from '../../src/shared/evaluate';
 import { factKeysOf, keyOf, matchupOf, subjectsOf } from '../../src/shared/keys';
 import type { DayIndex, DayManifest, Question } from '../../src/shared/types';
-import { factProblems, type FactRecord, type FactStore } from './facts';
-import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
+import { factProblems, placeProblems, type FactRecord, type FactStore } from './facts';
 import { EXTRAS_FILES } from '../../src/shared/extras';
-import { checkExtras } from './extras';
+import { SPECIAL_SIZE, specialQuestions } from '../../src/shared/packs';
+import { checkExtras, type ExtrasBundle } from './extras';
 import { arcadeKeys, latestExtras, ledgerDay, type Ledger } from './ledger';
 import { extrasFile, readJsonIfExists, sha256, type ContentPaths } from './paths';
 import { TUNING } from './tuning';
@@ -27,7 +27,7 @@ export interface PublishedDay {
   manifest: DayManifest;
 }
 
-/** One published version of the arcade data: file name ('arcade', 'mystery', 'party') -> exact bytes. */
+/** One published version of the arcade and daily-game data: file name ('arcade', 'cuts', …) -> exact bytes. */
 export interface PublishedExtras {
   id: string;
   files: Record<string, string>;
@@ -275,8 +275,20 @@ function checkPublishedExtras(
     if (!text.endsWith('\n') || text.includes('\r')) add(`extras ${latest.id} ${name}.json`, 'bytes', 'file must use LF line endings and end with a newline');
     parsed[name] = JSON.parse(text);
   }
-  const bundle = { arcade: parsed.arcade as ArcadePool, mystery: parsed.mystery as MysterySet, party: parsed.party as PartySet };
+  const bundle = parsed as unknown as Omit<ExtrasBundle, 'through'>;
   for (const issue of checkExtras(bundle, facts, dailyKeys, latest.entry.through)) add(`extras ${latest.id} ${issue.where}`, issue.rule, issue.detail);
+  // The day's special is drawn from the pool by rule, so check what each published day actually gets.
+  for (const published of snapshot.days) {
+    if (!isDay(published.day) || published.day < latest.entry.from) continue;
+    const shown = new Set(Object.values(published.manifest.rounds ?? {}).flat().flatMap(safeFactKeys));
+    const special = specialQuestions(bundle.arcade.questions, bundle.arcade.id, published.day, shown);
+    const where = `${published.day} special (${special.pack.id})`;
+    if (special.questions.length !== SPECIAL_SIZE) add(where, 'special size', `has ${special.questions.length} questions, expected ${SPECIAL_SIZE}`);
+    const players = special.questions.flatMap((question) => subjectsOf(question).map((subject) => `${question.league}:${subject.id}`));
+    if (new Set(players).size !== players.length) add(where, 'special spread', 'a player appears twice');
+    if (special.questions.some((question) => safeFactKeys(question).some((key) => shown.has(key)))) add(where, 'same-day giveaway', 'shows a total that is in that day’s rounds');
+    if (special.questions.some((question) => !special.pack.match(question))) add(where, 'special theme', 'a question is off the day’s theme');
+  }
   const stored = latest.entry.arcade.map((question) => `${question.id}|${question.key}`);
   const actual = bundle.arcade.questions.map((question) => `${question.id}|${question.key}`);
   if (JSON.stringify(stored) !== JSON.stringify(actual)) add(`extras ${latest.id}`, 'ledger', 'ledger entry does not match the arcade questions in the file');
@@ -347,6 +359,7 @@ function checkQuestion(
     if (record.source !== question.source) add(at, 'source', `fact comes from ${record.source}, question cites ${question.source}`);
     if (record.seasonLabel !== question.seasonLabel) add(at, 'season', 'season label differs from the fact record');
     if (Boolean(record.combined) !== Boolean(subject.combined)) add(at, 'value', `${subject.name}: combined-total flag differs`);
+    for (const problem of placeProblems(subject, record, facts)) add(at, 'place', `${subject.name}: ${problem}`);
   });
 
   if (question.mechanic === 'more' && records.length === 2) {

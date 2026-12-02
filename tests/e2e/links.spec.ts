@@ -151,10 +151,15 @@ test.describe('UTC rollover', () => {
     expect(shareText).toContain(formatDayShort(TODAY));
     expect(shareText).toContain(`?day=${TODAY}&round=nhl`);
 
-    // reloading the same address after midnight still loads the same lineup
+    // reloading the same address after midnight still shows the same lineup's result
     await page.reload();
-    await expect(page.locator('.round')).toHaveAttribute('data-day', TODAY);
-    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
+    await expect(page.locator('.result')).toHaveAttribute('data-day', TODAY);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(questions.length));
+    // it was opened on its own date, so it counts for that day: a one-day streak, waiting on the new day
+    await page.goto('./?view=records');
+    await expect(page.locator('.records')).toHaveAttribute('data-streak', '1');
+    await expect(page.locator('.strip__day.is-on')).toHaveAttribute('data-day', TODAY);
+    await expect(page.locator('.score__line')).toContainText('Play today to keep it going');
   });
 
   test('the home screen moves to the new day by itself', async ({ page }) => {

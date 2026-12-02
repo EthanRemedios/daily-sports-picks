@@ -37,7 +37,8 @@
           "value": 84,
           "teams": [
             "OTT"
-          ]
+          ],
+          "place": 4
         },
         "options": [
           83,
@@ -62,7 +63,9 @@
           "value": 29,
           "teams": [
             "COL"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         },
         "b": {
           "id": "8474053",
@@ -70,7 +73,9 @@
           "value": 27,
           "teams": [
             "SJS"
-          ]
+          ],
+          "place": 27,
+          "tied": true
         }
       },
       {
@@ -90,7 +95,9 @@
           "value": 49,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 32,
+          "tied": true
         },
         "benchmark": 45
       },
@@ -112,7 +119,8 @@
           "value": 93,
           "teams": [
             "COL"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "8478402",
@@ -120,7 +128,8 @@
           "value": 97,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 2
         }
       },
       {
@@ -141,7 +150,9 @@
           "value": 24,
           "teams": [
             "VGK"
-          ]
+          ],
+          "place": 13,
+          "tied": true
         },
         "options": [
           25,
@@ -168,7 +179,8 @@
           "value": 475,
           "teams": [
             "New York Knicks"
-          ]
+          ],
+          "place": 12
         },
         "b": {
           "id": "4396907",
@@ -176,7 +188,8 @@
           "value": 506,
           "teams": [
             "Cleveland Cavaliers"
-          ]
+          ],
+          "place": 9
         }
       },
       {
@@ -196,7 +209,8 @@
           "value": 2004,
           "teams": [
             "Denver Nuggets"
-          ]
+          ],
+          "place": 5
         },
         "benchmark": 2200
       },
@@ -217,7 +231,8 @@
           "value": 176,
           "teams": [
             "Houston Rockets"
-          ]
+          ],
+          "place": 3
         },
         "options": [
           145,
@@ -242,7 +257,8 @@
           "value": 1631,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 12
         },
         "b": {
           "id": "3456",
@@ -250,7 +266,9 @@
           "value": 1619,
           "teams": [
             "Chicago Bulls"
-          ]
+          ],
+          "place": 13,
+          "tied": true
         }
       },
       {
@@ -270,7 +288,8 @@
           "value": 711,
           "teams": [
             "New Jersey Nets"
-          ]
+          ],
+          "place": 1
         },
         "benchmark": 650
       }
@@ -290,7 +309,8 @@
         "subject": {
           "id": "00-0036275",
           "name": "D'Andre Swift",
-          "value": 1087
+          "value": 1087,
+          "place": 12
         },
         "options": [
           700,
@@ -312,7 +332,9 @@
         "subject": {
           "id": "00-0033040",
           "name": "Tyreek Hill",
-          "value": 9
+          "value": 9,
+          "place": 9,
+          "tied": true
         },
         "benchmark": 7
       },
@@ -330,12 +352,14 @@
         "a": {
           "id": "00-0031280",
           "name": "Derek Carr",
-          "value": 3987
+          "value": 3987,
+          "place": 13
         },
         "b": {
           "id": "00-0029701",
           "name": "Ryan Tannehill",
-          "value": 4208
+          "value": 4208,
+          "place": 9
         }
       },
       {
@@ -352,7 +376,9 @@
         "subject": {
           "id": "00-0033908",
           "name": "Cooper Kupp",
-          "value": 10
+          "value": 10,
+          "place": 2,
+          "tied": true
         },
         "options": [
           5,
@@ -374,7 +400,9 @@
         "subject": {
           "id": "00-0035685",
           "name": "David Montgomery",
-          "value": 1070
+          "value": 1070,
+          "place": 5,
+          "tied": true
         },
         "benchmark": 1200
       }
@@ -394,12 +422,14 @@
         "a": {
           "id": "00-0021429",
           "name": "Carson Palmer",
-          "value": 4233
+          "value": 4233,
+          "place": 9
         },
         "b": {
           "id": "00-0029263",
           "name": "Russell Wilson",
-          "value": 4219
+          "value": 4219,
+          "place": 10
         }
       },
       {
@@ -419,7 +449,9 @@
           "value": 39,
           "teams": [
             "STL"
-          ]
+          ],
+          "place": 4,
+          "tied": true
         },
         "benchmark": 45
       },
@@ -440,7 +472,8 @@
           "value": 165,
           "teams": [
             "Chicago Bulls"
-          ]
+          ],
+          "place": 5
         },
         "options": [
           155,
@@ -465,7 +498,8 @@
           "value": 72,
           "teams": [
             "MTL"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "8477934",
@@ -473,7 +507,9 @@
           "value": 62,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 12,
+          "tied": true
         }
       },
       {
@@ -490,7 +526,8 @@
         "subject": {
           "id": "00-0037840",
           "name": "Kyren Williams",
-          "value": 1299
+          "value": 1299,
+          "place": 7
         },
         "benchmark": 1350
       }

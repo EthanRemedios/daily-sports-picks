@@ -2,6 +2,8 @@ import { LEAGUES, LEAGUE_INFO, MECHANICS, ROUNDS, ROUND_NAME, STATS, statInfo, t
 import { formatDayShort } from '../../src/shared/dates';
 import { correctChoice, distances } from '../../src/shared/evaluate';
 import { formatNumber, formatUnits } from '../../src/shared/format';
+import { GAME_CYCLE, onBoard } from '../../src/shared/games';
+import { PACKS, PACK_SETS, PACK_SET_SIZE, packSets } from '../../src/shared/packs';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import type { DayManifest, Question } from '../../src/shared/types';
 import type { FactStore } from './facts';
@@ -285,7 +287,7 @@ export function batchReport(input: ReportInput): string {
 export function extrasReport(id: string, from: string, bundle: ExtrasBundle, issues: readonly Issue[]): string {
   const { arcade, mystery, party } = bundle;
   const lines: string[] = [];
-  lines.push(`# Arcade data ${id}`, '');
+  lines.push(`# Arcade and daily-game data ${id}`, '');
   lines.push(
     `Applies from ${from} (UTC). Built from seasons through ${LEAGUES.map((league) => `${LEAGUE_INFO[league].name} ${bundle.through[league]}`).join(', ')}.`,
     '',
@@ -294,6 +296,8 @@ export function extrasReport(id: string, from: string, bundle: ExtrasBundle, iss
   if (issues.length === 0) {
     lines.push(
       '- All rules pass: every arcade question has one correct answer and complete sources, no meaning repeats inside the pool or matches a daily question, no total is used twice, every mystery clue equals what the fact records say, and no party hint gives its word away.',
+      '- Daily games: every Deep Cuts board equals the fact records and is whole, every Squads grid has exactly one solution, every Blind Rank and Bust card is a fact record, every Bust target can be reached exactly, every Nameplate clue equals the fact records, and no two games give each other away on the same day.',
+      '- Packs: the pool fills every themed pack, with no player twice in a set, and every weekday has exactly one pack.',
     );
   } else {
     lines.push(`- ${issues.length} problems found:`);
@@ -320,7 +324,8 @@ export function extrasReport(id: string, from: string, bundle: ExtrasBundle, iss
   );
   for (const league of LEAGUES) {
     lines.push(`**${LEAGUE_INFO[league].name}**`, '');
-    arcade.questions.filter((question) => question.league === league).forEach((question, i) => lines.push(`${i + 1}. ${describeQuestion(question)}`));
+    // The number after # is the question's id in the pool; the packs further down refer to it.
+    arcade.questions.filter((question) => question.league === league).forEach((question, i) => lines.push(`${i + 1}. #${question.id.replace(/^arcade:[^:]+:/, '')} ${describeQuestion(question)}`));
     lines.push('');
   }
 
@@ -341,5 +346,76 @@ export function extrasReport(id: string, from: string, bundle: ExtrasBundle, iss
   for (const entry of party.words) groups.set(`${entry.group} (hint: ${entry.hint})`, [...(groups.get(`${entry.group} (hint: ${entry.hint})`) ?? []), entry.word]);
   for (const [group, words] of groups) lines.push(`- ${group}: ${words.join(', ')}`);
   lines.push('');
+
+  // ---- the five daily games: every puzzle, in the order the days will get them
+  const { cuts, squads, rank, bust, nameplate } = bundle;
+  lines.push('## Daily games', '');
+  lines.push(`Each list runs ${GAME_CYCLE} days from ${from} and then starts again. Day 1 is ${from}.`, '');
+
+  lines.push('### Deep Cuts', '');
+  lines.push(`${cuts.boards.length} season leaderboards: ${LEAGUES.map((league) => `${LEAGUE_INFO[league].name} ${cuts.boards.filter((board) => board.league === league).length}`).join(', ')}. One per league each day; a board is the top ten plus anyone tied with tenth.`, '');
+  for (let day = 0; day < Math.min(GAME_CYCLE, 14); day += 1) {
+    lines.push(`**Day ${day + 1}**`, '');
+    for (const league of LEAGUES) {
+      const board = cuts.boards[cuts.order[league][day] as number];
+      if (!board) continue;
+      const rows = onBoard(board).map((row) => `${row.place}${row.tied ? '=' : ''} ${cuts.names[league][row.name]} ${formatNumber(row.value)} (${row.points})`);
+      lines.push(`- ${board.seasonLabel} ${LEAGUE_INFO[league].name} ${statInfo(league, board.stat).name}: ${rows.join('; ')}`);
+    }
+    lines.push('');
+  }
+  lines.push(`Days 15 to ${GAME_CYCLE} follow the same pattern; the full order is in cuts.json.`, '');
+
+  lines.push('### Squads', '');
+  const kinds = countBy(squads.puzzles.flatMap((puzzle) => puzzle.groups), (group) => group.rule.kind);
+  lines.push(`${squads.puzzles.length} grids. Kinds of group: ${[...kinds.entries()].sort((x, y) => y[1] - x[1]).map(([kind, count]) => `${kind} ${count}`).join(', ')}.`, '');
+  squads.puzzles.forEach((puzzle, day) => {
+    lines.push(`**Day ${day + 1}** (${puzzle.scope === 'mixed' ? 'mixed' : LEAGUE_INFO[puzzle.scope].name})`, '');
+    for (const group of puzzle.groups) lines.push(`- ${group.label}: ${group.members.join(', ')}`);
+    lines.push('');
+  });
+
+  lines.push('### Blind Rank', '');
+  rank.puzzles.forEach((puzzle, day) => {
+    const stat = statInfo(puzzle.league, puzzle.stat).name;
+    lines.push(`${day + 1}. ${LEAGUE_INFO[puzzle.league].name} ${stat}, as dealt: ${puzzle.cards.map((card) => `${card.name} ${card.seasonLabel} (${formatNumber(card.value)})`).join('; ')}`);
+  });
+  lines.push('');
+
+  lines.push('### Bust', '');
+  bust.puzzles.forEach((puzzle, day) => {
+    const stat = statInfo(puzzle.league, puzzle.stat).name;
+    lines.push(`${day + 1}. ${LEAGUE_INFO[puzzle.league].name} ${stat}, target ${formatNumber(puzzle.target)}: ${puzzle.cards.map((card) => `${card.name} ${card.seasonLabel} (${formatNumber(card.value)})`).join('; ')}`);
+  });
+  lines.push('');
+
+  lines.push('### Nameplate', '');
+  nameplate.entries.forEach((entry, day) => {
+    lines.push(`${day + 1}. ${entry.answer}: ${entry.name}, ${LEAGUE_INFO[entry.league].name} ${entry.position.toLowerCase()}, ${entry.first} to ${entry.last}; ${entry.teams.join(', ')}`);
+  });
+  lines.push('');
+
+  // ---- themed packs: rules over the arcade pool, so what they deal is listed here for review
+  const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  lines.push('## Themed packs and daily specials', '');
+  lines.push(
+    `A pack is a rule that picks questions out of the ${arcade.questions.length} above, so it has no file of its own. Each pack is played in ${PACK_SETS} sets of ${PACK_SET_SIZE}, and on its weekday five of its questions are that day’s special. A question can sit in more than one pack.`,
+    '',
+  );
+  lines.push(
+    table(
+      ['Pack', 'Weekday', 'Covers', 'Questions that fit', 'Sets'],
+      PACKS.map((pack) => [pack.name, WEEKDAY[pack.weekday] ?? '', pack.blurb, arcade.questions.filter((question) => pack.match(question)).length, packSets(arcade.questions, arcade.id, pack).length]),
+    ),
+    '',
+  );
+  for (const pack of PACKS) {
+    lines.push(`**${pack.name}**`, '');
+    packSets(arcade.questions, arcade.id, pack).forEach((set, at) => {
+      lines.push(`- Set ${at + 1}: ${set.map((question) => question.id.replace(/^arcade:[^:]+:/, '#')).join(', ')}`);
+    });
+    lines.push('');
+  }
+  lines.push('Numbers are the question ids in the pool above. The special for a date is five of the pack’s questions, moving on each week and skipping anything that would show a total from that day’s four rounds; `npm run content:validate` checks every published day.', '');
   return `${lines.join('\n').trimEnd()}\n`;
 }

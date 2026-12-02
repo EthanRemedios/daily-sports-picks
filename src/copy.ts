@@ -1,6 +1,6 @@
-import { seasonContext, statInfo } from './shared/catalog';
+import { rankedAmong, seasonContext, statInfo, type League } from './shared/catalog';
 import { correctChoice, distances } from './shared/evaluate';
-import { formatNumber, formatUnits } from './shared/format';
+import { formatNumber, formatUnits, ordinal } from './shared/format';
 import { subjectsOf } from './shared/keys';
 import type { Question, Subject } from './shared/types';
 
@@ -120,6 +120,66 @@ export function revealLines(question: Question, choice: number): string[] {
     if (note) lines.push(note);
   }
   return lines;
+}
+
+/** A place this high in a season is worth pointing out after the answer. */
+export const KICKER_PLACES = 10;
+
+/** "the most goals in the NHL", "the 3rd-most rushing yards among running backs". Null below the top ten. */
+function standingPhrase(question: Pick<Question, 'league' | 'stat'>, subject: Subject): string | null {
+  if (subject.place === undefined || subject.place < 1 || subject.place > KICKER_PLACES) return null;
+  const stat = statInfo(question.league, question.stat).name;
+  const rank = subject.place === 1 ? 'most' : `${ordinal(subject.place)}-most`;
+  return `the ${rank} ${stat} ${rankedAmong(question.league, question.stat)}`;
+}
+
+/** Where one total stood that season, as a sentence, or null when it was outside the top ten. */
+export function standingLine(league: League, stat: string, subject: Subject): string | null {
+  const phrase = standingPhrase({ league, stat }, subject);
+  return phrase ? `That ${subject.tied ? 'tied for' : 'was'} ${phrase} that season.` : null;
+}
+
+/** "had" for a place of his own, "tied for" when someone else had the same total. */
+function standingVerb(subject: Subject): string {
+  return subject.tied ? 'tied for' : 'had';
+}
+
+/**
+ * One more fact once the answer is out: where the total stood that season.
+ * Only said for a top-ten place, and only from the place recorded with the
+ * question, so it never claims more than the records hold. Null otherwise.
+ */
+export function kickerLine(question: Question): string | null {
+  if (question.mechanic !== 'more') {
+    return standingLine(question.league, question.stat, question.subject);
+  }
+  const [winner, loser] = question.a.value >= question.b.value ? [question.a, question.b] : [question.b, question.a];
+  const first = standingPhrase(question, winner);
+  const second = standingPhrase(question, loser);
+  if (first && second) return `${winner.name} ${standingVerb(winner)} ${first} that season. ${loser.name} ${standingVerb(loser)} ${second}.`;
+  if (first) return `${winner.name} ${standingVerb(winner)} ${first} that season.`;
+  if (second) return `${loser.name} ${standingVerb(loser)} ${second} that season.`;
+  return null;
+}
+
+/** Margins this thin, as a share of the bigger number, get a tag of their own. */
+const CLOSE_SHARE = 0.03;
+
+/** A short tag for a result decided by very little, or a guess that was exactly right. Null otherwise. */
+export function closeCall(question: Question, choice: number): string | null {
+  switch (question.mechanic) {
+    case 'more': {
+      const high = Math.max(question.a.value, question.b.value);
+      const gap = Math.abs(question.a.value - question.b.value);
+      return gap <= Math.max(1, high * CLOSE_SHARE) ? 'Photo finish' : null;
+    }
+    case 'line': {
+      const gap = Math.abs(question.subject.value - question.benchmark);
+      return gap <= Math.max(1, question.benchmark * CLOSE_SHARE) ? 'Right at the line' : null;
+    }
+    case 'closest':
+      return question.options[choice] === question.subject.value ? 'Bullseye' : null;
+  }
 }
 
 /** Traded players carry one combined season total. Say so, so nobody recounts a single team's share. */

@@ -86,7 +86,8 @@ export interface PartySet {
   words: PartyWord[];
 }
 
-export const EXTRAS_FILES = ['arcade', 'mystery', 'party'] as const;
+/** Every file in one published version: the arcade data, then the five daily games (see games.ts). */
+export const EXTRAS_FILES = ['arcade', 'mystery', 'party', 'cuts', 'squads', 'rank', 'bust', 'nameplate'] as const;
 export type ExtrasFile = (typeof EXTRAS_FILES)[number];
 
 /** "Jimmy Butler III" -> "J. B.", "Amon-Ra St. Brown" -> "A. S.", "T.J. Watt" -> "T. W." */

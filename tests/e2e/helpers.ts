@@ -35,6 +35,26 @@ export async function openAt(page: Page, iso: string, path = './'): Promise<void
   await page.goto(path);
 }
 
+/**
+ * Wait until everything that moves has stopped: entrances, reveals, counting numbers. Anything
+ * measured on screen is measured after this. The two-frame flame never stops and is left out.
+ */
+export async function settled(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
+  );
+}
+
+/** What the game has saved in this browser, parsed. Null when nothing is saved. */
+export async function saved(page: Page): Promise<{ days: Record<string, { done?: Record<string, { score: number; max: number; on: string }>; state?: Record<string, unknown> }>; totals: Record<string, { played: number; best: number }>; active: string[]; bestStreak: number; packs: Record<string, number[]> } | null> {
+  return page.evaluate(() => JSON.parse(window.localStorage.getItem('dsp.v1') ?? 'null'));
+}
+
 export function right(question: Question): number {
   return correctChoice(question);
 }

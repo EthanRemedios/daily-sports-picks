@@ -109,6 +109,56 @@ export function indexFacts(records: readonly FactRecord[]): Map<string, FactReco
   return byKey;
 }
 
+export interface Standing {
+  /** 1 for the leader. Players level on a total share a place. */
+  place: number;
+  /** True when another leader counted for that season has the same total. */
+  tied: boolean;
+}
+
+/**
+ * Where every record finished among the leaders kept for its league, season
+ * and stat, keyed by recordKey(). `rank` on a record is its position in the
+ * file, which splits ties arbitrarily; this is the place a person would say.
+ */
+export function standings(records: readonly FactRecord[]): Map<string, Standing> {
+  const groups = new Map<string, FactRecord[]>();
+  for (const record of records) {
+    const key = `${record.league}|${record.stat}|${record.season}`;
+    const group = groups.get(key);
+    if (group) group.push(record);
+    else groups.set(key, [record]);
+  }
+  const out = new Map<string, Standing>();
+  for (const group of groups.values()) {
+    for (const record of group) {
+      out.set(recordKey(record), {
+        place: 1 + group.filter((other) => other.value > record.value).length,
+        tied: group.some((other) => other !== record && other.value === record.value),
+      });
+    }
+  }
+  return out;
+}
+
+const STANDINGS = new WeakMap<FactStore, Map<string, Standing>>();
+
+/** A subject's place that season, when it carries one, must be what the fact records say. */
+export function placeProblems(subject: { place?: number; tied?: true }, record: FactRecord, facts: FactStore): string[] {
+  if (subject.place === undefined && subject.tied === undefined) return [];
+  let places = STANDINGS.get(facts);
+  if (!places) {
+    places = standings(facts.records);
+    STANDINGS.set(facts, places);
+  }
+  const standing = places.get(recordKey(record));
+  if (!standing) return ['no standing can be worked out for this total'];
+  const problems: string[] = [];
+  if (subject.place !== standing.place) problems.push(`place ${String(subject.place)} should be ${standing.place}`);
+  if (Boolean(subject.tied) !== standing.tied) problems.push(`tied flag should be ${String(standing.tied)}`);
+  return problems;
+}
+
 /** Fields that must be present and non-empty on every record. */
 export const REQUIRED_FACT_FIELDS = [
   'league',

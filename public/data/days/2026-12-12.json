@@ -37,7 +37,8 @@
           "value": 105,
           "teams": [
             "COL"
-          ]
+          ],
+          "place": 8
         },
         "options": [
           68,
@@ -62,7 +63,9 @@
           "value": 58,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         },
         "benchmark": 65
       },
@@ -83,7 +86,8 @@
           "value": 36,
           "teams": [
             "WPG"
-          ]
+          ],
+          "place": 7
         },
         "b": {
           "id": "8475784",
@@ -91,7 +95,8 @@
           "value": 37,
           "teams": [
             "CAR"
-          ]
+          ],
+          "place": 6
         }
       },
       {
@@ -111,7 +116,9 @@
           "value": 42,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 28,
+          "tied": true
         },
         "options": [
           34,
@@ -136,7 +143,9 @@
           "value": 70,
           "teams": [
             "WSH"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         },
         "benchmark": 65
       }
@@ -159,7 +168,8 @@
           "value": 212,
           "teams": [
             "Toronto Raptors"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "2444",
@@ -167,7 +177,8 @@
           "value": 204,
           "teams": [
             "Cleveland Cavaliers"
-          ]
+          ],
+          "place": 7
         }
       },
       {
@@ -187,7 +198,8 @@
           "value": 2161,
           "teams": [
             "Oklahoma City Thunder"
-          ]
+          ],
+          "place": 1
         },
         "options": [
           2200,
@@ -212,7 +224,8 @@
           "value": 529,
           "teams": [
             "Detroit Pistons"
-          ]
+          ],
+          "place": 12
         },
         "benchmark": 500
       },
@@ -233,7 +246,9 @@
           "value": 232,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 7,
+          "tied": true
         },
         "options": [
           195,
@@ -258,7 +273,8 @@
           "value": 1897,
           "teams": [
             "Chicago Bulls"
-          ]
+          ],
+          "place": 11
         },
         "b": {
           "id": "4065648",
@@ -266,7 +282,8 @@
           "value": 1987,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 8
         }
       }
     ],
@@ -285,12 +302,14 @@
         "a": {
           "id": "00-0020531",
           "name": "Drew Brees",
-          "value": 5177
+          "value": 5177,
+          "place": 1
         },
         "b": {
           "id": "00-0010346",
           "name": "Peyton Manning",
-          "value": 4659
+          "value": 4659,
+          "place": 6
         }
       },
       {
@@ -307,7 +326,8 @@
         "subject": {
           "id": "00-0022178",
           "name": "Willis McGahee",
-          "value": 1199
+          "value": 1199,
+          "place": 8
         },
         "benchmark": 1250
       },
@@ -325,7 +345,9 @@
         "subject": {
           "id": "00-0036900",
           "name": "Ja'Marr Chase",
-          "value": 8
+          "value": 8,
+          "place": 11,
+          "tied": true
         },
         "options": [
           9,
@@ -347,7 +369,8 @@
         "subject": {
           "id": "00-0033537",
           "name": "Deshaun Watson",
-          "value": 4165
+          "value": 4165,
+          "place": 11
         },
         "benchmark": 3700
       },
@@ -365,12 +388,14 @@
         "a": {
           "id": "00-0032144",
           "name": "Melvin Gordon",
-          "value": 997
+          "value": 997,
+          "place": 13
         },
         "b": {
           "id": "00-0026153",
           "name": "Jonathan Stewart",
-          "value": 824
+          "value": 824,
+          "place": 19
         }
       }
     ],
@@ -393,7 +418,8 @@
           "value": 1830,
           "teams": [
             "Dallas Mavericks"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "6580",
@@ -401,7 +427,8 @@
           "value": 1878,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 4
         }
       },
       {
@@ -418,7 +445,8 @@
         "subject": {
           "id": "00-0029604",
           "name": "Kirk Cousins",
-          "value": 3508
+          "value": 3508,
+          "place": 18
         },
         "options": [
           2850,
@@ -443,7 +471,9 @@
           "value": 43,
           "teams": [
             "STL"
-          ]
+          ],
+          "place": 17,
+          "tied": true
         },
         "benchmark": 40
       },
@@ -464,7 +494,8 @@
           "value": 166,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 25
         },
         "options": [
           175,
@@ -486,12 +517,16 @@
         "a": {
           "id": "00-0035676",
           "name": "A.J. Brown",
-          "value": 8
+          "value": 8,
+          "place": 9,
+          "tied": true
         },
         "b": {
           "id": "00-0029293",
           "name": "Marvin Jones",
-          "value": 9
+          "value": 9,
+          "place": 4,
+          "tied": true
         }
       }
     ]

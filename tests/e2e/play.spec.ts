@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { askLine, contextLine, revealLines } from '../../src/copy';
+import { askLine, closeCall, contextLine, kickerLine, revealLines } from '../../src/copy';
 import { LEAGUES, ROUNDS, ROUND_NAME, type RoundId } from '../../src/shared/catalog';
 import { formatDayLong } from '../../src/shared/dates';
 import { formatNumber } from '../../src/shared/format';
@@ -185,22 +185,45 @@ test.describe('one answer per question', () => {
 });
 
 test.describe('reload', () => {
-  test('starts a fresh attempt on the same questions', async ({ page }) => {
+  test('carries on where the round was left, with the answers already given', async ({ page }) => {
     const questions = questionsOf(TODAY, 'mixed');
     await openAt(page, NOW, roundPath(TODAY, 'mixed'));
     await choose(page, wrong(questions[0]!));
     await next(page);
     await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[1]!));
     await page.reload();
+    await expect(page.locator('.round')).toHaveAttribute('data-question', '2');
+    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[1]!));
+    await expect(page.locator('.reveal')).toHaveCount(0);
+    await expect(page.locator('.progress__step--miss')).toHaveCount(1);
+    // an answer cannot be taken back by reloading in the middle of a reveal either
+    await choose(page, right(questions[1]!));
+    await page.reload();
+    await expect(page.locator('.round')).toHaveAttribute('data-question', '3');
+    await expect(page.locator('.progress__step--hit')).toHaveCount(1);
+    for (const question of questions.slice(2)) {
+      await choose(page, right(question));
+      await next(page);
+    }
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE - 1));
+    // a finished round stays finished
+    await page.reload();
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE - 1));
+    await expect(page.locator('.news')).toHaveCount(0);
+    await page.goto('./');
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText(`You got ${ROUND_SIZE - 1} of ${ROUND_SIZE}`);
+    await expect(page.locator('.tile[data-round="mixed"] .square--miss')).toHaveCount(1);
+  });
+
+  test('a new browser starts the same questions from the beginning', async ({ page }) => {
+    const questions = questionsOf(TODAY, 'mixed');
+    await openAt(page, NOW, roundPath(TODAY, 'mixed'));
     await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
     await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
-    await expect(page.locator('.reveal')).toHaveCount(0);
-    await expect(page.locator('.progress__step--miss')).toHaveCount(0);
-    // and the fresh attempt scores on its own
     await playRound(page, questions, ALL_RIGHT);
     await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
     await page.goto('./');
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('Play 5 questions');
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText(`You got ${ROUND_SIZE} of ${ROUND_SIZE}`);
   });
 });
 
@@ -275,6 +298,76 @@ test.describe('the tape', () => {
         }
         await next(page);
       }
+    });
+  }
+});
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('nothing moves, and nothing is missing', async ({ page }) => {
+    const questions = questionsOf(TODAY, 'nhl');
+    const still = async (where: string): Promise<void> => {
+      expect(await page.evaluate(() => document.getAnimations().length), `${where}: running animations`).toBe(0);
+      expect(await page.locator('.fx-layer').count(), `${where}: confetti`).toBe(0);
+      expect(await page.locator('[data-live]').count(), `${where}: counting numbers`).toBe(0);
+    };
+    await openAt(page, NOW);
+    await still('home');
+    await page.locator('.tile[data-round="nhl"]').tap();
+    for (const [i, question] of questions.entries()) {
+      await choose(page, right(question));
+      await still(`reveal ${i + 1}`);
+      // the words are all there at once: the verdict, the totals and the tape
+      await expect(page.locator('.verdict__text')).toHaveText('Correct');
+      await expect(page.locator('.reveal__line').first()).toBeVisible();
+      await expect(page.locator('.tape')).toBeVisible();
+      if (question.mechanic === 'more') await expect(page.locator('.choice__value').first()).toBeVisible();
+      await next(page);
+    }
+    // a perfect round: the result is complete, with no confetti
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
+    await still('result');
+    await expect(page.locator('.tier')).toContainText('Hall of Famer');
+    await expect(page.locator('[data-news="streak"]')).toBeVisible();
+    await expect(page.locator('.square--hit')).toHaveCount(ROUND_SIZE);
+
+    // a daily game with a growing meter and a counting total: both simply show the new number
+    await page.goto('./?mode=bust');
+    await page.locator('[data-take]').click();
+    await still('bust');
+    const total = await page.locator('.meter').getAttribute('data-total');
+    await expect(page.locator('.meter__total')).toHaveText(Number(total).toLocaleString('en-US'));
+  });
+});
+
+test.describe('what a reveal adds', () => {
+  for (const round of ROUNDS) {
+    test(`${round}: where the total stood that season, a tag for a close call, and the run of right answers`, async ({ page }) => {
+      const questions = questionsOf(TODAY, round);
+      await openAt(page, NOW, roundPath(TODAY, round));
+      let run = 0;
+      for (const [i, question] of questions.entries()) {
+        // miss the third, so the run starts again
+        const pick = i === 2 ? wrong(question) : right(question);
+        run = i === 2 ? 0 : run + 1;
+        await choose(page, pick);
+        const kicker = kickerLine(question);
+        if (kicker) await expect(page.locator('.kicker')).toHaveText(showName(kicker));
+        else await expect(page.locator('.kicker')).toHaveCount(0);
+        // what a screen reader hears includes it
+        if (kicker) await expect(page.locator('#announcer')).toContainText(showName(kicker));
+        const close = closeCall(question, pick);
+        if (close) await expect(page.locator('.reveal__tag')).toHaveText(close);
+        else await expect(page.locator('.reveal__tag')).toHaveCount(0);
+        if (run >= 2) await expect(page.locator('.verdict__run')).toHaveText(`${run} straight`);
+        else await expect(page.locator('.verdict__run')).toHaveCount(0);
+        // every subject carries its place, and a top-ten one always gets its line
+        for (const subject of subjectsOf(question)) expect(subject.place, subject.name).toBeGreaterThanOrEqual(1);
+        if (question.mechanic !== 'more' && (question.subject.place ?? 99) <= 10) expect(kicker).not.toBeNull();
+        await next(page);
+      }
+      await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE - 1));
     });
   }
 });

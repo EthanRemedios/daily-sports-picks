@@ -37,7 +37,9 @@
           "value": 31,
           "teams": [
             "LAK"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         },
         "benchmark": 25
       },
@@ -58,7 +60,8 @@
           "value": 74,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 18
         },
         "options": [
           49,
@@ -83,7 +86,9 @@
           "value": 53,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 22,
+          "tied": true
         },
         "b": {
           "id": "8476346",
@@ -91,7 +96,9 @@
           "value": 63,
           "teams": [
             "CGY"
-          ]
+          ],
+          "place": 9,
+          "tied": true
         }
       },
       {
@@ -111,7 +118,9 @@
           "value": 45,
           "teams": [
             "MIN"
-          ]
+          ],
+          "place": 4,
+          "tied": true
         },
         "options": [
           33,
@@ -136,7 +145,9 @@
           "value": 96,
           "teams": [
             "NSH"
-          ]
+          ],
+          "place": 11,
+          "tied": true
         },
         "benchmark": 90
       }
@@ -159,7 +170,8 @@
           "value": 1606,
           "teams": [
             "Brooklyn Nets"
-          ]
+          ],
+          "place": 24
         },
         "options": [
           1625,
@@ -184,7 +196,8 @@
           "value": 484,
           "teams": [
             "Charlotte Hornets"
-          ]
+          ],
+          "place": 11
         },
         "b": {
           "id": "2968436",
@@ -192,7 +205,8 @@
           "value": 469,
           "teams": [
             "Utah Jazz"
-          ]
+          ],
+          "place": 14
         }
       },
       {
@@ -212,7 +226,8 @@
           "value": 165,
           "teams": [
             "Detroit Pistons"
-          ]
+          ],
+          "place": 12
         },
         "benchmark": 180
       },
@@ -233,7 +248,8 @@
           "value": 551,
           "teams": [
             "Miami Heat"
-          ]
+          ],
+          "place": 8
         },
         "options": [
           430,
@@ -258,7 +274,8 @@
           "value": 1583,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 15
         },
         "b": {
           "id": "3975",
@@ -266,7 +283,8 @@
           "value": 1873,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 6
         }
       }
     ],
@@ -285,7 +303,8 @@
         "subject": {
           "id": "00-0027902",
           "name": "Dez Bryant",
-          "value": 16
+          "value": 16,
+          "place": 1
         },
         "benchmark": 18
       },
@@ -303,12 +322,14 @@
         "a": {
           "id": "00-0026144",
           "name": "Darren McFadden",
-          "value": 1089
+          "value": 1089,
+          "place": 4
         },
         "b": {
           "id": "00-0031285",
           "name": "Devonta Freeman",
-          "value": 1056
+          "value": 1056,
+          "place": 7
         }
       },
       {
@@ -325,7 +346,8 @@
         "subject": {
           "id": "00-0036442",
           "name": "Joe Burrow",
-          "value": 4611
+          "value": 4611,
+          "place": 6
         },
         "options": [
           4000,
@@ -347,7 +369,8 @@
         "subject": {
           "id": "00-0035700",
           "name": "Josh Jacobs",
-          "value": 1150
+          "value": 1150,
+          "place": 7
         },
         "benchmark": 1050
       },
@@ -365,12 +388,15 @@
         "a": {
           "id": "00-0029580",
           "name": "Rishard Matthews",
-          "value": 9
+          "value": 9,
+          "place": 6,
+          "tied": true
         },
         "b": {
           "id": "00-0031235",
           "name": "Odell Beckham Jr.",
-          "value": 10
+          "value": 10,
+          "place": 5
         }
       }
     ],
@@ -389,12 +415,14 @@
         "a": {
           "id": "00-0022803",
           "name": "Eli Manning",
-          "value": 4299
+          "value": 4299,
+          "place": 9
         },
         "b": {
           "id": "00-0028986",
           "name": "Case Keenum",
-          "value": 3890
+          "value": 3890,
+          "place": 14
         }
       },
       {
@@ -414,7 +442,8 @@
           "value": 1307,
           "teams": [
             "Minnesota Timberwolves"
-          ]
+          ],
+          "place": 33
         },
         "benchmark": 1400
       },
@@ -435,7 +464,8 @@
           "value": 75,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 3
         },
         "options": [
           74,
@@ -460,7 +490,8 @@
           "value": 187,
           "teams": [
             "New Orleans Hornets"
-          ]
+          ],
+          "place": 2
         },
         "b": {
           "id": "11",
@@ -468,7 +499,8 @@
           "value": 161,
           "teams": [
             "Miami Heat"
-          ]
+          ],
+          "place": 8
         }
       },
       {
@@ -485,7 +517,9 @@
         "subject": {
           "id": "00-0006101",
           "name": "Tony Gonzalez",
-          "value": 8
+          "value": 8,
+          "place": 16,
+          "tied": true
         },
         "benchmark": 6
       }

@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { ARCADE_PLAYER_CAP, ARCADE_QUOTA, MYSTERY_PLAYERS, PARTY_PLAYERS, buildExtras, checkExtras, mainRole, serializeExtras } from '../../scripts/lib/extras';
+import { ARCADE_PLAYER_CAP, ARCADE_QUOTA, MYSTERY_PLAYERS, PARTY_PLAYERS, buildExtras, checkExtras, mainRole, serializeExtras, type ExtrasBundle } from '../../scripts/lib/extras';
 import { loadFacts } from '../../scripts/lib/facts';
 import { allQuestions, arcadeKeys, dailyKeys, latestExtras, loadLedger } from '../../scripts/lib/ledger';
 import { contentPaths, extrasFile, sha256, type ContentPaths } from '../../scripts/lib/paths';
@@ -11,6 +11,7 @@ import { readIndex, readPublished, readPublishedExtras, validateContent } from '
 import { LEAGUES, MECHANICS, STATS } from '../../src/shared/catalog';
 import { correctChoice, problemsWith } from '../../src/shared/evaluate';
 import { EXTRAS_FILES, extrasFor, initialsOf, type ArcadePool, type MysterySet, type PartySet } from '../../src/shared/extras';
+import type { BustSet, CutsSet, NameplateSet, RankSet, SquadSet } from '../../src/shared/games';
 import { factKeysOf, keyOf, subjectsOf } from '../../src/shared/keys';
 import { record } from '../helpers/facts';
 
@@ -27,6 +28,13 @@ const read = <T>(name: string): T => JSON.parse(readFileSync(extrasFile(paths, l
 const arcade = read<ArcadePool>('arcade');
 const mystery = read<MysterySet>('mystery');
 const party = read<PartySet>('party');
+const games = {
+  cuts: read<CutsSet>('cuts'),
+  squads: read<SquadSet>('squads'),
+  rank: read<RankSet>('rank'),
+  bust: read<BustSet>('bust'),
+  nameplate: read<NameplateSet>('nameplate'),
+};
 
 const roots: string[] = [];
 function freshRoot(): ContentPaths {
@@ -241,8 +249,8 @@ describe('Imposter words', () => {
 });
 
 describe('the checker catches what it claims to', () => {
-  const rulesFor = (mutate: (bundle: { arcade: ArcadePool; mystery: MysterySet; party: PartySet }) => void): string[] => {
-    const bundle = structuredClone({ arcade, mystery, party });
+  const rulesFor = (mutate: (bundle: Omit<ExtrasBundle, 'through'>) => void): string[] => {
+    const bundle = structuredClone({ arcade, mystery, party, ...games });
     mutate(bundle);
     return [...new Set(checkExtras(bundle, facts, dailyKeys(ledger), latest.entry.through).map((issue) => issue.rule))];
   };

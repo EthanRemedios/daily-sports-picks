@@ -37,7 +37,8 @@
           "value": 108,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 1
         },
         "b": {
           "id": "8471215",
@@ -45,7 +46,8 @@
           "value": 98,
           "teams": [
             "PIT"
-          ]
+          ],
+          "place": 4
         }
       },
       {
@@ -66,7 +68,8 @@
           "value": 41,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 1
         },
         "benchmark": 45
       },
@@ -87,7 +90,8 @@
           "value": 66,
           "teams": [
             "OTT"
-          ]
+          ],
+          "place": 1
         },
         "options": [
           53,
@@ -112,7 +116,9 @@
           "value": 42,
           "teams": [
             "VGK"
-          ]
+          ],
+          "place": 11,
+          "tied": true
         },
         "b": {
           "id": "8478010",
@@ -120,7 +126,9 @@
           "value": 46,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 8,
+          "tied": true
         }
       },
       {
@@ -140,7 +148,9 @@
           "value": 78,
           "teams": [
             "CHI"
-          ]
+          ],
+          "place": 37,
+          "tied": true
         },
         "benchmark": 70
       }
@@ -161,7 +171,8 @@
           "id": "2178",
           "name": "Mo Williams",
           "value": 424,
-          "combined": true
+          "combined": true,
+          "place": 19
         },
         "options": [
           240,
@@ -186,7 +197,8 @@
           "value": 1830,
           "teams": [
             "Toronto Raptors"
-          ]
+          ],
+          "place": 8
         },
         "benchmark": 1950
       },
@@ -207,7 +219,8 @@
           "value": 226,
           "teams": [
             "Los Angeles Lakers"
-          ]
+          ],
+          "place": 10
         },
         "b": {
           "id": "4066259",
@@ -215,7 +228,8 @@
           "value": 214,
           "teams": [
             "Sacramento Kings"
-          ]
+          ],
+          "place": 16
         }
       },
       {
@@ -235,7 +249,8 @@
           "value": 1388,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 32
         },
         "options": [
           1400,
@@ -260,7 +275,8 @@
           "value": 404,
           "teams": [
             "Toronto Raptors"
-          ]
+          ],
+          "place": 23
         },
         "benchmark": 375
       }
@@ -280,12 +296,14 @@
         "a": {
           "id": "00-0022821",
           "name": "Michael Turner",
-          "value": 800
+          "value": 800,
+          "place": 21
         },
         "b": {
           "id": "00-0024242",
           "name": "DeAngelo Williams",
-          "value": 737
+          "value": 737,
+          "place": 23
         }
       },
       {
@@ -302,7 +320,9 @@
         "subject": {
           "id": "00-0027696",
           "name": "Jimmy Graham",
-          "value": 10
+          "value": 10,
+          "place": 12,
+          "tied": true
         },
         "options": [
           6,
@@ -324,7 +344,8 @@
         "subject": {
           "id": "00-0022942",
           "name": "Philip Rivers",
-          "value": 4308
+          "value": 4308,
+          "place": 8
         },
         "benchmark": 3900
       },
@@ -342,7 +363,8 @@
         "subject": {
           "id": "00-0033293",
           "name": "Aaron Jones",
-          "value": 799
+          "value": 799,
+          "place": 21
         },
         "options": [
           650,
@@ -364,12 +386,16 @@
         "a": {
           "id": "00-0030564",
           "name": "DeAndre Hopkins",
-          "value": 7
+          "value": 7,
+          "place": 18,
+          "tied": true
         },
         "b": {
           "id": "00-0031588",
           "name": "Stefon Diggs",
-          "value": 8
+          "value": 8,
+          "place": 8,
+          "tied": true
         }
       }
     ],
@@ -391,7 +417,8 @@
           "value": 67,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 9
         },
         "b": {
           "id": "8481559",
@@ -399,7 +426,9 @@
           "value": 56,
           "teams": [
             "NJD"
-          ]
+          ],
+          "place": 19,
+          "tied": true
         }
       },
       {
@@ -420,7 +449,8 @@
           "value": 455,
           "teams": [
             "Philadelphia 76ers"
-          ]
+          ],
+          "place": 12
         },
         "benchmark": 500
       },
@@ -438,7 +468,8 @@
         "subject": {
           "id": "00-0031407",
           "name": "Blake Bortles",
-          "value": 3905
+          "value": 3905,
+          "place": 15
         },
         "options": [
           3950,
@@ -463,7 +494,8 @@
           "value": 87,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 1
         },
         "benchmark": 90
       },
@@ -484,7 +516,9 @@
           "value": 149,
           "teams": [
             "Houston Rockets"
-          ]
+          ],
+          "place": 10,
+          "tied": true
         },
         "b": {
           "id": "841",
@@ -492,7 +526,8 @@
           "value": 172,
           "teams": [
             "Atlanta Hawks"
-          ]
+          ],
+          "place": 5
         }
       }
     ]

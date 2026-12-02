@@ -37,7 +37,8 @@
           "value": 53,
           "teams": [
             "COL"
-          ]
+          ],
+          "place": 1
         },
         "options": [
           35,
@@ -62,7 +63,9 @@
           "value": 80,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 33,
+          "tied": true
         },
         "b": {
           "id": "8477956",
@@ -70,7 +73,9 @@
           "value": 77,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 39,
+          "tied": true
         }
       },
       {
@@ -90,7 +95,9 @@
           "value": 47,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 35,
+          "tied": true
         },
         "benchmark": 50
       },
@@ -111,7 +118,9 @@
           "value": 65,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 26,
+          "tied": true
         },
         "options": [
           39,
@@ -136,7 +145,9 @@
           "value": 28,
           "teams": [
             "PHI"
-          ]
+          ],
+          "place": 26,
+          "tied": true
         },
         "b": {
           "id": "8470638",
@@ -144,7 +155,9 @@
           "value": 30,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 16,
+          "tied": true
         }
       }
     ],
@@ -166,7 +179,8 @@
           "value": 1952,
           "teams": [
             "Cleveland Cavaliers"
-          ]
+          ],
+          "place": 6
         },
         "benchmark": 2200
       },
@@ -185,7 +199,8 @@
           "id": "4396993",
           "name": "Tyrese Haliburton",
           "value": 628,
-          "combined": true
+          "combined": true,
+          "place": 4
         },
         "b": {
           "id": "4432816",
@@ -193,7 +208,8 @@
           "value": 571,
           "teams": [
             "Charlotte Hornets"
-          ]
+          ],
+          "place": 8
         }
       },
       {
@@ -211,7 +227,8 @@
           "id": "813",
           "name": "Peja Stojakovic",
           "value": 162,
-          "combined": true
+          "combined": true,
+          "place": 14
         },
         "options": [
           145,
@@ -236,7 +253,8 @@
           "value": 760,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 3
         },
         "benchmark": 825
       },
@@ -257,7 +275,8 @@
           "value": 1792,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 9
         },
         "b": {
           "id": "6583",
@@ -265,7 +284,8 @@
           "value": 2110,
           "teams": [
             "New Orleans Pelicans"
-          ]
+          ],
+          "place": 3
         }
       }
     ],
@@ -284,7 +304,9 @@
         "subject": {
           "id": "00-0027061",
           "name": "Jared Cook",
-          "value": 9
+          "value": 9,
+          "place": 4,
+          "tied": true
         },
         "options": [
           9,
@@ -306,7 +328,8 @@
         "subject": {
           "id": "00-0023500",
           "name": "Frank Gore",
-          "value": 961
+          "value": 961,
+          "place": 12
         },
         "benchmark": 850
       },
@@ -324,12 +347,14 @@
         "a": {
           "id": "00-0029604",
           "name": "Kirk Cousins",
-          "value": 4221
+          "value": 4221,
+          "place": 9
         },
         "b": {
           "id": "00-0031280",
           "name": "Derek Carr",
-          "value": 4804
+          "value": 4804,
+          "place": 5
         }
       },
       {
@@ -346,7 +371,9 @@
         "subject": {
           "id": "00-0022921",
           "name": "Larry Fitzgerald",
-          "value": 8
+          "value": 8,
+          "place": 11,
+          "tied": true
         },
         "benchmark": 6
       },
@@ -364,7 +391,8 @@
         "subject": {
           "id": "00-0027864",
           "name": "Ryan Mathews",
-          "value": 1255
+          "value": 1255,
+          "place": 7
         },
         "options": [
           1075,
@@ -392,7 +420,8 @@
           "value": 57,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 2
         },
         "b": {
           "id": "8474141",
@@ -400,7 +429,8 @@
           "value": 55,
           "teams": [
             "CHI"
-          ]
+          ],
+          "place": 5
         }
       },
       {
@@ -417,7 +447,9 @@
         "subject": {
           "id": "00-0027793",
           "name": "Antonio Brown",
-          "value": 13
+          "value": 13,
+          "place": 2,
+          "tied": true
         },
         "benchmark": 15
       },
@@ -438,7 +470,8 @@
           "value": 423,
           "teams": [
             "Sacramento Kings"
-          ]
+          ],
+          "place": 20
         },
         "options": [
           320,
@@ -463,7 +496,9 @@
           "value": 32,
           "teams": [
             "WPG"
-          ]
+          ],
+          "place": 17,
+          "tied": true
         },
         "benchmark": 35
       },
@@ -481,12 +516,14 @@
         "a": {
           "id": "00-0033873",
           "name": "Patrick Mahomes",
-          "value": 5097
+          "value": 5097,
+          "place": 2
         },
         "b": {
           "id": "00-0033106",
           "name": "Jared Goff",
-          "value": 4688
+          "value": 4688,
+          "place": 4
         }
       }
     ]

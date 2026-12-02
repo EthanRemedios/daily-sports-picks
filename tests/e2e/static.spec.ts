@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { ROUNDS } from '../../src/shared/catalog';
-import { ALL_RIGHT, MIXED_PICKS, NOW, TODAY, distHtml, index, openAt, playRound, questionsOf } from './helpers';
+import { ALL_RIGHT, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, distHtml, index, openAt, playRound, questionsOf, saved } from './helpers';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
 
@@ -14,7 +14,7 @@ function distFiles(dir = DIST): string[] {
   });
 }
 
-test.describe('thin, stateless delivery', () => {
+test.describe('thin delivery, and nothing kept that the player did not make', () => {
   test('playing needs only this site: no third-party requests, and only the selected day is downloaded', async ({ page, baseURL }) => {
     const requests: string[] = [];
     const violations: string[] = [];
@@ -51,21 +51,100 @@ test.describe('thin, stateless delivery', () => {
     expect(errors).toEqual([]);
   });
 
-  test('nothing is stored in the browser after playing', async ({ page, context }) => {
+  test('the only thing kept in the browser is the game’s own record, and nothing in it says who is playing', async ({ page, context }) => {
     await openAt(page, NOW);
+    // nothing is written until something is played
+    expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
     await page.locator('.tile[data-round="nba"]').tap();
     await playRound(page, questionsOf(TODAY, 'nba'), ALL_RIGHT);
     const stored = await page.evaluate(async () => ({
       cookie: document.cookie,
-      local: window.localStorage.length,
+      local: Object.keys(window.localStorage),
       session: window.sessionStorage.length,
       databases: (await window.indexedDB.databases()).length,
       workers: (await navigator.serviceWorker.getRegistrations()).length,
       caches: (await window.caches.keys()).length,
     }));
-    expect(stored).toEqual({ cookie: '', local: 0, session: 0, databases: 0, workers: 0, caches: 0 });
+    expect(stored).toEqual({ cookie: '', local: ['dsp.v1'], session: 0, databases: 0, workers: 0, caches: 0 });
     expect(await context.cookies()).toEqual([]);
-    expect((await context.storageState()).origins).toEqual([]);
+
+    // what is in it: answers, results and the streak, and nothing else
+    const record = (await saved(page))!;
+    expect(Object.keys(record).sort()).toEqual(['active', 'bestStreak', 'days', 'packs', 'totals', 'v']);
+    expect(record.days[TODAY]!.done).toEqual({ 'round:nba': { score: ROUND_SIZE, max: ROUND_SIZE, on: TODAY } });
+    expect(record.days[TODAY]!.state).toEqual({ 'round:nba': { answers: expect.any(Array), hits: Array(ROUND_SIZE).fill(true) } });
+    expect(record.active).toEqual([TODAY]);
+    const text = JSON.stringify(record);
+    expect(text.length).toBeLessThan(600);
+    expect(text).not.toMatch(/user|name|email|device|agent|token|uuid|\bid\b/i);
+  });
+
+  test('everything saved can be erased from the record book', async ({ page }) => {
+    await openAt(page, NOW);
+    await page.locator('.tile[data-round="nhl"]').tap();
+    await playRound(page, questionsOf(TODAY, 'nhl'), ALL_RIGHT);
+    // and a Sudden Death run that ends at once, without leaving the page (so it is also held in memory)
+    await page.locator('.bar .back').tap();
+    await page.locator('.mode[data-mode="streak"]').tap();
+    const first = await page.locator('.sheet[data-qid]').getAttribute('data-qid');
+    for (let i = 0; i < 40 && (await page.locator('.result--streak').count()) === 0; i += 1) {
+      await page.locator('.choice[data-choice="1"]').click();
+      await expect(page.locator('.reveal')).toBeVisible();
+      await page.clock.fastForward(500);
+      await page.locator('[data-next]').click();
+    }
+    await expect(page.locator('.result--streak')).toBeVisible();
+    await page.locator('.bar .back').tap();
+    await page.locator('.streak-chip').tap();
+    await expect(page.locator('.records')).toHaveAttribute('data-streak', '1');
+    await expect(page.locator('.ledger__row')).toHaveCount(2);
+    await expect(page.locator('[data-erase-yes]')).toBeHidden();
+    await page.locator('[data-erase]').click();
+    // a second, deliberate tap is needed, and backing out changes nothing
+    await page.locator('[data-erase-no]').click();
+    await expect(page.locator('.records')).toHaveAttribute('data-streak', '1');
+    await page.locator('[data-erase]').click();
+    await page.locator('[data-erase-yes]').click();
+    await expect(page.locator('.records')).toHaveAttribute('data-streak', '0');
+    await expect(page.locator('.ledger__row')).toHaveCount(0);
+    await expect(page.locator('[data-erase]')).toBeDisabled();
+    expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
+    // without reloading: what the page still held in memory is gone too, and nothing writes itself back
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('.tile[data-round="nhl"]')).toContainText('Play 5 questions');
+    await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '0');
+    await expect(page.locator('.mode[data-mode="streak"]')).not.toHaveClass(/is-done/);
+    await page.locator('.mode[data-mode="streak"]').tap();
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-question', '1');
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-practice', 'false');
+    await expect(page.locator('.sheet[data-qid]')).toHaveAttribute('data-qid', first!);
+    expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
+    await page.locator('.bar .back').tap();
+    await page.locator('.tile[data-round="nhl"]').tap();
+    await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
+  });
+
+  test('the game still plays when the browser refuses to store anything', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('denied', 'SecurityError');
+        },
+      });
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await openAt(page, NOW);
+    await page.locator('.tile[data-round="nfl"]').tap();
+    await playRound(page, questionsOf(TODAY, 'nfl'), ALL_RIGHT);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
+    // results last for the visit
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('.tile[data-round="nfl"]')).toContainText(`You got ${ROUND_SIZE} of ${ROUND_SIZE}`);
+    await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '1');
+    await page.locator('.streak-chip').tap();
+    await expect(page.locator('.records')).toContainText('This browser is not letting the game save anything');
+    expect(errors).toEqual([]);
   });
 
   test('the built page carries a policy that only allows its own files', async ({ page }) => {
@@ -100,8 +179,9 @@ test.describe('thin, stateless delivery', () => {
     expect(relative.some((file) => /facts|ledger|blocklist|\.map$|\.env/.test(file))).toBe(false);
 
     const text = files.filter((file) => /\.(html|js|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
-    // storage and tracking APIs are simply not used
-    expect(text).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker|sendBeacon/);
+    // one entry in local storage holds the player's own record (see store.ts); no other storage, and no tracking API
+    expect(text.match(/localStorage/g) ?? []).toHaveLength(1);
+    expect(text).not.toMatch(/sessionStorage|indexedDB|document\.cookie|serviceWorker|sendBeacon/);
     expect(text).not.toMatch(/google-analytics|googletagmanager|gtag\(|segment\.com|plausible|mixpanel|hotjar|facebook\.net|doubleclick/i);
     // nothing that looks like a credential (the party game's "secret word" is not one)
     expect(text).not.toMatch(/api[_-]?key|(client|app)[_-]?secret|secret[_-]?key|(access|auth|refresh)[_-]?token|bearer\s|password|authorization/i);
@@ -112,7 +192,7 @@ test.describe('thin, stateless delivery', () => {
     // the bundle stays small enough to feel instant
     const script = files.filter((file) => file.endsWith('.js'));
     expect(script).toHaveLength(1);
-    expect(statSync(script[0]!).size).toBeLessThan(90_000); // about 23 KB over the wire, daily rounds and all four arcade modes
+    expect(statSync(script[0]!).size).toBeLessThan(165_000); // about 46 KB over the wire: the rounds, six daily games, the arcade, packs and two party games
   });
 
   test('a missing file is a plain 404, with no fallback to the app', async ({ request }) => {

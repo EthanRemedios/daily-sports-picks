@@ -1,6 +1,7 @@
+import { record, takeNews } from '../celebrate';
 import { h, srOnly } from '../dom';
 import { burst, replay } from '../fx';
-import { CLUES, MAX_WRONG_GUESSES, WRONG_GUESS_COST, askClue, clueText, dailyMystery, finalPoints, giveUp, guessPlayer, newMystery, pointsLeft, searchNames, type ClueId, type MysteryGame } from '../modes/mystery';
+import { CLUES, MAX_WRONG_GUESSES, START_POINTS, WRONG_GUESS_COST, askClue, clueText, dailyMystery, finalPoints, giveUp, guessPlayer, mysteryRecord, newMystery, pointsLeft, resumeMystery, saveMystery, searchNames, type ClueId, type MysteryGame, type MysterySaved } from '../modes/mystery';
 import { mysteryTier } from '../modes/tiers';
 import { modeChallengeUrl, modeSearch } from '../router';
 import { LEAGUES, LEAGUE_INFO, type League } from '../shared/catalog';
@@ -8,11 +9,13 @@ import { formatDayCompact, formatDayShort } from '../shared/dates';
 import type { MysteryPlayer, MysterySet } from '../shared/extras';
 import { mysteryShareText } from '../share';
 import { icon, mark } from '../sprites';
-import { lineupLink, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
+import { onErase, store } from '../store';
+import { lineupLink, newsBanner, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
 import { showName } from '../views/round';
 import type { Screen, Stage } from './types';
 
 const games = new Map<string, MysteryGame>();
+onErase(() => games.clear());
 
 /** Choose a league. One mystery player a day in each. */
 export function openMysteryPicker(stage: Stage, day: string, focus: boolean): Screen {
@@ -32,8 +35,9 @@ export function openMysteryPicker(stage: Stage, day: string, focus: boolean): Sc
         'nav',
         { class: 'tiles tiles--three', 'aria-label': 'Leagues' },
         ...LEAGUES.map((league) => {
-          const game = games.get(`${league}:${day}`);
-          const status = !game || game.status === 'playing' ? (game && (game.asked.length > 0 || game.wrong.length > 0) ? 'Continue' : 'Play') : game.status === 'solved' ? `${finalPoints(game)} points` : 'Not solved';
+          // From the record book, so the tile is right on a later visit too.
+          const done = store.finished(day, mysteryRecord(league));
+          const status = done ? (done.score > 0 ? `${done.score} points` : 'Not solved') : store.state(day, mysteryRecord(league)) ? 'Continue' : 'Play';
           const search = modeSearch('mystery', day === stage.today ? null : day, league);
           return h(
             'a',
@@ -54,14 +58,24 @@ export function openMysteryPicker(stage: Stage, day: string, focus: boolean): Sc
 export function openMystery(stage: Stage, set: MysterySet, from: string, league: League, day: string, avoid: ReadonlySet<string>, focus: boolean): Screen {
   const data = set.leagues[league];
   const key = `${league}:${day}`;
+  const id = mysteryRecord(league);
   let game = games.get(key) ?? newMystery(league, day, dailyMystery(data, day, from, avoid), false);
+  if (!games.has(key)) resumeMystery(game, store.state<MysterySaved>(day, id));
   games.set(key, game);
+
+  /** The day's game is saved move by move, and goes in the record book once it is over. Practice players are not kept. */
+  function keep(): void {
+    if (game.practice) return;
+    store.saveState(day, id, saveMystery(game));
+    if (game.status !== 'playing') record(day, id, finalPoints(game), START_POINTS, stage.today);
+  }
   const leagueName = LEAGUE_INFO[league].name;
   const title = `Mystery Player, ${leagueName}, ${formatDayShort(day)}`;
   const seen = new Set<string>([game.player.id]);
 
   function ask(id: ClueId): void {
     if (!askClue(game, id)) return;
+    keep();
     draw(false);
     stage.announce(clueText(league, game.player, id));
     stage.root.querySelector<HTMLElement>(`[data-clue-answer="${id}"]`)?.focus({ preventScroll: true });
@@ -74,6 +88,7 @@ export function openMystery(stage: Stage, set: MysterySet, from: string, league:
       stage.announce(`You already tried ${name}.`);
       return;
     }
+    keep();
     draw(result !== 'wrong');
     if (result === 'solved') {
       stage.announce(`Correct. It is ${game.player.name}. ${finalPoints(game)} points.`);
@@ -92,6 +107,7 @@ export function openMystery(stage: Stage, set: MysterySet, from: string, league:
 
   function quit(): void {
     giveUp(game);
+    keep();
     draw(true);
     stage.announce(`It was ${game.player.name}.`);
     window.scrollTo(0, 0);
@@ -233,6 +249,7 @@ export function openMystery(stage: Stage, set: MysterySet, from: string, league:
         h('p', { class: 'sheet__subject', 'data-answer': true }, showName(game.player.name)),
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__number score__number--small' }, points === 1 ? '1 point' : `${points} points`)),
         tierBadge(mysteryTier(points)),
+        game.practice ? null : newsBanner(takeNews(day, id)),
         h('p', { class: 'score__line' }, `${game.asked.length} of ${CLUES.length} questions asked, ${game.wrong.length} wrong ${game.wrong.length === 1 ? 'guess' : 'guesses'}.`),
         clueList(true),
         sourceLine(set.sources[game.player.source]),
@@ -245,7 +262,9 @@ export function openMystery(stage: Stage, set: MysterySet, from: string, league:
         { class: 'tiles tiles--small tiles--two', 'aria-label': 'Other leagues' },
         ...others.map((other) => {
           const search = modeSearch('mystery', day === stage.today ? null : day, other);
-          return h('a', { class: 'tile tile--small', href: search, 'data-nav': search, 'data-surface': other, 'data-league': other }, h('span', { class: 'tile__name' }, LEAGUE_INFO[other].name), h('span', { class: 'tile__sub' }, 'Play'));
+          const done = store.finished(day, mysteryRecord(other));
+          const status = done ? (done.score > 0 ? `${done.score} points` : 'Not solved') : store.state(day, mysteryRecord(other)) ? 'Continue' : 'Play';
+          return h('a', { class: 'tile tile--small', href: search, 'data-nav': search, 'data-surface': other, 'data-league': other }, h('span', { class: 'tile__name' }, LEAGUE_INFO[other].name), h('span', { class: 'tile__sub' }, status));
         }),
       ),
     );
@@ -256,6 +275,7 @@ export function openMystery(stage: Stage, set: MysterySet, from: string, league:
     else stage.show(finished(), `Result, ${title}`, withFocus);
   }
 
+  if (game.status !== 'playing') keep();
   draw(focus);
   return {};
 }

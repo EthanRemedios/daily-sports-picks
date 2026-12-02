@@ -338,6 +338,8 @@ textarea {
 .seat,
 .card,
 .days__link,
+.packcard,
+.setrow,
 .stepper__button,
 .guess__input,
 .names__input,
@@ -1964,6 +1966,1523 @@ textarea {
   }
 }
 
+/* ---------- shelves under the rounds, and the streak */
+
+.mode[data-mode='cuts'],
+.mode[data-mode='special'] {
+  --accent: var(--gold);
+}
+.mode[data-mode='squads'] {
+  --accent: var(--cyan);
+}
+.mode[data-mode='rank'] {
+  --accent: var(--violet);
+}
+.mode[data-mode='bust'] {
+  --accent: var(--miss);
+}
+.mode[data-mode='nameplate'] {
+  --accent: var(--hit);
+}
+.mode[data-mode='closest'] {
+  --accent: var(--flame);
+}
+.mode[data-mode='pack'] {
+  --accent: var(--pink);
+}
+.mode__sub--status {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* A finished game wears a filled corner. The words on the card say the result. */
+.mode.is-done::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--px) * 3);
+  height: calc(var(--px) * 3);
+  background: var(--hit);
+  box-shadow:
+    calc(var(--px) * -1) 0 0 0 var(--navy),
+    0 var(--px) 0 0 var(--navy);
+}
+.shelf-block {
+  margin-top: 4px;
+}
+
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 2px 12px 4px 6px;
+  border: var(--px) dashed var(--rule);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.streak-chip.is-lit {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--panel);
+}
+.streak-chip:not(.is-lit) .frames {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.streak-chip__art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+}
+
+.sheet__sub {
+  margin-top: 20px;
+  font: 400 1.625rem/0.9 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* The pixel box again, for the parts of the daily games. */
+.grid__tile,
+.squad,
+.dealt,
+.slot--filled,
+.board__row,
+.recap__row,
+.ledger__row {
+  --edge: var(--navy);
+  border-radius: 0;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge);
+}
+
+/* ---------- Deep Cuts */
+
+.board {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 var(--px);
+}
+.board__row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto 2.75rem;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 6px 4px 8px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+  animation: rise 0.2s steps(4) both;
+}
+.board__row:nth-child(2) {
+  animation-delay: 45ms;
+}
+.board__row:nth-child(3) {
+  animation-delay: 90ms;
+}
+.board__row:nth-child(4) {
+  animation-delay: 135ms;
+}
+.board__row:nth-child(5) {
+  animation-delay: 180ms;
+}
+.board__row:nth-child(6) {
+  animation-delay: 225ms;
+}
+.board__row:nth-child(7) {
+  animation-delay: 270ms;
+}
+.board__row:nth-child(8) {
+  animation-delay: 315ms;
+}
+.board__row:nth-child(9) {
+  animation-delay: 360ms;
+}
+.board__row:nth-child(10) {
+  animation-delay: 405ms;
+}
+.board__row:nth-child(11) {
+  animation-delay: 450ms;
+}
+.board__row:nth-child(12) {
+  animation-delay: 495ms;
+}
+.board__row:nth-child(13) {
+  animation-delay: 540ms;
+}
+.board__row:nth-child(14) {
+  animation-delay: 585ms;
+}
+.board__row:nth-child(15) {
+  animation-delay: 630ms;
+}
+.board__row:nth-child(16) {
+  animation-delay: 675ms;
+}
+.board__row:nth-child(17) {
+  animation-delay: 720ms;
+}
+.board__row:nth-child(18) {
+  animation-delay: 765ms;
+}
+.board__place,
+.board__points {
+  font: 400 1.5rem/1 var(--font-display);
+}
+.board__value {
+  text-align: right;
+}
+.board__points {
+  padding: 0 4px 2px;
+  background: var(--plate-ink);
+  color: var(--plate);
+  text-align: center;
+}
+.board__row.is-picked {
+  --edge: var(--navy);
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.board__key {
+  margin-top: 12px;
+  color: var(--surface-soft);
+  font-size: 0.875rem;
+}
+.verdict__plus {
+  margin-left: auto;
+  padding: 0 8px 3px;
+  background: var(--surface-ink);
+  color: var(--surface);
+  font-size: 2.25rem;
+}
+.cuts__answer {
+  margin-top: 4px;
+}
+
+.recap {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 0 var(--px);
+}
+.recap__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 6px 8px 8px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.recap__tag {
+  padding: 0 6px 2px;
+  background: var(--plate-ink);
+  color: var(--plate);
+  font: 400 1.375rem/1 var(--font-display);
+}
+.recap__points {
+  font: 400 1.625rem/0.9 var(--font-display);
+}
+.recap__row--miss .recap__tag {
+  background: none;
+  color: var(--plate-ink);
+  box-shadow: inset 0 0 0 2px var(--plate-ink);
+}
+
+/* ---------- Squads */
+
+.pips {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.pip {
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+}
+.pip.is-spent {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--rule);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin-top: 16px;
+  padding: var(--px);
+}
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.grid__tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 6px 8px;
+  border: 0;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 600 0.9375rem/1.15 var(--font-text);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.grid__tile:active {
+  transform: translateY(2px);
+}
+/* Picked: inverted, with a gold edge. Shape and contrast both change, not only the color. */
+.grid__tile.is-picked {
+  --edge: var(--gold);
+  background: var(--navy);
+  color: var(--white);
+}
+.squads__status {
+  min-height: 1.4em;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.squads__actions,
+.bust__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 14px;
+  margin-top: 14px;
+  padding: 0 var(--px) var(--px);
+}
+.squads__actions .button--primary,
+.bust__actions .button--primary {
+  grid-column: 1 / -1;
+}
+.squad-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 0 var(--px);
+}
+.squad {
+  padding: 8px 10px 10px;
+  color: var(--navy);
+}
+.squad.is-new {
+  animation: slam 0.3s steps(5) both;
+}
+.is-entering .squad {
+  animation: rise 0.2s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.pip.is-new {
+  animation: pop 0.3s steps(5);
+}
+.squad--0 {
+  background: #8fd3ff;
+}
+.squad--1 {
+  background: #8fe6a8;
+}
+.squad--2 {
+  background: #ffb36b;
+}
+.squad--3 {
+  background: #c9a8ff;
+}
+.squad__label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 400 1.625rem/0.9 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.squad__shape {
+  flex: none;
+  font: 600 0.875rem/1 var(--font-text);
+}
+.squad__names {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+/* A group that was not found is hatched. */
+.squad.is-missed {
+  background-image: repeating-linear-gradient(135deg, rgb(23 19 46 / 0.14) 0 4px, transparent 4px 8px);
+}
+
+/* ---------- Blind Rank and Bust */
+
+.dealt {
+  margin: 18px var(--px) 0;
+  padding: 10px 12px 12px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  animation: deal 0.25s steps(5) both;
+}
+@keyframes deal {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.dealt__label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dealt__name {
+  margin-top: 4px;
+  font: 400 clamp(2.25rem, 11vw, 2.875rem) / 0.82 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.dealt__season {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.slots {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 0 var(--px);
+}
+.slot {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 10px 6px;
+  text-align: left;
+}
+.slot--open {
+  border: var(--px) dashed var(--surface-ink);
+  background: rgb(255 255 255 / 0.22);
+  color: var(--surface-ink);
+  font: 600 0.9375rem/1.2 var(--font-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.slot--open:active {
+  transform: translateY(2px);
+}
+.slot--filled {
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+.slot__rank {
+  font: 400 2rem/0.8 var(--font-display);
+}
+.slot__name {
+  display: grid;
+  gap: 1px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.slot__season {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+.slot__value {
+  font: 400 1.875rem/0.8 var(--font-display);
+}
+.slot__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--px) solid currentColor;
+}
+.slot.is-hit .slot__mark {
+  background: var(--plate-ink);
+  color: var(--plate);
+  border-color: var(--plate-ink);
+}
+.slot.is-miss .slot__mark {
+  border-style: dashed;
+}
+.slots.is-revealed li {
+  animation: rise 0.2s steps(4) both;
+}
+.slots.is-revealed li:nth-child(2) {
+  animation-delay: 120ms;
+}
+.slots.is-revealed li:nth-child(3) {
+  animation-delay: 240ms;
+}
+.slots.is-revealed li:nth-child(4) {
+  animation-delay: 360ms;
+}
+.slots.is-revealed li:nth-child(5) {
+  animation-delay: 480ms;
+}
+
+.truth {
+  margin-top: 2px;
+}
+.truth__list {
+  display: grid;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.truth__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0 6px;
+  border-bottom: 2px dotted var(--surface-soft);
+}
+.truth__value {
+  flex: none;
+  font: 400 1.5rem/0.9 var(--font-display);
+}
+
+.meter {
+  margin-top: 18px;
+  padding: 0 var(--px);
+}
+.meter__text {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.meter__total {
+  display: inline-block;
+  margin-right: 4px;
+  font: 400 3rem/0.75 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.meter__bar {
+  height: 16px;
+  margin-top: 10px;
+  background: rgb(255 255 255 / 0.4);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--surface-ink),
+    0 var(--px) 0 0 var(--surface-ink),
+    calc(var(--px) * -1) 0 0 0 var(--surface-ink),
+    var(--px) 0 0 0 var(--surface-ink);
+}
+.meter__fill {
+  display: block;
+  width: var(--fill, 0%);
+  height: 100%;
+  background: var(--gold);
+  box-shadow: inset calc(var(--px) * -1) 0 0 0 var(--gold-deep);
+  transition: width 0.45s steps(9);
+}
+.log__row.is-new {
+  animation: rise 0.2s steps(4) both;
+}
+.slot.is-new {
+  animation: slam 0.25s steps(4) both;
+}
+.meter__fill.is-over {
+  background: var(--miss);
+  box-shadow: none;
+}
+.meter.is-bumped .meter__total {
+  animation: pop 0.3s steps(5);
+}
+@keyframes pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+}
+.log {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: var(--px) dashed var(--surface-ink);
+  font-size: 0.9375rem;
+}
+.log__row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+}
+.log__tag {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.log__name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.log__value {
+  font: 400 1.5rem/0.9 var(--font-display);
+}
+.log__row--pass {
+  color: var(--surface-soft);
+}
+.bust__best {
+  margin-top: 14px;
+}
+
+/* ---------- Nameplate */
+
+.plate {
+  display: grid;
+  gap: 6px;
+  max-width: calc(var(--letters, 6) * 52px);
+  margin: 16px auto 0;
+  padding: 0 var(--px);
+}
+.plate__row {
+  display: grid;
+  grid-template-columns: repeat(var(--letters, 6), minmax(0, 1fr));
+  gap: 6px;
+}
+.plate__tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: var(--px) solid var(--surface-ink);
+  background: rgb(255 255 255 / 0.25);
+  color: var(--surface-ink);
+  font: 400 clamp(1.5rem, 8vw, 2.25rem) / 1 var(--font-display);
+  text-transform: uppercase;
+}
+.plate__tile--typed {
+  border-color: var(--navy);
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+/* Three marks, told apart by fill and by edge: solid, dashed, dark. */
+.plate__tile--place {
+  border-color: var(--navy);
+  background: var(--hit);
+  color: var(--white);
+}
+.plate__tile--name {
+  border-style: dashed;
+  border-color: var(--navy);
+  background: var(--gold);
+  color: var(--navy);
+}
+.plate__tile--none {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #aab4e8;
+}
+.plate__row.is-fresh .plate__tile {
+  animation: flip 0.36s linear both;
+  animation-delay: calc(var(--at, 0) * 90ms);
+}
+.plate__row.is-fresh .plate__tile:nth-child(2) {
+  --at: 1;
+}
+.plate__row.is-fresh .plate__tile:nth-child(3) {
+  --at: 2;
+}
+.plate__row.is-fresh .plate__tile:nth-child(4) {
+  --at: 3;
+}
+.plate__row.is-fresh .plate__tile:nth-child(5) {
+  --at: 4;
+}
+.plate__row.is-fresh .plate__tile:nth-child(6) {
+  --at: 5;
+}
+.plate__row.is-fresh .plate__tile:nth-child(7) {
+  --at: 6;
+}
+.plate__row.is-fresh .plate__tile:nth-child(8) {
+  --at: 7;
+}
+/* Until a tile has turned, it still looks typed: the mark arrives with the turn. */
+@keyframes flip {
+  0% {
+    transform: scaleY(1);
+    border-style: solid;
+    border-color: var(--navy);
+    background: var(--plate);
+    color: var(--plate-ink);
+  }
+  49% {
+    transform: scaleY(0.04);
+    border-style: solid;
+    border-color: var(--navy);
+    background: var(--plate);
+    color: var(--plate-ink);
+  }
+  50% {
+    transform: scaleY(0.04);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+.plate__tile.is-new {
+  animation: pop 0.15s steps(3);
+}
+/* The row that spells the answer takes a bow on the result. */
+.is-entering .plate__row.is-answer .plate__tile {
+  animation: hop 0.4s steps(6) both;
+  animation-delay: calc(var(--at, 0) * 70ms + 200ms);
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(2) {
+  --at: 1;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(3) {
+  --at: 2;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(4) {
+  --at: 3;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(5) {
+  --at: 4;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(6) {
+  --at: 5;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(7) {
+  --at: 6;
+}
+.is-entering .plate__row.is-answer .plate__tile:nth-child(8) {
+  --at: 7;
+}
+.plate__status {
+  min-height: 1.4em;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.clues--plate {
+  margin-top: 10px;
+}
+.keyboard {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.keyboard__row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 42px;
+  min-height: 48px;
+  padding: 0 0 2px;
+  border: 2px solid var(--navy);
+  border-radius: 0;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 400 1.5rem/1 var(--font-display);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.key:active {
+  transform: translateY(2px);
+}
+.key--wide {
+  flex: 1.7 1 0;
+  max-width: 68px;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.key--place {
+  background: var(--hit);
+  color: var(--white);
+}
+.key--name {
+  border-style: dashed;
+  background: var(--gold);
+  color: var(--navy);
+}
+.key--none {
+  background: var(--navy);
+  color: #8f9ad6;
+}
+.legend {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend__tile {
+  flex: none;
+  width: 1.875rem;
+  border-width: 2px;
+  font-size: 1.25rem;
+}
+
+/* ---------- the record book */
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.strip__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: var(--px) dashed var(--surface-soft);
+  color: var(--surface-soft);
+  font: 400 1.375rem/1 var(--font-display);
+}
+.strip__day.is-on {
+  border-style: solid;
+  border-color: var(--surface-ink);
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.strip__day.is-today {
+  outline: var(--px) solid var(--surface-ink);
+  outline-offset: 2px;
+}
+.sheet--records .note {
+  margin-top: 12px;
+}
+.records__empty {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.ledger {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 0 var(--px);
+}
+.ledger__row {
+  display: grid;
+  gap: 3px;
+  padding: 6px 10px 8px;
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+.ledger__name {
+  font: 400 1.5rem/0.9 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ledger__text {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.erase {
+  margin-top: 16px;
+  padding: 0 var(--px) var(--px);
+}
+.erase__buttons {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 350px) {
+  .board__row {
+    grid-template-columns: 1.875rem minmax(0, 1fr) auto 2.5rem;
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+  .grid {
+    gap: 12px 10px;
+  }
+  .grid__tile {
+    font-size: 0.875rem;
+  }
+  .slot {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .plate,
+  .plate__row {
+    gap: 4px;
+  }
+  .keyboard__row {
+    gap: 3px;
+  }
+  .key {
+    font-size: 1.3125rem;
+  }
+  .key--wide {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Closest Wins */
+
+.sheet--closest .sheet__subject {
+  margin-top: 10px;
+}
+.turn {
+  margin-top: 20px;
+  padding: 0 var(--px);
+}
+.turn__who {
+  display: block;
+  font: 400 2.25rem/0.9 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.turn__hint {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.turn__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 14px;
+}
+.turn__input {
+  min-width: 0;
+  min-height: 56px;
+  padding: 4px 12px 6px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 400 2.25rem/1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.turn__error {
+  min-height: 1.4em;
+  margin-top: 10px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.locks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 var(--px);
+}
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 10px 4px;
+  border: var(--px) dashed var(--rule);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.lock.is-up {
+  border-style: solid;
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.lock.is-in {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.lock__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+.bigtotal {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  animation: slam 0.32s steps(5) both;
+}
+.bigtotal__unit {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.guesses,
+.scores {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.scores {
+  margin-top: 6px;
+  padding: 0 var(--px);
+}
+.guesses__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 8px 10px 10px;
+  border: var(--px) solid var(--surface-ink);
+  background: rgb(255 255 255 / 0.3);
+  /* The farthest guess shows first and the winner last. */
+  animation: rise 0.25s steps(4) both;
+  animation-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 320ms + 700ms);
+}
+.guesses__row.is-winner {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--navy);
+}
+.guesses__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.guesses__guess {
+  grid-row: span 2;
+  align-self: center;
+  font: 400 2.25rem/0.8 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.guesses__off {
+  font-size: 0.9375rem;
+}
+.guesses__gain {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.scores__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 12px 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+}
+.scores__row.is-top {
+  box-shadow: inset var(--px) 0 0 0 var(--gold);
+}
+.scores__place {
+  color: var(--ink-soft);
+  font: 400 1.5rem/1 var(--font-display);
+}
+.scores__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scores__gain {
+  padding: 0 6px 2px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 0.875rem;
+}
+.scores__score {
+  font: 400 2rem/0.8 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.party--final .prize {
+  margin-top: 8px;
+}
+.party--final .scores {
+  margin-top: 16px;
+}
+
+/* ---------- themed packs and the day's special */
+
+/* The special leads the day's shelf at full width: its name is the day's theme, and themes run long.
+   The five games follow two by two, and the last one takes the full width too, so nothing is left hanging. */
+.modes--daily .mode[data-mode='special'],
+.modes--daily .mode[data-mode='special'] ~ .mode:last-child {
+  grid-column: 1 / -1;
+}
+.modes--daily .mode[data-mode='special'] .mode__name {
+  font-size: 1.875rem;
+}
+
+.sheet__context + .score {
+  margin-top: 12px;
+}
+.again--row {
+  display: grid;
+  gap: 16px;
+}
+.packs,
+.sets {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+  padding: var(--px);
+}
+.packcard {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-height: 96px;
+  padding: 10px 12px 12px;
+  background: var(--surface);
+  color: var(--surface-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.packcard:active,
+.setrow:active {
+  transform: translateY(var(--px));
+}
+.packcard__name {
+  padding-right: 7.5rem;
+  font: 400 2rem/0.82 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.packcard__blurb {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.packcard__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+}
+.packcard__day {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 1px 6px 3px;
+  border: 2px solid currentColor;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.packcard__day.is-today {
+  border-color: var(--surface-ink);
+  background: var(--surface-ink);
+  color: var(--surface);
+}
+.setpips {
+  display: inline-flex;
+  gap: 3px;
+}
+.setpips__pip {
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.55;
+}
+.setpips__pip.is-on,
+.setpips__pip.is-perfect {
+  background: currentColor;
+  opacity: 1;
+}
+/* A perfect set is a filled pip with a notch cut from each corner: a different shape, not only a different shade. */
+.setpips__pip.is-perfect {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.setrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.setrow__name {
+  font: 400 1.875rem/0.9 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.setrow__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.sheet--pack .sets {
+  margin-top: 16px;
+}
+.sheet--pack .note {
+  margin-top: 16px;
+}
+
+/* ---------- motion with a job: arriving, answering, finishing ----------
+   Everything here is decoration on top of words that are already on screen,
+   and all of it is switched off by the reduced-motion rule at the end. */
+
+/* Arriving on a screen. Only views that are navigated to carry .is-entering;
+   a view redrawn in place (an answered question, a typed letter) does not. */
+.is-entering > .sheet,
+.is-entering > .hud,
+.is-entering > .progress,
+.is-entering > .masthead,
+.is-entering > .party__title,
+.is-entering > .card {
+  animation: rise 0.2s steps(4) both;
+}
+.is-entering .tile,
+.is-entering .mode,
+.is-entering .days > li,
+.is-entering .ledger__row,
+.is-entering .recap__row,
+.is-entering .packs > li,
+.is-entering .sets > li,
+.is-entering .scores > li {
+  /* Backwards only: once a card has arrived, its own press and hover moves must still work. */
+  animation: rise 0.22s steps(4) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+}
+.is-entering .strip__day {
+  animation: rise 0.2s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 25ms);
+}
+.is-entering .wordmark {
+  animation: slam 0.3s steps(5) both;
+}
+/* A shake asked for on a sheet that has just arrived still shakes. */
+.is-entering > .sheet.is-shaking {
+  animation: shake 0.3s steps(6);
+}
+
+/* A finished card: the corner flag lands. It grows from its own corner, so it never reaches past the card. */
+.is-entering .mode.is-done::after {
+  transform-origin: top right;
+  animation: stamp 0.3s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 260ms);
+}
+
+/* Today's card on the home screen. */
+.daybar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.daybar__pips {
+  display: inline-flex;
+  gap: 3px;
+}
+.daybar__pip {
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 2px var(--rule);
+}
+.daybar__pip.is-on {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold-deep);
+}
+.daybar.is-full {
+  color: var(--ink);
+}
+.is-entering .daybar__pip.is-on {
+  animation: stamp 0.25s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 200ms);
+}
+.is-entering .streak-chip.is-lit {
+  animation: slam 0.3s steps(5) backwards;
+  animation-delay: 120ms;
+}
+
+/* Answering. The verdict lands like a rubber stamp and the rest follows in order. */
+.reveal .verdict__mark,
+.is-entering .verdict__mark {
+  animation: stamp 0.28s steps(4) both;
+}
+.reveal .verdict__text,
+.is-entering .verdict__text {
+  animation: rise 0.2s steps(4) both;
+  animation-delay: 90ms;
+}
+.verdict {
+  flex-wrap: wrap;
+}
+.verdict__run {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 4px 4px;
+  background: var(--surface-ink);
+  color: var(--surface);
+  font: 600 0.875rem/1.1 var(--font-text);
+  letter-spacing: 0;
+  animation: slam 0.3s steps(5) both;
+  animation-delay: 260ms;
+}
+.reveal__tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 1px 8px 3px;
+  border: 2px dashed currentColor;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: slam 0.3s steps(5) both;
+  animation-delay: 180ms;
+}
+.reveal > .reveal__line,
+.reveal > .kicker,
+.reveal > .tape,
+.reveal > .board,
+.reveal > .board__key,
+.reveal > .reveal__source {
+  animation: rise 0.2s steps(4) both;
+  animation-delay: 160ms;
+}
+.reveal > .reveal__line + .reveal__line {
+  animation-delay: 240ms;
+}
+.reveal > .kicker {
+  animation-delay: 340ms;
+}
+.reveal > .tape {
+  animation-delay: 300ms;
+}
+.reveal > .reveal__source {
+  animation-delay: 420ms;
+}
+.kicker {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 10px 10px;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: inset var(--px) 0 0 0 var(--surface-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.kicker .icon {
+  flex: none;
+  margin-top: 2px;
+}
+.choice.is-correct {
+  animation: nod 0.3s steps(4);
+}
+.sheet--compact .choice.is-correct {
+  animation: none;
+}
+.progress__step.is-new,
+.hud__number.is-new {
+  animation: pop 0.3s steps(5);
+}
+
+/* A counting number. The real total holds its place, hidden, while the count is drawn over it,
+   so the line never changes width and nothing below it moves. */
+.count {
+  position: relative;
+  display: inline-block;
+}
+.count[data-live] .count__text {
+  visibility: hidden;
+}
+.count[data-live]::after {
+  content: attr(data-live);
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* Finishing. The score lands, the squares and stars follow one at a time. */
+.is-entering .score__number {
+  animation: slam 0.32s steps(5) both;
+  animation-delay: 80ms;
+}
+.is-entering .prize {
+  animation: hop 0.5s steps(6) both;
+  animation-delay: 200ms;
+}
+.is-entering .square {
+  animation: stamp 0.24s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 260ms);
+}
+.is-entering .tier__stars .icon {
+  animation: stamp 0.24s steps(4) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 520ms);
+}
+.is-entering .tier__name {
+  animation: slam 0.3s steps(5) both;
+  animation-delay: 460ms;
+}
+.is-entering .score__line,
+.is-entering .share,
+.is-entering .truth,
+.is-entering .again {
+  animation: rise 0.2s steps(4) both;
+  animation-delay: 620ms;
+}
+
+/* News on a result: the streak kept alive, a best beaten. */
+.news {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.news__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px 10px 4px 6px;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow:
+    0 var(--px) 0 0 var(--gold),
+    0 calc(var(--px) * -1) 0 0 var(--gold),
+    var(--px) 0 0 0 var(--gold),
+    calc(var(--px) * -1) 0 0 0 var(--gold);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  animation: slam 0.35s steps(5) both;
+  animation-delay: 700ms;
+}
+.news__item + .news__item {
+  animation-delay: 850ms;
+}
+
+/* Confetti from the top of the screen, for the best results. */
+.fx-fall {
+  position: fixed;
+  top: -12px;
+  width: 8px;
+  height: 8px;
+  background: var(--bit, var(--gold));
+  animation: fall 1.6s steps(16) var(--wait, 0ms) both;
+}
+@keyframes fall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift, 0), 105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* A drop and a settle. It only ever moves up and down: anything that grew sideways would push
+   a full-width heading past the edge of a phone for a moment. */
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  70% {
+    transform: translateY(2px);
+  }
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* A card lifts under a mouse. Touch screens keep the press-down they already have. */
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .mode:hover {
+    transform: translateY(-2px);
+  }
+}
+
 /* ---------- small phones */
 
 @media (max-width: 350px) {
@@ -1986,8 +3505,13 @@ textarea {
   .mode {
     min-height: 88px;
   }
+  /* The longest one-word name, NAMEPLATE, has to fit beside its icon in half a 320-pixel screen. */
   .mode__name {
-    font-size: 1.3125rem;
+    font-size: 1.1875rem;
+    letter-spacing: 0;
+  }
+  .modes--daily .mode[data-mode='special'] .mode__name {
+    font-size: 1.625rem;
   }
   .mode__sub {
     font-size: 0.875rem;

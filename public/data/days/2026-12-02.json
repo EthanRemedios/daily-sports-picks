@@ -37,7 +37,8 @@
           "value": 56,
           "teams": [
             "ANA"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "8466138",
@@ -45,7 +46,8 @@
           "value": 65,
           "teams": [
             "SJS"
-          ]
+          ],
+          "place": 2
         }
       },
       {
@@ -65,7 +67,8 @@
           "value": 86,
           "teams": [
             "NYI"
-          ]
+          ],
+          "place": 2
         },
         "benchmark": 75
       },
@@ -86,7 +89,9 @@
           "value": 28,
           "teams": [
             "BUF"
-          ]
+          ],
+          "place": 31,
+          "tied": true
         },
         "options": [
           26,
@@ -111,7 +116,9 @@
           "value": 48,
           "teams": [
             "SJS"
-          ]
+          ],
+          "place": 37,
+          "tied": true
         },
         "benchmark": 45
       },
@@ -132,7 +139,8 @@
           "value": 97,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 9
         },
         "b": {
           "id": "8480027",
@@ -140,7 +148,8 @@
           "value": 96,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 10
         }
       }
     ],
@@ -162,7 +171,8 @@
           "value": 1695,
           "teams": [
             "Los Angeles Lakers"
-          ]
+          ],
+          "place": 11
         },
         "benchmark": 1900
       },
@@ -183,7 +193,8 @@
           "value": 319,
           "teams": [
             "Detroit Pistons"
-          ]
+          ],
+          "place": 2
         },
         "options": [
           230,
@@ -208,7 +219,8 @@
           "value": 509,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 8
         },
         "b": {
           "id": "1979",
@@ -216,7 +228,8 @@
           "value": 595,
           "teams": [
             "Toronto Raptors"
-          ]
+          ],
+          "place": 5
         }
       },
       {
@@ -236,7 +249,8 @@
           "value": 218,
           "teams": [
             "Portland Trail Blazers"
-          ]
+          ],
+          "place": 3
         },
         "benchmark": 190
       },
@@ -257,7 +271,8 @@
           "value": 2375,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 2
         },
         "options": [
           1775,
@@ -281,12 +296,14 @@
         "a": {
           "id": "00-0019596",
           "name": "Tom Brady",
-          "value": 4343
+          "value": 4343,
+          "place": 6
         },
         "b": {
           "id": "00-0020531",
           "name": "Drew Brees",
-          "value": 5162
+          "value": 5162,
+          "place": 2
         }
       },
       {
@@ -303,7 +320,8 @@
         "subject": {
           "id": "00-0026796",
           "name": "Arian Foster",
-          "value": 1224
+          "value": 1224,
+          "place": 5
         },
         "options": [
           1275,
@@ -325,7 +343,8 @@
         "subject": {
           "id": "00-0033908",
           "name": "Cooper Kupp",
-          "value": 16
+          "value": 16,
+          "place": 1
         },
         "benchmark": 18
       },
@@ -343,12 +362,14 @@
         "a": {
           "id": "00-0030496",
           "name": "Le'Veon Bell",
-          "value": 1268
+          "value": 1268,
+          "place": 5
         },
         "b": {
           "id": "00-0029615",
           "name": "Lamar Miller",
-          "value": 1073
+          "value": 1073,
+          "place": 10
         }
       },
       {
@@ -365,7 +386,8 @@
         "subject": {
           "id": "00-0033537",
           "name": "Deshaun Watson",
-          "value": 4823
+          "value": 4823,
+          "place": 1
         },
         "options": [
           4700,
@@ -392,7 +414,8 @@
           "value": 52,
           "teams": [
             "NYR"
-          ]
+          ],
+          "place": 3
         },
         "options": [
           44,
@@ -418,7 +441,8 @@
           "value": 1741,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 7
         },
         "b": {
           "id": "4277905",
@@ -426,7 +450,8 @@
           "value": 1778,
           "teams": [
             "Atlanta Hawks"
-          ]
+          ],
+          "place": 5
         }
       },
       {
@@ -443,7 +468,8 @@
         "subject": {
           "id": "00-0026184",
           "name": "Matt Forte",
-          "value": 898
+          "value": 898,
+          "place": 11
         },
         "benchmark": 800
       },
@@ -464,7 +490,8 @@
           "value": 168,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 5
         },
         "options": [
           95,
@@ -490,7 +517,9 @@
           "value": 78,
           "teams": [
             "BUF"
-          ]
+          ],
+          "place": 10,
+          "tied": true
         },
         "b": {
           "id": "8474157",
@@ -498,7 +527,9 @@
           "value": 66,
           "teams": [
             "VGK"
-          ]
+          ],
+          "place": 20,
+          "tied": true
         }
       }
     ]

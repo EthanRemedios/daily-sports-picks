@@ -1,9 +1,11 @@
 /**
  * npm run content:extras [-- --from 2027-03-01] [--dry-run]
  *
- * Publishes the next version of the arcade data: the question pool for Sudden
- * Death and Blitz, the Mystery Player set and the Imposter word list. All
- * three are built from content/facts.
+ * Publishes the next version of everything outside the four daily rounds:
+ * the question pool for Sudden Death, Blitz and the themed packs, the Mystery
+ * Player set, the Imposter word list, and the puzzle lists for the five daily
+ * games (Deep Cuts, Squads, Blind Rank, Bust, Nameplate). All of it is built
+ * from content/facts.
  *
  * A published version never changes. Run this again after importing a new
  * season; the new version takes over from --from and earlier dates keep the
@@ -36,9 +38,9 @@ function main(): void {
   const result = publishExtras({ paths, from, dryRun });
   console.log(result.report);
   if (dryRun) {
-    console.log(`Preview only: arcade data ${result.id} would apply from ${result.from}. Nothing was written.`);
+    console.log(`Preview only: arcade and daily-game data ${result.id} would apply from ${result.from}. Nothing was written.`);
   } else {
-    console.log(`Published arcade data ${result.id}, applying from ${result.from} (UTC).`);
+    console.log(`Published arcade and daily-game data ${result.id}, applying from ${result.from} (UTC).`);
     for (const file of result.written) console.log(`  wrote ${file.replace(`${REPO_ROOT}/`, '')}`);
   }
 }

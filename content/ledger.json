@@ -2,7 +2,7 @@
   "v": 1,
   "days": {
     "2026-12-01": {
-      "sha256": "f56b346bb71d45f371acf49715155e4d57ead07ea3a850ebd6070785e7709181",
+      "sha256": "c425ad5ef14a9e26aa57bd514dc8943cd7e745a643439362ab78a30992c84f6e",
       "questions": [
         {"id":"2026-12-01:nhl:1","key":"nhl|goals|regular|2026|8477492","mechanic":"closest","league":"nhl","subjects":["8477492"]},
         {"id":"2026-12-01:nhl:2","key":"nhl|points|regular|2022|8473419+8477956","mechanic":"more","league":"nhl","subjects":["8473419","8477956"]},
@@ -27,7 +27,7 @@
       ]
     },
     "2026-12-02": {
-      "sha256": "d4866f3d866e9f04a3af70289b7d5fbd5c561a30798ac71a562ed209a606ec4c",
+      "sha256": "eec6a0178bbfea80bef19ee05274c85f97e5836f2492d0df434f7a42f77c1837",
       "questions": [
         {"id":"2026-12-02:nhl:1","key":"nhl|assists|regular|2014|8466138+8470612","mechanic":"more","league":"nhl","subjects":["8470612","8466138"]},
         {"id":"2026-12-02:nhl:2","key":"nhl|points|regular|2015|8475166","mechanic":"line","league":"nhl","subjects":["8475166"]},
@@ -52,7 +52,7 @@
       ]
     },
     "2026-12-03": {
-      "sha256": "16d96cc64de6f3471750e505acf44d86024552ccdac60b6bdca4aa5bad195a2c",
+      "sha256": "9885498cbdb5ac499f52f29e026268838dbf7eb1a292f1e0c51788d1f5277de4",
       "questions": [
         {"id":"2026-12-03:nhl:1","key":"nhl|assists|regular|2022|8478550","mechanic":"closest","league":"nhl","subjects":["8478550"]},
         {"id":"2026-12-03:nhl:2","key":"nhl|points|regular|2025|8480800","mechanic":"line","league":"nhl","subjects":["8480800"]},
@@ -77,7 +77,7 @@
       ]
     },
     "2026-12-04": {
-      "sha256": "05f59bd156ad2053ac3c7beb1a624ba6d5d38c8cebd76ab744f1e2687293adc7",
+      "sha256": "6ae34a771998a90aa74580c8c051c331a960cb04d9745029b6552386646478bd",
       "questions": [
         {"id":"2026-12-04:nhl:1","key":"nhl|assists|regular|2019|8473563+8475158","mechanic":"more","league":"nhl","subjects":["8473563","8475158"]},
         {"id":"2026-12-04:nhl:2","key":"nhl|goals|regular|2017|8475172","mechanic":"closest","league":"nhl","subjects":["8475172"]},
@@ -102,7 +102,7 @@
       ]
     },
     "2026-12-05": {
-      "sha256": "2987b1b05508081daba0712d2498fecc435972074da3816e203158b4c3cde616",
+      "sha256": "7686ecf51ba929f73cd3273de054415b5e09a2a81c3f1aae21daff254739938a",
       "questions": [
         {"id":"2026-12-05:nhl:1","key":"nhl|points|regular|2018|8471215+8478402","mechanic":"more","league":"nhl","subjects":["8478402","8471215"]},
         {"id":"2026-12-05:nhl:2","key":"nhl|goals|regular|2021|8479318","mechanic":"line","league":"nhl","subjects":["8479318"]},
@@ -127,7 +127,7 @@
       ]
     },
     "2026-12-06": {
-      "sha256": "455345a1c2b417da5f9e6f015bf4a0ce88bfbba74ee33159a49e42e25111de82",
+      "sha256": "9eeeaf0cbb7c7421a2f5915edc06e3187a38cfd803a7c6dfaf043949830e1313",
       "questions": [
         {"id":"2026-12-06:nhl:1","key":"nhl|goals|regular|2016|8475726","mechanic":"line","league":"nhl","subjects":["8475726"]},
         {"id":"2026-12-06:nhl:2","key":"nhl|points|regular|2012|8466378","mechanic":"closest","league":"nhl","subjects":["8466378"]},
@@ -152,7 +152,7 @@
       ]
     },
     "2026-12-07": {
-      "sha256": "bdfbc8e35aa9fd37b22a88880f3215ed63a4e3b35fc39aab69b819074ba0e86d",
+      "sha256": "6c26655225c7ef47bf0cc272578605eb77e70298ff2cf87a1e0ce7a9ecd15d77",
       "questions": [
         {"id":"2026-12-07:nhl:1","key":"nhl|points|regular|2023|8477939+8479420","mechanic":"more","league":"nhl","subjects":["8477939","8479420"]},
         {"id":"2026-12-07:nhl:2","key":"nhl|assists|regular|2026|8477404","mechanic":"closest","league":"nhl","subjects":["8477404"]},
@@ -177,7 +177,7 @@
       ]
     },
     "2026-12-08": {
-      "sha256": "e2f56c990fe8f78471b5aaf11770728aea8a56026d0951cd983f8f55f20ad4b4",
+      "sha256": "6e487d6dbef1d13822950cf4ac2ba95a4fb7eddfa030e438811321c2d0a33784",
       "questions": [
         {"id":"2026-12-08:nhl:1","key":"nhl|goals|regular|2013|8470610","mechanic":"line","league":"nhl","subjects":["8470610"]},
         {"id":"2026-12-08:nhl:2","key":"nhl|assists|regular|2012|8460542+8473548","mechanic":"more","league":"nhl","subjects":["8473548","8460542"]},
@@ -202,7 +202,7 @@
       ]
     },
     "2026-12-09": {
-      "sha256": "72b296ddf8ece15cad07bebe150c92e8f48dc652ac329b318d69bc8c4cc0a1c1",
+      "sha256": "a76569d3ecd5e1f1153fc97f98e7103b5aa6cddcdb4dbedf0a33936b98a5a02a",
       "questions": [
         {"id":"2026-12-09:nhl:1","key":"nhl|assists|regular|2017|8475794","mechanic":"line","league":"nhl","subjects":["8475794"]},
         {"id":"2026-12-09:nhl:2","key":"nhl|goals|regular|2018|8479339","mechanic":"closest","league":"nhl","subjects":["8479339"]},
@@ -227,7 +227,7 @@
       ]
     },
     "2026-12-10": {
-      "sha256": "a5444ba7772900b7cdf3064c06ea3310b45f2e165fb72a35b4fc5722e9346512",
+      "sha256": "3d0d2b9613a26c95b36a4793f8a8a49b6446985b1a5df33cdb9767a42a6c82af",
       "questions": [
         {"id":"2026-12-10:nhl:1","key":"nhl|points|regular|2012|8469455","mechanic":"closest","league":"nhl","subjects":["8469455"]},
         {"id":"2026-12-10:nhl:2","key":"nhl|goals|regular|2015|8462042+8474053","mechanic":"more","league":"nhl","subjects":["8462042","8474053"]},
@@ -252,7 +252,7 @@
       ]
     },
     "2026-12-11": {
-      "sha256": "7d1cec83239ccc32cb204fd148f9698ddf5eb9182f74b669962c3703dd4a0c64",
+      "sha256": "d5322c96cc4c9fb604d08b52200cd3483a5f84540d8b82af7dbf148c241f2432",
       "questions": [
         {"id":"2026-12-11:nhl:1","key":"nhl|assists|regular|2020|8479314","mechanic":"line","league":"nhl","subjects":["8479314"]},
         {"id":"2026-12-11:nhl:2","key":"nhl|points|regular|2019|8474564+8476456","mechanic":"more","league":"nhl","subjects":["8476456","8474564"]},
@@ -277,7 +277,7 @@
       ]
     },
     "2026-12-12": {
-      "sha256": "882e0cb8b6de8d9a4359f800123698a8e873d40bba51f0cd585ac5a71ef762d9",
+      "sha256": "416d79d3fe9667c876721ca113f00ea08cdb482c9b94d08e266c1f0270773a5b",
       "questions": [
         {"id":"2026-12-12:nhl:1","key":"nhl|points|regular|2023|8478420","mechanic":"closest","league":"nhl","subjects":["8478420"]},
         {"id":"2026-12-12:nhl:2","key":"nhl|assists|regular|2022|8476853","mechanic":"line","league":"nhl","subjects":["8476853"]},
@@ -302,7 +302,7 @@
       ]
     },
     "2026-12-13": {
-      "sha256": "6c46a85554c0bb3530df5da077db0bf39fb57e353b7b6c47e40fa1e743063448",
+      "sha256": "bd0bc2e0c60ad81f5c3ab4751b89bd4b29b2c8be421bd132dc0815b3d0349242",
       "questions": [
         {"id":"2026-12-13:nhl:1","key":"nhl|goals|regular|2023|8476460","mechanic":"closest","league":"nhl","subjects":["8476460"]},
         {"id":"2026-12-13:nhl:2","key":"nhl|assists|regular|2022|8475167+8479323","mechanic":"more","league":"nhl","subjects":["8475167","8479323"]},
@@ -327,7 +327,7 @@
       ]
     },
     "2026-12-14": {
-      "sha256": "b7975aa073e357d017981c8df34306a754cce22543b5554c8e46f792b20bbbd7",
+      "sha256": "ca61e593da40589c3b875872cddc1630a3df8b40a7159ba365fec8c0de82eb46",
       "questions": [
         {"id":"2026-12-14:nhl:1","key":"nhl|goals|regular|2013|8466378+8470598","mechanic":"more","league":"nhl","subjects":["8470598","8466378"]},
         {"id":"2026-12-14:nhl:2","key":"nhl|points|regular|2014|8470612","mechanic":"line","league":"nhl","subjects":["8470612"]},
@@ -356,7 +356,7 @@
     "v1": {
       "from": "2026-12-01",
       "through": {"nhl":2026,"nba":2026,"nfl":2025},
-      "files": {"arcade":"896fda66b282c927c793d0498382dc9b2f457a37ed4b76340003919c583a7ccc","mystery":"877392884facc1b371ddf95834fa0ee647ccedd1d5afadb05867547f7a00a6d9","party":"460a50d8b39eeecd0bfb82b16a8ec37dc77b8d77ed9ef5363afe72e0cafc7ebd"},
+      "files": {"arcade":"1e24ccbcff56bb66cb920607e77ca9f2ad1063aa58309162b4a803dfed2165a4","mystery":"877392884facc1b371ddf95834fa0ee647ccedd1d5afadb05867547f7a00a6d9","party":"460a50d8b39eeecd0bfb82b16a8ec37dc77b8d77ed9ef5363afe72e0cafc7ebd","cuts":"4ec4bcde19e814e02debdeef9a2ddc0bc7cec96caad933b8ce2fba7908229723","squads":"c056aa02a53d2c1bb7b053d77edf7ec766a40ed36f0bdc7541e1687003443b08","rank":"238ec8e4744864284e0c314498ab0f34f097696c2fdae5bf0ee5685d1d6f8f7c","bust":"9d8114eac536fe2f5ebda1b649862894d7804c6ce5ed8c6c05beede9ea81448f","nameplate":"3165cdc53bc8505cf728ba251f5375438112e50b81e8cb588ac9a96be0b2cd9a"},
       "arcade": [
         {"id":"arcade:v1:001","key":"nhl|goals|regular|2012|8471214+8474157"},
         {"id":"arcade:v1:002","key":"nhl|assists|regular|2013|8473512+8473563"},

@@ -1,3 +1,4 @@
+import { record, takeNews } from '../celebrate';
 import { askLine, contextLine, revealLines } from '../copy';
 import { h, srOnly } from '../dom';
 import { burst, replay } from '../fx';
@@ -10,26 +11,47 @@ import { choiceCount } from '../shared/evaluate';
 import type { ArcadePool } from '../shared/extras';
 import { blitzShareText } from '../share';
 import { icon, mark } from '../sprites';
-import { lineupLink, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
+import { onErase, store } from '../store';
+import { lineupLink, newsBanner, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
 import { questionSheet, showName } from '../views/round';
 import { choiceFromKey, type Screen, type Stage } from './types';
 
 const runs = new Map<string, BlitzRun>();
+onErase(() => runs.clear());
 let seconds: number = BLITZ_DEFAULT_SECONDS;
 /** How often the clock is redrawn. */
 const TICK_MS = 100;
 
+/** The id a clock length's best is kept under. */
+export function blitzRecord(clock: number): string {
+  return `blitz:${clock}`;
+}
+
 /**
- * Blitz: as many right answers as the clock allows. The first run of a visit
- * uses the day's deck; "Play again" reshuffles for practice.
+ * Blitz: as many right answers as the clock allows. The first run of a day
+ * uses that day's deck and goes in the record book; "Play again" reshuffles
+ * for practice.
  */
 export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: ReadonlySet<string>, focus: boolean): Screen {
   const deal = (practice: boolean): BlitzRun =>
     newBlitz(day, buildDeck(pool.questions, { seed: practice ? randomSeed() : deckSeed(pool.id, 'blitz', day), exclude, twoChoiceOnly: true }), practice, seconds);
-  let run = runs.get(day) ?? deal(false);
+  // Once the day's run is on the books, every later run is practice.
+  let run = runs.get(day) ?? deal(store.finished(day, 'blitz') !== null);
   runs.set(day, run);
   const title = `Blitz, ${formatDayShort(day)}`;
   let timer = 0;
+  /** True when the run just finished beat the best for its clock. */
+  let newBest = false;
+  let settled = false;
+
+  /** Put a finished run in the books. The day's run counts once; any run can set a best for its clock. */
+  function settle(): void {
+    if (!run.over || settled) return;
+    settled = true;
+    const earlier = store.totals(blitzRecord(run.seconds))?.best ?? 0;
+    newBest = store.best(blitzRecord(run.seconds), run.correct) && earlier > 0;
+    if (!run.practice) record(day, 'blitz', run.correct, 0, stage.today);
+  }
 
   function stopTimer(): void {
     window.clearInterval(timer);
@@ -51,6 +73,7 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
     const change = tickBlitz(run, stage.app.now());
     if (change === 'over') {
       stopTimer();
+      settle();
       stage.announce(`Time. ${run.correct} right.`);
       draw(true);
       window.scrollTo(0, 0);
@@ -90,6 +113,8 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
     stopTimer();
     run = deal(true);
     runs.set(day, run);
+    settled = false;
+    newBest = false;
     draw(true);
     window.scrollTo(0, 0);
   }
@@ -119,9 +144,14 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
           ),
         ),
         h('button', { class: 'button button--primary', type: 'button', 'data-start': true, onclick: start }, 'Start the clock'),
-        h('p', { class: 'note' }, run.practice ? 'Practice run, reshuffled.' : 'Today’s deck is the same for everyone.'),
+        h('p', { class: 'note' }, run.practice ? practiceNote() : 'Today’s deck is the same for everyone.'),
       ),
     );
+  }
+
+  function practiceNote(): string {
+    const done = store.finished(day, 'blitz');
+    return done ? `Practice run, reshuffled. Your run on the day’s deck: ${done.score} right.` : 'Practice run, reshuffled.';
   }
 
   function running(): HTMLElement {
@@ -142,7 +172,7 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
         { class: 'hud hud--blitz' },
         h('p', { class: 'hud__time' }, h('strong', { class: 'hud__number', 'data-left': true }, String(Math.ceil(left / 1000))), h('span', { 'aria-hidden': 'true' }, ' s'), srOnly(' seconds left')),
         clock,
-        h('p', { class: 'hud__count' }, h('strong', { class: 'hud__number', 'data-correct-count': true }, String(run.correct)), ' right'),
+        h('p', { class: 'hud__count' }, h('strong', { class: `hud__number${shown && last?.hit ? ' is-new' : ''}`, 'data-correct-count': true }, String(run.correct)), ' right'),
       ),
       questionSheet(question, { revealed: shown, choice: last ? last.choice : null }, pool.sources, choose, { compact: true }),
       shown && last
@@ -154,6 +184,8 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
   function finished(): HTMLElement {
     const answered = run.log.length;
     const text = blitzShareText(day, run.correct, run.seconds, modeChallengeUrl(stage.app.pageUrl(), 'blitz', day));
+    const best = store.totals(blitzRecord(run.seconds))?.best ?? 0;
+    const news = takeNews(day, 'blitz');
     return h(
       'section',
       { class: 'result result--blitz', 'data-mode': 'blitz', 'data-day': day, 'data-score': run.correct, 'data-answered': answered, 'data-seconds': run.seconds, 'data-practice': String(run.practice) },
@@ -163,9 +195,11 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
         { class: 'sheet sheet--result', 'data-surface': 'mixed' },
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__lead' }, 'You got '), h('span', { class: 'score__number' }, `${run.correct} right`)),
         tierBadge(blitzTier(run.correct, run.seconds)),
+        newsBanner(newBest ? { streak: news?.streak ?? null, best: true } : news, { bestText: `New best for ${run.seconds} seconds` }),
         h('p', { class: 'score__line' }, `${answered} answered in ${run.seconds} seconds.`),
+        best > run.correct ? h('p', { class: 'note', 'data-best': best }, `Your best with ${run.seconds} seconds: ${best} right.`) : null,
         run.practice
-          ? h('p', { class: 'note' }, 'Practice run, reshuffled. Your first run each visit is the day’s deck, the one everybody gets.')
+          ? h('p', { class: 'note' }, 'Practice run, reshuffled. Your first run each day is the day’s deck, the one everybody gets.')
           : shareBox(text),
         h('div', { class: 'again' }, h('button', { class: 'button button--quiet', type: 'button', 'data-again': true, onclick: again }, 'Play again, reshuffled')),
       ),
@@ -203,6 +237,7 @@ export function openBlitz(stage: Stage, pool: ArcadePool, day: string, exclude: 
     tickBlitz(run, stage.app.now());
     if (!run.over) timer = window.setInterval(tick, TICK_MS);
   }
+  settle();
   draw(focus);
 
   return {

@@ -37,7 +37,8 @@
           "value": 74,
           "teams": [
             "NYR"
-          ]
+          ],
+          "place": 4
         },
         "options": [
           64,
@@ -62,7 +63,9 @@
           "value": 76,
           "teams": [
             "VAN"
-          ]
+          ],
+          "place": 31,
+          "tied": true
         },
         "benchmark": 70
       },
@@ -83,7 +86,8 @@
           "value": 38,
           "teams": [
             "WSH"
-          ]
+          ],
+          "place": 5
         },
         "b": {
           "id": "8468483",
@@ -91,7 +95,8 @@
           "value": 41,
           "teams": [
             "NYR"
-          ]
+          ],
+          "place": 3
         }
       },
       {
@@ -111,7 +116,8 @@
           "value": 61,
           "teams": [
             "FLA"
-          ]
+          ],
+          "place": 12
         },
         "benchmark": 65
       },
@@ -132,7 +138,9 @@
           "value": 89,
           "teams": [
             "PIT"
-          ]
+          ],
+          "place": 2,
+          "tied": true
         },
         "options": [
           89,
@@ -159,7 +167,8 @@
           "value": 223,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 2
         },
         "options": [
           135,
@@ -182,7 +191,8 @@
           "id": "1975",
           "name": "Carmelo Anthony",
           "value": 1970,
-          "combined": true
+          "combined": true,
+          "place": 6
         },
         "b": {
           "id": "3989",
@@ -190,7 +200,8 @@
           "value": 1845,
           "teams": [
             "LA Clippers"
-          ]
+          ],
+          "place": 10
         }
       },
       {
@@ -211,7 +222,8 @@
           "value": 558,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 6
         },
         "benchmark": 525
       },
@@ -232,7 +244,8 @@
           "value": 199,
           "teams": [
             "Washington Wizards"
-          ]
+          ],
+          "place": 2
         },
         "b": {
           "id": "61",
@@ -240,7 +253,8 @@
           "value": 192,
           "teams": [
             "Sacramento Kings"
-          ]
+          ],
+          "place": 4
         }
       },
       {
@@ -260,7 +274,8 @@
           "value": 2032,
           "teams": [
             "Dallas Mavericks"
-          ]
+          ],
+          "place": 5
         },
         "options": [
           1950,
@@ -284,12 +299,14 @@
         "a": {
           "id": "00-0024217",
           "name": "Reggie Bush",
-          "value": 1086
+          "value": 1086,
+          "place": 11
         },
         "b": {
           "id": "00-0025399",
           "name": "Marshawn Lynch",
-          "value": 1204
+          "value": 1204,
+          "place": 7
         }
       },
       {
@@ -306,7 +323,8 @@
         "subject": {
           "id": "00-0021678",
           "name": "Tony Romo",
-          "value": 4903
+          "value": 4903,
+          "place": 3
         },
         "benchmark": 5400
       },
@@ -324,7 +342,8 @@
         "subject": {
           "id": "00-0033040",
           "name": "Tyreek Hill",
-          "value": 15
+          "value": 15,
+          "place": 2
         },
         "options": [
           6,
@@ -346,12 +365,14 @@
         "a": {
           "id": "00-0036355",
           "name": "Justin Herbert",
-          "value": 3870
+          "value": 3870,
+          "place": 9
         },
         "b": {
           "id": "00-0034857",
           "name": "Josh Allen",
-          "value": 3731
+          "value": 3731,
+          "place": 14
         }
       },
       {
@@ -368,7 +389,8 @@
         "subject": {
           "id": "00-0034791",
           "name": "Nick Chubb",
-          "value": 1259
+          "value": 1259,
+          "place": 2
         },
         "benchmark": 1100
       }
@@ -388,12 +410,14 @@
         "a": {
           "id": "00-0027029",
           "name": "LeSean McCoy",
-          "value": 895
+          "value": 895,
+          "place": 12
         },
         "b": {
           "id": "00-0030513",
           "name": "Latavius Murray",
-          "value": 1066
+          "value": 1066,
+          "place": 6
         }
       },
       {
@@ -413,7 +437,8 @@
           "value": 470,
           "teams": [
             "Milwaukee Bucks"
-          ]
+          ],
+          "place": 12
         },
         "options": [
           380,
@@ -438,7 +463,9 @@
           "value": 34,
           "teams": [
             "OTT"
-          ]
+          ],
+          "place": 25,
+          "tied": true
         },
         "benchmark": 40
       },
@@ -459,7 +486,8 @@
           "value": 179,
           "teams": [
             "Houston Rockets"
-          ]
+          ],
+          "place": 6
         },
         "b": {
           "id": "2011",
@@ -467,7 +495,8 @@
           "value": 189,
           "teams": [
             "Atlanta Hawks"
-          ]
+          ],
+          "place": 4
         }
       },
       {
@@ -484,7 +513,8 @@
         "subject": {
           "id": "00-0033932",
           "name": "Kenny Golladay",
-          "value": 11
+          "value": 11,
+          "place": 1
         },
         "options": [
           10,

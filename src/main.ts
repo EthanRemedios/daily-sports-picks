@@ -1,22 +1,36 @@
 import './styles.css';
+import { takeFinish } from './celebrate';
 import { LoadError, loadDay, loadExtras, loadIndex, resetData } from './data';
 import { h } from './dom';
+import { celebrate, runCounts, stagger } from './fx';
+import { dayShown, type DayShown } from './modes/daily';
 import { factsShown } from './modes/deck';
 import { subjectsOf } from './shared/keys';
-import { MODE_NAME, modeSearch, parseRoute, roundSearch, type ModeId, type Route } from './router';
+import { MODES, MODE_NAME, PACKS_SEARCH, isDailyMode, modeSearch, packSearch, parseRoute, roundSearch, type DailyModeId, type ModeId, type Route } from './router';
 import { openBlitz } from './screens/blitz';
+import { openBust } from './screens/bust';
+import { openClosest } from './screens/closest';
+import { openCuts } from './screens/cuts';
 import { openImposter } from './screens/imposter';
 import { openMystery, openMysteryPicker } from './screens/mystery';
+import { openPackSet, openSpecial } from './screens/quiz';
+import { openNameplate } from './screens/nameplate';
+import { openRank } from './screens/rank';
 import { openRound } from './screens/round';
+import { openSquads } from './screens/squads';
 import { openStreak } from './screens/streak';
 import type { Screen, Stage } from './screens/types';
 import { formatDayShort, utcDay } from './shared/dates';
 import { extrasFor, type ArcadePool, type MysterySet, type PartySet } from './shared/extras';
+import type { BustSet, CutsSet, NameplateSet, RankSet, SquadSet } from './shared/games';
+import { PACK_SETS, packById } from './shared/packs';
 import type { DayIndex, DayManifest } from './shared/types';
 import { SITE_NAME } from './share';
 import { archiveView } from './views/archive';
 import { noticeView, type App } from './views/common';
 import { lineupView } from './views/lineup';
+import { packView, packsView } from './views/packs';
+import { recordsView } from './views/records';
 
 const root = document.getElementById('app') as HTMLElement;
 const announcer = document.getElementById('announcer') as HTMLElement;
@@ -30,6 +44,8 @@ let homeDay: string | null = null;
 let rolledOver = false;
 /** The game screen that is up, if any. It gets the keys and is told when it leaves. */
 let current: Screen | null = null;
+/** True until the first screen has been shown. */
+let firstPaint = true;
 
 const app: App = {
   go,
@@ -53,10 +69,23 @@ function go(nextSearch: string, replace = false): void {
   }
 }
 
+/**
+ * Put a view on screen. A view that is arrived at (a new place, a new
+ * question, a result) plays its entrance; a view redrawn in place, such as a
+ * question that has just been answered, does not.
+ */
 function mount(node: HTMLElement, title: string, focus: boolean): void {
+  if (focus || firstPaint) {
+    node.classList.add('is-entering');
+    stagger(node);
+  }
+  firstPaint = false;
   root.replaceChildren(node);
   document.title = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
   if (focus) root.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true });
+  runCounts(node);
+  // The first screen after a game goes in the books is its result.
+  if (takeFinish()) celebrate(node);
 }
 
 function retryButton(): HTMLElement {
@@ -110,7 +139,7 @@ function loadFailure(error: unknown, today: string, focus: boolean): void {
 const INVALID: Record<'day' | 'round' | 'mode' | 'league', (value: string, today: string) => string> = {
   day: (value, today) => `“${value}” is not a date. A lineup link uses a day like ${today}.`,
   round: (value) => `“${value}” is not a round. The rounds are nhl, nba, nfl and mixed.`,
-  mode: (value) => `“${value}” is not a game mode. The modes are streak, blitz, mystery and imposter.`,
+  mode: (value) => `“${value}” is not a game. The games are ${MODES.join(', ')}.`,
   league: (value) => `“${value}” is not a league. The leagues are nhl, nba and nfl.`,
 };
 
@@ -143,6 +172,18 @@ async function render(focus: boolean): Promise<void> {
     return;
   }
 
+  if (route.view === 'records') {
+    mount(recordsView({ today, pool: extrasFor(index.extras, today)?.id ?? null, app }), 'Your records', focus);
+    return;
+  }
+
+  if (route.view === 'packs') {
+    const ref = extrasFor(index.extras, today);
+    if (!ref) mount(noticeView({ title: 'Packs are not available yet', body: ['The themed packs have not been published on this site.'], today }), 'Packs', focus);
+    else mount(packsView({ today, poolId: ref.id }), 'Packs', focus);
+    return;
+  }
+
   if (route.view === 'mode') {
     await renderMode(route, index, today, token, focus);
     return;
@@ -157,7 +198,7 @@ async function render(focus: boolean): Promise<void> {
       return;
     }
     homeDay = today;
-    mount(lineupView({ day: today, today, home: true, justRolledOver, arcade, app }), SITE_NAME, focus);
+    mount(lineupView({ day: today, today, home: true, justRolledOver, arcade, extras: arcade, pool: extrasFor(index.extras, today)?.id ?? null, app }), SITE_NAME, focus);
     // Fetch today's questions now, so tapping a round shows question one at once.
     void loadDay(today).catch(() => undefined);
     return;
@@ -171,7 +212,11 @@ async function render(focus: boolean): Promise<void> {
 
   if (route.view === 'day') {
     const home = route.day === today;
-    mount(lineupView({ day: route.day, today, home, arcade: home && extrasFor(index.extras, today) !== null, app }), `Lineup for ${formatDayShort(route.day)}`, focus);
+    mount(
+      lineupView({ day: route.day, today, home, arcade: home && extrasFor(index.extras, today) !== null, extras: extrasFor(index.extras, route.day) !== null, pool: extrasFor(index.extras, route.day)?.id ?? null, app }),
+      `Lineup for ${formatDayShort(route.day)}`,
+      focus,
+    );
     void loadDay(route.day).catch(() => undefined);
     return;
   }
@@ -203,19 +248,41 @@ function stage(today: string): Stage {
   };
 }
 
-/** The arcade modes. Each loads only the one file it needs. */
-async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayIndex, today: string, token: number, focus: boolean): Promise<void> {
-  const name = MODE_NAME[route.mode];
+type OpenDaily = (stage: Stage, set: unknown, from: string, day: string, shown: DayShown, focus: boolean) => Screen;
 
-  if (route.mode === 'imposter') {
+/** The five daily games. Each one reads its own file and nothing else. */
+const OPEN_DAILY: Record<DailyModeId, OpenDaily> = {
+  cuts: (stage, set, from, day, shown, focus) => openCuts(stage, set as CutsSet, from, day, shown, focus),
+  squads: (stage, set, from, day, shown, focus) => openSquads(stage, set as SquadSet, from, day, shown, focus),
+  rank: (stage, set, from, day, shown, focus) => openRank(stage, set as RankSet, from, day, shown, focus),
+  bust: (stage, set, from, day, shown, focus) => openBust(stage, set as BustSet, from, day, shown, focus),
+  nameplate: (stage, set, from, day, shown, focus) => openNameplate(stage, set as NameplateSet, from, day, shown, focus),
+};
+
+/** Everything that is not one of the four rounds. Each mode loads only the one file it needs. */
+async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayIndex, today: string, token: number, focus: boolean): Promise<void> {
+  const name = route.mode === 'special' ? 'special' : MODE_NAME[route.mode];
+
+  if (route.mode === 'pack') {
+    await renderPack(route, index, today, token, focus);
+    return;
+  }
+
+  if (route.mode === 'imposter' || route.mode === 'closest') {
+    // Party games are the same every day: they use whatever version is current.
     const ref = extrasFor(index.extras, today);
     if (!ref) {
       mount(noticeView({ title: `${name} is not available yet`, body: ['This game has not been published on this site.'], today }), name, focus);
       return;
     }
     try {
-      const words = await loadExtras<PartySet>(ref.id, 'party');
-      if (token === renderToken) current = openImposter(stage(today), words, focus);
+      if (route.mode === 'imposter') {
+        const words = await loadExtras<PartySet>(ref.id, 'party');
+        if (token === renderToken) current = openImposter(stage(today), words, focus);
+      } else {
+        const pool = await loadExtras<ArcadePool>(ref.id, 'arcade');
+        if (token === renderToken) current = openClosest(stage(today), pool, focus);
+      }
     } catch (error) {
       if (token === renderToken) loadFailure(error, today, focus);
     }
@@ -259,14 +326,50 @@ async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayInd
       current = openMystery(stage(today), set, ref.from, league, route.day, inRounds, focus);
       return;
     }
+    if (isDailyMode(route.mode)) {
+      // A daily game never shows anything that would give away that day's four rounds.
+      const mode: DailyModeId = route.mode;
+      const [set, manifest] = await Promise.all([loadExtras<{ v: number; id: string }>(ref.id, mode), index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null)]);
+      if (token !== renderToken) return;
+      current = OPEN_DAILY[mode](stage(today), set, ref.from, route.day, dayShown(manifest), focus);
+      return;
+    }
     // Sudden Death and Blitz never deal a total that is in that day's daily rounds.
     const [pool, manifest] = await Promise.all([
       loadExtras<ArcadePool>(ref.id, 'arcade'),
       index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null),
     ]);
     if (token !== renderToken) return;
-    const exclude = manifest ? factsShown(Object.values(manifest.rounds).flat()) : new Set<string>();
+    const rounds = manifest ? Object.values(manifest.rounds).flat() : [];
+    if (route.mode === 'special') {
+      current = openSpecial(stage(today), pool, route.day, rounds, focus);
+      return;
+    }
+    const exclude = factsShown(rounds);
     current = route.mode === 'streak' ? openStreak(stage(today), pool, route.day, exclude, focus) : openBlitz(stage(today), pool, route.day, exclude, focus);
+  } catch (error) {
+    if (token === renderToken) loadFailure(error, today, focus);
+  }
+}
+
+/** A pack's page, or one of its sets. Packs are the same every day, so there is no date in their links. */
+async function renderPack(route: Extract<Route, { view: 'mode' }>, index: DayIndex, today: string, token: number, focus: boolean): Promise<void> {
+  const ref = extrasFor(index.extras, today);
+  const pack = packById(route.pack);
+  if (!ref || !pack) {
+    // No such pack: show the ones there are.
+    go(PACKS_SEARCH, true);
+    void render(focus);
+    return;
+  }
+  if (route.set === null || route.set > PACK_SETS) {
+    if (route.set !== null) go(packSearch(pack.id), true);
+    mount(packView({ pack, poolId: ref.id }), pack.name, focus);
+    return;
+  }
+  try {
+    const pool = await loadExtras<ArcadePool>(ref.id, 'arcade');
+    if (token === renderToken) current = openPackSet(stage(today), pool, pack, route.set - 1, focus);
   } catch (error) {
     if (token === renderToken) loadFailure(error, today, focus);
   }

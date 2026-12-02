@@ -1,6 +1,6 @@
 {
   "name": "daily-sports-picks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Mobile-first daily sports trivia. Static site, prebuilt question data, no backend.",

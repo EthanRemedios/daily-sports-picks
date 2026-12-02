@@ -1,22 +1,27 @@
 import { LEAGUES, LEAGUE_INFO, MECHANICS, STATS, type League, type Mechanic } from '../../src/shared/catalog';
 import { correctChoice, problemsWith } from '../../src/shared/evaluate';
-import { initialsOf, type ArcadePool, type MysteryLeague, type MysteryPlayer, type MysterySet, type PartySet, type PartyWord, type TeamsNote } from '../../src/shared/extras';
+import { initialsOf, type ArcadePool, type ExtrasFile, type MysteryLeague, type MysteryPlayer, type MysterySet, type PartySet, type PartyWord, type TeamsNote } from '../../src/shared/extras';
+import { PACKS, PACK_SETS, PACK_SET_SIZE, packSets } from '../../src/shared/packs';
 import { canonicalKey, factKeysOf, keyOf, subjectsOf } from '../../src/shared/keys';
 import { rngFor, shuffled, weightedIndex } from '../../src/shared/rng';
 import type { Question } from '../../src/shared/types';
-import { factProblems, indexFacts, recordKey, type FactRecord, type FactStore } from './facts';
+import { factProblems, indexFacts, placeProblems, recordKey, type FactRecord, type FactStore } from './facts';
+import { buildGames, checkGames, serializeGames, type GamesBundle } from './games';
 import { Pool, buildClosest, buildLine, buildMore, comparable, relativeGap, sourceRefs } from './generate';
 import { playerRef } from './ledger';
 import { CURRENT_TEAMS, nflTeamName, nhlTeamName } from './teams';
 import { TUNING } from './tuning';
 
 /**
- * The arcade modes run on three prebuilt files, generated here from the same
- * fact records as the daily lineups:
+ * Everything outside the four daily rounds runs on prebuilt files, generated
+ * from the same fact records as the daily lineups. Three are built here:
  *
- *   arcade.json   questions for Sudden Death and Blitz
+ *   arcade.json   questions for Sudden Death and Blitz (and the themed packs)
  *   mystery.json  the players behind Mystery Player, with their clues
  *   party.json    the word list for Imposter
+ *
+ * and five more, one per daily game, in games.ts. Together they are one
+ * version: published together, never changed afterwards.
  *
  * Nothing in them is written by hand except team names and the short list of
  * sports terms for the party mode, which are words, not statistics.
@@ -28,7 +33,7 @@ export const PARTY_PLAYERS = 40;
 /** No player appears more often than this in the arcade pool. */
 export const ARCADE_PLAYER_CAP = 4;
 
-export interface ExtrasBundle {
+export interface ExtrasBundle extends GamesBundle {
   arcade: ArcadePool;
   mystery: MysterySet;
   party: PartySet;
@@ -157,7 +162,7 @@ function buildArcade(facts: FactStore, usedKeys: ReadonlySet<string>, id: string
 
 // ------------------------------------------------------------------ mystery
 
-const POSITION_NAMES: Record<League, Record<string, string>> = {
+export const POSITION_NAMES: Record<League, Record<string, string>> = {
   nhl: { F: 'Forward', D: 'Defenseman' },
   nba: { G: 'Guard', F: 'Forward', C: 'Center' },
   nfl: { QB: 'Quarterback', RB: 'Running back', WR: 'Wide receiver', TE: 'Tight end' },
@@ -202,7 +207,7 @@ export function knownPlayers(facts: FactStore, league: League): Array<{ id: stri
     .map(({ id, name, records }) => ({ id, name, records }));
 }
 
-function seasonLeaders(facts: FactStore): Map<string, number> {
+export function seasonLeaders(facts: FactStore): Map<string, number> {
   const best = new Map<string, number>();
   for (const record of facts.records) {
     const key = `${record.league}|${record.stat}|${record.season}`;
@@ -329,16 +334,18 @@ function buildParty(facts: FactStore, id: string): PartySet {
 export function buildExtras(input: ExtrasInput): ExtrasBundle {
   const through = input.through ?? latestSeasons(input.facts);
   const facts = restrict(input.facts, through);
+  const mystery = buildMystery(facts, input.id, input.seed);
   return {
     arcade: buildArcade(facts, input.usedKeys, input.id, input.seed),
-    mystery: buildMystery(facts, input.id, input.seed),
+    mystery,
     party: buildParty(facts, input.id),
+    ...buildGames(facts, input.id, input.seed, mystery),
     through,
   };
 }
 
 /** One question, player or word per line: readable, and small diffs. */
-export function serializeExtras(bundle: ExtrasBundle): Record<'arcade' | 'mystery' | 'party', string> {
+export function serializeExtras(bundle: ExtrasBundle): Record<ExtrasFile, string> {
   const lines = (items: unknown[], indent: string): string => items.map((item) => `${indent}${JSON.stringify(item)}`).join(',\n');
   const { arcade, mystery, party } = bundle;
   const arcadeText = `{\n  "v": 1,\n  "id": ${JSON.stringify(arcade.id)},\n  "sources": ${JSON.stringify(arcade.sources)},\n  "questions": [\n${lines(arcade.questions, '    ')}\n  ]\n}\n`;
@@ -348,7 +355,7 @@ export function serializeExtras(bundle: ExtrasBundle): Record<'arcade' | 'myster
   }).join(',\n');
   const mysteryText = `{\n  "v": 1,\n  "id": ${JSON.stringify(mystery.id)},\n  "sources": ${JSON.stringify(mystery.sources)},\n  "leagues": {\n${leagues}\n  }\n}\n`;
   const partyText = `{\n  "v": 1,\n  "id": ${JSON.stringify(party.id)},\n  "words": [\n${lines(party.words, '    ')}\n  ]\n}\n`;
-  return { arcade: arcadeText, mystery: mysteryText, party: partyText };
+  return { arcade: arcadeText, mystery: mysteryText, party: partyText, ...serializeGames(bundle) };
 }
 
 // ------------------------------------------------------------------ checks
@@ -364,7 +371,7 @@ export interface ExtrasIssue {
  * used by daily lineups; `through` is the season range the version was built from.
  */
 export function checkExtras(
-  bundle: Pick<ExtrasBundle, 'arcade' | 'mystery' | 'party'>,
+  bundle: Omit<ExtrasBundle, 'through'>,
   facts: FactStore,
   dailyKeys: ReadonlySet<string>,
   through: Record<League, number>,
@@ -415,6 +422,7 @@ export function checkExtras(
       if (record.value !== subject.value) add(at, 'value', `${subject.name} shows ${subject.value}, the fact record says ${record.value}`);
       if (record.player !== subject.name) add(at, 'name', `"${subject.name}" should be "${record.player}"`);
       if (record.source !== question.source) add(at, 'source', 'question cites a different source than its fact');
+      for (const problem of placeProblems(subject, record, facts)) add(at, 'place', `${subject.name}: ${problem}`);
     });
     if (question.mechanic === 'more' && records.length === 2) {
       const [x, y] = records as [FactRecord, FactRecord];
@@ -435,6 +443,18 @@ export function checkExtras(
       if (Math.max(...counts) - Math.min(...counts) > 2) add(`${league} ${mechanic}`, 'answer balance', `correct positions are uneven: ${counts.join(', ')}`);
     }
   }
+
+  // ---- themed packs are rules over this pool: each must fill all of its sets, with no player twice in a set
+  for (const pack of PACKS) {
+    const sets = packSets(arcade.questions, arcade.id, pack);
+    if (sets.length < PACK_SETS) add(`pack ${pack.id}`, 'pack supply', `the pool fills ${sets.length} of ${PACK_SETS} sets`);
+    sets.forEach((set, at) => {
+      const players = set.flatMap((question) => subjectsOf(question).map((subject) => `${question.league}:${subject.id}`));
+      if (set.length !== PACK_SET_SIZE || new Set(players).size !== players.length) add(`pack ${pack.id} set ${at + 1}`, 'pack set', 'a set must have the full number of questions and no player twice');
+    });
+    if (PACKS.filter((other) => other.weekday === pack.weekday).length !== 1) add(`pack ${pack.id}`, 'pack weekday', 'each weekday must have exactly one pack');
+  }
+  if (PACKS.length !== 7) add('packs', 'pack weekday', `there are ${PACKS.length} packs for 7 weekdays`);
 
   // ---- mystery: every clue must be exactly what the fact records say
   const leaders = seasonLeaders(scoped);
@@ -492,6 +512,9 @@ export function checkExtras(
       if (!known) add(at, 'party', 'player is not in the fact records');
     }
   }
+
+  // ---- the five daily games
+  for (const issue of checkGames(bundle, scoped, bundle.mystery)) add(issue.where, issue.rule, issue.detail);
   return issues;
 }
 

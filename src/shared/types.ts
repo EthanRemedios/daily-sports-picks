@@ -24,6 +24,14 @@ export interface Subject {
   teams?: string[];
   /** True when the total is a combined figure across two or more teams. */
   combined?: true;
+  /**
+   * Where the total ranked that season among the leaders the game keeps: 1 for
+   * the leader, and players level on a total share a place. For NFL rushing and
+   * receiving the ranking is within the position. Added after launch, so optional.
+   */
+  place?: number;
+  /** True when another of those leaders had the same total. */
+  tied?: true;
 }
 
 interface QuestionBase {

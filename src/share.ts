@@ -31,6 +31,18 @@ export function buildShareText(input: ShareInput): string {
   return shareLines(ROUND_NAME[input.round], input.day, `${squares} ${score}/${input.results.length}`, input.url);
 }
 
+/** The day's themed special: the pack's name, and one square per question. */
+export function specialShareText(day: string, pack: string, results: readonly boolean[], url: string): string {
+  const squares = results.map((hit) => (hit ? HIT : MISS)).join('');
+  return shareLines(`${pack} special`, day, `${squares} ${results.filter(Boolean).length}/${results.length}`, url);
+}
+
+/** A set from a pack. Packs are not tied to a date, so there is no date line. */
+export function packShareText(pack: string, set: number, results: readonly boolean[], url: string): string {
+  const squares = results.map((hit) => (hit ? HIT : MISS)).join('');
+  return [`${SITE_NAME}: ${pack}, set ${set}`, `${squares} ${results.filter(Boolean).length}/${results.length}`, url].join('\n');
+}
+
 /** Sudden Death: how many in a row. Nothing about which questions. */
 export function streakShareText(day: string, streak: number, url: string): string {
   return shareLines('Sudden Death', day, `🔥 ${streak} in a row`, url);
@@ -46,6 +58,41 @@ export function mysteryShareText(day: string, league: string, solved: boolean, p
   const cost = clues === 1 ? '1 clue' : `${clues} clues`;
   const result = solved ? `🕵️ Solved for ${points} points, using ${cost}` : `🕵️ Not solved, after ${cost}`;
   return shareLines(`Mystery Player (${league})`, day, result, url);
+}
+
+/** Deep Cuts: where each answer finished, never who it was. `places` holds a place, or null for a miss, per league. */
+export function cutsShareText(day: string, places: ReadonlyArray<{ league: string; place: number | null }>, points: number, url: string): string {
+  const line = places.map((entry) => `${entry.league} ${entry.place === null ? '✖️' : `#${entry.place}`}`).join(' · ');
+  return shareLines('Deep Cuts', day, `⛏️ ${line} · ${points} points`, url);
+}
+
+const SQUAD_SQUARES = ['🟦', '🟩', '🟧', '🟪'];
+
+/** Squads: one row of squares per guess, colored by the group each name belonged to. No names, no headings. */
+export function squadsShareText(day: string, guesses: ReadonlyArray<readonly number[]>, solved: number, mistakes: number, url: string): string {
+  const rows = guesses.map((guess) => guess.map((group) => SQUAD_SQUARES[group] ?? MISS).join(''));
+  const summary = solved === 4 ? `Solved with ${mistakes === 0 ? 'no mistakes' : mistakes === 1 ? '1 mistake' : `${mistakes} mistakes`}` : `${solved} of 4 groups`;
+  return shareLines('Squads', day, [...rows, summary].join('\n'), url);
+}
+
+/** Blind Rank: one square per slot. */
+export function rankShareText(day: string, results: readonly boolean[], url: string): string {
+  const squares = results.map((hit) => (hit ? HIT : MISS)).join('');
+  return shareLines('Blind Rank', day, `${squares} ${results.filter(Boolean).length}/${results.length}`, url);
+}
+
+/** Bust: how close, and with how many cards. */
+export function bustShareText(day: string, total: string, target: string, cards: number, bust: boolean, url: string): string {
+  const result = bust ? `💥 Bust at ${total} of ${target}` : `🎯 ${total} of ${target} with ${cards === 1 ? '1 card' : `${cards} cards`}`;
+  return shareLines('Bust', day, result, url);
+}
+
+const PLATE_SQUARES = { place: '🟩', name: '🟨', none: '⬛' } as const;
+
+/** Nameplate: the grid of marks, never a letter. */
+export function nameplateShareText(day: string, rows: ReadonlyArray<ReadonlyArray<'place' | 'name' | 'none'>>, solved: boolean, limit: number, url: string): string {
+  const grid = rows.map((row) => row.map((mark) => PLATE_SQUARES[mark]).join(''));
+  return shareLines('Nameplate', day, [...grid, `${solved ? rows.length : 'X'}/${limit}`].join('\n'), url);
 }
 
 export type ShareOutcome = 'shared' | 'cancelled' | 'copied' | 'manual';

@@ -1,3 +1,4 @@
+import { takeNews } from '../celebrate';
 import { h } from '../dom';
 import { roundTier } from '../modes/tiers';
 import { challengeUrl } from '../router';
@@ -5,8 +6,8 @@ import { QUESTIONS_PER_ROUND, ROUNDS, ROUND_NAME } from '../shared/catalog';
 import { formatDayShort } from '../shared/dates';
 import { buildShareText } from '../share';
 import { icon } from '../sprites';
-import { results, score, type Attempt } from '../state';
-import { lineupLink, roundTile, shareBox, squares, tierBadge, topBar, type App } from './common';
+import { results, roundRecord, score, type Attempt } from '../state';
+import { lineupLink, newsBanner, roundTile, shareBox, squares, tierBadge, topBar, type App } from './common';
 
 const SCORE_LINE = ['Nothing landed this time.', 'One on the board.', 'Two on the board.', 'A hat trick.', 'One away from a perfect round.', 'Five for five. A perfect round.'];
 
@@ -37,6 +38,7 @@ export function resultView(attempt: Attempt, today: string, app: App): HTMLEleme
       ),
       squares(hits, QUESTIONS_PER_ROUND, 'Your answers, in order'),
       tierBadge(roundTier(total, QUESTIONS_PER_ROUND)),
+      newsBanner(takeNews(attempt.day, roundRecord(attempt.round)), { best: false }),
       h('p', { class: 'score__line' }, SCORE_LINE[total] ?? ''),
       shareBox(text),
     ),

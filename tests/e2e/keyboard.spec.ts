@@ -24,9 +24,11 @@ test.describe('keyboard play', () => {
     await openAt(page, NOW);
     await expect(page.locator('.keys')).toBeVisible(); // the keyboard hint shows where there is a keyboard
 
-    // Tab reaches the skip link, then the four play buttons, each with a clear ring.
+    // Tab reaches the skip link, the streak, then the four play buttons, each with a clear ring.
     await page.keyboard.press('Tab');
     expect((await focusRing(page)).text).toBe('Skip to the game');
+    await page.keyboard.press('Tab');
+    expect((await focusRing(page)).text).toBe('Start a streak: finish any game today');
     for (const name of ['NHL', 'NBA']) {
       await page.keyboard.press('Tab');
       const ring = await focusRing(page);
@@ -213,5 +215,108 @@ test.describe('keyboard play in the arcade', () => {
     await page.locator('.seat[data-seat="2"]').focus();
     await expect(card).toHaveAttribute('data-open', 'false');
     await page.keyboard.up('Enter');
+  });
+});
+
+test.describe('keyboard play in the daily games', () => {
+  test('Blind Rank takes 1 to 5, Bust takes 1, 2 and 3', async ({ page }) => {
+    await openAt(page, NOW, './?mode=rank');
+    await expect(page.locator('.keys')).toBeVisible();
+    await page.keyboard.press('3');
+    await expect(page.locator('.rank')).toHaveAttribute('data-placed', '1');
+    await expect(page.locator('.slot--filled')).toHaveAttribute('data-slot', '3');
+    // a taken slot does nothing, and neither does a key that is not a slot
+    await page.keyboard.press('3');
+    await page.keyboard.press('7');
+    await expect(page.locator('.rank')).toHaveAttribute('data-placed', '1');
+    for (const key of ['1', '2', '4', '5']) await page.keyboard.press(key);
+    await expect(page.locator('.result--rank')).toBeVisible();
+    expect(await page.evaluate(() => document.activeElement?.classList.contains('score'))).toBe(true);
+
+    await page.goto('./?mode=bust');
+    await expect(page.locator('.bust')).toHaveAttribute('data-card', '1');
+    await page.keyboard.press('2');
+    await expect(page.locator('.bust')).toHaveAttribute('data-card', '2');
+    await expect(page.locator('[data-pass]')).toHaveText('Pass (2 left)');
+    await page.keyboard.press('1');
+    await expect(page.locator('.bust')).toHaveAttribute('data-card', '3');
+    await expect(page.locator('.log__row')).toHaveCount(2);
+    await page.keyboard.press('3');
+    await expect(page.locator('.result--bust')).toHaveAttribute('data-bust', 'false');
+  });
+
+  test('Nameplate is typed: letters, Backspace and Enter', async ({ page }) => {
+    await openAt(page, NOW, './?mode=nameplate');
+    const letters = Number(await page.locator('.nameplate').getAttribute('data-letters'));
+    await page.keyboard.type('qw');
+    await expect(page.locator('.plate__row.is-current .plate__tile--typed')).toHaveCount(2);
+    await page.keyboard.press('Backspace');
+    await expect(page.locator('.plate__row.is-current .plate__tile--typed')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.plate__status')).toHaveText(`The name has ${letters} letters.`);
+    await page.keyboard.type('zxvjqwzx'.slice(0, letters - 1));
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.nameplate')).toHaveAttribute('data-guesses', '1');
+    await expect(page.locator('.plate__row[data-row="1"] .plate__tile[data-mark]')).toHaveCount(letters);
+    // shortcuts with a modifier are left to the browser
+    await page.keyboard.press('Control+r');
+    await expect(page.locator('.plate__row.is-current .plate__tile--typed')).toHaveCount(0);
+  });
+
+  test('Deep Cuts: type a name, arrow down to it, Enter to answer, N for the next board', async ({ page }) => {
+    await openAt(page, NOW, './?mode=cuts');
+    await page.locator('[data-guess]').focus();
+    await page.keyboard.type('an');
+    await expect(page.locator('.suggest__name').first()).toBeVisible();
+    // typing letters in the box never triggers a game shortcut
+    await expect(page.locator('.cuts')).toHaveAttribute('data-revealed', 'false');
+    await page.keyboard.press('ArrowDown');
+    const ring = await focusRing(page);
+    expect(ring.tag).toBe('button');
+    expect(ring.visible).toBe(true);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.cuts')).toHaveAttribute('data-revealed', 'true');
+    expect((await focusRing(page)).text).toBe('Next board');
+    await page.keyboard.press('n');
+    await expect(page.locator('.cuts')).toHaveAttribute('data-board', '2');
+    expect(await page.evaluate(() => document.activeElement?.classList.contains('sheet__ask'))).toBe(true);
+  });
+
+  test('Squads: tiles are buttons, and Submit is reached with Tab', async ({ page }) => {
+    await openAt(page, NOW, './?mode=squads');
+    await page.locator('.grid__tile').first().focus();
+    for (let i = 0; i < 4; i += 1) {
+      await page.keyboard.press('Space');
+      // the tile keeps focus when it is picked, so the next Tab moves on from it
+      expect(await page.evaluate(() => document.activeElement?.classList.contains('is-picked'))).toBe(true);
+      if (i < 3) await page.keyboard.press('Tab');
+    }
+    await expect(page.locator('.grid__tile.is-picked')).toHaveCount(4);
+    await page.locator('[data-submit]').focus();
+    expect((await focusRing(page)).visible).toBe(true);
+    await page.keyboard.press('Enter');
+    // either a group or a mistake: the guess went in
+    const solved = Number(await page.locator('.squads').getAttribute('data-solved'));
+    const mistakes = Number(await page.locator('.squads').getAttribute('data-mistakes'));
+    expect(solved + mistakes).toBe(1);
+  });
+
+  test('Closest Wins: type a number and press Enter, then N for the next round', async ({ page }) => {
+    await openAt(page, NOW, './?mode=closest');
+    await page.locator('[data-start]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.party--guess')).toBeVisible();
+    // the number box has focus as soon as it is somebody's turn
+    expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-guess'))).toBe(true);
+    await page.keyboard.type('120');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.lock.is-in')).toHaveCount(1);
+    expect(await page.evaluate(() => document.activeElement?.hasAttribute('data-guess'))).toBe(true);
+    await page.keyboard.type('3');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.party--reveal')).toBeVisible();
+    expect(await page.evaluate(() => document.activeElement?.classList.contains('score'))).toBe(true);
+    await page.keyboard.press('n');
+    await expect(page.locator('.party--guess')).toHaveAttribute('data-round', '2');
   });
 });

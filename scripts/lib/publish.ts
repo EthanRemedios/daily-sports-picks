@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { addDays, dayRange, isDay } from '../../src/shared/dates';
 import type { DayIndex, DayManifest } from '../../src/shared/types';
-import type { ExtrasRef } from '../../src/shared/extras';
+import { EXTRAS_FILES, type ExtrasRef } from '../../src/shared/extras';
 import { buildExtras, serializeExtras, type ExtrasBundle } from './extras';
 import { loadFacts, type FactStore } from './facts';
 import { EMPTY_BLOCKLIST, generate, type Blocklist, type Relaxation } from './generate';
@@ -206,7 +206,7 @@ export function publishExtras(options: ExtrasOptions): ExtrasResult {
   const entry: LedgerExtras = {
     from,
     through: bundle.through,
-    files: { arcade: sha256(text.arcade), mystery: sha256(text.mystery), party: sha256(text.party) },
+    files: Object.fromEntries(EXTRAS_FILES.map((name) => [name, sha256(text[name])])),
     arcade: bundle.arcade.questions.map((question) => ({ id: question.id, key: question.key })),
   };
   const nextLedger: Ledger = { ...ledger, extras: { ...(ledger.extras ?? {}), [id]: entry } };
@@ -222,7 +222,7 @@ export function publishExtras(options: ExtrasOptions): ExtrasResult {
 
   const written: string[] = [];
   if (!options.dryRun) {
-    for (const name of ['arcade', 'mystery', 'party'] as const) {
+    for (const name of EXTRAS_FILES) {
       const file = extrasFile(paths, id, name);
       writeText(file, text[name], { exclusive: true });
       written.push(file);

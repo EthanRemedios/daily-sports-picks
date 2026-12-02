@@ -3,7 +3,7 @@ import { addDays, daysBetween, isDay } from '../../src/shared/dates';
 import { correctChoice, distances, problemsWith } from '../../src/shared/evaluate';
 import { canonicalKey } from '../../src/shared/keys';
 import type { ClosestQuestion, DayManifest, LineQuestion, MoreQuestion, Question, SourceRef, Subject } from '../../src/shared/types';
-import { recordKey, type FactRecord, type FactStore } from './facts';
+import { recordKey, standings, type FactRecord, type FactStore, type Standing } from './facts';
 import { History, playerRef, type Ledger } from './ledger';
 import { eraOfSeason, planDay, type Slot } from './rotation';
 import { rngFor, unitFor, weightedIndex } from '../../src/shared/rng';
@@ -103,6 +103,14 @@ interface DayState {
   seasons: Map<League, Set<number>>;
 }
 
+/**
+ * Where each record finished that season, filled in whenever a Pool is built
+ * over the records. Kept beside the records rather than passed through every
+ * builder, so a question's subjects carry their place without the builders
+ * needing to know how it is worked out.
+ */
+const STANDING = new WeakMap<FactRecord, Standing>();
+
 /** The fact records, indexed the ways the generators need them. */
 export class Pool {
   readonly byLeagueStat = new Map<string, FactRecord[]>();
@@ -135,6 +143,8 @@ export class Pool {
     for (const [ref, entry] of counts) {
       this.familiarity.set(ref, familiarity(entry.records, familiarRecords.get(entry.league) ?? 1, entry.bestRank));
     }
+    const places = standings(store.records);
+    for (const record of store.records) STANDING.set(record, places.get(recordKey(record)) as Standing);
     for (const [league, set] of seasonSets) this.seasons.set(league, [...set].sort((x, y) => x - y));
     for (const [key, records] of this.byLeagueStat) {
       const values = records.map((record) => record.value);
@@ -171,7 +181,17 @@ function subjectOf(record: FactRecord): Subject {
   const subject: Subject = { id: record.playerId, name: record.player, value: record.value };
   if (record.teams && record.teams.length > 0) subject.teams = record.teams;
   if (record.combined) subject.combined = true;
+  const standing = STANDING.get(record);
+  if (standing) {
+    subject.place = standing.place;
+    if (standing.tied) subject.tied = true;
+  }
   return subject;
+}
+
+/** Where a record finished that season, if a Pool has been built over it. */
+export function standingOf(record: FactRecord): Standing | undefined {
+  return STANDING.get(record);
 }
 
 function baseOf(record: FactRecord, ids: string[]) {

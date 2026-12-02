@@ -62,6 +62,38 @@ export function newMystery(league: League, day: string, player: MysteryPlayer, p
   return { league, day, practice, player, asked: [], wrong: [], status: 'playing' };
 }
 
+/** What is kept of the day's game between visits. */
+export interface MysterySaved {
+  /** The player the game was about, so a saved game is never applied to someone else. */
+  player: string;
+  asked: string[];
+  wrong: string[];
+  status: string;
+}
+
+export function saveMystery(game: MysteryGame): MysterySaved {
+  return { player: game.player.id, asked: [...game.asked], wrong: [...game.wrong], status: game.status };
+}
+
+/** Put a saved game back. Anything that does not fit is dropped rather than trusted. */
+export function resumeMystery(game: MysteryGame, saved: MysterySaved | null): void {
+  if (!saved || saved.player !== game.player.id || !Array.isArray(saved.asked) || !Array.isArray(saved.wrong)) return;
+  for (const id of saved.asked) {
+    const clue = CLUES.find((entry) => entry.id === id);
+    if (clue && !game.asked.includes(clue.id)) game.asked.push(clue.id);
+  }
+  for (const name of saved.wrong) {
+    if (typeof name === 'string' && name !== game.player.name && !game.wrong.includes(name) && game.wrong.length < MAX_WRONG_GUESSES) game.wrong.push(name);
+  }
+  if (saved.status === 'solved') game.status = 'solved';
+  else if (saved.status === 'lost' || game.wrong.length >= MAX_WRONG_GUESSES) game.status = 'lost';
+}
+
+/** The id a league's mystery player is saved and counted under. */
+export function mysteryRecord(league: League): string {
+  return `mystery:${league}`;
+}
+
 export function pointsLeft(game: MysteryGame): number {
   const spent = game.asked.reduce((sum, id) => sum + (CLUES.find((clue) => clue.id === id)?.cost ?? 0), 0);
   return Math.max(0, START_POINTS - spent - game.wrong.length * WRONG_GUESS_COST);

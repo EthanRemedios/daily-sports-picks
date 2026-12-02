@@ -1,4 +1,4 @@
-import { isCorrect } from '../shared/evaluate';
+import { choiceCount, isCorrect } from '../shared/evaluate';
 import type { Question } from '../shared/types';
 import { ADVANCE_GUARD_MS } from '../state';
 
@@ -21,10 +21,12 @@ export interface StreakRun {
   over: boolean;
   missed: boolean;
   answeredAt: number;
+  /** Every choice made so far, in order. This is what is saved between visits. */
+  answers: number[];
 }
 
 export function newStreak(day: string, deck: readonly Question[], practice: boolean): StreakRun {
-  return { day, practice, deck, index: 0, streak: 0, revealed: false, choice: null, over: deck.length === 0, missed: false, answeredAt: 0 };
+  return { day, practice, deck, index: 0, streak: 0, revealed: false, choice: null, over: deck.length === 0, missed: false, answeredAt: 0, answers: [] };
 }
 
 export function streakQuestion(run: StreakRun): Question | undefined {
@@ -38,6 +40,7 @@ export function answerStreak(run: StreakRun, choice: number, now: number): boole
   run.choice = choice;
   run.revealed = true;
   run.answeredAt = now;
+  run.answers.push(choice);
   if (isCorrect(question, choice)) run.streak += 1;
   else run.missed = true;
   return true;
@@ -52,6 +55,20 @@ export function advanceStreak(run: StreakRun, now: number): boolean {
   if (run.missed || run.index + 1 >= run.deck.length) run.over = true;
   else run.index += 1;
   return true;
+}
+
+/**
+ * Carry a run on from the answers given on an earlier visit. Each is played
+ * through the same rules, so a run that had ended is ended again; anything
+ * that does not fit the deck stops the replay there.
+ */
+export function resumeStreak(run: StreakRun, answers: readonly number[]): void {
+  for (const choice of answers) {
+    const question = streakQuestion(run);
+    if (!question || !Number.isInteger(choice) || choice < 0 || choice >= choiceCount(question)) return;
+    answerStreak(run, choice, 0);
+    advanceStreak(run, ADVANCE_GUARD_MS);
+  }
 }
 
 /** True when every question in the deck was answered correctly. */

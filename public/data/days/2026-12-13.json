@@ -37,7 +37,9 @@
           "value": 42,
           "teams": [
             "WPG"
-          ]
+          ],
+          "place": 9,
+          "tied": true
         },
         "options": [
           30,
@@ -62,7 +64,8 @@
           "value": 65,
           "teams": [
             "TBL"
-          ]
+          ],
+          "place": 8
         },
         "b": {
           "id": "8479323",
@@ -70,7 +73,8 @@
           "value": 63,
           "teams": [
             "NYR"
-          ]
+          ],
+          "place": 10
         }
       },
       {
@@ -90,7 +94,8 @@
           "value": 79,
           "teams": [
             "BOS"
-          ]
+          ],
+          "place": 29
         },
         "benchmark": 85
       },
@@ -111,7 +116,9 @@
           "value": 40,
           "teams": [
             "DAL"
-          ]
+          ],
+          "place": 28,
+          "tied": true
         },
         "options": [
           24,
@@ -136,7 +143,8 @@
           "value": 41,
           "teams": [
             "SJS"
-          ]
+          ],
+          "place": 3
         },
         "b": {
           "id": "8470621",
@@ -144,7 +152,8 @@
           "value": 43,
           "teams": [
             "ANA"
-          ]
+          ],
+          "place": 2
         }
       }
     ],
@@ -166,7 +175,8 @@
           "value": 215,
           "teams": [
             "Minnesota Timberwolves"
-          ]
+          ],
+          "place": 14
         },
         "benchmark": 230
       },
@@ -187,13 +197,16 @@
           "value": 495,
           "teams": [
             "Milwaukee Bucks"
-          ]
+          ],
+          "place": 12,
+          "tied": true
         },
         "b": {
           "id": "3468",
           "name": "Russell Westbrook",
           "value": 551,
-          "combined": true
+          "combined": true,
+          "place": 6
         }
       },
       {
@@ -213,7 +226,8 @@
           "value": 1359,
           "teams": [
             "Atlanta Hawks"
-          ]
+          ],
+          "place": 36
         },
         "options": [
           1200,
@@ -236,7 +250,8 @@
           "id": "2753",
           "name": "Raymond Felton",
           "value": 625,
-          "combined": true
+          "combined": true,
+          "place": 7
         },
         "benchmark": 700
       },
@@ -257,7 +272,8 @@
           "value": 218,
           "teams": [
             "Houston Rockets"
-          ]
+          ],
+          "place": 8
         },
         "b": {
           "id": "3024",
@@ -265,7 +281,8 @@
           "value": 193,
           "teams": [
             "Philadelphia 76ers"
-          ]
+          ],
+          "place": 14
         }
       }
     ],
@@ -284,7 +301,9 @@
         "subject": {
           "id": "00-0027696",
           "name": "Jimmy Graham",
-          "value": 10
+          "value": 10,
+          "place": 2,
+          "tied": true
         },
         "options": [
           9,
@@ -306,7 +325,8 @@
         "subject": {
           "id": "00-0022924",
           "name": "Ben Roethlisberger",
-          "value": 5129
+          "value": 5129,
+          "place": 1
         },
         "benchmark": 4700
       },
@@ -324,12 +344,14 @@
         "a": {
           "id": "00-0039139",
           "name": "Jahmyr Gibbs",
-          "value": 1223
+          "value": 1223,
+          "place": 7
         },
         "b": {
           "id": "00-0033280",
           "name": "Christian McCaffrey",
-          "value": 1202
+          "value": 1202,
+          "place": 8
         }
       },
       {
@@ -346,7 +368,9 @@
         "subject": {
           "id": "00-0029697",
           "name": "Coby Fleener",
-          "value": 8
+          "value": 8,
+          "place": 18,
+          "tied": true
         },
         "benchmark": 10
       },
@@ -364,7 +388,8 @@
         "subject": {
           "id": "00-0027939",
           "name": "Cam Newton",
-          "value": 3379
+          "value": 3379,
+          "place": 15
         },
         "options": [
           2850,
@@ -388,7 +413,9 @@
         "subject": {
           "id": "00-0030035",
           "name": "Adam Thielen",
-          "value": 6
+          "value": 6,
+          "place": 23,
+          "tied": true
         },
         "benchmark": 5
       },
@@ -409,7 +436,9 @@
           "value": 100,
           "teams": [
             "COL"
-          ]
+          ],
+          "place": 7,
+          "tied": true
         },
         "options": [
           90,
@@ -435,7 +464,8 @@
           "value": 441,
           "teams": [
             "Denver Nuggets"
-          ]
+          ],
+          "place": 8
         },
         "b": {
           "id": "2806",
@@ -443,7 +473,8 @@
           "value": 468,
           "teams": [
             "Toronto Raptors"
-          ]
+          ],
+          "place": 6
         }
       },
       {
@@ -460,7 +491,8 @@
         "subject": {
           "id": "00-0019596",
           "name": "Tom Brady",
-          "value": 4770
+          "value": 4770,
+          "place": 3
         },
         "options": [
           3900,
@@ -486,7 +518,9 @@
           "value": 23,
           "teams": [
             "CHI"
-          ]
+          ],
+          "place": 5,
+          "tied": true
         },
         "benchmark": 20
       }

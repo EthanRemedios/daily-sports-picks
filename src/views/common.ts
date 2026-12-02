@@ -1,12 +1,14 @@
 import { surfaceArt } from '../art';
+import type { News } from '../celebrate';
 import { h, srOnly } from '../dom';
-import { MODE_NAME, ARCHIVE_SEARCH, HOME_SEARCH, daySearch, modeSearch, roundSearch, type ModeId } from '../router';
+import { MODE_NAME, ARCHIVE_SEARCH, HOME_SEARCH, RECORDS_SEARCH, daySearch, modeSearch, roundSearch, type ModeId } from '../router';
 import { QUESTIONS_PER_ROUND, ROUND_NAME, type RoundId } from '../shared/catalog';
 import { formatDayShort } from '../shared/dates';
 import type { SourceRef } from '../shared/types';
 import { canShareNatively, shareText } from '../share';
-import { flicker, icon, mark } from '../sprites';
-import { getAttempt, isFinished, results, score } from '../state';
+import { flicker, icon, mark, type SpriteName } from '../sprites';
+import { getAttempt, isFinished, results, roundRecord, type RoundSaved } from '../state';
+import { store } from '../store';
 import type { Tier } from '../modes/tiers';
 import { TIERS } from '../modes/tiers';
 
@@ -45,18 +47,24 @@ export function squares(hits: readonly boolean[], total: number, label: string):
 
 /** One of the four big play buttons. It is a real link, so it also works as a shareable address. */
 export function roundTile(day: string, round: RoundId, options: { small?: boolean; shortcut?: number } = {}): HTMLAnchorElement {
+  // What is on screen comes from the attempt in memory, or from what was saved on an earlier visit.
   const attempt = getAttempt(day, round);
+  const saved = attempt ? null : store.state<RoundSaved>(day, roundRecord(round));
+  const hits = attempt ? results(attempt) : (saved?.hits ?? []);
+  const answered = attempt ? attempt.answers.length : hits.length;
+  const done = attempt ? isFinished(attempt) : hits.length >= QUESTIONS_PER_ROUND;
+  const right = hits.filter(Boolean).length;
   let status: HTMLElement;
-  if (attempt && isFinished(attempt)) {
+  if (done) {
     status = h(
       'span',
       { class: 'tile__sub tile__sub--done' },
-      options.small ? `${score(attempt)} of ${QUESTIONS_PER_ROUND}` : `You got ${score(attempt)} of ${QUESTIONS_PER_ROUND}`,
+      options.small ? `${right} of ${QUESTIONS_PER_ROUND}` : `You got ${right} of ${QUESTIONS_PER_ROUND}`,
       // The small tiles under a result have no room for five squares; the score says it.
-      options.small ? null : squares(results(attempt), QUESTIONS_PER_ROUND, 'Your answers'),
+      options.small ? null : squares(hits, QUESTIONS_PER_ROUND, 'Your answers'),
     );
-  } else if (attempt && (attempt.index > 0 || attempt.revealed)) {
-    const at = Math.min(attempt.index + 1, QUESTIONS_PER_ROUND);
+  } else if (answered > 0 || attempt?.revealed) {
+    const at = Math.min((attempt ? attempt.index : answered) + 1, QUESTIONS_PER_ROUND);
     status = h('span', { class: 'tile__sub' }, options.small ? 'Continue' : `Continue at question ${at}`);
   } else {
     status = h('span', { class: 'tile__sub' }, options.small ? 'Play' : TILE_COPY, options.small ? null : srOnly(`, ${TILE_SPOKEN[round]}`));
@@ -81,22 +89,60 @@ const MODE_COPY: Record<ModeId, string> = {
   streak: 'Go until you miss',
   blitz: 'Beat the clock',
   mystery: 'Ask, then name him',
-  imposter: 'Pass-and-play party game',
+  imposter: 'Pass-and-play bluffing',
+  closest: 'Pass-and-play number duel',
+  cuts: 'Name a top-ten finisher',
+  squads: 'Find four groups of four',
+  rank: 'Order five seasons, sight unseen',
+  bust: 'Get close, never over',
+  nameplate: 'Spell the surname',
+  special: 'Five themed questions',
+  pack: 'Themed question packs',
+};
+
+const MODE_ICON: Record<Exclude<ModeId, 'streak'>, SpriteName> = {
+  blitz: 'clock',
+  mystery: 'mystery',
+  imposter: 'mask',
+  closest: 'target',
+  cuts: 'board',
+  squads: 'grid',
+  rank: 'podium',
+  bust: 'card',
+  nameplate: 'jersey',
+  special: 'star',
+  pack: 'box',
 };
 
 function modeSprite(mode: ModeId): Element {
   if (mode === 'streak') return flicker(3);
-  return icon(mode === 'blitz' ? 'clock' : mode === 'mystery' ? 'mystery' : 'mask', { scale: 3 });
+  return icon(MODE_ICON[mode], { scale: 3 });
 }
 
-/** A card on the arcade shelf. */
-export function modeCard(mode: ModeId): HTMLAnchorElement {
+export interface ModeCardOptions {
+  /** A dated link, for a day other than today. */
+  day?: string | null;
+  /** Shown in place of the description: a result, or "Continue". */
+  status?: string | null;
+  /** True when the status is a finished result. */
+  done?: boolean;
+  /** Replaces the name on the card. */
+  name?: string;
+  /** Replaces the description. */
+  copy?: string;
+  /** Replaces the link. */
+  search?: string;
+}
+
+/** A card on one of the shelves under the four rounds. */
+export function modeCard(mode: ModeId, options: ModeCardOptions = {}): HTMLAnchorElement {
+  const search = options.search ?? modeSearch(mode, options.day);
   return h(
     'a',
-    { class: 'mode', href: modeSearch(mode), 'data-nav': modeSearch(mode), 'data-mode': mode },
+    { class: `mode${options.done ? ' is-done' : ''}`, href: search, 'data-nav': search, 'data-mode': mode },
     h('span', { class: 'mode__art' }, modeSprite(mode)),
-    h('span', { class: 'mode__name' }, MODE_NAME[mode]),
-    h('span', { class: 'mode__sub' }, MODE_COPY[mode]),
+    h('span', { class: 'mode__name' }, options.name ?? MODE_NAME[mode]),
+    h('span', { class: `mode__sub${options.status ? ' mode__sub--status' : ''}` }, options.status ?? options.copy ?? MODE_COPY[mode]),
   );
 }
 
@@ -107,6 +153,11 @@ export function keyboardHint(text: string): HTMLElement {
 
 function backLink(text: string, href: string, search: string, home: boolean): HTMLAnchorElement {
   return h('a', { class: 'back', href, 'data-nav': search, ...(home ? { 'data-home': true } : {}) }, mark('back', 2), h('span', {}, text));
+}
+
+/** A back link to any place in the site. */
+export function backTo(text: string, search: string): HTMLAnchorElement {
+  return backLink(text, search, search, false);
 }
 
 export function homeLink(text: string, className = 'link'): HTMLAnchorElement {
@@ -120,6 +171,10 @@ export function lineupLink(day: string, today: string, text: string, className =
   if (day === today) return homeLink(text, className);
   if (className === 'back') return backLink(text, daySearch(day), daySearch(day), false);
   return h('a', { class: className, href: daySearch(day), 'data-nav': daySearch(day) }, text);
+}
+
+export function recordsLink(text: string, className = 'link'): HTMLAnchorElement {
+  return h('a', { class: className, href: RECORDS_SEARCH, 'data-nav': RECORDS_SEARCH }, text);
 }
 
 export function archiveLink(text: string): HTMLAnchorElement {
@@ -151,6 +206,21 @@ export function tierBadge(tier: Tier): HTMLElement {
     { class: 'tier', 'data-tier': tier },
     h('span', { class: 'tier__stars', 'aria-hidden': 'true' }, ...Array.from({ length: rung }, () => icon('star', { scale: 2 }))),
     h('span', { class: 'tier__name' }, tier),
+  );
+}
+
+/** The fuss a result screen makes when there is news: the streak kept alive, a best beaten. */
+export function newsBanner(news: News | null, options: { best?: boolean; bestText?: string } = {}): HTMLElement | null {
+  if (!news) return null;
+  const best = news.best && options.best !== false;
+  if (news.streak === null && !best) return null;
+  return h(
+    'div',
+    { class: 'news' },
+    news.streak !== null
+      ? h('p', { class: 'news__item news__item--streak', 'data-news': 'streak' }, flicker(2), h('span', {}, news.streak === 1 ? 'Streak started: day 1' : `${news.streak}-day streak`))
+      : null,
+    best ? h('p', { class: 'news__item news__item--best', 'data-news': 'best' }, icon('medal', { scale: 2 }), h('span', {}, options.bestText ?? 'New personal best')) : null,
   );
 }
 

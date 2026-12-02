@@ -4,23 +4,46 @@ import { isDay } from './shared/dates';
 /**
  * The whole site is one page. Where you are is in the query string:
  *
- *   /                              today's lineup and the arcade
+ *   /                              today's lineup and everything else to play
  *   /?day=2026-12-01               one day's four rounds
  *   /?day=2026-12-01&round=nba     one round (the challenge link people share)
- *   /?mode=streak&day=2026-12-01   an arcade mode with that day's deck
+ *   /?mode=squads&day=2026-12-01   a daily game, or an arcade mode with that day's deck
  *   /?mode=mystery&league=nba      Mystery Player for one league
- *   /?mode=imposter                the party game
+ *   /?mode=special&day=2026-12-01  that day's themed round
+ *   /?mode=pack&pack=throwback     a themed pack; add &set=2 for one of its sets
+ *   /?view=packs                   every pack
+ *   /?mode=imposter                a party game (no date: the same game every day)
  *   /?view=archive                 every published day so far
+ *   /?view=records                 streak and records kept on this device
  */
-export const MODES = ['streak', 'blitz', 'mystery', 'imposter'] as const;
+export const DAILY_MODES = ['cuts', 'squads', 'rank', 'bust', 'nameplate'] as const;
+export const ARCADE_MODES = ['streak', 'blitz', 'mystery'] as const;
+export const PARTY_MODES = ['imposter', 'closest'] as const;
+export const MODES = [...ARCADE_MODES, ...PARTY_MODES, ...DAILY_MODES, 'special', 'pack'] as const;
 export type ModeId = (typeof MODES)[number];
+export type DailyModeId = (typeof DAILY_MODES)[number];
 
 export const MODE_NAME: Record<ModeId, string> = {
   streak: 'Sudden Death',
   blitz: 'Blitz',
   mystery: 'Mystery Player',
   imposter: 'Imposter',
+  closest: 'Closest Wins',
+  cuts: 'Deep Cuts',
+  squads: 'Squads',
+  rank: 'Blind Rank',
+  bust: 'Bust',
+  nameplate: 'Nameplate',
+  special: 'Today’s Special',
+  pack: 'Packs',
 };
+
+/** Modes that are the same game every day, so their links carry no date. */
+const UNDATED: readonly ModeId[] = [...PARTY_MODES, 'pack'];
+
+export function isDailyMode(mode: ModeId): mode is DailyModeId {
+  return (DAILY_MODES as readonly string[]).includes(mode);
+}
 
 export function isModeId(value: unknown): value is ModeId {
   return typeof value === 'string' && (MODES as readonly string[]).includes(value);
@@ -30,8 +53,10 @@ export type Route =
   | { view: 'home' }
   | { view: 'day'; day: string }
   | { view: 'round'; day: string; round: RoundId; pinned: boolean }
-  | { view: 'mode'; mode: ModeId; day: string; pinned: boolean; league: League | null }
+  | { view: 'mode'; mode: ModeId; day: string; pinned: boolean; league: League | null; pack: string | null; set: number | null }
   | { view: 'archive' }
+  | { view: 'records' }
+  | { view: 'packs' }
   | { view: 'invalid'; reason: 'day' | 'round' | 'mode' | 'league'; value: string };
 
 /**
@@ -55,10 +80,23 @@ export function parseRoute(search: string, today: string): Route {
     return { view: 'round', day: day ?? today, round: round as RoundId, pinned: day !== null };
   }
   if (mode !== null) {
-    return { view: 'mode', mode: mode as ModeId, day: day ?? today, pinned: day !== null, league: mode === 'mystery' ? (league as League | null) : null };
+    const pack = params.get('pack');
+    const set = params.get('set');
+    return {
+      view: 'mode',
+      mode: mode as ModeId,
+      day: day ?? today,
+      pinned: day !== null,
+      league: mode === 'mystery' ? (league as League | null) : null,
+      pack: mode === 'pack' && pack && /^[a-z0-9-]{1,32}$/.test(pack) ? pack : null,
+      // Sets are numbered from 1 in a link.
+      set: mode === 'pack' && set && /^[1-9]\d?$/.test(set) ? Number(set) : null,
+    };
   }
   if (day !== null) return { view: 'day', day };
   if (params.get('view') === 'archive') return { view: 'archive' };
+  if (params.get('view') === 'records') return { view: 'records' };
+  if (params.get('view') === 'packs') return { view: 'packs' };
   return { view: 'home' };
 }
 
@@ -70,15 +108,19 @@ export function daySearch(day: string): string {
   return `?day=${day}`;
 }
 
-/** The party game has no day: it is the same game every day. */
-export function modeSearch(mode: ModeId, day?: string | null, league?: League | null): string {
+/** Party games and packs have no day: they are the same every day. */
+export function modeSearch(mode: ModeId, day?: string | null, league?: League | null, pack?: string | null, set?: number | null): string {
   const parts = [`mode=${mode}`];
   if (mode === 'mystery' && league) parts.push(`league=${league}`);
-  if (day && mode !== 'imposter') parts.push(`day=${day}`);
+  if (mode === 'pack' && pack) parts.push(`pack=${pack}`);
+  if (mode === 'pack' && pack && set) parts.push(`set=${set}`);
+  if (day && !UNDATED.includes(mode)) parts.push(`day=${day}`);
   return `?${parts.join('&')}`;
 }
 
 export const ARCHIVE_SEARCH = '?view=archive';
+export const RECORDS_SEARCH = '?view=records';
+export const PACKS_SEARCH = '?view=packs';
 export const HOME_SEARCH = '';
 
 function withSearch(pageUrl: string, search: string): string {
@@ -101,4 +143,13 @@ export function challengeUrl(pageUrl: string, day: string, round: RoundId): stri
 /** The exact link to share for an arcade run. */
 export function modeChallengeUrl(pageUrl: string, mode: ModeId, day: string, league?: League | null): string {
   return withSearch(pageUrl, modeSearch(mode, day, league));
+}
+
+/** The link to one set of a pack. */
+export function packSearch(pack: string, set?: number | null): string {
+  return modeSearch('pack', null, null, pack, set);
+}
+
+export function packChallengeUrl(pageUrl: string, pack: string, set: number): string {
+  return withSearch(pageUrl, packSearch(pack, set));
 }

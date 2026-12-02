@@ -1,11 +1,12 @@
-import { askLine, choiceLabels, contextLine, explainLine, hintLine, revealLines, verdictLine } from '../copy';
+import { askLine, choiceLabels, closeCall, contextLine, explainLine, hintLine, kickerLine, revealLines, verdictLine } from '../copy';
 import { h, srOnly } from '../dom';
+import { counted } from '../fx';
 import { QUESTIONS_PER_ROUND, ROUND_NAME } from '../shared/catalog';
 import { formatDayCompact } from '../shared/dates';
 import { correctChoice, distances, isCorrect } from '../shared/evaluate';
 import { formatNumber } from '../shared/format';
 import type { DayManifest, Question, SourceRef } from '../shared/types';
-import { mark } from '../sprites';
+import { flicker, icon, mark } from '../sprites';
 import { currentQuestion, results, type Attempt } from '../state';
 import { tape } from '../tape';
 import { keyboardHint, lineupLink, sourceLine, topBar } from './common';
@@ -20,16 +21,27 @@ export function showName(name: string): string {
   return name.replace(/'/g, '’');
 }
 
-function progress(attempt: Attempt): HTMLElement {
-  const done = results(attempt);
-  const items = Array.from({ length: QUESTIONS_PER_ROUND }, (_, i) => {
+/** How many of the latest answers in a row were right. */
+export function hitRun(hits: readonly boolean[]): number {
+  let run = 0;
+  for (let i = hits.length - 1; i >= 0 && hits[i]; i -= 1) run += 1;
+  return run;
+}
+
+/**
+ * The row of boxes above a question: one per question, marked as they are
+ * answered. `done` is the result of each answered question, `index` the one on screen.
+ */
+export function progressBar(done: readonly boolean[], index: number, total: number = QUESTIONS_PER_ROUND): HTMLElement {
+  const items = Array.from({ length: total }, (_, i) => {
     const hit = done[i];
-    const current = i === attempt.index;
+    const current = i === index;
     const state = hit === undefined ? (current ? 'now' : 'todo') : hit ? 'hit' : 'miss';
     const text = hit === undefined ? (current ? 'current question' : 'not answered yet') : hit ? 'correct' : 'missed';
     return h(
       'li',
-      { class: `progress__step progress__step--${state}`, ...(current ? { 'aria-current': 'step' } : {}) },
+      // The box for the answer just given is the newest mark on the row.
+      { class: `progress__step progress__step--${state}${hit !== undefined && i === done.length - 1 && current ? ' is-new' : ''}`, ...(current ? { 'aria-current': 'step' } : {}) },
       hit === undefined ? h('span', { 'aria-hidden': 'true' }, String(i + 1)) : mark(hit ? 'check' : 'cross', 2),
       srOnly(`Question ${i + 1}: ${text}`),
     );
@@ -39,7 +51,7 @@ function progress(attempt: Attempt): HTMLElement {
     { class: 'progress' },
     h('ol', { class: 'progress__steps' }, ...items),
     // "Question" is for screen readers; five boxes leave room for only the count on a small phone.
-    h('p', { class: 'progress__text' }, srOnly('Question '), `${attempt.index + 1} of ${QUESTIONS_PER_ROUND}`),
+    h('p', { class: 'progress__text' }, srOnly('Question '), `${Math.min(index + 1, total)} of ${total}`),
   );
 }
 
@@ -56,6 +68,8 @@ export interface SheetOptions {
   compact?: boolean;
   /** Put the question in an h2 instead of the h1 (when the screen has its own h1). */
   heading?: 'h1' | 'h2';
+  /** Right answers in a row, counting this one. Two or more get a mention in the reveal. */
+  run?: number;
 }
 
 function choiceButton(question: Question, index: number, label: string, state: SheetState, choose: (choice: number) => void): HTMLButtonElement {
@@ -72,7 +86,7 @@ function choiceButton(question: Question, index: number, label: string, state: S
   let detail: HTMLElement | null = null;
   if (revealed && question.mechanic === 'more') {
     const subject = index === 0 ? question.a : question.b;
-    detail = h('span', { class: 'choice__value' }, formatNumber(subject.value));
+    detail = h('span', { class: 'choice__value' }, counted(subject.value));
   } else if (revealed && question.mechanic === 'closest') {
     const off = distances(question.subject.value, question.options)[index] as number;
     detail = h('span', { class: 'choice__off' }, off === 0 ? 'exact' : `off by ${formatNumber(off)}`);
@@ -103,13 +117,23 @@ function choiceButton(question: Question, index: number, label: string, state: S
   );
 }
 
-function revealBlock(question: Question, choice: number, source: SourceRef | undefined): HTMLElement {
+function revealBlock(question: Question, choice: number, source: SourceRef | undefined, run: number): HTMLElement {
   const hit = isCorrect(question, choice);
+  const close = closeCall(question, choice);
+  const kicker = kickerLine(question);
   return h(
     'div',
     { class: `reveal reveal--${hit ? 'hit' : 'miss'}` },
-    h('p', { class: 'verdict' }, h('span', { class: 'verdict__mark' }, mark(hit ? 'check' : 'cross', 3)), h('span', { class: 'verdict__text' }, verdictLine(hit))),
+    h(
+      'p',
+      { class: 'verdict' },
+      h('span', { class: 'verdict__mark' }, mark(hit ? 'check' : 'cross', 3)),
+      h('span', { class: 'verdict__text' }, verdictLine(hit)),
+      hit && run >= 2 ? h('span', { class: 'verdict__run', 'data-run': run }, flicker(2), `${run} straight`) : null,
+    ),
+    close ? h('p', { class: 'reveal__tag', 'data-close': true }, close) : null,
     ...revealLines(question, choice).map((line) => h('p', { class: 'reveal__line' }, showName(line))),
+    kicker ? h('p', { class: 'kicker', 'data-kicker': true }, icon('star', { scale: 2 }), h('span', {}, showName(kicker))) : null,
     tape(question, choice),
     sourceLine(source),
   );
@@ -144,7 +168,7 @@ export function questionSheet(
     ),
     explain && !quiet ? h('p', { class: 'sheet__explain' }, explain) : null,
     quiet ? null : keyboardHint(question.mechanic === 'closest' ? 'Keyboard: press 1, 2 or 3.' : 'Keyboard: press 1 or 2.'),
-    state.revealed && !options.compact && state.choice !== null ? revealBlock(question, state.choice, sources[question.source]) : null,
+    state.revealed && !options.compact && state.choice !== null ? revealBlock(question, state.choice, sources[question.source], options.run ?? 0) : null,
   );
 }
 
@@ -161,13 +185,14 @@ export function roundView(attempt: Attempt, manifest: DayManifest, today: string
     'section',
     { class: 'round', 'data-day': attempt.day, 'data-round': attempt.round, 'data-question': attempt.index + 1 },
     topBar(lineupLink(attempt.day, today, 'Lineup', 'back'), `${ROUND_NAME[attempt.round]}, ${formatDayCompact(attempt.day)}`),
-    progress(attempt),
-    questionSheet(question, state, manifest.sources, handlers.choose),
+    progressBar(results(attempt), attempt.index),
+    questionSheet(question, state, manifest.sources, handlers.choose, { run: attempt.revealed ? hitRun(results(attempt)) : 0 }),
     attempt.revealed ? nextButton(last ? 'See your score' : 'Next question', handlers.next) : null,
   );
 }
 
 /** What a screen reader hears right after answering. */
 export function announcement(question: Question, choice: number): string {
-  return [verdictLine(isCorrect(question, choice)) + '.', ...revealLines(question, choice)].map(showName).join(' ');
+  const kicker = kickerLine(question);
+  return [verdictLine(isCorrect(question, choice)) + '.', ...revealLines(question, choice), ...(kicker ? [kicker] : [])].map(showName).join(' ');
 }

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ROUNDS } from '../../src/shared/catalog';
-import { NOW, TODAY, choose, next, openAt, questionsOf, right, roundPath, wrong } from './helpers';
+import { PACKS, packForDay } from '../../src/shared/packs';
+import { NOW, TODAY, choose, index, next, openAt, questionsOf, right, roundPath, settled, wrong } from './helpers';
 
 /** Runs on a 360×740 phone and again on a 320×568 one (see playwright.config.ts). */
 
@@ -8,6 +9,8 @@ async function expectNoSidewaysScroll(page: Page, where: string): Promise<void> 
   // Measured against the real screen width. A phone browser quietly widens its layout viewport when
   // content overflows, so window.innerWidth cannot be trusted to show an overflow.
   const screen = page.viewportSize()!.width;
+  // Things arrive with a little motion; measure them where they come to rest.
+  await settled(page);
   const overflow = await page.evaluate((width) => {
     const doc = document.documentElement;
     const wide = [...document.querySelectorAll<HTMLElement>('#app *')]
@@ -74,6 +77,7 @@ test.describe('small screens', () => {
         expect(nextBox.y + nextBox.height).toBeLessThanOrEqual(viewport.height + 0.5);
         expect(nextBox.y).toBeGreaterThanOrEqual(0);
         expect(nextBox.height).toBeGreaterThanOrEqual(48);
+        await settled(page);
         const source = (await page.locator('.reveal__source').boundingBox())!;
         const actions = (await page.locator('.actions').boundingBox())!;
         expect(source.y + source.height, 'the end of the reveal is above the next button').toBeLessThanOrEqual(actions.y + 1);
@@ -195,5 +199,189 @@ test.describe('small screens, arcade', () => {
     await page.locator('[data-vote="1"]').click();
     await page.locator('[data-reveal]').click();
     await expectNoSidewaysScroll(page, 'imposter reveal');
+  });
+});
+
+test.describe('small screens, daily games and the rest', () => {
+  const fits = (page: Page, where: string): Promise<void> => expectNoSidewaysScroll(page, where);
+
+  test('Deep Cuts, Squads, Blind Rank and Bust fit in every state', async ({ page }) => {
+    await openAt(page, NOW, './?mode=cuts');
+    await fits(page, 'cuts question');
+    await expectTapTargets(page, '[data-guess]', 44);
+    await expectTapTargets(page, '[data-pass]', 44);
+    await page.locator('[data-guess]').fill('an');
+    await expectTapTargets(page, '.suggest__name', 44);
+    await fits(page, 'cuts suggestions');
+    await page.locator('.suggest__name').first().click();
+    await fits(page, 'cuts board');
+    // every row of the board shows a name, a total and its points without clipping
+    const clipped = await page.locator('.board__row').evaluateAll((rows) => rows.filter((row) => row.scrollWidth > row.clientWidth + 1).length);
+    expect(clipped).toBe(0);
+    for (let board = 0; board < 2; board += 1) {
+      await page.locator('[data-next]').click();
+      await page.locator('[data-pass]').click();
+    }
+    await page.locator('[data-next]').click();
+    await expect(page.locator('.result--cuts')).toBeVisible();
+    await fits(page, 'cuts result');
+
+    await page.goto('./?mode=squads');
+    await expect(page.locator('.grid__tile')).toHaveCount(16);
+    await fits(page, 'squads grid');
+    await expectTapTargets(page, '.grid__tile', 44);
+    await expectTapTargets(page, '.squads__actions .button', 44);
+    // no name is cut off inside its tile
+    const cut = await page.locator('.grid__tile').evaluateAll((tiles) => tiles.filter((tile) => tile.scrollWidth > tile.clientWidth + 1 || tile.scrollHeight > tile.clientHeight + 1).length);
+    expect(cut).toBe(0);
+    for (let miss = 0; miss < 4; miss += 1) {
+      // any four in a row of the grid, then the next four: wrong guesses until the grid is over, or a lucky group
+      if (await page.locator('.result--squads').count()) break;
+      await page.locator('[data-clear]').click({ force: true });
+      const tiles = page.locator('.grid__tile');
+      for (const at of [0, 1, 2, 3 + miss]) await tiles.nth(at).click();
+      await page.locator('[data-submit]').click();
+      await fits(page, `squads after guess ${miss + 1}`);
+    }
+
+    await page.goto('./?mode=rank');
+    await fits(page, 'rank dealing');
+    // the keyboard hint is for keyboards, not for phones
+    await expect(page.locator('.keys')).toBeHidden();
+    await expectTapTargets(page, '.slot--open', 44);
+    for (let slot = 1; slot <= 5; slot += 1) await page.locator(`.slot--open[data-slot="${slot}"]`).click();
+    await expect(page.locator('.result--rank')).toBeVisible();
+    await fits(page, 'rank result');
+
+    await page.goto('./?mode=bust');
+    await fits(page, 'bust dealing');
+    await expectTapTargets(page, '.bust__actions .button', 48);
+    await page.locator('[data-take]').click();
+    await page.locator('[data-pass]').click();
+    await fits(page, 'bust with a log');
+    await page.locator('[data-stop]').click();
+    await expect(page.locator('.result--bust')).toBeVisible();
+    await fits(page, 'bust result');
+  });
+
+  test('every weekday’s special leads the shelf, and no game name runs out of its card', async ({ page }) => {
+    const start = index.days.indexOf(TODAY);
+    const week = index.days.slice(start, start + 7);
+    expect(week).toHaveLength(7);
+    const seen = new Set<string>();
+    await openAt(page, NOW);
+    for (const day of week) {
+      await page.clock.setSystemTime(new Date(`${day}T15:00:00Z`));
+      await page.goto('./');
+      await expect(page.locator('.lineup')).toHaveAttribute('data-day', day);
+      const special = page.locator('.modes--daily .mode').first();
+      await expect(special).toHaveAttribute('data-mode', 'special');
+      await expect(special.locator('.mode__name')).toHaveText(packForDay(day).name);
+      seen.add(packForDay(day).id);
+      await fits(page, `home on ${day}`);
+      // the special spans the shelf; the other cards share it two by two
+      const shelf = (await page.locator('.modes--daily').boundingBox())!;
+      const card = (await special.boundingBox())!;
+      expect(card.width).toBeGreaterThan(shelf.width * 0.9);
+      const overflowing = await page.locator('.mode').evaluateAll((cards) =>
+        cards
+          .filter((element) => {
+            const name = element.querySelector<HTMLElement>('.mode__name')!;
+            const range = document.createRange();
+            range.selectNodeContents(name);
+            // the drawn text, not the box it was given
+            return range.getBoundingClientRect().right > element.getBoundingClientRect().right - 4 || name.scrollWidth > name.clientWidth + 1;
+          })
+          .map((element) => element.textContent),
+      );
+      expect(overflowing, `card names on ${day}`).toEqual([]);
+    }
+    expect(seen.size).toBe(PACKS.length);
+  });
+
+  test('Nameplate fits, with keys tall enough to tap and the whole board above them', async ({ page }) => {
+    await openAt(page, NOW, './?mode=nameplate');
+    await fits(page, 'nameplate');
+    for (const key of await page.locator('.key').all()) {
+      const box = (await key.boundingBox())!;
+      // as wide as a phone's own keyboard keys, and a full fingertip tall
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(box.width).toBeGreaterThanOrEqual(24);
+    }
+    const letters = Number(await page.locator('.nameplate').getAttribute('data-letters'));
+    for (let guess = 0; guess < 2; guess += 1) {
+      for (let i = 0; i < letters; i += 1) await page.locator(`.key[data-key="${'QWZXVJ'[(guess + i) % 6]}"]`).click();
+      await page.locator('.key[data-key="enter"]').click();
+    }
+    await expect(page.locator('.nameplate')).toHaveAttribute('data-guesses', '2');
+    await fits(page, 'nameplate with clues');
+    // tiles stay square-ish and readable
+    const tile = (await page.locator('.plate__tile').first().boundingBox())!;
+    expect(tile.width).toBeGreaterThanOrEqual(28);
+    for (let guess = 2; guess < 6; guess += 1) {
+      for (let i = 0; i < letters; i += 1) await page.locator(`.key[data-key="${'QWZXVJ'[(guess + i) % 6]}"]`).click();
+      await page.locator('.key[data-key="enter"]').click();
+    }
+    await expect(page.locator('.result--nameplate')).toBeVisible();
+    await fits(page, 'nameplate result');
+  });
+
+  test('the special, the packs, Closest Wins and the record book fit', async ({ page }) => {
+    await openAt(page, NOW, './?mode=special');
+    await fits(page, 'special question');
+    for (let i = 0; i < 5; i += 1) {
+      await page.locator('.choice').first().click();
+      await expect(page.locator('.reveal')).toBeVisible();
+      if (i === 0) await fits(page, 'special reveal');
+      await next(page);
+    }
+    await expect(page.locator('.result--quiz')).toBeVisible();
+    await fits(page, 'special result');
+    await expectTapTargets(page, '.result--quiz .button', 48);
+
+    await page.goto('./?view=packs');
+    await fits(page, 'packs');
+    await expectTapTargets(page, '.packcard', 64);
+    // the weekday tag never runs into the name
+    for (const card of await page.locator('.packcard').all()) {
+      const name = (await card.locator('.packcard__name').boundingBox())!;
+      const tag = (await card.locator('.packcard__day').boundingBox())!;
+      const text = await card.locator('.packcard__name').evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect().right;
+      });
+      expect(text, 'pack name ends before its weekday tag').toBeLessThanOrEqual(tag.x + 1);
+      expect(name.y).toBeGreaterThanOrEqual(0);
+    }
+    await page.locator('.packcard').first().tap();
+    await fits(page, 'pack page');
+    await expectTapTargets(page, '.setrow', 48);
+
+    await page.goto('./?mode=closest');
+    for (let i = 0; i < 4; i += 1) await page.locator('[data-more]').click();
+    for (let seat = 0; seat < 6; seat += 1) await page.locator(`[data-name="${seat}"]`).fill('WWWWWWWWWWWW');
+    await fits(page, 'closest setup');
+    await expectTapTargets(page, '.chip', 44);
+    await expectTapTargets(page, '.stepper__button', 44);
+    await page.locator('[data-start]').click();
+    await fits(page, 'closest guess');
+    await expectTapTargets(page, '[data-guess]', 48);
+    await expectTapTargets(page, '[data-lock]', 48);
+    for (let seat = 0; seat < 6; seat += 1) {
+      await page.locator('[data-guess]').fill(String(99_999 - seat));
+      await page.locator('[data-lock]').click();
+    }
+    await expect(page.locator('.party--reveal')).toBeVisible();
+    await fits(page, 'closest reveal, six long names and five-digit guesses');
+    await page.locator('[data-next]').click();
+    await fits(page, 'closest second round');
+
+    await page.goto('./?view=records');
+    await fits(page, 'records');
+    await expectTapTargets(page, '[data-erase]', 44);
+    await page.locator('[data-erase]').click();
+    await fits(page, 'records, erase confirmation');
+    await expectTapTargets(page, '.erase__buttons .button', 44);
   });
 });

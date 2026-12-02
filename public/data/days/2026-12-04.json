@@ -37,7 +37,9 @@
           "value": 52,
           "teams": [
             "WSH"
-          ]
+          ],
+          "place": 26,
+          "tied": true
         },
         "b": {
           "id": "8475158",
@@ -45,7 +47,8 @@
           "value": 49,
           "teams": [
             "STL"
-          ]
+          ],
+          "place": 33
         }
       },
       {
@@ -65,7 +68,9 @@
           "value": 32,
           "teams": [
             "TOR"
-          ]
+          ],
+          "place": 17,
+          "tied": true
         },
         "options": [
           17,
@@ -91,7 +96,9 @@
           "value": 49,
           "teams": [
             "WSH"
-          ]
+          ],
+          "place": 10,
+          "tied": true
         },
         "benchmark": 45
       },
@@ -112,7 +119,8 @@
           "value": 57,
           "teams": [
             "FLA"
-          ]
+          ],
+          "place": 2
         },
         "b": {
           "id": "8476887",
@@ -120,7 +128,8 @@
           "value": 48,
           "teams": [
             "NSH"
-          ]
+          ],
+          "place": 6
         }
       },
       {
@@ -142,7 +151,9 @@
             "VAN",
             "NYR"
           ],
-          "combined": true
+          "combined": true,
+          "place": 33,
+          "tied": true
         },
         "options": [
           34,
@@ -169,7 +180,9 @@
           "value": 398,
           "teams": [
             "Los Angeles Lakers"
-          ]
+          ],
+          "place": 25,
+          "tied": true
         },
         "benchmark": 425
       },
@@ -190,7 +203,8 @@
           "value": 183,
           "teams": [
             "Golden State Warriors"
-          ]
+          ],
+          "place": 7
         },
         "b": {
           "id": "49",
@@ -198,7 +212,8 @@
           "value": 197,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 3
         }
       },
       {
@@ -219,7 +234,8 @@
           "value": 1692,
           "teams": [
             "Boston Celtics"
-          ]
+          ],
+          "place": 9
         },
         "options": [
           1175,
@@ -244,7 +260,8 @@
           "value": 563,
           "teams": [
             "LA Clippers"
-          ]
+          ],
+          "place": 7
         },
         "b": {
           "id": "4015",
@@ -252,7 +269,8 @@
           "value": 639,
           "teams": [
             "Indiana Pacers"
-          ]
+          ],
+          "place": 6
         }
       },
       {
@@ -273,7 +291,8 @@
           "value": 123,
           "teams": [
             "Indiana Pacers"
-          ]
+          ],
+          "place": 9
         },
         "benchmark": 130
       }
@@ -293,7 +312,9 @@
         "subject": {
           "id": "00-0031408",
           "name": "Mike Evans",
-          "value": 11
+          "value": 11,
+          "place": 4,
+          "tied": true
         },
         "benchmark": 10
       },
@@ -311,7 +332,8 @@
         "subject": {
           "id": "00-0029263",
           "name": "Russell Wilson",
-          "value": 3524
+          "value": 3524,
+          "place": 13
         },
         "options": [
           3300,
@@ -333,12 +355,14 @@
         "a": {
           "id": "00-0033923",
           "name": "Kareem Hunt",
-          "value": 1327
+          "value": 1327,
+          "place": 1
         },
         "b": {
           "id": "00-0032241",
           "name": "Todd Gurley",
-          "value": 1305
+          "value": 1305,
+          "place": 2
         }
       },
       {
@@ -355,7 +379,9 @@
         "subject": {
           "id": "00-0027656",
           "name": "Rob Gronkowski",
-          "value": 11
+          "value": 11,
+          "place": 4,
+          "tied": true
         },
         "options": [
           10,
@@ -377,7 +403,8 @@
         "subject": {
           "id": "00-0022924",
           "name": "Ben Roethlisberger",
-          "value": 4077
+          "value": 4077,
+          "place": 9
         },
         "benchmark": 4200
       }
@@ -397,7 +424,9 @@
         "subject": {
           "id": "00-0036963",
           "name": "Amon-Ra St. Brown",
-          "value": 11
+          "value": 11,
+          "place": 2,
+          "tied": true
         },
         "options": [
           4,
@@ -422,7 +451,8 @@
           "value": 153,
           "teams": [
             "EDM"
-          ]
+          ],
+          "place": 1
         },
         "benchmark": 135
       },
@@ -443,7 +473,8 @@
           "value": 1674,
           "teams": [
             "Phoenix Suns"
-          ]
+          ],
+          "place": 13
         },
         "b": {
           "id": "640",
@@ -451,7 +482,8 @@
           "value": 1815,
           "teams": [
             "Seattle SuperSonics"
-          ]
+          ],
+          "place": 7
         }
       },
       {
@@ -468,7 +500,8 @@
         "subject": {
           "id": "00-0032780",
           "name": "Jordan Howard",
-          "value": 935
+          "value": 935,
+          "place": 14
         },
         "benchmark": 900
       },
@@ -490,7 +523,8 @@
           "value": 43,
           "teams": [
             "WPG"
-          ]
+          ],
+          "place": 21
         },
         "options": [
           43,

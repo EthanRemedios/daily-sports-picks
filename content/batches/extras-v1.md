@@ -1,10 +1,12 @@
-# Arcade data v1
+# Arcade and daily-game data v1
 
 Applies from 2026-12-01 (UTC). Built from seasons through NHL 2026, NBA 2026, NFL 2025.
 
 ## Checks
 
 - All rules pass: every arcade question has one correct answer and complete sources, no meaning repeats inside the pool or matches a daily question, no total is used twice, every mystery clue equals what the fact records say, and no party hint gives its word away.
+- Daily games: every Deep Cuts board equals the fact records and is whole, every Squads grid has exactly one solution, every Blind Rank and Bust card is a fact record, every Bust target can be reached exactly, every Nameplate clue equals the fact records, and no two games give each other away on the same day.
+- Packs: the pool fills every themed pack, with no player twice in a set, and every weekday has exactly one pack.
 
 ## Sudden Death and Blitz questions
 
@@ -18,372 +20,372 @@ Applies from 2026-12-01 (UTC). Built from seasons through NHL 2026, NBA 2026, NF
 
 **NHL**
 
-1. Who had more — NHL 2011–12 goals: Max Pacioretty (33) or Alex Ovechkin (38) → Alex Ovechkin by 5 goals
-2. Who had more — NHL 2012–13 assists: Nicklas Backstrom (40) or Claude Giroux (35) → Nicklas Backstrom by 5 assists
-3. Who had more — NHL 2015–16 points: Joe Thornton (82) or Alex Ovechkin (71) → Joe Thornton by 11 points
-4. Who had more — NHL 2016–17 goals: Nikita Kucherov (40) or Sidney Crosby (44) → Sidney Crosby by 4 goals
-5. Who had more — NHL 2017–18 assists: Nicklas Backstrom (50) or Anze Kopitar (57) → Anze Kopitar by 7 assists
-6. Who had more — NHL 2016–17 points: Blake Wheeler (74) or Johnny Gaudreau (61) → Blake Wheeler by 13 points
-7. Who had more — NHL 2025–26 goals: Jake Guentzel (38) or Kirill Kaprizov (45) → Kirill Kaprizov by 7 goals
-8. Who had more — NHL 2025–26 assists: Mitch Marner (56) or Leon Draisaitl (62) → Leon Draisaitl by 6 assists
-9. Who had more — NHL 2025–26 points: Macklin Celebrini (115) or Leon Draisaitl (97) → Macklin Celebrini by 18 points
-10. Who had more — NHL 2014–15 goals: Vladimir Tarasenko (37) or Corey Perry (33) → Vladimir Tarasenko by 4 goals
-11. Who had more — NHL 2011–12 assists: Martin St. Louis (49) or Evgeni Malkin (59) → Evgeni Malkin by 10 assists
-12. Who had more — NHL 2011–12 points: Ilya Kovalchuk (83) or Martin St. Louis (74) → Ilya Kovalchuk by 9 points
-13. Who had more — NHL 2020–21 goals: Connor McDavid (33) or Leon Draisaitl (31) → Connor McDavid by 2 goals
-14. Who had more — NHL 2017–18 assists: Ryan Getzlaf (50) or Artemi Panarin (55) → Artemi Panarin by 5 assists
-15. Who had more — NHL 2020–21 points: Patrick Kane (66) or David Perron (58) → Patrick Kane by 8 points
-16. Who had more — NHL 2023–24 goals: Alex Ovechkin (31) or Kyle Connor (34) → Kyle Connor by 3 goals
-17. Who had more — NHL 2021–22 assists: Mitch Marner (62) or Artemi Panarin (74) → Artemi Panarin by 12 assists
-18. Who had more — NHL 2025–26 points: Kyle Connor (92) or Tim Stützle (83) → Kyle Connor by 9 points
-19. Who had more — NHL 2013–14 goals: Max Pacioretty (39) or Joe Pavelski (41) → Joe Pavelski by 2 goals
-20. Who had more — NHL 2015–16 assists: Claude Giroux (45) or Ryan O'Reilly (39) → Claude Giroux by 6 assists
-21. Who had more — NHL 2014–15 points: Nicklas Backstrom (78) or Sidney Crosby (84) → Sidney Crosby by 6 points
-22. Who had more — NHL 2020–21 goals: Nathan MacKinnon (20) or Max Pacioretty (24) → Max Pacioretty by 4 goals
-23. Who had more — NHL 2018–19 assists: Mikko Rantanen (56) or Aleksander Barkov (61) → Aleksander Barkov by 5 assists
-24. Who had more — NHL 2020–21 points: Aleksander Barkov (58) or Sidney Crosby (62) → Sidney Crosby by 4 points
-25. Who had more — NHL 2022–23 goals: Mikko Rantanen (55) or Brayden Point (51) → Mikko Rantanen by 4 goals
-26. Who had more — NHL 2024–25 assists: Clayton Keller (60) or Artemi Panarin (52) → Clayton Keller by 8 assists
-27. Who had more — NHL 2024–25 points: David Pastrnak (106) or Mikko Rantanen (88) → David Pastrnak by 18 points
-28. Who had more — NHL 2014–15 goals: Zach Parise (33) or Evgeni Malkin (28) → Zach Parise by 5 goals
-29. Who had more — NHL 2014–15 assists: Ryan Getzlaf (45) or Joe Thornton (49) → Joe Thornton by 4 assists
-30. Who had more — NHL 2015–16 points: Anze Kopitar (74) or John Tavares (70) → Anze Kopitar by 4 points
-31. Who had more — NHL 2020–21 goals: Brad Marchand (29) or Alex Ovechkin (24) → Brad Marchand by 5 goals
-32. Who had more — NHL 2016–17 assists: Patrick Kane (55) or Tyler Seguin (46) → Patrick Kane by 9 assists
-33. Who had more — NHL 2018–19 points: Aleksander Barkov (96) or Mark Scheifele (84) → Aleksander Barkov by 12 points
-34. Who had more — NHL 2025–26 goals: Filip Forsberg (40) or Nikita Kucherov (44) → Nikita Kucherov by 4 goals
-35. Who had more — NHL 2021–22 assists: Sidney Crosby (53) or Brad Marchand (48) → Sidney Crosby by 5 assists
-36. Who had more — NHL 2023–24 points: Sebastian Aho (89) or Gustav Nyquist (75) → Sebastian Aho by 14 points
-37. Who had more — NHL 2012–13 goals: Blake Wheeler (19) or Thomas Vanek (20) → Thomas Vanek by 1 goal
-38. Who had more — NHL 2012–13 assists: Mike Ribeiro (36) or Ryan Getzlaf (34) → Mike Ribeiro by 2 assists
-39. Who had more — NHL 2012–13 points: Steven Stamkos (57) or Martin St. Louis (60) → Martin St. Louis by 3 points
-40. Who had more — NHL 2017–18 goals: Anze Kopitar (35) or James van Riemsdyk (36) → James van Riemsdyk by 1 goal
-41. Who had more — NHL 2019–20 assists: Jonathan Huberdeau (55) or Evgeni Malkin (49) → Jonathan Huberdeau by 6 assists
-42. Who had more — NHL 2019–20 points: Blake Wheeler (65) or Sebastian Aho (66) → Sebastian Aho by 1 point
-43. Who had more — NHL 2024–25 goals: John Tavares (38) or Alex DeBrincat (39) → Alex DeBrincat by 1 goal
-44. Who had more — NHL 2025–26 assists: Mikko Rantanen (55) or Jason Robertson (51) → Mikko Rantanen by 4 assists
-45. Who had more — NHL 2024–25 points: Leon Draisaitl (106) or Mark Scheifele (87) → Leon Draisaitl by 19 points
-46. Who had more — NHL 2015–16 goals: Patrick Kane (46) or Jamie Benn (41) → Patrick Kane by 5 goals
-47. Who had more — NHL 2014–15 assists: Mike Ribeiro (47) or Alexander Steen (40) → Mike Ribeiro by 7 assists
-48. Who had more — NHL 2014–15 points: Claude Giroux (73) or Tyler Seguin (77) → Tyler Seguin by 4 points
-49. Who had more — NHL 2016–17 goals: Patrick Marleau (27) or Jeff Carter (32) → Jeff Carter by 5 goals
-50. Who had more — NHL 2017–18 assists: Phil Kessel (58) or Jakub Voracek (65) → Jakub Voracek by 7 assists
-51. Who had more — NHL 2018–19 points: Mitch Marner (94) or Jonathan Toews (81) → Mitch Marner by 13 points
-52. Who had more — NHL 2021–22 goals: William Nylander (34) or Jake Guentzel (40) → Jake Guentzel by 6 goals
-53. Who had more — NHL 2025–26 assists: Mark Scheifele (67) or Nathan MacKinnon (74) → Nathan MacKinnon by 7 assists
-54. Who had more — NHL 2025–26 points: Wyatt Johnston (86) or Cole Caufield (88) → Cole Caufield by 2 points
-55. Who had more — NHL 2013–14 goals: Tyler Seguin (37) or Corey Perry (43) → Corey Perry by 6 goals
-56. Who had more — NHL 2013–14 assists: Ryan Getzlaf (56) or Matt Duchene (47) → Ryan Getzlaf by 9 assists
-57. Who had more — NHL 2013–14 points: Jonathan Toews (68) or Gabriel Landeskog (65) → Jonathan Toews by 3 points
-58. Who had more — NHL 2017–18 goals: Connor McDavid (41) or Claude Giroux (34) → Connor McDavid by 7 goals
-59. Who had more — NHL 2019–20 assists: David Pastrnak (47) or Ryan O'Reilly (49) → Ryan O'Reilly by 2 assists
-60. Who had more — NHL 2019–20 points: Brad Marchand (87) or Nathan MacKinnon (93) → Nathan MacKinnon by 6 points
-61. Higher or lower — NHL 2012–13 goals: Steven Stamkos vs benchmark 35 → LOWER (29, 6 away)
-62. Higher or lower — NHL 2015–16 assists: Patrick Kane vs benchmark 55 → HIGHER (60, 5 away)
-63. Higher or lower — NHL 2012–13 points: Taylor Hall vs benchmark 55 → LOWER (50, 5 away)
-64. Higher or lower — NHL 2017–18 goals: John Tavares vs benchmark 40 → LOWER (37, 3 away)
-65. Higher or lower — NHL 2018–19 assists: Brent Burns vs benchmark 70 → LOWER (67, 3 away)
-66. Higher or lower — NHL 2019–20 points: Anze Kopitar vs benchmark 70 → LOWER (62, 8 away)
-67. Higher or lower — NHL 2025–26 goals: Macklin Celebrini vs benchmark 40 → HIGHER (45, 5 away)
-68. Higher or lower — NHL 2023–24 assists: Nikita Kucherov vs benchmark 95 → HIGHER (100, 5 away)
-69. Higher or lower — NHL 2025–26 points: Mika Zibanejad vs benchmark 75 → HIGHER (78, 3 away)
-70. Higher or lower — NHL 2015–16 goals: Patrice Bergeron vs benchmark 35 → LOWER (32, 3 away)
-71. Higher or lower — NHL 2015–16 assists: Brent Burns vs benchmark 50 → LOWER (48, 2 away)
-72. Higher or lower — NHL 2014–15 points: Evgeni Malkin vs benchmark 75 → LOWER (70, 5 away)
-73. Higher or lower — NHL 2016–17 goals: Chris Kreider vs benchmark 30 → LOWER (28, 2 away)
-74. Higher or lower — NHL 2017–18 assists: Henrik Sedin vs benchmark 50 → LOWER (47, 3 away)
-75. Higher or lower — NHL 2016–17 points: Connor McDavid vs benchmark 90 → HIGHER (100, 10 away)
-76. Higher or lower — NHL 2023–24 goals: Auston Matthews vs benchmark 65 → HIGHER (69, 4 away)
-77. Higher or lower — NHL 2023–24 assists: Jason Robertson vs benchmark 45 → HIGHER (51, 6 away)
-78. Higher or lower — NHL 2023–24 points: Mitch Marner vs benchmark 80 → HIGHER (85, 5 away)
-79. Higher or lower — NHL 2014–15 goals: John Tavares vs benchmark 35 → HIGHER (38, 3 away)
-80. Higher or lower — NHL 2013–14 assists: Kyle Okposo vs benchmark 40 → HIGHER (42, 2 away)
-81. Higher or lower — NHL 2014–15 points: Steven Stamkos vs benchmark 65 → HIGHER (72, 7 away)
-82. Higher or lower — NHL 2020–21 goals: Patrice Bergeron vs benchmark 20 → HIGHER (23, 3 away)
-83. Higher or lower — NHL 2018–19 assists: Connor McDavid vs benchmark 70 → HIGHER (75, 5 away)
-84. Higher or lower — NHL 2020–21 points: Nathan MacKinnon vs benchmark 70 → LOWER (65, 5 away)
-85. Higher or lower — NHL 2022–23 goals: David Pastrnak vs benchmark 65 → LOWER (61, 4 away)
-86. Higher or lower — NHL 2025–26 assists: Jack Eichel vs benchmark 55 → HIGHER (63, 8 away)
-87. Higher or lower — NHL 2023–24 points: Nikita Kucherov vs benchmark 130 → HIGHER (144, 14 away)
-88. Higher or lower — NHL 2015–16 goals: Steven Stamkos vs benchmark 40 → LOWER (36, 4 away)
-89. Higher or lower — NHL 2014–15 assists: P.K. Subban vs benchmark 50 → LOWER (45, 5 away)
-90. Higher or lower — NHL 2012–13 points: Matt Duchene vs benchmark 35 → HIGHER (43, 8 away)
-91. Higher or lower — NHL 2019–20 goals: Patrik Laine vs benchmark 25 → HIGHER (28, 3 away)
-92. Higher or lower — NHL 2016–17 assists: Mikael Granlund vs benchmark 40 → HIGHER (43, 3 away)
-93. Higher or lower — NHL 2019–20 points: Aleksander Barkov vs benchmark 65 → LOWER (62, 3 away)
-94. Higher or lower — NHL 2024–25 goals: William Nylander vs benchmark 50 → LOWER (45, 5 away)
-95. Higher or lower — NHL 2023–24 assists: David Pastrnak vs benchmark 70 → LOWER (63, 7 away)
-96. Higher or lower — NHL 2025–26 points: Alex DeBrincat vs benchmark 80 → HIGHER (85, 5 away)
-97. Higher or lower — NHL 2014–15 goals: Jamie Benn vs benchmark 40 → LOWER (35, 5 away)
-98. Higher or lower — NHL 2011–12 assists: Blake Wheeler vs benchmark 45 → HIGHER (47, 2 away)
-99. Higher or lower — NHL 2015–16 points: Patrice Bergeron vs benchmark 75 → LOWER (68, 7 away)
-100. Higher or lower — NHL 2019–20 goals: Max Pacioretty vs benchmark 35 → LOWER (32, 3 away)
-101. Closest guess — NHL 2012–13 goals: Phil Kessel → [21] / 26 / 31 (real 20, off by 1)
-102. Closest guess — NHL 2014–15 assists: Jakub Voracek → [58] / 69 / 80 (real 59, off by 1)
-103. Closest guess — NHL 2013–14 points: Tyler Seguin → 61 / 74 / [87] (real 84, off by 3)
-104. Closest guess — NHL 2019–20 goals: Auston Matthews → 32 / 40 / [48] (real 47, off by 1)
-105. Closest guess — NHL 2018–19 assists: Johnny Gaudreau → 32 / 46 / [60] (real 63, off by 3)
-106. Closest guess — NHL 2020–21 points: Kirill Kaprizov → [50] / 58 / 66 (real 51, off by 1)
-107. Closest guess — NHL 2023–24 goals: Jack Eichel → [31] / 36 / 41 (real 31, off by 0)
-108. Closest guess — NHL 2022–23 assists: Erik Karlsson → 37 / 54 / [71] (real 76, off by 5)
-109. Closest guess — NHL 2024–25 points: Kyle Connor → 83 / [101] / 119 (real 97, off by 4)
-110. Closest guess — NHL 2011–12 goals: Evander Kane → 18 / 24 / [30] (real 30, off by 0)
-111. Closest guess — NHL 2014–15 assists: Erik Karlsson → [43] / 53 / 63 (real 45, off by 2)
-112. Closest guess — NHL 2013–14 points: David Krejci → 56 / [66] / 76 (real 69, off by 3)
-113. Closest guess — NHL 2017–18 goals: Eric Staal → 33 / [44] / 55 (real 42, off by 2)
-114. Closest guess — NHL 2016–17 assists: Brent Burns → 41 / [48] / 55 (real 47, off by 1)
-115. Closest guess — NHL 2019–20 points: Jonathan Huberdeau → 68 / [77] / 86 (real 78, off by 1)
-116. Closest guess — NHL 2023–24 goals: Zach Hyman → 38 / [52] / 66 (real 54, off by 2)
-117. Closest guess — NHL 2022–23 assists: Artemi Panarin → [65] / 74 / 83 (real 63, off by 2)
-118. Closest guess — NHL 2022–23 points: Matthew Tkachuk → [106] / 119 / 132 (real 109, off by 3)
-119. Closest guess — NHL 2012–13 goals: Logan Couture → 12 / 17 / [22] (real 21, off by 1)
-120. Closest guess — NHL 2015–16 assists: Kyle Okposo → 33 / [41] / 49 (real 42, off by 1)
+1. #001 Who had more — NHL 2011–12 goals: Max Pacioretty (33) or Alex Ovechkin (38) → Alex Ovechkin by 5 goals
+2. #002 Who had more — NHL 2012–13 assists: Nicklas Backstrom (40) or Claude Giroux (35) → Nicklas Backstrom by 5 assists
+3. #003 Who had more — NHL 2015–16 points: Joe Thornton (82) or Alex Ovechkin (71) → Joe Thornton by 11 points
+4. #004 Who had more — NHL 2016–17 goals: Nikita Kucherov (40) or Sidney Crosby (44) → Sidney Crosby by 4 goals
+5. #005 Who had more — NHL 2017–18 assists: Nicklas Backstrom (50) or Anze Kopitar (57) → Anze Kopitar by 7 assists
+6. #006 Who had more — NHL 2016–17 points: Blake Wheeler (74) or Johnny Gaudreau (61) → Blake Wheeler by 13 points
+7. #007 Who had more — NHL 2025–26 goals: Jake Guentzel (38) or Kirill Kaprizov (45) → Kirill Kaprizov by 7 goals
+8. #008 Who had more — NHL 2025–26 assists: Mitch Marner (56) or Leon Draisaitl (62) → Leon Draisaitl by 6 assists
+9. #009 Who had more — NHL 2025–26 points: Macklin Celebrini (115) or Leon Draisaitl (97) → Macklin Celebrini by 18 points
+10. #010 Who had more — NHL 2014–15 goals: Vladimir Tarasenko (37) or Corey Perry (33) → Vladimir Tarasenko by 4 goals
+11. #011 Who had more — NHL 2011–12 assists: Martin St. Louis (49) or Evgeni Malkin (59) → Evgeni Malkin by 10 assists
+12. #012 Who had more — NHL 2011–12 points: Ilya Kovalchuk (83) or Martin St. Louis (74) → Ilya Kovalchuk by 9 points
+13. #013 Who had more — NHL 2020–21 goals: Connor McDavid (33) or Leon Draisaitl (31) → Connor McDavid by 2 goals
+14. #014 Who had more — NHL 2017–18 assists: Ryan Getzlaf (50) or Artemi Panarin (55) → Artemi Panarin by 5 assists
+15. #015 Who had more — NHL 2020–21 points: Patrick Kane (66) or David Perron (58) → Patrick Kane by 8 points
+16. #016 Who had more — NHL 2023–24 goals: Alex Ovechkin (31) or Kyle Connor (34) → Kyle Connor by 3 goals
+17. #017 Who had more — NHL 2021–22 assists: Mitch Marner (62) or Artemi Panarin (74) → Artemi Panarin by 12 assists
+18. #018 Who had more — NHL 2025–26 points: Kyle Connor (92) or Tim Stützle (83) → Kyle Connor by 9 points
+19. #019 Who had more — NHL 2013–14 goals: Max Pacioretty (39) or Joe Pavelski (41) → Joe Pavelski by 2 goals
+20. #020 Who had more — NHL 2015–16 assists: Claude Giroux (45) or Ryan O'Reilly (39) → Claude Giroux by 6 assists
+21. #021 Who had more — NHL 2014–15 points: Nicklas Backstrom (78) or Sidney Crosby (84) → Sidney Crosby by 6 points
+22. #022 Who had more — NHL 2020–21 goals: Nathan MacKinnon (20) or Max Pacioretty (24) → Max Pacioretty by 4 goals
+23. #023 Who had more — NHL 2018–19 assists: Mikko Rantanen (56) or Aleksander Barkov (61) → Aleksander Barkov by 5 assists
+24. #024 Who had more — NHL 2020–21 points: Aleksander Barkov (58) or Sidney Crosby (62) → Sidney Crosby by 4 points
+25. #025 Who had more — NHL 2022–23 goals: Mikko Rantanen (55) or Brayden Point (51) → Mikko Rantanen by 4 goals
+26. #026 Who had more — NHL 2024–25 assists: Clayton Keller (60) or Artemi Panarin (52) → Clayton Keller by 8 assists
+27. #027 Who had more — NHL 2024–25 points: David Pastrnak (106) or Mikko Rantanen (88) → David Pastrnak by 18 points
+28. #028 Who had more — NHL 2014–15 goals: Zach Parise (33) or Evgeni Malkin (28) → Zach Parise by 5 goals
+29. #029 Who had more — NHL 2014–15 assists: Ryan Getzlaf (45) or Joe Thornton (49) → Joe Thornton by 4 assists
+30. #030 Who had more — NHL 2015–16 points: Anze Kopitar (74) or John Tavares (70) → Anze Kopitar by 4 points
+31. #031 Who had more — NHL 2020–21 goals: Brad Marchand (29) or Alex Ovechkin (24) → Brad Marchand by 5 goals
+32. #032 Who had more — NHL 2016–17 assists: Patrick Kane (55) or Tyler Seguin (46) → Patrick Kane by 9 assists
+33. #033 Who had more — NHL 2018–19 points: Aleksander Barkov (96) or Mark Scheifele (84) → Aleksander Barkov by 12 points
+34. #034 Who had more — NHL 2025–26 goals: Filip Forsberg (40) or Nikita Kucherov (44) → Nikita Kucherov by 4 goals
+35. #035 Who had more — NHL 2021–22 assists: Sidney Crosby (53) or Brad Marchand (48) → Sidney Crosby by 5 assists
+36. #036 Who had more — NHL 2023–24 points: Sebastian Aho (89) or Gustav Nyquist (75) → Sebastian Aho by 14 points
+37. #037 Who had more — NHL 2012–13 goals: Blake Wheeler (19) or Thomas Vanek (20) → Thomas Vanek by 1 goal
+38. #038 Who had more — NHL 2012–13 assists: Mike Ribeiro (36) or Ryan Getzlaf (34) → Mike Ribeiro by 2 assists
+39. #039 Who had more — NHL 2012–13 points: Steven Stamkos (57) or Martin St. Louis (60) → Martin St. Louis by 3 points
+40. #040 Who had more — NHL 2017–18 goals: Anze Kopitar (35) or James van Riemsdyk (36) → James van Riemsdyk by 1 goal
+41. #041 Who had more — NHL 2019–20 assists: Jonathan Huberdeau (55) or Evgeni Malkin (49) → Jonathan Huberdeau by 6 assists
+42. #042 Who had more — NHL 2019–20 points: Blake Wheeler (65) or Sebastian Aho (66) → Sebastian Aho by 1 point
+43. #043 Who had more — NHL 2024–25 goals: John Tavares (38) or Alex DeBrincat (39) → Alex DeBrincat by 1 goal
+44. #044 Who had more — NHL 2025–26 assists: Mikko Rantanen (55) or Jason Robertson (51) → Mikko Rantanen by 4 assists
+45. #045 Who had more — NHL 2024–25 points: Leon Draisaitl (106) or Mark Scheifele (87) → Leon Draisaitl by 19 points
+46. #046 Who had more — NHL 2015–16 goals: Patrick Kane (46) or Jamie Benn (41) → Patrick Kane by 5 goals
+47. #047 Who had more — NHL 2014–15 assists: Mike Ribeiro (47) or Alexander Steen (40) → Mike Ribeiro by 7 assists
+48. #048 Who had more — NHL 2014–15 points: Claude Giroux (73) or Tyler Seguin (77) → Tyler Seguin by 4 points
+49. #049 Who had more — NHL 2016–17 goals: Patrick Marleau (27) or Jeff Carter (32) → Jeff Carter by 5 goals
+50. #050 Who had more — NHL 2017–18 assists: Phil Kessel (58) or Jakub Voracek (65) → Jakub Voracek by 7 assists
+51. #051 Who had more — NHL 2018–19 points: Mitch Marner (94) or Jonathan Toews (81) → Mitch Marner by 13 points
+52. #052 Who had more — NHL 2021–22 goals: William Nylander (34) or Jake Guentzel (40) → Jake Guentzel by 6 goals
+53. #053 Who had more — NHL 2025–26 assists: Mark Scheifele (67) or Nathan MacKinnon (74) → Nathan MacKinnon by 7 assists
+54. #054 Who had more — NHL 2025–26 points: Wyatt Johnston (86) or Cole Caufield (88) → Cole Caufield by 2 points
+55. #055 Who had more — NHL 2013–14 goals: Tyler Seguin (37) or Corey Perry (43) → Corey Perry by 6 goals
+56. #056 Who had more — NHL 2013–14 assists: Ryan Getzlaf (56) or Matt Duchene (47) → Ryan Getzlaf by 9 assists
+57. #057 Who had more — NHL 2013–14 points: Jonathan Toews (68) or Gabriel Landeskog (65) → Jonathan Toews by 3 points
+58. #058 Who had more — NHL 2017–18 goals: Connor McDavid (41) or Claude Giroux (34) → Connor McDavid by 7 goals
+59. #059 Who had more — NHL 2019–20 assists: David Pastrnak (47) or Ryan O'Reilly (49) → Ryan O'Reilly by 2 assists
+60. #060 Who had more — NHL 2019–20 points: Brad Marchand (87) or Nathan MacKinnon (93) → Nathan MacKinnon by 6 points
+61. #061 Higher or lower — NHL 2012–13 goals: Steven Stamkos vs benchmark 35 → LOWER (29, 6 away)
+62. #062 Higher or lower — NHL 2015–16 assists: Patrick Kane vs benchmark 55 → HIGHER (60, 5 away)
+63. #063 Higher or lower — NHL 2012–13 points: Taylor Hall vs benchmark 55 → LOWER (50, 5 away)
+64. #064 Higher or lower — NHL 2017–18 goals: John Tavares vs benchmark 40 → LOWER (37, 3 away)
+65. #065 Higher or lower — NHL 2018–19 assists: Brent Burns vs benchmark 70 → LOWER (67, 3 away)
+66. #066 Higher or lower — NHL 2019–20 points: Anze Kopitar vs benchmark 70 → LOWER (62, 8 away)
+67. #067 Higher or lower — NHL 2025–26 goals: Macklin Celebrini vs benchmark 40 → HIGHER (45, 5 away)
+68. #068 Higher or lower — NHL 2023–24 assists: Nikita Kucherov vs benchmark 95 → HIGHER (100, 5 away)
+69. #069 Higher or lower — NHL 2025–26 points: Mika Zibanejad vs benchmark 75 → HIGHER (78, 3 away)
+70. #070 Higher or lower — NHL 2015–16 goals: Patrice Bergeron vs benchmark 35 → LOWER (32, 3 away)
+71. #071 Higher or lower — NHL 2015–16 assists: Brent Burns vs benchmark 50 → LOWER (48, 2 away)
+72. #072 Higher or lower — NHL 2014–15 points: Evgeni Malkin vs benchmark 75 → LOWER (70, 5 away)
+73. #073 Higher or lower — NHL 2016–17 goals: Chris Kreider vs benchmark 30 → LOWER (28, 2 away)
+74. #074 Higher or lower — NHL 2017–18 assists: Henrik Sedin vs benchmark 50 → LOWER (47, 3 away)
+75. #075 Higher or lower — NHL 2016–17 points: Connor McDavid vs benchmark 90 → HIGHER (100, 10 away)
+76. #076 Higher or lower — NHL 2023–24 goals: Auston Matthews vs benchmark 65 → HIGHER (69, 4 away)
+77. #077 Higher or lower — NHL 2023–24 assists: Jason Robertson vs benchmark 45 → HIGHER (51, 6 away)
+78. #078 Higher or lower — NHL 2023–24 points: Mitch Marner vs benchmark 80 → HIGHER (85, 5 away)
+79. #079 Higher or lower — NHL 2014–15 goals: John Tavares vs benchmark 35 → HIGHER (38, 3 away)
+80. #080 Higher or lower — NHL 2013–14 assists: Kyle Okposo vs benchmark 40 → HIGHER (42, 2 away)
+81. #081 Higher or lower — NHL 2014–15 points: Steven Stamkos vs benchmark 65 → HIGHER (72, 7 away)
+82. #082 Higher or lower — NHL 2020–21 goals: Patrice Bergeron vs benchmark 20 → HIGHER (23, 3 away)
+83. #083 Higher or lower — NHL 2018–19 assists: Connor McDavid vs benchmark 70 → HIGHER (75, 5 away)
+84. #084 Higher or lower — NHL 2020–21 points: Nathan MacKinnon vs benchmark 70 → LOWER (65, 5 away)
+85. #085 Higher or lower — NHL 2022–23 goals: David Pastrnak vs benchmark 65 → LOWER (61, 4 away)
+86. #086 Higher or lower — NHL 2025–26 assists: Jack Eichel vs benchmark 55 → HIGHER (63, 8 away)
+87. #087 Higher or lower — NHL 2023–24 points: Nikita Kucherov vs benchmark 130 → HIGHER (144, 14 away)
+88. #088 Higher or lower — NHL 2015–16 goals: Steven Stamkos vs benchmark 40 → LOWER (36, 4 away)
+89. #089 Higher or lower — NHL 2014–15 assists: P.K. Subban vs benchmark 50 → LOWER (45, 5 away)
+90. #090 Higher or lower — NHL 2012–13 points: Matt Duchene vs benchmark 35 → HIGHER (43, 8 away)
+91. #091 Higher or lower — NHL 2019–20 goals: Patrik Laine vs benchmark 25 → HIGHER (28, 3 away)
+92. #092 Higher or lower — NHL 2016–17 assists: Mikael Granlund vs benchmark 40 → HIGHER (43, 3 away)
+93. #093 Higher or lower — NHL 2019–20 points: Aleksander Barkov vs benchmark 65 → LOWER (62, 3 away)
+94. #094 Higher or lower — NHL 2024–25 goals: William Nylander vs benchmark 50 → LOWER (45, 5 away)
+95. #095 Higher or lower — NHL 2023–24 assists: David Pastrnak vs benchmark 70 → LOWER (63, 7 away)
+96. #096 Higher or lower — NHL 2025–26 points: Alex DeBrincat vs benchmark 80 → HIGHER (85, 5 away)
+97. #097 Higher or lower — NHL 2014–15 goals: Jamie Benn vs benchmark 40 → LOWER (35, 5 away)
+98. #098 Higher or lower — NHL 2011–12 assists: Blake Wheeler vs benchmark 45 → HIGHER (47, 2 away)
+99. #099 Higher or lower — NHL 2015–16 points: Patrice Bergeron vs benchmark 75 → LOWER (68, 7 away)
+100. #100 Higher or lower — NHL 2019–20 goals: Max Pacioretty vs benchmark 35 → LOWER (32, 3 away)
+101. #101 Closest guess — NHL 2012–13 goals: Phil Kessel → [21] / 26 / 31 (real 20, off by 1)
+102. #102 Closest guess — NHL 2014–15 assists: Jakub Voracek → [58] / 69 / 80 (real 59, off by 1)
+103. #103 Closest guess — NHL 2013–14 points: Tyler Seguin → 61 / 74 / [87] (real 84, off by 3)
+104. #104 Closest guess — NHL 2019–20 goals: Auston Matthews → 32 / 40 / [48] (real 47, off by 1)
+105. #105 Closest guess — NHL 2018–19 assists: Johnny Gaudreau → 32 / 46 / [60] (real 63, off by 3)
+106. #106 Closest guess — NHL 2020–21 points: Kirill Kaprizov → [50] / 58 / 66 (real 51, off by 1)
+107. #107 Closest guess — NHL 2023–24 goals: Jack Eichel → [31] / 36 / 41 (real 31, off by 0)
+108. #108 Closest guess — NHL 2022–23 assists: Erik Karlsson → 37 / 54 / [71] (real 76, off by 5)
+109. #109 Closest guess — NHL 2024–25 points: Kyle Connor → 83 / [101] / 119 (real 97, off by 4)
+110. #110 Closest guess — NHL 2011–12 goals: Evander Kane → 18 / 24 / [30] (real 30, off by 0)
+111. #111 Closest guess — NHL 2014–15 assists: Erik Karlsson → [43] / 53 / 63 (real 45, off by 2)
+112. #112 Closest guess — NHL 2013–14 points: David Krejci → 56 / [66] / 76 (real 69, off by 3)
+113. #113 Closest guess — NHL 2017–18 goals: Eric Staal → 33 / [44] / 55 (real 42, off by 2)
+114. #114 Closest guess — NHL 2016–17 assists: Brent Burns → 41 / [48] / 55 (real 47, off by 1)
+115. #115 Closest guess — NHL 2019–20 points: Jonathan Huberdeau → 68 / [77] / 86 (real 78, off by 1)
+116. #116 Closest guess — NHL 2023–24 goals: Zach Hyman → 38 / [52] / 66 (real 54, off by 2)
+117. #117 Closest guess — NHL 2022–23 assists: Artemi Panarin → [65] / 74 / 83 (real 63, off by 2)
+118. #118 Closest guess — NHL 2022–23 points: Matthew Tkachuk → [106] / 119 / 132 (real 109, off by 3)
+119. #119 Closest guess — NHL 2012–13 goals: Logan Couture → 12 / 17 / [22] (real 21, off by 1)
+120. #120 Closest guess — NHL 2015–16 assists: Kyle Okposo → 33 / [41] / 49 (real 42, off by 1)
 
 **NBA**
 
-1. Who had more — NBA 2007–08 points: LeBron James (2,250) or Carmelo Anthony (1,978) → LeBron James by 272 points
-2. Who had more — NBA 2005–06 assists: Steve Nash (826) or Chauncey Billups (699) → Steve Nash by 127 assists
-3. Who had more — NBA 2007–08 made threes: JR Smith (157) or Steve Nash (179) → Steve Nash by 22 threes
-4. Who had more — NBA 2013–14 points: James Harden (1,851) or John Wall (1,583) → James Harden by 268 points
-5. Who had more — NBA 2012–13 assists: Stephen Curry (539) or Russell Westbrook (607) → Russell Westbrook by 68 assists
-6. Who had more — NBA 2013–14 made threes: Paul George (182) or Kevin Durant (192) → Kevin Durant by 10 threes
-7. Who had more — NBA 2021–22 points: Giannis Antetokounmpo (2,002) or LeBron James (1,695) → Giannis Antetokounmpo by 307 points
-8. Who had more — NBA 2022–23 assists: Chris Paul (524) or Tyrese Haliburton (585) → Tyrese Haliburton by 61 assists
-9. Who had more — NBA 2022–23 made threes: Buddy Hield (288) or Damian Lillard (244) → Buddy Hield by 44 threes
-10. Who had more — NBA 2003–04 points: Sam Cassell (1,603) or Mike Bibby (1,506) → Sam Cassell by 97 points
-11. Who had more — NBA 2003–04 assists: Jason Terry (437) or Andre Miller (501) → Andre Miller by 64 assists
-12. Who had more — NBA 2009–10 made threes: Chauncey Billups (157) or Joe Johnson (129) → Chauncey Billups by 28 threes
-13. Who had more — NBA 2012–13 points: Russell Westbrook (1,903) or Stephen Curry (1,786) → Russell Westbrook by 117 points
-14. Who had more — NBA 2012–13 assists: Jeff Teague (579) or Greivis Vasquez (704) → Greivis Vasquez by 125 assists
-15. Who had more — NBA 2017–18 made threes: Damian Lillard (227) or Donovan Mitchell (187) → Damian Lillard by 40 threes
-16. Who had more — NBA 2020–21 points: Stephen Curry (2,015) or Luka Doncic (1,830) → Stephen Curry by 185 points
-17. Who had more — NBA 2023–24 assists: Devin Booker (472) or Dejounte Murray (502) → Dejounte Murray by 30 assists
-18. Who had more — NBA 2023–24 made threes: Fred VanVleet (227) or Klay Thompson (268) → Klay Thompson by 41 threes
-19. Who had more — NBA 2008–09 points: LeBron James (2,304) or Kobe Bryant (2,201) → LeBron James by 103 points
-20. Who had more — NBA 2005–06 assists: Kirk Hinrich (514) or Gilbert Arenas (484) → Kirk Hinrich by 30 assists
-21. Who had more — NBA 2003–04 made threes: Kirk Hinrich (144) or Gilbert Arenas (125) → Kirk Hinrich by 19 threes
-22. Who had more — NBA 2017–18 points: Jrue Holiday (1,537) or Bradley Beal (1,857) → Bradley Beal by 320 points
-23. Who had more — NBA 2015–16 assists: Stephen Curry (527) or Damian Lillard (512) → Stephen Curry by 15 assists
-24. Who had more — NBA 2011–12 made threes: Joe Johnson (125) or Brandon Jennings (129) → Brandon Jennings by 4 threes
-25. Who had more — NBA 2021–22 points: Kevin Durant (1,643) or Julius Randle (1,447) → Kevin Durant by 196 points
-26. Who had more — NBA 2018–19 assists: Damian Lillard (551) or Kemba Walker (484) → Damian Lillard by 67 assists
-27. Who had more — NBA 2025–26 made threes: Donovan Mitchell (224) or Nickeil Alexander-Walker (251) → Nickeil Alexander-Walker by 27 threes
-28. Who had more — NBA 2006–07 points: Allen Iverson (1,709) or Vince Carter (2,070) → Vince Carter by 361 points
-29. Who had more — NBA 2005–06 assists: Raymond Felton (446) or Mike James (460) → Mike James by 14 assists
-30. Who had more — NBA 2004–05 made threes: Joe Johnson (177) or Chauncey Billups (165) → Joe Johnson by 12 threes
-31. Who had more — NBA 2016–17 points: Russell Westbrook (2,558) or Isaiah Thomas (2,199) → Russell Westbrook by 359 points
-32. Who had more — NBA 2010–11 assists: Chris Paul (782) or Russell Westbrook (670) → Chris Paul by 112 assists
-33. Who had more — NBA 2017–18 made threes: Bradley Beal (199) or CJ McCollum (189) → Bradley Beal by 10 threes
-34. Who had more — NBA 2019–20 points: CJ McCollum (1,556) or Buddy Hield (1,382) → CJ McCollum by 174 points
-35. Who had more — NBA 2022–23 assists: CJ McCollum (429) or Fred VanVleet (495) → Fred VanVleet by 66 assists
-36. Who had more — NBA 2019–20 made threes: Donovan Mitchell (173) or Zach LaVine (184) → Zach LaVine by 11 threes
-37. Who had more — NBA 2003–04 points: Peja Stojakovic (1,964) or Carmelo Anthony (1,725) → Peja Stojakovic by 239 points
-38. Who had more — NBA 2002–03 assists: Andre Miller (537) or John Stockton (629) → John Stockton by 92 assists
-39. Who had more — NBA 2001–02 made threes: Chucky Atkins (138) or Cuttino Mobley (149) → Cuttino Mobley by 11 threes
-40. Who had more — NBA 2011–12 points: John Wall (1,076) or Chris Paul (1,189) → Chris Paul by 113 points
-41. Who had more — NBA 2016–17 assists: Kyrie Irving (418) or Rajon Rondo (461) → Rajon Rondo by 43 assists
-42. Who had more — NBA 2011–12 made threes: Ray Allen (106) or Deron Williams (115) → Deron Williams by 9 threes
-43. Who had more — NBA 2020–21 points: DeMar DeRozan (1,316) or Trae Young (1,594) → Trae Young by 278 points
-44. Who had more — NBA 2025–26 assists: Jamal Murray (535) or Shai Gilgeous-Alexander (448) → Jamal Murray by 87 assists
-45. Who had more — NBA 2021–22 made threes: Jordan Poole (211) or Terry Rozier (222) → Terry Rozier by 11 threes
-46. Who had more — NBA 2002–03 points: Paul Pierce (2,048) or Kobe Bryant (2,461) → Kobe Bryant by 413 points
-47. Who had more — NBA 2006–07 assists: Andre Miller (625) or Deron Williams (745) → Deron Williams by 120 assists
-48. Who had more — NBA 2006–07 made threes: Kirk Hinrich (140) or Jason Terry (162) → Jason Terry by 22 threes
-49. Who had more — NBA 2011–12 points: Kevin Durant (1,850) or Kobe Bryant (1,616) → Kevin Durant by 234 points
-50. Who had more — NBA 2012–13 assists: Chris Paul (678) or Deron Williams (604) → Chris Paul by 74 assists
-51. Who had more — NBA 2012–13 made threes: Brandon Jennings (173) or Kyle Korver (189) → Kyle Korver by 16 threes
-52. Who had more — NBA 2023–24 points: Kyrie Irving (1,487) or Dejounte Murray (1,753) → Dejounte Murray by 266 points
-53. Who had more — NBA 2021–22 assists: Luka Doncic (568) or Kyle Lowry (474) → Luka Doncic by 94 assists
-54. Who had more — NBA 2021–22 made threes: Trae Young (233) or Evan Fournier (241) → Evan Fournier by 8 threes
-55. Who had more — NBA 2007–08 points: Jason Richardson (1,788) or Monta Ellis (1,636) → Jason Richardson by 152 points
-56. Who had more — NBA 2005–06 assists: Baron Davis (480) or Tony Parker (460) → Baron Davis by 20 assists
-57. Who had more — NBA 2004–05 made threes: Damon Jones (225) or Ray Allen (209) → Damon Jones by 16 threes
-58. Who had more — NBA 2011–12 points: Deron Williams (1,154) or Ty Lawson (999) → Deron Williams by 155 points
-59. Who had more — NBA 2015–16 assists: Kemba Walker (421) or Reggie Jackson (492) → Reggie Jackson by 71 assists
-60. Who had more — NBA 2015–16 made threes: JR Smith (204) or James Harden (236) → James Harden by 32 threes
-61. Higher or lower — NBA 2008–09 points: Dwight Howard vs benchmark 1,450 → HIGHER (1,624, 174 away)
-62. Higher or lower — NBA 2004–05 assists: Dwyane Wade vs benchmark 575 → LOWER (520, 55 away)
-63. Higher or lower — NBA 2008–09 made threes: Ray Allen vs benchmark 180 → HIGHER (199, 19 away)
-64. Higher or lower — NBA 2012–13 points: Tim Duncan vs benchmark 1,300 → LOWER (1,227, 73 away)
-65. Higher or lower — NBA 2014–15 assists: Goran Dragic vs benchmark 375 → LOWER (350, 25 away)
-66. Higher or lower — NBA 2017–18 made threes: James Harden vs benchmark 240 → HIGHER (265, 25 away)
-67. Higher or lower — NBA 2025–26 points: Luka Doncic vs benchmark 2,300 → LOWER (2,143, 157 away)
-68. Higher or lower — NBA 2019–20 assists: Devin Booker vs benchmark 500 → LOWER (456, 44 away)
-69. Higher or lower — NBA 2025–26 made threes: Luka Doncic vs benchmark 280 → LOWER (254, 26 away)
-70. Higher or lower — NBA 2009–10 points: Dwyane Wade vs benchmark 2,250 → LOWER (2,045, 205 away)
-71. Higher or lower — NBA 2002–03 assists: Stephon Marbury vs benchmark 700 → LOWER (654, 46 away)
-72. Higher or lower — NBA 2008–09 made threes: Vince Carter vs benchmark 140 → HIGHER (151, 11 away)
-73. Higher or lower — NBA 2013–14 points: Dwight Howard vs benchmark 1,250 → HIGHER (1,297, 47 away)
-74. Higher or lower — NBA 2012–13 assists: Goran Dragic vs benchmark 500 → HIGHER (569, 69 away)
-75. Higher or lower — NBA 2016–17 made threes: Tim Hardaway Jr. vs benchmark 130 → HIGHER (149, 19 away)
-76. Higher or lower — NBA 2024–25 points: Donovan Mitchell vs benchmark 1,550 → HIGHER (1,701, 151 away)
-77. Higher or lower — NBA 2025–26 assists: LaMelo Ball vs benchmark 450 → HIGHER (514, 64 away)
-78. Higher or lower — NBA 2025–26 made threes: LaMelo Ball vs benchmark 240 → HIGHER (272, 32 away)
-79. Higher or lower — NBA 2001–02 points: Tracy McGrady vs benchmark 2,050 → LOWER (1,948, 102 away)
-80. Higher or lower — NBA 2002–03 assists: Gilbert Arenas vs benchmark 575 → LOWER (514, 61 away)
-81. Higher or lower — NBA 2003–04 made threes: Stephen Jackson vs benchmark 140 → HIGHER (145, 5 away)
-82. Higher or lower — NBA 2011–12 points: DeMarcus Cousins vs benchmark 1,300 → LOWER (1,160, 140 away)
-83. Higher or lower — NBA 2017–18 assists: James Harden vs benchmark 700 → LOWER (630, 70 away)
-84. Higher or lower — NBA 2017–18 made threes: Tobias Harris vs benchmark 170 → HIGHER (183, 13 away)
-85. Higher or lower — NBA 2023–24 points: Anthony Edwards vs benchmark 2,200 → LOWER (2,049, 151 away)
-86. Higher or lower — NBA 2022–23 assists: Mike Conley vs benchmark 475 → LOWER (450, 25 away)
-87. Higher or lower — NBA 2023–24 made threes: Malik Beasley vs benchmark 210 → HIGHER (224, 14 away)
-88. Higher or lower — NBA 2003–04 points: Tracy McGrady vs benchmark 1,750 → HIGHER (1,878, 128 away)
-89. Higher or lower — NBA 2004–05 assists: Rafer Alston vs benchmark 450 → HIGHER (514, 64 away)
-90. Higher or lower — NBA 2001–02 made threes: Baron Davis vs benchmark 160 → HIGHER (170, 10 away)
-91. Higher or lower — NBA 2017–18 points: Kevin Durant vs benchmark 1,650 → HIGHER (1,792, 142 away)
-92. Higher or lower — NBA 2015–16 assists: Ricky Rubio vs benchmark 700 → LOWER (657, 43 away)
-93. Higher or lower — NBA 2010–11 made threes: Mike Bibby vs benchmark 160 → LOWER (153, 7 away)
-94. Higher or lower — NBA 2024–25 points: Anthony Edwards vs benchmark 2,350 → LOWER (2,177, 173 away)
-95. Higher or lower — NBA 2022–23 assists: Domantas Sabonis vs benchmark 550 → HIGHER (573, 23 away)
-96. Higher or lower — NBA 2022–23 made threes: Jordan Poole vs benchmark 240 → LOWER (214, 26 away)
-97. Higher or lower — NBA 2002–03 points: Gary Payton vs benchmark 1,700 → LOWER (1,634, 66 away)
-98. Higher or lower — NBA 2003–04 assists: Stephon Marbury vs benchmark 650 → HIGHER (719, 69 away)
-99. Higher or lower — NBA 2003–04 made threes: Ray Allen vs benchmark 130 → HIGHER (148, 18 away)
-100. Higher or lower — NBA 2012–13 points: Rudy Gay vs benchmark 1,500 → LOWER (1,366, 134 away)
-101. Closest guess — NBA 2002–03 points: Allan Houston → 1,600 / [1,850] / 2,100 (real 1,845, off by 5)
-102. Closest guess — NBA 2006–07 assists: Jason Kidd → [760] / 840 / 920 (real 736, off by 24)
-103. Closest guess — NBA 2003–04 made threes: Tracy McGrady → 145 / [175] / 205 (real 174, off by 1)
-104. Closest guess — NBA 2010–11 points: Derrick Rose → 1,575 / 1,800 / [2,025] (real 2,026, off by 1)
-105. Closest guess — NBA 2011–12 assists: John Wall → 370 / 450 / [530] (real 530, off by 0)
-106. Closest guess — NBA 2016–17 made threes: Isaiah Thomas → 195 / [250] / 305 (real 245, off by 5)
-107. Closest guess — NBA 2018–19 points: Joel Embiid → 1,200 / 1,450 / [1,700] (real 1,761, off by 61)
-108. Closest guess — NBA 2024–25 assists: Cade Cunningham → [630] / 700 / 770 (real 638, off by 8)
-109. Closest guess — NBA 2018–19 made threes: Eric Gordon → [220] / 250 / 280 (real 216, off by 4)
-110. Closest guess — NBA 2006–07 points: Gilbert Arenas → [2,150] / 2,450 / 2,750 (real 2,105, off by 45)
-111. Closest guess — NBA 2008–09 assists: Steve Nash → 550 / [690] / 830 (real 717, off by 27)
-112. Closest guess — NBA 2008–09 made threes: Jason Terry → [165] / 195 / 225 (real 167, off by 2)
-113. Closest guess — NBA 2013–14 points: LeBron James → 1,525 / 1,825 / [2,125] (real 2,089, off by 36)
-114. Closest guess — NBA 2013–14 assists: John Wall → 510 / 620 / [730] (real 721, off by 9)
-115. Closest guess — NBA 2012–13 made threes: Jamal Crawford → 130 / [150] / 170 (real 149, off by 1)
-116. Closest guess — NBA 2020–21 points: Jordan Clarkson → [1,225] / 1,400 / 1,575 (real 1,251, off by 26)
-117. Closest guess — NBA 2018–19 assists: Kyrie Irving → 290 / 380 / [470] (real 464, off by 6)
-118. Closest guess — NBA 2025–26 made threes: Tim Hardaway Jr. → 195 / [225] / 255 (real 224, off by 1)
-119. Closest guess — NBA 2004–05 points: Amar'e Stoudemire → [2,050] / 2,275 / 2,500 (real 2,080, off by 30)
-120. Closest guess — NBA 2003–04 assists: Paul Pierce → 370 / [420] / 470 (real 410, off by 10)
+1. #121 Who had more — NBA 2007–08 points: LeBron James (2,250) or Carmelo Anthony (1,978) → LeBron James by 272 points
+2. #122 Who had more — NBA 2005–06 assists: Steve Nash (826) or Chauncey Billups (699) → Steve Nash by 127 assists
+3. #123 Who had more — NBA 2007–08 made threes: JR Smith (157) or Steve Nash (179) → Steve Nash by 22 threes
+4. #124 Who had more — NBA 2013–14 points: James Harden (1,851) or John Wall (1,583) → James Harden by 268 points
+5. #125 Who had more — NBA 2012–13 assists: Stephen Curry (539) or Russell Westbrook (607) → Russell Westbrook by 68 assists
+6. #126 Who had more — NBA 2013–14 made threes: Paul George (182) or Kevin Durant (192) → Kevin Durant by 10 threes
+7. #127 Who had more — NBA 2021–22 points: Giannis Antetokounmpo (2,002) or LeBron James (1,695) → Giannis Antetokounmpo by 307 points
+8. #128 Who had more — NBA 2022–23 assists: Chris Paul (524) or Tyrese Haliburton (585) → Tyrese Haliburton by 61 assists
+9. #129 Who had more — NBA 2022–23 made threes: Buddy Hield (288) or Damian Lillard (244) → Buddy Hield by 44 threes
+10. #130 Who had more — NBA 2003–04 points: Sam Cassell (1,603) or Mike Bibby (1,506) → Sam Cassell by 97 points
+11. #131 Who had more — NBA 2003–04 assists: Jason Terry (437) or Andre Miller (501) → Andre Miller by 64 assists
+12. #132 Who had more — NBA 2009–10 made threes: Chauncey Billups (157) or Joe Johnson (129) → Chauncey Billups by 28 threes
+13. #133 Who had more — NBA 2012–13 points: Russell Westbrook (1,903) or Stephen Curry (1,786) → Russell Westbrook by 117 points
+14. #134 Who had more — NBA 2012–13 assists: Jeff Teague (579) or Greivis Vasquez (704) → Greivis Vasquez by 125 assists
+15. #135 Who had more — NBA 2017–18 made threes: Damian Lillard (227) or Donovan Mitchell (187) → Damian Lillard by 40 threes
+16. #136 Who had more — NBA 2020–21 points: Stephen Curry (2,015) or Luka Doncic (1,830) → Stephen Curry by 185 points
+17. #137 Who had more — NBA 2023–24 assists: Devin Booker (472) or Dejounte Murray (502) → Dejounte Murray by 30 assists
+18. #138 Who had more — NBA 2023–24 made threes: Fred VanVleet (227) or Klay Thompson (268) → Klay Thompson by 41 threes
+19. #139 Who had more — NBA 2008–09 points: LeBron James (2,304) or Kobe Bryant (2,201) → LeBron James by 103 points
+20. #140 Who had more — NBA 2005–06 assists: Kirk Hinrich (514) or Gilbert Arenas (484) → Kirk Hinrich by 30 assists
+21. #141 Who had more — NBA 2003–04 made threes: Kirk Hinrich (144) or Gilbert Arenas (125) → Kirk Hinrich by 19 threes
+22. #142 Who had more — NBA 2017–18 points: Jrue Holiday (1,537) or Bradley Beal (1,857) → Bradley Beal by 320 points
+23. #143 Who had more — NBA 2015–16 assists: Stephen Curry (527) or Damian Lillard (512) → Stephen Curry by 15 assists
+24. #144 Who had more — NBA 2011–12 made threes: Joe Johnson (125) or Brandon Jennings (129) → Brandon Jennings by 4 threes
+25. #145 Who had more — NBA 2021–22 points: Kevin Durant (1,643) or Julius Randle (1,447) → Kevin Durant by 196 points
+26. #146 Who had more — NBA 2018–19 assists: Damian Lillard (551) or Kemba Walker (484) → Damian Lillard by 67 assists
+27. #147 Who had more — NBA 2025–26 made threes: Donovan Mitchell (224) or Nickeil Alexander-Walker (251) → Nickeil Alexander-Walker by 27 threes
+28. #148 Who had more — NBA 2006–07 points: Allen Iverson (1,709) or Vince Carter (2,070) → Vince Carter by 361 points
+29. #149 Who had more — NBA 2005–06 assists: Raymond Felton (446) or Mike James (460) → Mike James by 14 assists
+30. #150 Who had more — NBA 2004–05 made threes: Joe Johnson (177) or Chauncey Billups (165) → Joe Johnson by 12 threes
+31. #151 Who had more — NBA 2016–17 points: Russell Westbrook (2,558) or Isaiah Thomas (2,199) → Russell Westbrook by 359 points
+32. #152 Who had more — NBA 2010–11 assists: Chris Paul (782) or Russell Westbrook (670) → Chris Paul by 112 assists
+33. #153 Who had more — NBA 2017–18 made threes: Bradley Beal (199) or CJ McCollum (189) → Bradley Beal by 10 threes
+34. #154 Who had more — NBA 2019–20 points: CJ McCollum (1,556) or Buddy Hield (1,382) → CJ McCollum by 174 points
+35. #155 Who had more — NBA 2022–23 assists: CJ McCollum (429) or Fred VanVleet (495) → Fred VanVleet by 66 assists
+36. #156 Who had more — NBA 2019–20 made threes: Donovan Mitchell (173) or Zach LaVine (184) → Zach LaVine by 11 threes
+37. #157 Who had more — NBA 2003–04 points: Peja Stojakovic (1,964) or Carmelo Anthony (1,725) → Peja Stojakovic by 239 points
+38. #158 Who had more — NBA 2002–03 assists: Andre Miller (537) or John Stockton (629) → John Stockton by 92 assists
+39. #159 Who had more — NBA 2001–02 made threes: Chucky Atkins (138) or Cuttino Mobley (149) → Cuttino Mobley by 11 threes
+40. #160 Who had more — NBA 2011–12 points: John Wall (1,076) or Chris Paul (1,189) → Chris Paul by 113 points
+41. #161 Who had more — NBA 2016–17 assists: Kyrie Irving (418) or Rajon Rondo (461) → Rajon Rondo by 43 assists
+42. #162 Who had more — NBA 2011–12 made threes: Ray Allen (106) or Deron Williams (115) → Deron Williams by 9 threes
+43. #163 Who had more — NBA 2020–21 points: DeMar DeRozan (1,316) or Trae Young (1,594) → Trae Young by 278 points
+44. #164 Who had more — NBA 2025–26 assists: Jamal Murray (535) or Shai Gilgeous-Alexander (448) → Jamal Murray by 87 assists
+45. #165 Who had more — NBA 2021–22 made threes: Jordan Poole (211) or Terry Rozier (222) → Terry Rozier by 11 threes
+46. #166 Who had more — NBA 2002–03 points: Paul Pierce (2,048) or Kobe Bryant (2,461) → Kobe Bryant by 413 points
+47. #167 Who had more — NBA 2006–07 assists: Andre Miller (625) or Deron Williams (745) → Deron Williams by 120 assists
+48. #168 Who had more — NBA 2006–07 made threes: Kirk Hinrich (140) or Jason Terry (162) → Jason Terry by 22 threes
+49. #169 Who had more — NBA 2011–12 points: Kevin Durant (1,850) or Kobe Bryant (1,616) → Kevin Durant by 234 points
+50. #170 Who had more — NBA 2012–13 assists: Chris Paul (678) or Deron Williams (604) → Chris Paul by 74 assists
+51. #171 Who had more — NBA 2012–13 made threes: Brandon Jennings (173) or Kyle Korver (189) → Kyle Korver by 16 threes
+52. #172 Who had more — NBA 2023–24 points: Kyrie Irving (1,487) or Dejounte Murray (1,753) → Dejounte Murray by 266 points
+53. #173 Who had more — NBA 2021–22 assists: Luka Doncic (568) or Kyle Lowry (474) → Luka Doncic by 94 assists
+54. #174 Who had more — NBA 2021–22 made threes: Trae Young (233) or Evan Fournier (241) → Evan Fournier by 8 threes
+55. #175 Who had more — NBA 2007–08 points: Jason Richardson (1,788) or Monta Ellis (1,636) → Jason Richardson by 152 points
+56. #176 Who had more — NBA 2005–06 assists: Baron Davis (480) or Tony Parker (460) → Baron Davis by 20 assists
+57. #177 Who had more — NBA 2004–05 made threes: Damon Jones (225) or Ray Allen (209) → Damon Jones by 16 threes
+58. #178 Who had more — NBA 2011–12 points: Deron Williams (1,154) or Ty Lawson (999) → Deron Williams by 155 points
+59. #179 Who had more — NBA 2015–16 assists: Kemba Walker (421) or Reggie Jackson (492) → Reggie Jackson by 71 assists
+60. #180 Who had more — NBA 2015–16 made threes: JR Smith (204) or James Harden (236) → James Harden by 32 threes
+61. #181 Higher or lower — NBA 2008–09 points: Dwight Howard vs benchmark 1,450 → HIGHER (1,624, 174 away)
+62. #182 Higher or lower — NBA 2004–05 assists: Dwyane Wade vs benchmark 575 → LOWER (520, 55 away)
+63. #183 Higher or lower — NBA 2008–09 made threes: Ray Allen vs benchmark 180 → HIGHER (199, 19 away)
+64. #184 Higher or lower — NBA 2012–13 points: Tim Duncan vs benchmark 1,300 → LOWER (1,227, 73 away)
+65. #185 Higher or lower — NBA 2014–15 assists: Goran Dragic vs benchmark 375 → LOWER (350, 25 away)
+66. #186 Higher or lower — NBA 2017–18 made threes: James Harden vs benchmark 240 → HIGHER (265, 25 away)
+67. #187 Higher or lower — NBA 2025–26 points: Luka Doncic vs benchmark 2,300 → LOWER (2,143, 157 away)
+68. #188 Higher or lower — NBA 2019–20 assists: Devin Booker vs benchmark 500 → LOWER (456, 44 away)
+69. #189 Higher or lower — NBA 2025–26 made threes: Luka Doncic vs benchmark 280 → LOWER (254, 26 away)
+70. #190 Higher or lower — NBA 2009–10 points: Dwyane Wade vs benchmark 2,250 → LOWER (2,045, 205 away)
+71. #191 Higher or lower — NBA 2002–03 assists: Stephon Marbury vs benchmark 700 → LOWER (654, 46 away)
+72. #192 Higher or lower — NBA 2008–09 made threes: Vince Carter vs benchmark 140 → HIGHER (151, 11 away)
+73. #193 Higher or lower — NBA 2013–14 points: Dwight Howard vs benchmark 1,250 → HIGHER (1,297, 47 away)
+74. #194 Higher or lower — NBA 2012–13 assists: Goran Dragic vs benchmark 500 → HIGHER (569, 69 away)
+75. #195 Higher or lower — NBA 2016–17 made threes: Tim Hardaway Jr. vs benchmark 130 → HIGHER (149, 19 away)
+76. #196 Higher or lower — NBA 2024–25 points: Donovan Mitchell vs benchmark 1,550 → HIGHER (1,701, 151 away)
+77. #197 Higher or lower — NBA 2025–26 assists: LaMelo Ball vs benchmark 450 → HIGHER (514, 64 away)
+78. #198 Higher or lower — NBA 2025–26 made threes: LaMelo Ball vs benchmark 240 → HIGHER (272, 32 away)
+79. #199 Higher or lower — NBA 2001–02 points: Tracy McGrady vs benchmark 2,050 → LOWER (1,948, 102 away)
+80. #200 Higher or lower — NBA 2002–03 assists: Gilbert Arenas vs benchmark 575 → LOWER (514, 61 away)
+81. #201 Higher or lower — NBA 2003–04 made threes: Stephen Jackson vs benchmark 140 → HIGHER (145, 5 away)
+82. #202 Higher or lower — NBA 2011–12 points: DeMarcus Cousins vs benchmark 1,300 → LOWER (1,160, 140 away)
+83. #203 Higher or lower — NBA 2017–18 assists: James Harden vs benchmark 700 → LOWER (630, 70 away)
+84. #204 Higher or lower — NBA 2017–18 made threes: Tobias Harris vs benchmark 170 → HIGHER (183, 13 away)
+85. #205 Higher or lower — NBA 2023–24 points: Anthony Edwards vs benchmark 2,200 → LOWER (2,049, 151 away)
+86. #206 Higher or lower — NBA 2022–23 assists: Mike Conley vs benchmark 475 → LOWER (450, 25 away)
+87. #207 Higher or lower — NBA 2023–24 made threes: Malik Beasley vs benchmark 210 → HIGHER (224, 14 away)
+88. #208 Higher or lower — NBA 2003–04 points: Tracy McGrady vs benchmark 1,750 → HIGHER (1,878, 128 away)
+89. #209 Higher or lower — NBA 2004–05 assists: Rafer Alston vs benchmark 450 → HIGHER (514, 64 away)
+90. #210 Higher or lower — NBA 2001–02 made threes: Baron Davis vs benchmark 160 → HIGHER (170, 10 away)
+91. #211 Higher or lower — NBA 2017–18 points: Kevin Durant vs benchmark 1,650 → HIGHER (1,792, 142 away)
+92. #212 Higher or lower — NBA 2015–16 assists: Ricky Rubio vs benchmark 700 → LOWER (657, 43 away)
+93. #213 Higher or lower — NBA 2010–11 made threes: Mike Bibby vs benchmark 160 → LOWER (153, 7 away)
+94. #214 Higher or lower — NBA 2024–25 points: Anthony Edwards vs benchmark 2,350 → LOWER (2,177, 173 away)
+95. #215 Higher or lower — NBA 2022–23 assists: Domantas Sabonis vs benchmark 550 → HIGHER (573, 23 away)
+96. #216 Higher or lower — NBA 2022–23 made threes: Jordan Poole vs benchmark 240 → LOWER (214, 26 away)
+97. #217 Higher or lower — NBA 2002–03 points: Gary Payton vs benchmark 1,700 → LOWER (1,634, 66 away)
+98. #218 Higher or lower — NBA 2003–04 assists: Stephon Marbury vs benchmark 650 → HIGHER (719, 69 away)
+99. #219 Higher or lower — NBA 2003–04 made threes: Ray Allen vs benchmark 130 → HIGHER (148, 18 away)
+100. #220 Higher or lower — NBA 2012–13 points: Rudy Gay vs benchmark 1,500 → LOWER (1,366, 134 away)
+101. #221 Closest guess — NBA 2002–03 points: Allan Houston → 1,600 / [1,850] / 2,100 (real 1,845, off by 5)
+102. #222 Closest guess — NBA 2006–07 assists: Jason Kidd → [760] / 840 / 920 (real 736, off by 24)
+103. #223 Closest guess — NBA 2003–04 made threes: Tracy McGrady → 145 / [175] / 205 (real 174, off by 1)
+104. #224 Closest guess — NBA 2010–11 points: Derrick Rose → 1,575 / 1,800 / [2,025] (real 2,026, off by 1)
+105. #225 Closest guess — NBA 2011–12 assists: John Wall → 370 / 450 / [530] (real 530, off by 0)
+106. #226 Closest guess — NBA 2016–17 made threes: Isaiah Thomas → 195 / [250] / 305 (real 245, off by 5)
+107. #227 Closest guess — NBA 2018–19 points: Joel Embiid → 1,200 / 1,450 / [1,700] (real 1,761, off by 61)
+108. #228 Closest guess — NBA 2024–25 assists: Cade Cunningham → [630] / 700 / 770 (real 638, off by 8)
+109. #229 Closest guess — NBA 2018–19 made threes: Eric Gordon → [220] / 250 / 280 (real 216, off by 4)
+110. #230 Closest guess — NBA 2006–07 points: Gilbert Arenas → [2,150] / 2,450 / 2,750 (real 2,105, off by 45)
+111. #231 Closest guess — NBA 2008–09 assists: Steve Nash → 550 / [690] / 830 (real 717, off by 27)
+112. #232 Closest guess — NBA 2008–09 made threes: Jason Terry → [165] / 195 / 225 (real 167, off by 2)
+113. #233 Closest guess — NBA 2013–14 points: LeBron James → 1,525 / 1,825 / [2,125] (real 2,089, off by 36)
+114. #234 Closest guess — NBA 2013–14 assists: John Wall → 510 / 620 / [730] (real 721, off by 9)
+115. #235 Closest guess — NBA 2012–13 made threes: Jamal Crawford → 130 / [150] / 170 (real 149, off by 1)
+116. #236 Closest guess — NBA 2020–21 points: Jordan Clarkson → [1,225] / 1,400 / 1,575 (real 1,251, off by 26)
+117. #237 Closest guess — NBA 2018–19 assists: Kyrie Irving → 290 / 380 / [470] (real 464, off by 6)
+118. #238 Closest guess — NBA 2025–26 made threes: Tim Hardaway Jr. → 195 / [225] / 255 (real 224, off by 1)
+119. #239 Closest guess — NBA 2004–05 points: Amar'e Stoudemire → [2,050] / 2,275 / 2,500 (real 2,080, off by 30)
+120. #240 Closest guess — NBA 2003–04 assists: Paul Pierce → 370 / [420] / 470 (real 410, off by 10)
 
 **NFL**
 
-1. Who had more — NFL 2014 passing yards: Peyton Manning (4,727) or Ryan Tannehill (4,045) → Peyton Manning by 682 yards
-2. Who had more — NFL 2011 rushing yards: Matt Forte (997) or Chris Johnson (1,047) → Chris Johnson by 50 yards
-3. Who had more — NFL 2015 receiving touchdowns: Jeremy Maclin (8) or Sammy Watkins (9) → Sammy Watkins by 1 touchdown
-4. Who had more — NFL 2018 passing yards: Kirk Cousins (4,298) or Drew Brees (3,992) → Kirk Cousins by 306 yards
-5. Who had more — NFL 2018 rushing yards: Christian McCaffrey (1,098) or James Conner (973) → Christian McCaffrey by 125 yards
-6. Who had more — NFL 2018 receiving touchdowns: DeAndre Hopkins (11) or Davante Adams (13) → Davante Adams by 2 touchdowns
-7. Who had more — NFL 2021 passing yards: Patrick Mahomes (4,839) or Josh Allen (4,407) → Patrick Mahomes by 432 yards
-8. Who had more — NFL 2022 rushing yards: Kenneth Walker III (1,050) or Aaron Jones (1,121) → Aaron Jones by 71 yards
-9. Who had more — NFL 2021 receiving touchdowns: Adam Thielen (10) or Mike Williams (9) → Adam Thielen by 1 touchdown
-10. Who had more — NFL 2011 passing yards: Ben Roethlisberger (4,077) or Aaron Rodgers (4,636) → Aaron Rodgers by 559 yards
-11. Who had more — NFL 2011 rushing yards: Willis McGahee (1,199) or Ray Rice (1,364) → Ray Rice by 165 yards
-12. Who had more — NFL 2012 receiving touchdowns: James Jones (14) or Eric Decker (13) → James Jones by 1 touchdown
-13. Who had more — NFL 2017 passing yards: Dak Prescott (3,324) or Derek Carr (3,496) → Derek Carr by 172 yards
-14. Who had more — NFL 2018 rushing yards: Alvin Kamara (883) or Derrick Henry (1,059) → Derrick Henry by 176 yards
-15. Who had more — NFL 2017 receiving touchdowns: Doug Baldwin (8) or Tyreek Hill (7) → Doug Baldwin by 1 touchdown
-16. Who had more — NFL 2024 passing yards: Caleb Williams (3,541) or Patrick Mahomes (3,928) → Patrick Mahomes by 387 yards
-17. Who had more — NFL 2025 rushing yards: Jonathan Taylor (1,585) or De'Von Achane (1,350) → Jonathan Taylor by 235 yards
-18. Who had more — NFL 2021 receiving touchdowns: Stefon Diggs (10) or DK Metcalf (12) → DK Metcalf by 2 touchdowns
-19. Who had more — NFL 2012 passing yards: Matthew Stafford (4,967) or Drew Brees (5,177) → Drew Brees by 210 yards
-20. Who had more — NFL 2011 rushing yards: Frank Gore (1,211) or LeSean McCoy (1,309) → LeSean McCoy by 98 yards
-21. Who had more — NFL 2014 receiving touchdowns: Mike Evans (12) or Antonio Brown (13) → Antonio Brown by 1 touchdown
-22. Who had more — NFL 2016 passing yards: Sam Bradford (3,877) or Philip Rivers (4,386) → Philip Rivers by 509 yards
-23. Who had more — NFL 2017 rushing yards: Mark Ingram (1,124) or LeSean McCoy (1,138) → LeSean McCoy by 14 yards
-24. Who had more — NFL 2018 receiving touchdowns: Calvin Ridley (10) or Adam Thielen (9) → Calvin Ridley by 1 touchdown
-25. Who had more — NFL 2025 passing yards: Jared Goff (4,564) or Dak Prescott (4,552) → Jared Goff by 12 yards
-26. Who had more — NFL 2023 rushing yards: Travis Etienne (1,008) or David Montgomery (1,015) → David Montgomery by 7 yards
-27. Who had more — NFL 2025 receiving touchdowns: Tee Higgins (11) or Puka Nacua (10) → Tee Higgins by 1 touchdown
-28. Who had more — NFL 2011 passing yards: Matthew Stafford (5,091) or Matt Ryan (4,177) → Matthew Stafford by 914 yards
-29. Who had more — NFL 2012 rushing yards: Alfred Morris (1,613) or Jamaal Charles (1,509) → Alfred Morris by 104 yards
-30. Who had more — NFL 2015 receiving touchdowns: Eric Decker (12) or Ted Ginn (10) → Eric Decker by 2 touchdowns
-31. Who had more — NFL 2016 passing yards: Carson Palmer (4,233) or Kirk Cousins (4,917) → Kirk Cousins by 684 yards
-32. Who had more — NFL 2018 rushing yards: Todd Gurley (1,251) or Joe Mixon (1,168) → Todd Gurley by 83 yards
-33. Who had more — NFL 2019 receiving touchdowns: A.J. Brown (8) or DeAndre Hopkins (7) → A.J. Brown by 1 touchdown
-34. Who had more — NFL 2021 passing yards: Derek Carr (4,804) or Tom Brady (5,316) → Tom Brady by 512 yards
-35. Who had more — NFL 2021 rushing yards: Ezekiel Elliott (1,002) or Dalvin Cook (1,159) → Dalvin Cook by 157 yards
-36. Who had more — NFL 2024 receiving touchdowns: Davante Adams (8) or Jordan Addison (9) → Jordan Addison by 1 touchdown
-37. Who had more — NFL 2015 passing yards: Ryan Tannehill (4,208) or Carson Palmer (4,671) → Carson Palmer by 463 yards
-38. Who had more — NFL 2014 rushing yards: Le'Veon Bell (1,361) or Justin Forsett (1,266) → Le'Veon Bell by 95 yards
-39. Who had more — NFL 2015 receiving touchdowns: Doug Baldwin (14) or Odell Beckham Jr. (13) → Doug Baldwin by 1 touchdown
-40. Who had more — NFL 2017 passing yards: Drew Brees (4,334) or Jared Goff (3,804) → Drew Brees by 530 yards
-41. Who had more — NFL 2020 rushing yards: Jonathan Taylor (1,169) or Melvin Gordon (986) → Jonathan Taylor by 183 yards
-42. Who had more — NFL 2017 receiving touchdowns: Stefon Diggs (8) or Marvin Jones (9) → Marvin Jones by 1 touchdown
-43. Who had more — NFL 2023 passing yards: Baker Mayfield (4,044) or Brock Purdy (4,280) → Brock Purdy by 236 yards
-44. Who had more — NFL 2024 rushing yards: Bijan Robinson (1,456) or Jonathan Taylor (1,431) → Bijan Robinson by 25 yards
-45. Who had more — NFL 2025 receiving touchdowns: Jaxon Smith-Njigba (10) or Amon-Ra St. Brown (11) → Amon-Ra St. Brown by 1 touchdown
-46. Who had more — NFL 2015 passing yards: Jameis Winston (4,042) or Drew Brees (4,870) → Drew Brees by 828 yards
-47. Who had more — NFL 2014 rushing yards: Frank Gore (1,106) or Arian Foster (1,246) → Arian Foster by 140 yards
-48. Who had more — NFL 2013 receiving touchdowns: Marvin Jones (10) or Brandon Marshall (12) → Brandon Marshall by 2 touchdowns
-49. Who had more — NFL 2020 passing yards: Jared Goff (3,952) or Tom Brady (4,633) → Tom Brady by 681 yards
-50. Who had more — NFL 2019 rushing yards: Marlon Mack (1,091) or Aaron Jones (1,084) → Marlon Mack by 7 yards
-51. Who had more — NFL 2019 receiving touchdowns: Amari Cooper (8) or Terry McLaurin (7) → Amari Cooper by 1 touchdown
-52. Who had more — NFL 2023 passing yards: Matthew Stafford (3,965) or Tua Tagovailoa (4,624) → Tua Tagovailoa by 659 yards
-53. Who had more — NFL 2024 rushing yards: D'Andre Swift (959) or De'Von Achane (907) → D'Andre Swift by 52 yards
-54. Who had more — NFL 2023 receiving touchdowns: Calvin Ridley (8) or DeAndre Hopkins (7) → Calvin Ridley by 1 touchdown
-55. Who had more — NFL 2013 passing yards: Peyton Manning (5,477) or Matthew Stafford (4,650) → Peyton Manning by 827 yards
-56. Who had more — NFL 2011 rushing yards: Maurice Jones-Drew (1,606) or Michael Turner (1,340) → Maurice Jones-Drew by 266 yards
-57. Who had more — NFL 2011 receiving touchdowns: Wes Welker (9) or Eric Decker (8) → Wes Welker by 1 touchdown
-58. Who had more — NFL 2019 passing yards: Patrick Mahomes (4,031) or Jared Goff (4,638) → Jared Goff by 607 yards
-59. Who had more — NFL 2019 rushing yards: Christian McCaffrey (1,387) or Leonard Fournette (1,152) → Christian McCaffrey by 235 yards
-60. Who had more — NFL 2020 receiving touchdowns: Adam Thielen (14) or Mike Evans (13) → Adam Thielen by 1 touchdown
-61. Higher or lower — NFL 2015 passing yards: Aaron Rodgers vs benchmark 3,400 → HIGHER (3,821, 421 away)
-62. Higher or lower — NFL 2015 rushing yards: Doug Martin vs benchmark 1,250 → HIGHER (1,402, 152 away)
-63. Higher or lower — NFL 2014 receiving touchdowns: Jordy Nelson vs benchmark 12 → HIGHER (13, 1 away)
-64. Higher or lower — NFL 2020 passing yards: Patrick Mahomes vs benchmark 5,300 → LOWER (4,740, 560 away)
-65. Higher or lower — NFL 2019 rushing yards: Ezekiel Elliott vs benchmark 1,400 → LOWER (1,357, 43 away)
-66. Higher or lower — NFL 2016 receiving touchdowns: Mike Evans vs benchmark 10 → HIGHER (12, 2 away)
-67. Higher or lower — NFL 2024 passing yards: Baker Mayfield vs benchmark 4,200 → HIGHER (4,500, 300 away)
-68. Higher or lower — NFL 2025 rushing yards: Derrick Henry vs benchmark 1,750 → LOWER (1,595, 155 away)
-69. Higher or lower — NFL 2025 receiving touchdowns: Jauan Jennings vs benchmark 8 → HIGHER (9, 1 away)
-70. Higher or lower — NFL 2015 passing yards: Matt Ryan vs benchmark 4,100 → HIGHER (4,591, 491 away)
-71. Higher or lower — NFL 2015 rushing yards: Darren McFadden vs benchmark 1,000 → HIGHER (1,089, 89 away)
-72. Higher or lower — NFL 2011 receiving touchdowns: Jimmy Graham vs benchmark 10 → HIGHER (11, 1 away)
-73. Higher or lower — NFL 2020 passing yards: Matt Ryan vs benchmark 5,000 → LOWER (4,581, 419 away)
-74. Higher or lower — NFL 2016 rushing yards: Ezekiel Elliott vs benchmark 1,750 → LOWER (1,631, 119 away)
-75. Higher or lower — NFL 2020 receiving touchdowns: Tyler Lockett vs benchmark 9 → HIGHER (10, 1 away)
-76. Higher or lower — NFL 2023 passing yards: Justin Herbert vs benchmark 3,500 → LOWER (3,134, 366 away)
-77. Higher or lower — NFL 2022 rushing yards: Miles Sanders vs benchmark 1,350 → LOWER (1,269, 81 away)
-78. Higher or lower — NFL 2022 receiving touchdowns: Stefon Diggs vs benchmark 13 → LOWER (11, 2 away)
-79. Higher or lower — NFL 2013 passing yards: Andrew Luck vs benchmark 3,500 → HIGHER (3,822, 322 away)
-80. Higher or lower — NFL 2013 rushing yards: Eddie Lacy vs benchmark 1,050 → HIGHER (1,178, 128 away)
-81. Higher or lower — NFL 2012 receiving touchdowns: Dez Bryant vs benchmark 14 → LOWER (12, 2 away)
-82. Higher or lower — NFL 2017 passing yards: Cam Newton vs benchmark 3,000 → HIGHER (3,302, 302 away)
-83. Higher or lower — NFL 2019 rushing yards: Alvin Kamara vs benchmark 900 → LOWER (797, 103 away)
-84. Higher or lower — NFL 2018 receiving touchdowns: Tyreek Hill vs benchmark 14 → LOWER (12, 2 away)
-85. Higher or lower — NFL 2025 passing yards: Baker Mayfield vs benchmark 3,900 → LOWER (3,693, 207 away)
-86. Higher or lower — NFL 2024 rushing yards: James Conner vs benchmark 1,150 → LOWER (1,094, 56 away)
-87. Higher or lower — NFL 2023 receiving touchdowns: Romeo Doubs vs benchmark 10 → LOWER (8, 2 away)
-88. Higher or lower — NFL 2013 passing yards: Ben Roethlisberger vs benchmark 4,700 → LOWER (4,261, 439 away)
-89. Higher or lower — NFL 2014 rushing yards: Lamar Miller vs benchmark 1,000 → HIGHER (1,099, 99 away)
-90. Higher or lower — NFL 2015 receiving touchdowns: Calvin Johnson vs benchmark 8 → HIGHER (9, 1 away)
-91. Higher or lower — NFL 2019 passing yards: Matt Ryan vs benchmark 3,900 → HIGHER (4,466, 566 away)
-92. Higher or lower — NFL 2016 rushing yards: Le'Veon Bell vs benchmark 1,350 → LOWER (1,268, 82 away)
-93. Higher or lower — NFL 2016 receiving touchdowns: Hunter Henry vs benchmark 10 → LOWER (8, 2 away)
-94. Higher or lower — NFL 2022 passing yards: Aaron Rodgers vs benchmark 4,100 → LOWER (3,695, 405 away)
-95. Higher or lower — NFL 2023 rushing yards: James Cook vs benchmark 1,200 → LOWER (1,122, 78 away)
-96. Higher or lower — NFL 2023 receiving touchdowns: Mike Evans vs benchmark 12 → HIGHER (13, 1 away)
-97. Higher or lower — NFL 2015 passing yards: Philip Rivers vs benchmark 5,000 → LOWER (4,792, 208 away)
-98. Higher or lower — NFL 2011 rushing yards: Marshawn Lynch vs benchmark 1,050 → HIGHER (1,204, 154 away)
-99. Higher or lower — NFL 2011 receiving touchdowns: Rob Gronkowski vs benchmark 16 → HIGHER (17, 1 away)
-100. Higher or lower — NFL 2020 passing yards: Philip Rivers vs benchmark 3,900 → HIGHER (4,169, 269 away)
-101. Closest guess — NFL 2013 passing yards: Carson Palmer → 3,400 / 3,800 / [4,200] (real 4,274, off by 74)
-102. Closest guess — NFL 2013 rushing yards: Jamaal Charles → [1,350] / 1,575 / 1,800 (real 1,287, off by 63)
-103. Closest guess — NFL 2011 receiving touchdowns: Laurent Robinson → 4 / 8 / [12] (real 11, off by 1)
-104. Closest guess — NFL 2017 passing yards: Tom Brady → 4,100 / [4,650] / 5,200 (real 4,577, off by 73)
-105. Closest guess — NFL 2018 rushing yards: Saquon Barkley → 1,150 / [1,325] / 1,500 (real 1,307, off by 18)
-106. Closest guess — NFL 2017 receiving touchdowns: Rob Gronkowski → [7] / 10 / 13 (real 8, off by 1)
-107. Closest guess — NFL 2022 passing yards: Justin Herbert → 3,750 / 4,300 / [4,850] (real 4,739, off by 111)
-108. Closest guess — NFL 2024 rushing yards: Derrick Henry → [1,875] / 2,075 / 2,275 (real 1,921, off by 46)
-109. Closest guess — NFL 2024 receiving touchdowns: Brian Thomas Jr. → 8 / [11] / 14 (real 10, off by 1)
-110. Closest guess — NFL 2011 passing yards: Eli Manning → 4,200 / 4,550 / [4,900] (real 4,933, off by 33)
-111. Closest guess — NFL 2014 rushing yards: DeMarco Murray → 1,625 / [1,875] / 2,125 (real 1,845, off by 30)
-112. Closest guess — NFL 2013 receiving touchdowns: Jason Witten → 4 / [7] / 10 (real 8, off by 1)
-113. Closest guess — NFL 2016 passing yards: Andy Dalton → [4,200] / 4,600 / 5,000 (real 4,206, off by 6)
-114. Closest guess — NFL 2017 rushing yards: Ezekiel Elliott → 750 / 875 / [1,000] (real 983, off by 17)
-115. Closest guess — NFL 2019 receiving touchdowns: Mark Andrews → 6 / [9] / 12 (real 10, off by 1)
-116. Closest guess — NFL 2021 passing yards: Ben Roethlisberger → 2,950 / 3,300 / [3,650] (real 3,740, off by 90)
-117. Closest guess — NFL 2023 rushing yards: Derrick Henry → [1,150] / 1,350 / 1,550 (real 1,167, off by 17)
-118. Closest guess — NFL 2024 receiving touchdowns: Mark Andrews → [10] / 13 / 16 (real 11, off by 1)
-119. Closest guess — NFL 2015 passing yards: Alex Smith → 3,300 / [3,550] / 3,800 (real 3,486, off by 64)
-120. Closest guess — NFL 2014 rushing yards: Jeremy Hill → [1,150] / 1,250 / 1,350 (real 1,124, off by 26)
+1. #241 Who had more — NFL 2014 passing yards: Peyton Manning (4,727) or Ryan Tannehill (4,045) → Peyton Manning by 682 yards
+2. #242 Who had more — NFL 2011 rushing yards: Matt Forte (997) or Chris Johnson (1,047) → Chris Johnson by 50 yards
+3. #243 Who had more — NFL 2015 receiving touchdowns: Jeremy Maclin (8) or Sammy Watkins (9) → Sammy Watkins by 1 touchdown
+4. #244 Who had more — NFL 2018 passing yards: Kirk Cousins (4,298) or Drew Brees (3,992) → Kirk Cousins by 306 yards
+5. #245 Who had more — NFL 2018 rushing yards: Christian McCaffrey (1,098) or James Conner (973) → Christian McCaffrey by 125 yards
+6. #246 Who had more — NFL 2018 receiving touchdowns: DeAndre Hopkins (11) or Davante Adams (13) → Davante Adams by 2 touchdowns
+7. #247 Who had more — NFL 2021 passing yards: Patrick Mahomes (4,839) or Josh Allen (4,407) → Patrick Mahomes by 432 yards
+8. #248 Who had more — NFL 2022 rushing yards: Kenneth Walker III (1,050) or Aaron Jones (1,121) → Aaron Jones by 71 yards
+9. #249 Who had more — NFL 2021 receiving touchdowns: Adam Thielen (10) or Mike Williams (9) → Adam Thielen by 1 touchdown
+10. #250 Who had more — NFL 2011 passing yards: Ben Roethlisberger (4,077) or Aaron Rodgers (4,636) → Aaron Rodgers by 559 yards
+11. #251 Who had more — NFL 2011 rushing yards: Willis McGahee (1,199) or Ray Rice (1,364) → Ray Rice by 165 yards
+12. #252 Who had more — NFL 2012 receiving touchdowns: James Jones (14) or Eric Decker (13) → James Jones by 1 touchdown
+13. #253 Who had more — NFL 2017 passing yards: Dak Prescott (3,324) or Derek Carr (3,496) → Derek Carr by 172 yards
+14. #254 Who had more — NFL 2018 rushing yards: Alvin Kamara (883) or Derrick Henry (1,059) → Derrick Henry by 176 yards
+15. #255 Who had more — NFL 2017 receiving touchdowns: Doug Baldwin (8) or Tyreek Hill (7) → Doug Baldwin by 1 touchdown
+16. #256 Who had more — NFL 2024 passing yards: Caleb Williams (3,541) or Patrick Mahomes (3,928) → Patrick Mahomes by 387 yards
+17. #257 Who had more — NFL 2025 rushing yards: Jonathan Taylor (1,585) or De'Von Achane (1,350) → Jonathan Taylor by 235 yards
+18. #258 Who had more — NFL 2021 receiving touchdowns: Stefon Diggs (10) or DK Metcalf (12) → DK Metcalf by 2 touchdowns
+19. #259 Who had more — NFL 2012 passing yards: Matthew Stafford (4,967) or Drew Brees (5,177) → Drew Brees by 210 yards
+20. #260 Who had more — NFL 2011 rushing yards: Frank Gore (1,211) or LeSean McCoy (1,309) → LeSean McCoy by 98 yards
+21. #261 Who had more — NFL 2014 receiving touchdowns: Mike Evans (12) or Antonio Brown (13) → Antonio Brown by 1 touchdown
+22. #262 Who had more — NFL 2016 passing yards: Sam Bradford (3,877) or Philip Rivers (4,386) → Philip Rivers by 509 yards
+23. #263 Who had more — NFL 2017 rushing yards: Mark Ingram (1,124) or LeSean McCoy (1,138) → LeSean McCoy by 14 yards
+24. #264 Who had more — NFL 2018 receiving touchdowns: Calvin Ridley (10) or Adam Thielen (9) → Calvin Ridley by 1 touchdown
+25. #265 Who had more — NFL 2025 passing yards: Jared Goff (4,564) or Dak Prescott (4,552) → Jared Goff by 12 yards
+26. #266 Who had more — NFL 2023 rushing yards: Travis Etienne (1,008) or David Montgomery (1,015) → David Montgomery by 7 yards
+27. #267 Who had more — NFL 2025 receiving touchdowns: Tee Higgins (11) or Puka Nacua (10) → Tee Higgins by 1 touchdown
+28. #268 Who had more — NFL 2011 passing yards: Matthew Stafford (5,091) or Matt Ryan (4,177) → Matthew Stafford by 914 yards
+29. #269 Who had more — NFL 2012 rushing yards: Alfred Morris (1,613) or Jamaal Charles (1,509) → Alfred Morris by 104 yards
+30. #270 Who had more — NFL 2015 receiving touchdowns: Eric Decker (12) or Ted Ginn (10) → Eric Decker by 2 touchdowns
+31. #271 Who had more — NFL 2016 passing yards: Carson Palmer (4,233) or Kirk Cousins (4,917) → Kirk Cousins by 684 yards
+32. #272 Who had more — NFL 2018 rushing yards: Todd Gurley (1,251) or Joe Mixon (1,168) → Todd Gurley by 83 yards
+33. #273 Who had more — NFL 2019 receiving touchdowns: A.J. Brown (8) or DeAndre Hopkins (7) → A.J. Brown by 1 touchdown
+34. #274 Who had more — NFL 2021 passing yards: Derek Carr (4,804) or Tom Brady (5,316) → Tom Brady by 512 yards
+35. #275 Who had more — NFL 2021 rushing yards: Ezekiel Elliott (1,002) or Dalvin Cook (1,159) → Dalvin Cook by 157 yards
+36. #276 Who had more — NFL 2024 receiving touchdowns: Davante Adams (8) or Jordan Addison (9) → Jordan Addison by 1 touchdown
+37. #277 Who had more — NFL 2015 passing yards: Ryan Tannehill (4,208) or Carson Palmer (4,671) → Carson Palmer by 463 yards
+38. #278 Who had more — NFL 2014 rushing yards: Le'Veon Bell (1,361) or Justin Forsett (1,266) → Le'Veon Bell by 95 yards
+39. #279 Who had more — NFL 2015 receiving touchdowns: Doug Baldwin (14) or Odell Beckham Jr. (13) → Doug Baldwin by 1 touchdown
+40. #280 Who had more — NFL 2017 passing yards: Drew Brees (4,334) or Jared Goff (3,804) → Drew Brees by 530 yards
+41. #281 Who had more — NFL 2020 rushing yards: Jonathan Taylor (1,169) or Melvin Gordon (986) → Jonathan Taylor by 183 yards
+42. #282 Who had more — NFL 2017 receiving touchdowns: Stefon Diggs (8) or Marvin Jones (9) → Marvin Jones by 1 touchdown
+43. #283 Who had more — NFL 2023 passing yards: Baker Mayfield (4,044) or Brock Purdy (4,280) → Brock Purdy by 236 yards
+44. #284 Who had more — NFL 2024 rushing yards: Bijan Robinson (1,456) or Jonathan Taylor (1,431) → Bijan Robinson by 25 yards
+45. #285 Who had more — NFL 2025 receiving touchdowns: Jaxon Smith-Njigba (10) or Amon-Ra St. Brown (11) → Amon-Ra St. Brown by 1 touchdown
+46. #286 Who had more — NFL 2015 passing yards: Jameis Winston (4,042) or Drew Brees (4,870) → Drew Brees by 828 yards
+47. #287 Who had more — NFL 2014 rushing yards: Frank Gore (1,106) or Arian Foster (1,246) → Arian Foster by 140 yards
+48. #288 Who had more — NFL 2013 receiving touchdowns: Marvin Jones (10) or Brandon Marshall (12) → Brandon Marshall by 2 touchdowns
+49. #289 Who had more — NFL 2020 passing yards: Jared Goff (3,952) or Tom Brady (4,633) → Tom Brady by 681 yards
+50. #290 Who had more — NFL 2019 rushing yards: Marlon Mack (1,091) or Aaron Jones (1,084) → Marlon Mack by 7 yards
+51. #291 Who had more — NFL 2019 receiving touchdowns: Amari Cooper (8) or Terry McLaurin (7) → Amari Cooper by 1 touchdown
+52. #292 Who had more — NFL 2023 passing yards: Matthew Stafford (3,965) or Tua Tagovailoa (4,624) → Tua Tagovailoa by 659 yards
+53. #293 Who had more — NFL 2024 rushing yards: D'Andre Swift (959) or De'Von Achane (907) → D'Andre Swift by 52 yards
+54. #294 Who had more — NFL 2023 receiving touchdowns: Calvin Ridley (8) or DeAndre Hopkins (7) → Calvin Ridley by 1 touchdown
+55. #295 Who had more — NFL 2013 passing yards: Peyton Manning (5,477) or Matthew Stafford (4,650) → Peyton Manning by 827 yards
+56. #296 Who had more — NFL 2011 rushing yards: Maurice Jones-Drew (1,606) or Michael Turner (1,340) → Maurice Jones-Drew by 266 yards
+57. #297 Who had more — NFL 2011 receiving touchdowns: Wes Welker (9) or Eric Decker (8) → Wes Welker by 1 touchdown
+58. #298 Who had more — NFL 2019 passing yards: Patrick Mahomes (4,031) or Jared Goff (4,638) → Jared Goff by 607 yards
+59. #299 Who had more — NFL 2019 rushing yards: Christian McCaffrey (1,387) or Leonard Fournette (1,152) → Christian McCaffrey by 235 yards
+60. #300 Who had more — NFL 2020 receiving touchdowns: Adam Thielen (14) or Mike Evans (13) → Adam Thielen by 1 touchdown
+61. #301 Higher or lower — NFL 2015 passing yards: Aaron Rodgers vs benchmark 3,400 → HIGHER (3,821, 421 away)
+62. #302 Higher or lower — NFL 2015 rushing yards: Doug Martin vs benchmark 1,250 → HIGHER (1,402, 152 away)
+63. #303 Higher or lower — NFL 2014 receiving touchdowns: Jordy Nelson vs benchmark 12 → HIGHER (13, 1 away)
+64. #304 Higher or lower — NFL 2020 passing yards: Patrick Mahomes vs benchmark 5,300 → LOWER (4,740, 560 away)
+65. #305 Higher or lower — NFL 2019 rushing yards: Ezekiel Elliott vs benchmark 1,400 → LOWER (1,357, 43 away)
+66. #306 Higher or lower — NFL 2016 receiving touchdowns: Mike Evans vs benchmark 10 → HIGHER (12, 2 away)
+67. #307 Higher or lower — NFL 2024 passing yards: Baker Mayfield vs benchmark 4,200 → HIGHER (4,500, 300 away)
+68. #308 Higher or lower — NFL 2025 rushing yards: Derrick Henry vs benchmark 1,750 → LOWER (1,595, 155 away)
+69. #309 Higher or lower — NFL 2025 receiving touchdowns: Jauan Jennings vs benchmark 8 → HIGHER (9, 1 away)
+70. #310 Higher or lower — NFL 2015 passing yards: Matt Ryan vs benchmark 4,100 → HIGHER (4,591, 491 away)
+71. #311 Higher or lower — NFL 2015 rushing yards: Darren McFadden vs benchmark 1,000 → HIGHER (1,089, 89 away)
+72. #312 Higher or lower — NFL 2011 receiving touchdowns: Jimmy Graham vs benchmark 10 → HIGHER (11, 1 away)
+73. #313 Higher or lower — NFL 2020 passing yards: Matt Ryan vs benchmark 5,000 → LOWER (4,581, 419 away)
+74. #314 Higher or lower — NFL 2016 rushing yards: Ezekiel Elliott vs benchmark 1,750 → LOWER (1,631, 119 away)
+75. #315 Higher or lower — NFL 2020 receiving touchdowns: Tyler Lockett vs benchmark 9 → HIGHER (10, 1 away)
+76. #316 Higher or lower — NFL 2023 passing yards: Justin Herbert vs benchmark 3,500 → LOWER (3,134, 366 away)
+77. #317 Higher or lower — NFL 2022 rushing yards: Miles Sanders vs benchmark 1,350 → LOWER (1,269, 81 away)
+78. #318 Higher or lower — NFL 2022 receiving touchdowns: Stefon Diggs vs benchmark 13 → LOWER (11, 2 away)
+79. #319 Higher or lower — NFL 2013 passing yards: Andrew Luck vs benchmark 3,500 → HIGHER (3,822, 322 away)
+80. #320 Higher or lower — NFL 2013 rushing yards: Eddie Lacy vs benchmark 1,050 → HIGHER (1,178, 128 away)
+81. #321 Higher or lower — NFL 2012 receiving touchdowns: Dez Bryant vs benchmark 14 → LOWER (12, 2 away)
+82. #322 Higher or lower — NFL 2017 passing yards: Cam Newton vs benchmark 3,000 → HIGHER (3,302, 302 away)
+83. #323 Higher or lower — NFL 2019 rushing yards: Alvin Kamara vs benchmark 900 → LOWER (797, 103 away)
+84. #324 Higher or lower — NFL 2018 receiving touchdowns: Tyreek Hill vs benchmark 14 → LOWER (12, 2 away)
+85. #325 Higher or lower — NFL 2025 passing yards: Baker Mayfield vs benchmark 3,900 → LOWER (3,693, 207 away)
+86. #326 Higher or lower — NFL 2024 rushing yards: James Conner vs benchmark 1,150 → LOWER (1,094, 56 away)
+87. #327 Higher or lower — NFL 2023 receiving touchdowns: Romeo Doubs vs benchmark 10 → LOWER (8, 2 away)
+88. #328 Higher or lower — NFL 2013 passing yards: Ben Roethlisberger vs benchmark 4,700 → LOWER (4,261, 439 away)
+89. #329 Higher or lower — NFL 2014 rushing yards: Lamar Miller vs benchmark 1,000 → HIGHER (1,099, 99 away)
+90. #330 Higher or lower — NFL 2015 receiving touchdowns: Calvin Johnson vs benchmark 8 → HIGHER (9, 1 away)
+91. #331 Higher or lower — NFL 2019 passing yards: Matt Ryan vs benchmark 3,900 → HIGHER (4,466, 566 away)
+92. #332 Higher or lower — NFL 2016 rushing yards: Le'Veon Bell vs benchmark 1,350 → LOWER (1,268, 82 away)
+93. #333 Higher or lower — NFL 2016 receiving touchdowns: Hunter Henry vs benchmark 10 → LOWER (8, 2 away)
+94. #334 Higher or lower — NFL 2022 passing yards: Aaron Rodgers vs benchmark 4,100 → LOWER (3,695, 405 away)
+95. #335 Higher or lower — NFL 2023 rushing yards: James Cook vs benchmark 1,200 → LOWER (1,122, 78 away)
+96. #336 Higher or lower — NFL 2023 receiving touchdowns: Mike Evans vs benchmark 12 → HIGHER (13, 1 away)
+97. #337 Higher or lower — NFL 2015 passing yards: Philip Rivers vs benchmark 5,000 → LOWER (4,792, 208 away)
+98. #338 Higher or lower — NFL 2011 rushing yards: Marshawn Lynch vs benchmark 1,050 → HIGHER (1,204, 154 away)
+99. #339 Higher or lower — NFL 2011 receiving touchdowns: Rob Gronkowski vs benchmark 16 → HIGHER (17, 1 away)
+100. #340 Higher or lower — NFL 2020 passing yards: Philip Rivers vs benchmark 3,900 → HIGHER (4,169, 269 away)
+101. #341 Closest guess — NFL 2013 passing yards: Carson Palmer → 3,400 / 3,800 / [4,200] (real 4,274, off by 74)
+102. #342 Closest guess — NFL 2013 rushing yards: Jamaal Charles → [1,350] / 1,575 / 1,800 (real 1,287, off by 63)
+103. #343 Closest guess — NFL 2011 receiving touchdowns: Laurent Robinson → 4 / 8 / [12] (real 11, off by 1)
+104. #344 Closest guess — NFL 2017 passing yards: Tom Brady → 4,100 / [4,650] / 5,200 (real 4,577, off by 73)
+105. #345 Closest guess — NFL 2018 rushing yards: Saquon Barkley → 1,150 / [1,325] / 1,500 (real 1,307, off by 18)
+106. #346 Closest guess — NFL 2017 receiving touchdowns: Rob Gronkowski → [7] / 10 / 13 (real 8, off by 1)
+107. #347 Closest guess — NFL 2022 passing yards: Justin Herbert → 3,750 / 4,300 / [4,850] (real 4,739, off by 111)
+108. #348 Closest guess — NFL 2024 rushing yards: Derrick Henry → [1,875] / 2,075 / 2,275 (real 1,921, off by 46)
+109. #349 Closest guess — NFL 2024 receiving touchdowns: Brian Thomas Jr. → 8 / [11] / 14 (real 10, off by 1)
+110. #350 Closest guess — NFL 2011 passing yards: Eli Manning → 4,200 / 4,550 / [4,900] (real 4,933, off by 33)
+111. #351 Closest guess — NFL 2014 rushing yards: DeMarco Murray → 1,625 / [1,875] / 2,125 (real 1,845, off by 30)
+112. #352 Closest guess — NFL 2013 receiving touchdowns: Jason Witten → 4 / [7] / 10 (real 8, off by 1)
+113. #353 Closest guess — NFL 2016 passing yards: Andy Dalton → [4,200] / 4,600 / 5,000 (real 4,206, off by 6)
+114. #354 Closest guess — NFL 2017 rushing yards: Ezekiel Elliott → 750 / 875 / [1,000] (real 983, off by 17)
+115. #355 Closest guess — NFL 2019 receiving touchdowns: Mark Andrews → 6 / [9] / 12 (real 10, off by 1)
+116. #356 Closest guess — NFL 2021 passing yards: Ben Roethlisberger → 2,950 / 3,300 / [3,650] (real 3,740, off by 90)
+117. #357 Closest guess — NFL 2023 rushing yards: Derrick Henry → [1,150] / 1,350 / 1,550 (real 1,167, off by 17)
+118. #358 Closest guess — NFL 2024 receiving touchdowns: Mark Andrews → [10] / 13 / 16 (real 11, off by 1)
+119. #359 Closest guess — NFL 2015 passing yards: Alex Smith → 3,300 / [3,550] / 3,800 (real 3,486, off by 64)
+120. #360 Closest guess — NFL 2014 rushing yards: Jeremy Hill → [1,150] / 1,250 / 1,350 (real 1,124, off by 26)
 
 ## Mystery players
 
@@ -594,3 +596,1089 @@ Applies from 2026-12-01 (UTC). Built from seasons through NHL 2026, NBA 2026, NF
 - talk (hint: Basketball): Slam dunk, Three-pointer, Free throw, Alley-oop, Buzzer beater, Triple-double, Fast break, Shot clock, Rebound, Layup, Sixth man, Jump ball
 - talk (hint: Football): Touchdown, Field goal, Hail Mary, End zone, Interception, Fumble, First down, Kickoff, Onside kick, Two-minute warning, Quarterback sneak, Goal line
 - talk (hint: Game day): Halftime, Instant replay, Trade deadline, Rookie, Playoffs, Mascot, Draft pick, Referee, Overtime, Home crowd, Jersey number, Locker room
+
+## Daily games
+
+Each list runs 90 days from 2026-12-01 and then starts again. Day 1 is 2026-12-01.
+
+### Deep Cuts
+
+165 season leaderboards: NHL 45, NBA 75, NFL 45. One per league each day; a board is the top ten plus anyone tied with tenth.
+
+**Day 1**
+
+- 2013–14 NHL goals: 1 Alex Ovechkin 51 (10); 2 Corey Perry 43 (20); 3 Joe Pavelski 41 (30); 4 Max Pacioretty 39 (40); 5= Phil Kessel 37 (60); 5= Tyler Seguin 37 (60); 7 Sidney Crosby 36 (70); 8 Chris Kunitz 35 (80); 9= Jamie Benn 34 (100); 9= Patrick Sharp 34 (100)
+- 2003–04 NBA points: 1 Kevin Garnett 1,987 (10); 2 Peja Stojakovic 1,964 (20); 3 Tracy McGrady 1,878 (30); 4 Paul Pierce 1,836 (40); 5 Michael Redd 1,776 (50); 6 Carmelo Anthony 1,725 (60); 7 Dirk Nowitzki 1,680 (70); 8 LeBron James 1,654 (80); 9 Vince Carter 1,645 (90); 10 Stephon Marbury 1,639 (100)
+- 2015 NFL passing yards: 1 Drew Brees 4,870 (10); 2 Philip Rivers 4,792 (20); 3 Tom Brady 4,770 (30); 4 Carson Palmer 4,671 (40); 5 Matt Ryan 4,591 (50); 6 Eli Manning 4,432 (60); 7 Blake Bortles 4,428 (70); 8 Matthew Stafford 4,262 (80); 9 Ryan Tannehill 4,208 (90); 10 Kirk Cousins 4,166 (100)
+
+**Day 2**
+
+- 2023–24 NHL assists: 1= Connor McDavid 100 (20); 1= Nikita Kucherov 100 (20); 3 Nathan MacKinnon 89 (30); 4 Quinn Hughes 75 (40); 5 Artemi Panarin 71 (50); 6 Cale Makar 69 (60); 7 J.T. Miller 66 (70); 8 Leon Draisaitl 65 (80); 9 Evan Bouchard 64 (90); 10= David Pastrnak 63 (100); 10= Victor Hedman 63 (100)
+- 2009–10 NBA assists: 1 Steve Nash 892 (10); 2 Deron Williams 798 (20); 3 Rajon Rondo 794 (30); 4 Jason Kidd 724 (40); 5 Russell Westbrook 652 (50); 6 LeBron James 651 (60); 7 Baron Davis 598 (70); 8 Dwyane Wade 501 (80); 9 Chris Paul 480 (90); 10= Andre Iguodala 472 (100); 10= Stephen Curry 472 (100)
+- 2013 NFL rushing yards: 1 LeSean McCoy 1,607 (10); 2 Matt Forte 1,339 (20); 3 Jamaal Charles 1,287 (30); 4 Alfred Morris 1,275 (40); 5 Adrian Peterson 1,266 (50); 6 Marshawn Lynch 1,257 (60); 7 Ryan Mathews 1,255 (70); 8 Eddie Lacy 1,178 (80); 9 Frank Gore 1,128 (90); 10 DeMarco Murray 1,121 (100)
+
+**Day 3**
+
+- 2015–16 NHL points: 1 Patrick Kane 106 (10); 2 Jamie Benn 89 (20); 3 Sidney Crosby 85 (30); 4= Erik Karlsson 82 (50); 4= Joe Thornton 82 (50); 6= Blake Wheeler 78 (80); 6= Joe Pavelski 78 (80); 6= Johnny Gaudreau 78 (80); 9= Artemi Panarin 77 (100); 9= Evgeny Kuznetsov 77 (100)
+- 2006–07 NBA made threes: 1= Gilbert Arenas 205 (20); 1= Raja Bell 205 (20); 3 Mike Miller 202 (30); 4 Rafer Alston 192 (40); 5 Leandro Barbosa 190 (50); 6 Luther Head 177 (60); 7 Mike Bibby 173 (70); 8 Ray Allen 165 (80); 9 Jason Terry 162 (90); 10 Shane Battier 157 (100)
+- 2016 NFL receiving touchdowns: 1 Jordy Nelson 14 (10); 2= Antonio Brown 12 (40); 2= Davante Adams 12 (40); 2= Mike Evans 12 (40); 5 Odell Beckham Jr. 10 (50); 6= Kenny Stills 9 (80); 6= Michael Thomas 9 (80); 6= Rishard Matthews 9 (80); 9= Anquan Boldin 8 (100); 9= Brandin Cooks 8 (100); 9= Cameron Brate 8 (100); 9= Dez Bryant 8 (100); 9= Hunter Henry 8 (100); 9= Michael Crabtree 8 (100); 9= Sterling Shepard 8 (100)
+
+**Day 4**
+
+- 2011–12 NHL goals: 1 Steven Stamkos 60 (10); 2 Evgeni Malkin 50 (20); 3 Marian Gaborik 41 (30); 4 James Neal 40 (40); 5 Alex Ovechkin 38 (50); 6= Corey Perry 37 (90); 6= Ilya Kovalchuk 37 (90); 6= Phil Kessel 37 (90); 6= Scott Hartnell 37 (90); 10 Matt Moulson 36 (100)
+- 2022–23 NBA points: 1 Jayson Tatum 2,225 (10); 2 Joel Embiid 2,183 (20); 3 Luka Doncic 2,138 (30); 4 Shai Gilgeous-Alexander 2,135 (40); 5 Giannis Antetokounmpo 1,959 (50); 6 Anthony Edwards 1,946 (60); 7 Julius Randle 1,936 (70); 8 Donovan Mitchell 1,922 (80); 9 Trae Young 1,914 (90); 10 Zach LaVine 1,913 (100)
+- 2012 NFL passing yards: 1 Drew Brees 5,177 (10); 2 Matthew Stafford 4,967 (20); 3 Tony Romo 4,903 (30); 4 Tom Brady 4,827 (40); 5 Matt Ryan 4,719 (50); 6 Peyton Manning 4,659 (60); 7 Andrew Luck 4,374 (70); 8 Aaron Rodgers 4,295 (80); 9 Josh Freeman 4,065 (90); 10 Carson Palmer 4,018 (100)
+
+**Day 5**
+
+- 2012–13 NHL assists: 1 Martin St. Louis 43 (10); 2 Sidney Crosby 41 (20); 3 Nicklas Backstrom 40 (30); 4 Henrik Zetterberg 37 (40); 5 Mike Ribeiro 36 (50); 6= Claude Giroux 35 (70); 6= Eric Staal 35 (70); 8= Henrik Sedin 34 (100); 8= Pavel Datsyuk 34 (100); 8= Ryan Getzlaf 34 (100); 8= Taylor Hall 34 (100)
+- 2001–02 NBA assists: 1 Andre Miller 882 (10); 2 Jason Kidd 808 (20); 3 Gary Payton 737 (30); 4 Baron Davis 698 (40); 5 John Stockton 674 (50); 6 Stephon Marbury 666 (60); 7 Jamaal Tinsley 647 (70); 8 Steve Nash 634 (80); 9 Mark Jackson 605 (90); 10 Jason Williams 519 (100)
+- 2014 NFL rushing yards: 1 DeMarco Murray 1,845 (10); 2 Le'Veon Bell 1,361 (20); 3 LeSean McCoy 1,319 (30); 4 Marshawn Lynch 1,306 (40); 5 Justin Forsett 1,266 (50); 6 Arian Foster 1,246 (60); 7 Eddie Lacy 1,139 (70); 8 Jeremy Hill 1,124 (80); 9 Frank Gore 1,106 (90); 10 Lamar Miller 1,099 (100)
+
+**Day 6**
+
+- 2024–25 NHL points: 1 Nikita Kucherov 121 (10); 2 Nathan MacKinnon 116 (20); 3= David Pastrnak 106 (40); 3= Leon Draisaitl 106 (40); 5 Mitch Marner 102 (50); 6 Connor McDavid 100 (60); 7 Kyle Connor 97 (70); 8 Jack Eichel 94 (80); 9 Cale Makar 92 (90); 10 Sidney Crosby 91 (100)
+- 2005–06 NBA made threes: 1 Ray Allen 269 (10); 2 Gilbert Arenas 199 (20); 3 Raja Bell 197 (30); 4 Mike Bibby 192 (40); 5= Chauncey Billups 184 (60); 5= Kyle Korver 184 (60); 7 Jason Richardson 183 (70); 8 Kobe Bryant 180 (80); 9 Morris Peterson 177 (90); 10 Jason Terry 171 (100)
+- 2020 NFL receiving touchdowns: 1 Davante Adams 18 (10); 2 Tyreek Hill 15 (20); 3 Adam Thielen 14 (30); 4 Mike Evans 13 (40); 5= A.J. Brown 11 (70); 5= Robert Tonyan 11 (70); 5= Travis Kelce 11 (70); 8= DK Metcalf 10 (90); 8= Tyler Lockett 10 (90); 10= Calvin Ridley 9 (100); 10= Chase Claypool 9 (100); 10= Darren Waller 9 (100); 10= JuJu Smith-Schuster 9 (100); 10= Marvin Jones 9 (100)
+
+**Day 7**
+
+- 2014–15 NHL goals: 1 Alex Ovechkin 53 (10); 2 Steven Stamkos 43 (20); 3 Rick Nash 42 (30); 4 John Tavares 38 (40); 5= Joe Pavelski 37 (80); 5= Max Pacioretty 37 (80); 5= Tyler Seguin 37 (80); 5= Vladimir Tarasenko 37 (80); 9 Jamie Benn 35 (90); 10= Corey Perry 33 (100); 10= Zach Parise 33 (100)
+- 2011–12 NBA points: 1 Kevin Durant 1,850 (10); 2 LeBron James 1,683 (20); 3 Kobe Bryant 1,616 (30); 4 Russell Westbrook 1,558 (40); 5 Kevin Love 1,432 (50); 6 Blake Griffin 1,368 (60); 7 Dirk Nowitzki 1,342 (70); 8 Brandon Jennings 1,260 (80); 9 Carmelo Anthony 1,245 (90); 10 Josh Smith 1,239 (100)
+- 2023 NFL passing yards: 1 Tua Tagovailoa 4,624 (10); 2 Jared Goff 4,575 (20); 3 Dak Prescott 4,516 (30); 4 Josh Allen 4,306 (40); 5 Brock Purdy 4,280 (50); 6 Patrick Mahomes 4,183 (60); 7 Jordan Love 4,159 (70); 8 C.J. Stroud 4,108 (80); 9 Baker Mayfield 4,044 (90); 10 Trevor Lawrence 4,016 (100)
+
+**Day 8**
+
+- 2018–19 NHL assists: 1 Nikita Kucherov 87 (10); 2 Connor McDavid 75 (20); 3 Blake Wheeler 71 (30); 4 Mitch Marner 68 (40); 5 Brent Burns 67 (50); 6 Patrick Kane 66 (60); 7 Sidney Crosby 65 (70); 8 Brad Marchand 64 (80); 9= Claude Giroux 63 (100); 9= Johnny Gaudreau 63 (100)
+- 2015–16 NBA assists: 1 Rajon Rondo 839 (10); 2 Russell Westbrook 834 (20); 3 John Wall 789 (30); 4 Chris Paul 738 (40); 5 Ricky Rubio 657 (50); 6 James Harden 612 (60); 7 Draymond Green 598 (70); 8 Stephen Curry 527 (80); 9 LeBron James 514 (90); 10 Damian Lillard 512 (100)
+- 2019 NFL rushing yards: 1 Derrick Henry 1,540 (10); 2 Nick Chubb 1,494 (20); 3 Christian McCaffrey 1,387 (30); 4 Ezekiel Elliott 1,357 (40); 5 Chris Carson 1,230 (50); 6 Leonard Fournette 1,152 (60); 7 Josh Jacobs 1,150 (70); 8 Joe Mixon 1,137 (80); 9 Dalvin Cook 1,135 (90); 10 Marlon Mack 1,091 (100)
+
+**Day 9**
+
+- 2021–22 NHL points: 1 Connor McDavid 123 (10); 2= Johnny Gaudreau 115 (30); 2= Jonathan Huberdeau 115 (30); 4 Leon Draisaitl 110 (40); 5 Kirill Kaprizov 108 (50); 6= Auston Matthews 106 (70); 6= Steven Stamkos 106 (70); 8 Matthew Tkachuk 104 (80); 9 J.T. Miller 99 (90); 10 Mitch Marner 97 (100)
+- 2012–13 NBA made threes: 1 Stephen Curry 272 (10); 2 Ryan Anderson 213 (20); 3 Klay Thompson 211 (30); 4 Kyle Korver 189 (40); 5 Damian Lillard 185 (50); 6 James Harden 179 (60); 7 Randy Foye 178 (70); 8 Danny Green 177 (80); 9 Brandon Jennings 173 (90); 10 Paul George 170 (100)
+- 2018 NFL receiving touchdowns: 1 Antonio Brown 15 (10); 2= Davante Adams 13 (30); 2= Eric Ebron 13 (30); 4 Tyreek Hill 12 (40); 5 DeAndre Hopkins 11 (50); 6= Calvin Ridley 10 (90); 6= Mike Williams 10 (90); 6= Travis Kelce 10 (90); 6= Tyler Lockett 10 (90); 10= Adam Thielen 9 (100); 10= Michael Thomas 9 (100); 10= Stefon Diggs 9 (100)
+
+**Day 10**
+
+- 2020–21 NHL goals: 1 Auston Matthews 41 (10); 2 Connor McDavid 33 (20); 3 Alex DeBrincat 32 (30); 4 Leon Draisaitl 31 (40); 5 Mikko Rantanen 30 (50); 6 Brad Marchand 29 (60); 7 Tyler Toffoli 28 (70); 8 Kirill Kaprizov 27 (80); 9= Aleksander Barkov 26 (100); 9= Kyle Connor 26 (100)
+- 2018–19 NBA points: 1 James Harden 2,818 (10); 2 Paul George 2,159 (20); 3 Kemba Walker 2,102 (30); 4 Bradley Beal 2,099 (40); 5 Damian Lillard 2,067 (50); 6 Kevin Durant 2,027 (60); 7 Giannis Antetokounmpo 1,994 (70); 8 Stephen Curry 1,881 (80); 9 Karl-Anthony Towns 1,880 (90); 10 Blake Griffin 1,841 (100)
+- 2011 NFL passing yards: 1 Drew Brees 5,476 (10); 2 Tom Brady 5,235 (20); 3 Matthew Stafford 5,091 (30); 4 Eli Manning 4,933 (40); 5 Aaron Rodgers 4,636 (50); 6 Philip Rivers 4,624 (60); 7 Tony Romo 4,184 (70); 8 Matt Ryan 4,177 (80); 9 Ben Roethlisberger 4,077 (90); 10 Cam Newton 4,051 (100)
+
+**Day 11**
+
+- 2017–18 NHL assists: 1= Blake Wheeler 68 (20); 1= Claude Giroux 68 (20); 3 Connor McDavid 67 (30); 4 Jakub Voracek 65 (40); 5 Mathew Barzal 63 (50); 6 Nikita Kucherov 61 (60); 7= Johnny Gaudreau 60 (80); 7= Sidney Crosby 60 (80); 9= John Klingberg 59 (100); 9= Steven Stamkos 59 (100)
+- 2020–21 NBA assists: 1 Russell Westbrook 763 (10); 2 Chris Paul 622 (20); 3 Nikola Jokic 599 (30); 4 Trae Young 594 (40); 5 Luka Doncic 567 (50); 6 Draymond Green 558 (60); 7 Damian Lillard 505 (70); 8 James Harden 475 (80); 9 Ja Morant 465 (90); 10 T.J. McConnell 456 (100)
+- 2025 NFL rushing yards: 1 James Cook 1,621 (10); 2 Derrick Henry 1,595 (20); 3 Jonathan Taylor 1,585 (30); 4 Bijan Robinson 1,478 (40); 5 De'Von Achane 1,350 (50); 6 Kyren Williams 1,252 (60); 7 Jahmyr Gibbs 1,223 (70); 8 Christian McCaffrey 1,202 (80); 9 Javonte Williams 1,201 (90); 10 Saquon Barkley 1,140 (100)
+
+**Day 12**
+
+- 2019–20 NHL points: 1 Leon Draisaitl 110 (10); 2 Connor McDavid 97 (20); 3= Artemi Panarin 95 (40); 3= David Pastrnak 95 (40); 5 Nathan MacKinnon 93 (50); 6 Brad Marchand 87 (60); 7 Nikita Kucherov 85 (70); 8 Patrick Kane 84 (80); 9 Auston Matthews 80 (90); 10= Jack Eichel 78 (100); 10= Jonathan Huberdeau 78 (100)
+- 2023–24 NBA made threes: 1 Stephen Curry 357 (10); 2 Luka Doncic 284 (20); 3 Donte DiVincenzo 283 (30); 4 Klay Thompson 268 (40); 5 Paul George 243 (50); 6 Bogdan Bogdanovic 240 (60); 7 CJ McCollum 239 (70); 8 Jayson Tatum 229 (80); 9 Fred VanVleet 227 (90); 10 D'Angelo Russell 226 (100)
+- 2017 NFL receiving touchdowns: 1 DeAndre Hopkins 13 (10); 2= Davante Adams 10 (30); 2= Jimmy Graham 10 (30); 4= Alshon Jeffery 9 (70); 4= Antonio Brown 9 (70); 4= Jarvis Landry 9 (70); 4= Marvin Jones 9 (70); 8= A.J. Green 8 (100); 8= Devin Funchess 8 (100); 8= Doug Baldwin 8 (100); 8= Kyle Rudolph 8 (100); 8= Michael Crabtree 8 (100); 8= Nelson Agholor 8 (100); 8= Rob Gronkowski 8 (100); 8= Sammy Watkins 8 (100); 8= Stefon Diggs 8 (100); 8= Travis Kelce 8 (100); 8= Zach Ertz 8 (100)
+
+**Day 13**
+
+- 2016–17 NHL goals: 1 Sidney Crosby 44 (10); 2= Auston Matthews 40 (30); 2= Nikita Kucherov 40 (30); 4= Brad Marchand 39 (50); 4= Vladimir Tarasenko 39 (50); 6 Jeff Skinner 37 (60); 7 Patrik Laine 36 (70); 8= Cam Atkinson 35 (90); 8= Max Pacioretty 35 (90); 10= Anders Lee 34 (100); 10= David Pastrnak 34 (100); 10= Patrick Kane 34 (100)
+- 2002–03 NBA points: 1 Kobe Bryant 2,461 (10); 2 Tracy McGrady 2,407 (20); 3 Allen Iverson 2,262 (30); 4 Paul Pierce 2,048 (40); 5 Dirk Nowitzki 2,011 (50); 6 Tim Duncan 1,884 (60); 7 Kevin Garnett 1,883 (70); 8 Allan Houston 1,845 (80); 9 Shaquille O'Neal 1,841 (90); 10 Antawn Jamison 1,822 (100)
+- 2021 NFL passing yards: 1 Tom Brady 5,316 (10); 2 Justin Herbert 5,014 (20); 3 Matthew Stafford 4,886 (30); 4 Patrick Mahomes 4,839 (40); 5 Derek Carr 4,804 (50); 6 Joe Burrow 4,611 (60); 7 Dak Prescott 4,449 (70); 8 Josh Allen 4,407 (80); 9 Kirk Cousins 4,221 (90); 10 Aaron Rodgers 4,115 (100)
+
+**Day 14**
+
+- 2022–23 NHL assists: 1 Connor McDavid 89 (10); 2 Nikita Kucherov 83 (20); 3= Erik Karlsson 76 (40); 3= Leon Draisaitl 76 (40); 5= Matthew Tkachuk 69 (80); 5= Mitch Marner 69 (80); 5= Nathan MacKinnon 69 (80); 5= Quinn Hughes 69 (80); 9 Ryan Nugent-Hopkins 67 (90); 10= Artemi Panarin 63 (100); 10= Elias Pettersson 63 (100); 10= Jason Robertson 63 (100)
+- 2025–26 NBA assists: 1 Nikola Jokic 697 (10); 2 Cade Cunningham 634 (20); 3 Jalen Johnson 566 (30); 4 James Harden 557 (40); 5 Jamal Murray 535 (50); 6 Luka Doncic 530 (60); 7 LaMelo Ball 514 (70); 8 Jalen Brunson 503 (80); 9 Stephon Castle 502 (90); 10 Josh Giddey 494 (100)
+- 2024 NFL rushing yards: 1 Saquon Barkley 2,005 (10); 2 Derrick Henry 1,921 (20); 3 Bijan Robinson 1,456 (30); 4 Jonathan Taylor 1,431 (40); 5 Jahmyr Gibbs 1,412 (50); 6 Josh Jacobs 1,329 (60); 7 Kyren Williams 1,299 (70); 8 Chuba Hubbard 1,195 (80); 9 Aaron Jones 1,138 (90); 10 Bucky Irving 1,122 (100)
+
+Days 15 to 90 follow the same pattern; the full order is in cuts.json.
+
+### Squads
+
+90 grids. Kinds of group: leader 69, club 63, top 56, role 35, ending 28, initials 21, length 14, word 12, letters 12, first 11, double 11, camel 10, mark 9, start 9.
+
+**Day 1** (NHL)
+
+- Surnames ending in -ON: Elias Pettersson, Jason Robertson, Patrice Bergeron, William Karlsson
+- Same first and last initial: Cole Caufield, Filip Forsberg, Kirill Kaprizov, Tyler Toffoli
+- Defensemen: Adam Fox, Cale Makar, Quinn Hughes, Victor Hedman
+- 75+ assists in an NHL season (since 2011–12): Connor McDavid, Johnny Gaudreau, Jonathan Huberdeau, Leon Draisaitl
+
+**Day 2** (NBA)
+
+- Surnames ending in -ON: Jason Richardson, Klay Thompson, Ryan Anderson, Ty Lawson
+- Surnames that are colors: Derrick Rose, Derrick White, Gerald Green, Jaylen Brown
+- 750+ assists in an NBA season (since 2001–02): Chris Paul, Jason Kidd, Steve Nash, Trae Young
+- Top 5 in points, 2016–17 NBA: Anthony Davis, Isaiah Thomas, James Harden, Karl-Anthony Towns
+
+**Day 3** (NFL)
+
+- A capital letter in the middle of a name: CeeDee Lamb, DeAndre Hopkins, DeVante Parker, LeSean McCoy
+- 1,700+ rushing yards in an NFL season (since 2011): Adrian Peterson, Derrick Henry, Jonathan Taylor, Saquon Barkley
+- 5,000+ passing yards in an NFL season (since 2011): Ben Roethlisberger, Jameis Winston, Justin Herbert, Matthew Stafford
+- Top 5 receivers in receiving touchdowns, 2015 NFL: Allen Robinson, Brandon Marshall, Odell Beckham Jr., Tyler Eifert
+
+**Day 4** (mixed)
+
+- Surnames of U.S. presidents: Calvin Johnson, Chris Johnson, Richard Jefferson, Vince Carter
+- NFL quarterbacks: Andy Dalton, Drew Brees, Joe Burrow, Tom Brady
+- 275+ made threes in an NBA season (since 2001–02): Anthony Edwards, Damian Lillard, Malik Beasley, Stephen Curry
+- Led the NHL in assists (since 2011–12): Erik Karlsson, Henrik Sedin, Nathan MacKinnon, Nicklas Backstrom
+
+**Day 5** (NHL)
+
+- First name: Ryan: Ryan Getzlaf, Ryan Johansen, Ryan Nugent-Hopkins, Ryan O'Reilly
+- Surnames ending in -SON: Cam Atkinson, Jason Robertson, Matt Moulson, William Karlsson
+- Defensemen: Brent Burns, Evan Bouchard, John Klingberg, Roman Josi
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Jamie Benn, Nikita Kucherov, Sidney Crosby
+
+**Day 6** (NBA)
+
+- A capital letter in the middle of a name: DeMar DeRozan, Donte DiVincenzo, LeBron James, Tracy McGrady
+- Surnames ending in -ER: Antoine Walker, Danny Granger, Evan Fournier, Tony Parker
+- Led the NBA in assists (since 2001–02): Jason Kidd, John Wall, Russell Westbrook, Trae Young
+- Top 5 in made threes, 2010–11 NBA: Channing Frye, Jason Richardson, Kevin Martin, Ray Allen
+
+**Day 7** (NFL)
+
+- Names with an apostrophe: D'Andre Swift, De'Von Achane, Ja'Marr Chase, Le'Veon Bell
+- Led all receivers in receiving touchdowns (since 2011): Brandon Marshall, Doug Baldwin, James Jones, Jimmy Graham
+- Led all running backs in rushing yards (since 2011): James Cook, Jonathan Taylor, Josh Jacobs, Kareem Hunt
+- Top 5 in passing yards, 2013 NFL: Matt Ryan, Matthew Stafford, Peyton Manning, Philip Rivers
+
+**Day 8** (mixed)
+
+- Surnames ending in -IC: Bogdan Bogdanovic, Bojan Bogdanovic, Nikola Jokic, Nikola Vucevic
+- NFL tight ends: Eric Ebron, Julius Thomas, Travis Kelce, Vernon Davis
+- Led the NHL in goals (since 2011–12): Auston Matthews, Leon Draisaitl, Sidney Crosby, Steven Stamkos
+- Led all running backs in rushing yards (since 2011): Adrian Peterson, Ezekiel Elliott, James Cook, Josh Jacobs
+
+**Day 9** (NHL)
+
+- Same first and last initial: Brent Burns, Kirill Kaprizov, Mitch Marner, Tage Thompson
+- Surnames starting with PA: Artemi Panarin, Joe Pavelski, Max Pacioretty, Zach Parise
+- Led the NHL in points (since 2011–12): Connor McDavid, Jamie Benn, Nikita Kucherov, Patrick Kane
+- Top 5 in assists, 2014–15 NHL: Daniel Sedin, Henrik Sedin, Jakub Voracek, Sidney Crosby
+
+**Day 10** (NBA)
+
+- First names that are initials: AJ Green, CJ McCollum, JJ Redick, T.J. Ford
+- First name: Jason: Jason Kidd, Jason Richardson, Jason Terry, Jason Williams
+- 275+ made threes in an NBA season (since 2001–02): Buddy Hield, Luka Doncic, Paul George, Stephen Curry
+- Top 5 in assists, 2012–13 NBA: Deron Williams, Greivis Vasquez, Jrue Holiday, Russell Westbrook
+
+**Day 11** (NFL)
+
+- Four-letter surnames: CeeDee Lamb, Cooper Kupp, Drake Maye, Marlon Mack
+- Led the NFL in passing yards (since 2011): Deshaun Watson, Matthew Stafford, Peyton Manning, Tom Brady
+- Led all running backs in rushing yards (since 2011): Christian McCaffrey, DeMarco Murray, Derrick Henry, Maurice Jones-Drew
+- Top 5 receivers in receiving touchdowns, 2021 NFL: DK Metcalf, Davante Adams, Ja'Marr Chase, Mike Evans
+
+**Day 12** (mixed)
+
+- Names with an apostrophe: D'Angelo Russell, De'Aaron Fox, Devonte' Graham, Ryan O'Reilly
+- Same first and last initial: Cade Cunningham, Chris Carson, Jalen Johnson, Payton Pritchard
+- NBA centers: DeMarcus Cousins, Dwight Howard, Nikola Jokic, Tim Duncan
+- Led all receivers in receiving touchdowns (since 2011): Dez Bryant, Jordy Nelson, Kenny Golladay, Tyreek Hill
+
+**Day 13** (NHL)
+
+- Same first and last initial: Cole Caufield, Filip Forsberg, Matt Moulson, Mitch Marner
+- Defensemen: Adam Fox, Cale Makar, Erik Karlsson, Lane Hutson
+- 120+ points in an NHL season (since 2011–12): Artemi Panarin, Connor McDavid, Nathan MacKinnon, Nikita Kucherov
+- 55+ goals in an NHL season (since 2011–12): Auston Matthews, David Pastrnak, Mikko Rantanen, Sam Reinhart
+
+**Day 14** (NBA)
+
+- First name: Kevin: Kevin Durant, Kevin Garnett, Kevin Love, Kevin Martin
+- Same first and last initial: Brent Barry, Kyle Korver, Rajon Rondo, Ricky Rubio
+- Centers: Amar'e Stoudemire, Dwight Howard, Joel Embiid, Shaquille O'Neal
+- Led the NBA in made threes (since 2001–02): Aaron Brooks, Dorell Wright, Quentin Richardson, Raja Bell
+
+**Day 15** (NFL)
+
+- First name: James: James Conner, James Cook, James Jones, James Robinson
+- Surnames ending in -IN: Anquan Boldin, Chris Godwin Jr., Doug Martin, Terry McLaurin
+- 16+ receiving touchdowns in an NFL season (since 2011): Cooper Kupp, Dez Bryant, Ja'Marr Chase, Rob Gronkowski
+- Top 5 running backs in rushing yards, 2012 NFL: Adrian Peterson, Alfred Morris, Jamaal Charles, Marshawn Lynch
+
+**Day 16** (mixed)
+
+- Names with a hyphen: Jaxon Smith-Njigba, Karl-Anthony Towns, Maurice Jones-Drew, Ryan Nugent-Hopkins
+- Led the NBA in made threes (since 2001–02): Anthony Edwards, Kon Knueppel, Peja Stojakovic, Rashard Lewis
+- Led the NBA in points (since 2001–02): Allen Iverson, Kobe Bryant, Paul Pierce, Stephen Curry
+- Top 5 in goals, 2018–19 NHL: Alex Ovechkin, John Tavares, Patrick Kane, Steven Stamkos
+
+**Day 17** (NHL)
+
+- Surnames ending in -NE: Mark Stone, Matt Duchene, Patrick Kane, Patrik Laine
+- Surnames with a double letter: Clayton Keller, Jeff Skinner, Jesper Bratt, Scott Hartnell
+- Led the NHL in assists (since 2011–12): Claude Giroux, Henrik Sedin, Jonathan Huberdeau, Nicklas Backstrom
+- Top 5 in goals, 2022–23 NHL: Brayden Point, David Pastrnak, Leon Draisaitl, Mikko Rantanen
+
+**Day 18** (NBA)
+
+- Surnames of U.S. presidents: Jalen Johnson, Joe Johnson, Mark Jackson, Stephen Jackson
+- Centers: LaMarcus Aldridge, Nikola Jokic, Shaquille O'Neal, Tim Duncan
+- 300+ made threes in an NBA season (since 2001–02): Anthony Edwards, James Harden, Klay Thompson, Malik Beasley
+- 2,300+ points in an NBA season (since 2001–02): Gilbert Arenas, Kevin Durant, Kobe Bryant, LeBron James
+
+**Day 19** (NFL)
+
+- A capital letter in the middle of a name: Darren McFadden, DeAngelo Williams, LeSean McCoy, Willis McGahee
+- Tight ends: Dallas Goedert, George Kittle, Jared Cook, Jordan Reed
+- Led the NFL in passing yards (since 2011): Deshaun Watson, Drew Brees, Patrick Mahomes, Tua Tagovailoa
+- 15+ receiving touchdowns in an NFL season (since 2011): Antonio Brown, Cooper Kupp, Dez Bryant, Jordy Nelson
+
+**Day 20** (mixed)
+
+- First name: Michael: Michael Crabtree, Michael Finley, Michael Redd, Michael Turner
+- Names with an apostrophe: D'Andre Swift, De'Aaron Fox, De'Von Achane, Le'Veon Bell
+- 5,000+ passing yards in an NFL season (since 2011): Ben Roethlisberger, Drew Brees, Patrick Mahomes, Tom Brady
+- Top 5 in goals, 2019–20 NHL: Alex Ovechkin, Auston Matthews, Leon Draisaitl, Mika Zibanejad
+
+**Day 21** (NHL)
+
+- Surnames ending in -IN: Artemi Panarin, Daniel Sedin, Evgeni Malkin, Tyler Seguin
+- Four-letter surnames: James Neal, Rick Nash, Roman Josi, Taylor Hall
+- 80+ assists in an NHL season (since 2011–12): Connor McDavid, Jonathan Huberdeau, Nathan MacKinnon, Nikita Kucherov
+- Top 5 in goals, 2024–25 NHL: David Pastrnak, Leon Draisaitl, Tage Thompson, William Nylander
+
+**Day 22** (NBA)
+
+- Names with an apostrophe: Amar'e Stoudemire, D'Angelo Russell, De'Aaron Fox, Devonte' Graham
+- Surnames ending in -SON: Allen Iverson, Antawn Jamison, Morris Peterson, Roger Mason Jr.
+- Centers: DeMarcus Cousins, Joel Embiid, Karl-Anthony Towns, Tim Duncan
+- 850+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, James Harden, Steve Nash
+
+**Day 23** (NFL)
+
+- Four-letter surnames: Dalvin Cook, Frank Gore, Jared Cook, Tony Romo
+- Quarterbacks: Blake Bortles, Caleb Williams, Ryan Fitzpatrick, Ryan Tannehill
+- 1,800+ rushing yards in an NFL season (since 2011): DeMarco Murray, Derrick Henry, Jonathan Taylor, Saquon Barkley
+- Led all receivers in receiving touchdowns (since 2011): Davante Adams, Doug Baldwin, Jimmy Graham, Rob Gronkowski
+
+**Day 24** (mixed)
+
+- Same first and last initial: DeMar DeRozan, Jauan Jennings, Mike Miller, Tua Tagovailoa
+- NHL defensemen: Evan Bouchard, John Klingberg, Kris Letang, Lane Hutson
+- Led the NFL in passing yards (since 2011): Ben Roethlisberger, Jameis Winston, Joe Burrow, Patrick Mahomes
+- Top 5 in points, 2020–21 NBA: Damian Lillard, Luka Doncic, Nikola Jokic, Stephen Curry
+
+**Day 25** (NHL)
+
+- Four-letter surnames: James Neal, Jamie Benn, Rick Nash, Roman Josi
+- 110+ points in an NHL season (since 2011–12): Artemi Panarin, Johnny Gaudreau, Jonathan Huberdeau, Macklin Celebrini
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, Auston Matthews, David Pastrnak, Steven Stamkos
+- Top 5 in assists, 2015–16 NHL: Blake Wheeler, Erik Karlsson, Evgeny Kuznetsov, Joe Thornton
+
+**Day 26** (NBA)
+
+- Four-letter surnames: Dwyane Wade, John Wall, LaMelo Ball, Randy Foye
+- Centers: Amar'e Stoudemire, Joel Embiid, Nikola Jokic, Nikola Vucevic
+- 800+ assists in an NBA season (since 2001–02): Andre Miller, Deron Williams, Rajon Rondo, Russell Westbrook
+- Top 5 in made threes, 2014–15 NBA: JJ Redick, Klay Thompson, Kyle Korver, Stephen Curry
+
+**Day 27** (NFL)
+
+- First names that are initials: A.J. Brown, A.J. Green, C.J. Anderson, C.J. Stroud
+- Surnames from the great outdoors: Jeremy Hill, Jordan Reed, Philip Rivers, Ray Rice
+- 5,250+ passing yards in an NFL season (since 2011): Drew Brees, Patrick Mahomes, Peyton Manning, Tom Brady
+- Top 5 running backs in rushing yards, 2018 NFL: Chris Carson, Ezekiel Elliott, Joe Mixon, Todd Gurley
+
+**Day 28** (mixed)
+
+- First names that are initials: A.J. Brown, C.J. Spiller, J.T. Miller, T.J. McConnell
+- NBA centers: Joel Embiid, Karl-Anthony Towns, Nikola Jokic, Shaquille O'Neal
+- Led the NHL in points (since 2011–12): Connor McDavid, Evgeni Malkin, Jamie Benn, Patrick Kane
+- Led the NBA in assists (since 2001–02): LeBron James, Stephon Marbury, Steve Nash, Tyrese Haliburton
+
+**Day 29** (NHL)
+
+- Surnames ending in -ER: Blake Wheeler, Chris Kreider, Jeff Carter, William Nylander
+- Defensemen: Duncan Keith, John Carlson, Kris Letang, Victor Hedman
+- 85+ assists in an NHL season (since 2011–12): Connor McDavid, Jonathan Huberdeau, Nathan MacKinnon, Nikita Kucherov
+- Top 5 in goals, 2023–24 NHL: Artemi Panarin, Auston Matthews, Sam Reinhart, Zach Hyman
+
+**Day 30** (NBA)
+
+- First names that are initials: AJ Green, CJ McCollum, T.J. Ford, T.J. McConnell
+- 2,500+ points in an NBA season (since 2001–02): James Harden, Kevin Durant, Kobe Bryant, Russell Westbrook
+- Led the NBA in made threes (since 2001–02): Anthony Edwards, Jason Richardson, Peja Stojakovic, Raja Bell
+- Top 5 in assists, 2013–14 NBA: Brandon Jennings, Chris Paul, John Wall, Ricky Rubio
+
+**Day 31** (NFL)
+
+- Same first and last initial: Julio Jones, Justin Jefferson, Ray Rice, Tua Tagovailoa
+- Tight ends: Jordan Reed, Mark Andrews, Robert Tonyan, Vernon Davis
+- 1,600+ rushing yards in an NFL season (since 2011): Alfred Morris, Derrick Henry, LeSean McCoy, Saquon Barkley
+- 5,000+ passing yards in an NFL season (since 2011): Jameis Winston, Justin Herbert, Matthew Stafford, Patrick Mahomes
+
+**Day 32** (mixed)
+
+- First names that are initials: CJ McCollum, DK Metcalf, J.T. Miller, JJ Redick
+- NHL defensemen: John Carlson, Kris Letang, Quinn Hughes, Victor Hedman
+- Led the NBA in made threes (since 2001–02): Anthony Edwards, Dorell Wright, Jason Richardson, Ryan Anderson
+- Top 5 in assists, 2011–12 NHL: Claude Giroux, Erik Karlsson, Henrik Sedin, Joe Thornton
+
+**Day 33** (NHL)
+
+- Four-letter surnames: James Neal, Jamie Benn, Patrick Kane, Taylor Hall
+- Defensemen: Evan Bouchard, John Carlson, Quinn Hughes, Victor Hedman
+- 120+ points in an NHL season (since 2011–12): Artemi Panarin, Leon Draisaitl, Nathan MacKinnon, Nikita Kucherov
+- 60+ goals in an NHL season (since 2011–12): Auston Matthews, Connor McDavid, David Pastrnak, Steven Stamkos
+
+**Day 34** (NBA)
+
+- A capital letter in the middle of a name: Fred VanVleet, LaMarcus Aldridge, LaMelo Ball, Tracy McGrady
+- Surnames that are jobs: Brevin Knight, Jimmy Butler III, Mike Miller, Reggie Miller
+- 2,400+ points in an NBA season (since 2001–02): James Harden, Kevin Durant, Kobe Bryant, Russell Westbrook
+- Top 5 in made threes, 2008–09 NBA: Danny Granger, Mo Williams, Rashard Lewis, Ray Allen
+
+**Day 35** (NFL)
+
+- Same first and last initial: Ezekiel Elliott, Jauan Jennings, Ray Rice, Wes Welker
+- Tight ends: Antonio Gates, Julius Thomas, Travis Kelce, Trey McBride
+- 1,800+ rushing yards in an NFL season (since 2011): Adrian Peterson, DeMarco Murray, Jonathan Taylor, Saquon Barkley
+- Top 5 in passing yards, 2016 NFL: Aaron Rodgers, Kirk Cousins, Matt Ryan, Philip Rivers
+
+**Day 36** (mixed)
+
+- Four-letter surnames: Andrew Luck, Cooper Kupp, Jordan Reed, Rick Nash
+- NFL tight ends: Dallas Goedert, Eric Ebron, George Kittle, Sam LaPorta
+- Led the NBA in assists (since 2001–02): Andre Miller, Nikola Jokic, Rajon Rondo, Stephon Marbury
+- 120+ points in an NHL season (since 2011–12): Artemi Panarin, Connor McDavid, Leon Draisaitl, Nathan MacKinnon
+
+**Day 37** (NHL)
+
+- Surnames ending in -ON: Elias Pettersson, Matt Moulson, Tage Thompson, Wyatt Johnston
+- Four-letter surnames: James Neal, Patrick Kane, Rick Nash, Taylor Hall
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, David Pastrnak, Sidney Crosby, Steven Stamkos
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Claude Giroux, Henrik Sedin, Nikita Kucherov
+
+**Day 38** (NBA)
+
+- A capital letter in the middle of a name: Donte DiVincenzo, Fred VanVleet, LaMelo Ball, Zach LaVine
+- Centers: Joel Embiid, Nikola Vucevic, Shaquille O'Neal, Tim Duncan
+- 800+ assists in an NBA season (since 2001–02): Chris Paul, Rajon Rondo, Steve Nash, Trae Young
+- Top 5 in points, 2015–16 NBA: Damian Lillard, James Harden, Kevin Durant, Stephen Curry
+
+**Day 39** (NFL)
+
+- Four-letter surnames: Eddie Lacy, Kareem Hunt, Marlon Mack, Victor Cruz
+- First names that are initials: A.J. Brown, A.J. Green, C.J. Anderson, DK Metcalf
+- Quarterbacks: Baker Mayfield, Brock Purdy, Josh Allen, Ryan Fitzpatrick
+- Led all receivers in receiving touchdowns (since 2011): Dez Bryant, James Jones, Jordy Nelson, Kenny Golladay
+
+**Day 40** (mixed)
+
+- First names that are initials: C.J. Stroud, DK Metcalf, J.T. Miller, JJ Redick
+- Surnames ending in -OV: Aleksander Barkov, Evgeny Kuznetsov, Kirill Kaprizov, Nikita Kucherov
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, Auston Matthews, Connor McDavid, Nathan MacKinnon
+- Top 5 in points, 2001–02 NBA: Allen Iverson, Kobe Bryant, Paul Pierce, Tracy McGrady
+
+**Day 41** (NHL)
+
+- Same first and last initial: Cole Caufield, Filip Forsberg, Steven Stamkos, Tage Thompson
+- 110+ points in an NHL season (since 2011–12): David Pastrnak, Johnny Gaudreau, Macklin Celebrini, Patrick Kane
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Erik Karlsson, Leon Draisaitl, Nicklas Backstrom
+- Top 5 in goals, 2017–18 NHL: Eric Staal, Evgeni Malkin, Patrik Laine, William Karlsson
+
+**Day 42** (NBA)
+
+- Names with an apostrophe: Amar'e Stoudemire, D'Angelo Russell, De'Aaron Fox, Shaquille O'Neal
+- Same first and last initial: Bradley Beal, Kon Knueppel, Paul Pierce, Ricky Rubio
+- 850+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, Deron Williams, Steve Nash
+- Led the NBA in points (since 2001–02): Dwyane Wade, Jayson Tatum, Kevin Garnett, Luka Doncic
+
+**Day 43** (NFL)
+
+- First name: Chris: Chris Godwin Jr., Chris Ivory, Chris Johnson, Chris Olave
+- A capital letter in the middle of a name: CeeDee Lamb, LeGarrette Blount, Sam LaPorta, Terry McLaurin
+- 16+ receiving touchdowns in an NFL season (since 2011): Calvin Johnson, Davante Adams, Dez Bryant, Ja'Marr Chase
+- Top 5 in passing yards, 2025 NFL: Dak Prescott, Drake Maye, Jared Goff, Sam Darnold
+
+**Day 44** (mixed)
+
+- Same first and last initial: DeMar DeRozan, Gerald Green, Julio Jones, Mike Miller
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Claude Giroux, Henrik Sedin, Nicklas Backstrom
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Jamie Benn, Nikita Kucherov, Patrick Kane
+- Top 5 in points, 2009–10 NBA: Dirk Nowitzki, Dwyane Wade, Kobe Bryant, LeBron James
+
+**Day 45** (NHL)
+
+- Surnames ending in -IN: Alex Ovechkin, Daniel Sedin, Evgeni Malkin, Tyler Seguin
+- Same first and last initial: Brent Burns, Cole Caufield, Mitch Marner, Tyler Toffoli
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Claude Giroux, Jonathan Huberdeau, Nicklas Backstrom
+- Top 5 in goals, 2016–17 NHL: Auston Matthews, Brad Marchand, Sidney Crosby, Vladimir Tarasenko
+
+**Day 46** (NBA)
+
+- A capital letter in the middle of a name: CJ McCollum, Donte DiVincenzo, LaMarcus Aldridge, Zach LaVine
+- Surnames ending in -ELL: D'Angelo Russell, Donovan Mitchell, Raja Bell, Sam Cassell
+- 275+ made threes in an NBA season (since 2001–02): Buddy Hield, James Harden, Malik Beasley, Paul George
+- Top 5 in points, 2006–07 NBA: Dirk Nowitzki, Gilbert Arenas, Kobe Bryant, Vince Carter
+
+**Day 47** (NFL)
+
+- A capital letter in the middle of a name: Darren McFadden, DeAndre Hopkins, Trey McBride, Willis McGahee
+- Same first and last initial: Ezekiel Elliott, Josh Jacobs, Justin Jefferson, Ray Rice
+- Led the NFL in passing yards (since 2011): Ben Roethlisberger, Deshaun Watson, Joe Burrow, Matthew Stafford
+- Top 5 running backs in rushing yards, 2022 NFL: Derrick Henry, Miles Sanders, Nick Chubb, Saquon Barkley
+
+**Day 48** (mixed)
+
+- First names that are initials: A.J. Brown, CJ McCollum, DK Metcalf, JJ Redick
+- 55+ goals in an NHL season (since 2011–12): Auston Matthews, Connor McDavid, Mikko Rantanen, Sam Reinhart
+- Led the NBA in points (since 2001–02): Dwyane Wade, Jayson Tatum, Paul Pierce, Trae Young
+- Top 5 in points, 2012–13 NHL: Alex Ovechkin, Patrick Kane, Sidney Crosby, Steven Stamkos
+
+**Day 49** (NHL)
+
+- Surnames starting with HU: Jack Hughes, Jiri Hudler, Jonathan Huberdeau, Quinn Hughes
+- Surnames with a double letter: Corey Perry, J.T. Miller, Jason Spezza, Phil Kessel
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, Leon Draisaitl, Sidney Crosby, Steven Stamkos
+- Top 5 in assists, 2017–18 NHL: Claude Giroux, Connor McDavid, Jakub Voracek, Mathew Barzal
+
+**Day 50** (NBA)
+
+- Surnames ending in -ARD: Damian Lillard, Kawhi Leonard, Payton Pritchard, Reed Sheppard
+- A capital letter in the middle of a name: DeMarcus Cousins, Donte DiVincenzo, LaMelo Ball, Zach LaVine
+- 800+ assists in an NBA season (since 2001–02): Deron Williams, James Harden, John Wall, Rajon Rondo
+- Top 5 in made threes, 2023–24 NBA: Klay Thompson, Luka Doncic, Paul George, Stephen Curry
+
+**Day 51** (NFL)
+
+- First name: Jordan: Jordan Addison, Jordan Howard, Jordan Love, Jordan Reed
+- Quarterbacks: Andrew Luck, Andy Dalton, Carson Palmer, Justin Herbert
+- 1,600+ rushing yards in an NFL season (since 2011): Adrian Peterson, DeMarco Murray, Josh Jacobs, Maurice Jones-Drew
+- 15+ receiving touchdowns in an NFL season (since 2011): Antonio Brown, Calvin Johnson, Rob Gronkowski, Tyreek Hill
+
+**Day 52** (mixed)
+
+- Four-letter surnames: Eric Snow, Le'Veon Bell, Luther Head, Steve Nash
+- NFL quarterbacks: Caleb Williams, Geno Smith, Josh Freeman, Philip Rivers
+- 75+ assists in an NHL season (since 2011–12): Erik Karlsson, Johnny Gaudreau, Mitch Marner, Nathan MacKinnon
+- Top 5 in points, 2013–14 NBA: Blake Griffin, Carmelo Anthony, Kevin Durant, LeBron James
+
+**Day 53** (NHL)
+
+- Surnames with a double letter: Henrik Zetterberg, Jason Spezza, Kyle Connor, Phil Kessel
+- Four-letter surnames: James Neal, Patrick Kane, Rick Nash, Roman Josi
+- 55+ goals in an NHL season (since 2011–12): David Pastrnak, Mikko Rantanen, Sam Reinhart, Steven Stamkos
+- Top 5 in points, 2025–26 NHL: Connor McDavid, Macklin Celebrini, Mark Scheifele, Nikita Kucherov
+
+**Day 54** (NBA)
+
+- Names with an apostrophe: Amar'e Stoudemire, De'Aaron Fox, Devonte' Graham, Shaquille O'Neal
+- First names that are initials: CJ McCollum, JJ Redick, T.J. Ford, T.J. McConnell
+- 850+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, Deron Williams, Trae Young
+- Top 5 in made threes, 2013–14 NBA: Damian Lillard, Gerald Green, Klay Thompson, Wesley Matthews
+
+**Day 55** (NFL)
+
+- A capital letter in the middle of a name: CeeDee Lamb, DeAndre Hopkins, Sam LaPorta, Terry McLaurin
+- First names that are initials: A.J. Brown, A.J. Green, C.J. Anderson, C.J. Spiller
+- Led all running backs in rushing yards (since 2011): Ezekiel Elliott, Kareem Hunt, Maurice Jones-Drew, Saquon Barkley
+- 15+ receiving touchdowns in an NFL season (since 2011): Calvin Johnson, Davante Adams, Dez Bryant, Ja'Marr Chase
+
+**Day 56** (mixed)
+
+- Surnames that are colors: Antonio Brown, Danny Green, Draymond Green, Jaylen Brown
+- NFL quarterbacks: Deshaun Watson, Geno Smith, Jalen Hurts, Ryan Tannehill
+- 1,600+ rushing yards in an NFL season (since 2011): Alfred Morris, DeMarco Murray, Josh Jacobs, LeSean McCoy
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Jonathan Huberdeau, Leon Draisaitl, Nicklas Backstrom
+
+**Day 57** (NHL)
+
+- Surnames starting with MA: Brad Marchand, Cale Makar, Evgeni Malkin, Mitch Marner
+- Surnames with a double letter: Anders Lee, Henrik Zetterberg, Kyle Connor, Tyler Toffoli
+- Led the NHL in assists (since 2011–12): Claude Giroux, Henrik Sedin, Jonathan Huberdeau, Leon Draisaitl
+- Top 5 in goals, 2015–16 NHL: Alex Ovechkin, Joe Pavelski, Patrick Kane, Vladimir Tarasenko
+
+**Day 58** (NBA)
+
+- Same first and last initial: Bradley Beal, Cade Cunningham, Joe Johnson, Ricky Rubio
+- 850+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, Steve Nash, Trae Young
+- Led the NBA in made threes (since 2001–02): Dorell Wright, Peja Stojakovic, Quentin Richardson, Ryan Anderson
+- Top 5 in points, 2010–11 NBA: Amar'e Stoudemire, Derrick Rose, Kevin Durant, Kobe Bryant
+
+**Day 59** (NFL)
+
+- Four-letter surnames: Derek Carr, Randall Cobb, Ted Ginn, Tony Romo
+- Same first and last initial: Blake Bortles, James Jones, Jauan Jennings, Wes Welker
+- Led the NFL in passing yards (since 2011): Deshaun Watson, Drew Brees, Matthew Stafford, Tom Brady
+- Led all running backs in rushing yards (since 2011): Christian McCaffrey, Derrick Henry, Jonathan Taylor, Maurice Jones-Drew
+
+**Day 60** (mixed)
+
+- First name: Josh: Josh Allen, Josh Freeman, Josh Giddey, Josh Smith
+- Led all receivers in receiving touchdowns (since 2011): Allen Robinson, Ja'Marr Chase, Jordy Nelson, Mike Evans
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Jamie Benn, Patrick Kane, Sidney Crosby
+- Top 5 in assists, 2007–08 NBA: Chris Paul, Deron Williams, Jason Kidd, Jose Calderon
+
+**Day 61** (NHL)
+
+- Surnames ending in -SON: Cam Atkinson, Jason Robertson, John Carlson, Matt Moulson
+- Surnames with a double letter: Clayton Keller, Corey Perry, Jesper Bratt, Kyle Connor
+- Led the NHL in points (since 2011–12): Connor McDavid, Evgeni Malkin, Patrick Kane, Sidney Crosby
+- Top 5 in goals, 2019–20 NHL: Alex Ovechkin, David Pastrnak, Leon Draisaitl, Mika Zibanejad
+
+**Day 62** (NBA)
+
+- Surnames of U.S. presidents: Jalen Johnson, Jim Jackson, Joe Johnson, Stephen Jackson
+- 2,300+ points in an NBA season (since 2001–02): Allen Iverson, Kevin Durant, Stephen Curry, Tracy McGrady
+- Led the NBA in assists (since 2001–02): James Harden, Nikola Jokic, Stephon Marbury, Tyrese Haliburton
+- Top 5 in made threes, 2004–05 NBA: Damon Jones, Kyle Korver, Quentin Richardson, Ray Allen
+
+**Day 63** (NFL)
+
+- First names that are initials: A.J. Brown, A.J. Green, C.J. Spiller, C.J. Stroud
+- Led the NFL in passing yards (since 2011): Drew Brees, Jameis Winston, Joe Burrow, Patrick Mahomes
+- 16+ receiving touchdowns in an NFL season (since 2011): Calvin Johnson, Cooper Kupp, Davante Adams, Jimmy Graham
+- Top 5 running backs in rushing yards, 2013 NFL: Adrian Peterson, Alfred Morris, Jamaal Charles, Matt Forte
+
+**Day 64** (mixed)
+
+- Names with an apostrophe: Amar'e Stoudemire, De'Von Achane, Le'Veon Bell, Shaquille O'Neal
+- Surnames from the great outdoors: Derrick Rose, Jeremy Hill, Mark Stone, Tyreek Hill
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, Auston Matthews, Connor McDavid, Leon Draisaitl
+- Top 5 running backs in rushing yards, 2023 NFL: Christian McCaffrey, Derrick Henry, James Cook, Kyren Williams
+
+**Day 65** (NHL)
+
+- Surnames starting with KA: Erik Karlsson, Kirill Kaprizov, Nazem Kadri, William Karlsson
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Jamie Benn, Leon Draisaitl, Nikita Kucherov
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, Auston Matthews, David Pastrnak, Nathan MacKinnon
+- Top 5 in assists, 2021–22 NHL: Artemi Panarin, Johnny Gaudreau, Jonathan Huberdeau, Roman Josi
+
+**Day 66** (NBA)
+
+- Surnames ending in -IC: Bogdan Bogdanovic, Goran Dragic, Nikola Jokic, Nikola Vucevic
+- Surnames that are colors: AJ Green, Danny Green, Derrick White, Jaylen Brown
+- Led the NBA in points (since 2001–02): Allen Iverson, Dwyane Wade, Kevin Garnett, Paul Pierce
+- Led the NBA in assists (since 2001–02): Greivis Vasquez, John Wall, Stephon Marbury, Tyrese Haliburton
+
+**Day 67** (NFL)
+
+- Surnames with a double letter: Eli Manning, Jahmyr Gibbs, James Cook, Najee Harris
+- Tight ends: Dallas Goedert, Julius Thomas, Travis Kelce, Tyler Eifert
+- Led all receivers in receiving touchdowns (since 2011): DeAndre Hopkins, Doug Baldwin, James Jones, Mike Evans
+- Top 5 running backs in rushing yards, 2025 NFL: Bijan Robinson, De'Von Achane, Derrick Henry, Jonathan Taylor
+
+**Day 68** (mixed)
+
+- Surnames ending in -ELL: Donovan Mitchell, Sam Cassell, Scott Hartnell, T.J. McConnell
+- NFL tight ends: Dallas Goedert, Eric Ebron, Jared Cook, Mark Andrews
+- Led all running backs in rushing yards (since 2011): Christian McCaffrey, Ezekiel Elliott, James Cook, Maurice Jones-Drew
+- Top 5 in points, 2003–04 NBA: Kevin Garnett, Michael Redd, Paul Pierce, Tracy McGrady
+
+**Day 69** (NHL)
+
+- Surnames starting with MA: Auston Matthews, Brad Marchand, Evgeni Malkin, Mitch Marner
+- Defensemen: Duncan Keith, John Carlson, John Klingberg, Lane Hutson
+- 110+ points in an NHL season (since 2011–12): Artemi Panarin, David Pastrnak, Johnny Gaudreau, Macklin Celebrini
+- Led the NHL in assists (since 2011–12): Blake Wheeler, Henrik Sedin, Nicklas Backstrom, Nikita Kucherov
+
+**Day 70** (NBA)
+
+- Names with an apostrophe: D'Angelo Russell, De'Aaron Fox, Devonte' Graham, Shaquille O'Neal
+- First names that are initials: AJ Green, JJ Redick, T.J. Ford, T.J. McConnell
+- Led the NBA in made threes (since 2001–02): Aaron Brooks, Kon Knueppel, Rashard Lewis, Ray Allen
+- Top 5 in assists, 2003–04 NBA: Eric Snow, Jason Kidd, Sam Cassell, Stephon Marbury
+
+**Day 71** (NFL)
+
+- Surnames with a double letter: Dalvin Cook, James Conner, Javonte Williams, Kenny Stills
+- Quarterbacks: Alex Smith, Bo Nix, Carson Wentz, Trevor Lawrence
+- 1,800+ rushing yards in an NFL season (since 2011): Adrian Peterson, Derrick Henry, Jonathan Taylor, Saquon Barkley
+- Led all receivers in receiving touchdowns (since 2011): Allen Robinson, Doug Baldwin, Jimmy Graham, Mike Evans
+
+**Day 72** (mixed)
+
+- First name: Joe: Joe Flacco, Joe Harris, Joe Ingles, Joe Mixon
+- Surnames of U.S. presidents: Jonathan Taylor, Richard Jefferson, Russell Wilson, Steven Jackson
+- NBA centers: DeMarcus Cousins, Dwight Howard, LaMarcus Aldridge, Tim Duncan
+- Led all running backs in rushing yards (since 2011): Christian McCaffrey, Ezekiel Elliott, James Cook, Kareem Hunt
+
+**Day 73** (NHL)
+
+- Same first and last initial: Brent Burns, Cole Caufield, Filip Forsberg, Tage Thompson
+- Surnames with a double letter: Corey Perry, Henrik Zetterberg, Max Pacioretty, Phil Kessel
+- Led the NHL in goals (since 2011–12): Alex Ovechkin, David Pastrnak, Leon Draisaitl, Sidney Crosby
+- 75+ assists in an NHL season (since 2011–12): Johnny Gaudreau, Jonathan Huberdeau, Nikita Kucherov, Quinn Hughes
+
+**Day 74** (NBA)
+
+- Four-letter surnames: Chris Bosh, LaMelo Ball, Luther Head, Terrence Ross
+- Led the NBA in assists (since 2001–02): Andre Miller, Greivis Vasquez, Rajon Rondo, Stephon Marbury
+- 2,400+ points in an NBA season (since 2001–02): Kevin Durant, Kobe Bryant, LeBron James, Tracy McGrady
+- Top 5 in made threes, 2016–17 NBA: Eric Gordon, Isaiah Thomas, Klay Thompson, Stephen Curry
+
+**Day 75** (NFL)
+
+- Surnames ending in -SON: Bijan Robinson, Lamar Jackson, Laurent Robinson, Vincent Jackson
+- 1,700+ rushing yards in an NFL season (since 2011): DeMarco Murray, Derrick Henry, Jonathan Taylor, Saquon Barkley
+- 5,000+ passing yards in an NFL season (since 2011): Jameis Winston, Justin Herbert, Patrick Mahomes, Peyton Manning
+- Top 5 receivers in receiving touchdowns, 2022 NFL: Davante Adams, George Kittle, Stefon Diggs, Travis Kelce
+
+**Day 76** (mixed)
+
+- Surnames ending in -SON: Antonio Gibson, Bijan Robinson, Jordan Clarkson, Zion Williamson
+- Surnames that are jobs: Amari Cooper, James Cook, Josh Smith, Lamar Miller
+- Led the NBA in points (since 2001–02): Jayson Tatum, Luka Doncic, Russell Westbrook, Trae Young
+- Top 5 running backs in rushing yards, 2018 NFL: Ezekiel Elliott, Joe Mixon, Saquon Barkley, Todd Gurley
+
+**Day 77** (NHL)
+
+- Surnames ending in -SON: Erik Karlsson, Jason Robertson, Lane Hutson, William Karlsson
+- Surnames starting with MA: Auston Matthews, Brad Marchand, Cale Makar, Mitch Marner
+- 55+ goals in an NHL season (since 2011–12): Leon Draisaitl, Mikko Rantanen, Sam Reinhart, Steven Stamkos
+- Top 5 in points, 2013–14 NHL: Claude Giroux, Corey Perry, Ryan Getzlaf, Tyler Seguin
+
+**Day 78** (NBA)
+
+- Surnames with a double letter: Andre Miller, Ben Simmons, Brandon Jennings, Spencer Dinwiddie
+- Surnames ending in -LEY: Cuttino Mobley, Jamaal Tinsley, Michael Finley, Mike Conley
+- Led the NBA in assists (since 2001–02): Greivis Vasquez, Rajon Rondo, Stephon Marbury, Tyrese Haliburton
+- 275+ made threes in an NBA season (since 2001–02): Buddy Hield, Donte DiVincenzo, Klay Thompson, Paul George
+
+**Day 79** (NFL)
+
+- Surnames ending in -ER: Arian Foster, Ben Roethlisberger, Eric Decker, Michael Turner
+- Surnames with a double letter: Jamaal Williams, Kyler Murray, LeSean McCoy, Travis Etienne
+- Tight ends: Antonio Gates, Julius Thomas, Mark Andrews, Vernon Davis
+- Led all running backs in rushing yards (since 2011): Adrian Peterson, Jonathan Taylor, Josh Jacobs, Kareem Hunt
+
+**Day 80** (mixed)
+
+- Surnames starting with BE: Bradley Beal, Davis Bertans, Malik Beasley, Odell Beckham Jr.
+- First name: Eric: Eric Decker, Eric Gordon, Eric Snow, Eric Staal
+- NHL defensemen: Cale Makar, Duncan Keith, John Carlson, John Klingberg
+- 1,800+ rushing yards in an NFL season (since 2011): Adrian Peterson, DeMarco Murray, Derrick Henry, Jonathan Taylor
+
+**Day 81** (NHL)
+
+- Surnames with a double letter: Elias Pettersson, Erik Karlsson, Jason Spezza, Max Pacioretty
+- Same first and last initial: Cole Caufield, Matt Moulson, Mitch Marner, Steven Stamkos
+- Defensemen: Duncan Keith, Evan Bouchard, John Klingberg, Kris Letang
+- 120+ points in an NHL season (since 2011–12): Artemi Panarin, Connor McDavid, Leon Draisaitl, Nikita Kucherov
+
+**Day 82** (NBA)
+
+- Surnames ending in -IC: Bojan Bogdanovic, Goran Dragic, Nikola Vucevic, Peja Stojakovic
+- Led the NBA in points (since 2001–02): Allen Iverson, Dwyane Wade, Kevin Durant, Russell Westbrook
+- 750+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, John Wall, Steve Nash
+- Top 5 in made threes, 2017–18 NBA: Kemba Walker, Klay Thompson, Kyle Lowry, Paul George
+
+**Day 83** (NFL)
+
+- Surnames ending in -LEY: Calvin Ridley, Saquon Barkley, Stevan Ridley, Todd Gurley
+- Quarterbacks: Aaron Rodgers, Eli Manning, Lamar Jackson, Peyton Manning
+- 16+ receiving touchdowns in an NFL season (since 2011): Cooper Kupp, Ja'Marr Chase, Jimmy Graham, Rob Gronkowski
+- 1,600+ rushing yards in an NFL season (since 2011): Alfred Morris, DeMarco Murray, Ezekiel Elliott, Josh Jacobs
+
+**Day 84** (mixed)
+
+- First name: Chris: Chris Godwin Jr., Chris Kreider, Chris Kunitz, Chris Olave
+- NBA centers: Joel Embiid, Karl-Anthony Towns, LaMarcus Aldridge, Nikola Vucevic
+- 2,400+ points in an NBA season (since 2001–02): James Harden, Kobe Bryant, Russell Westbrook, Tracy McGrady
+- Top 5 running backs in rushing yards, 2012 NFL: Adrian Peterson, Doug Martin, Jamaal Charles, Marshawn Lynch
+
+**Day 85** (NHL)
+
+- Four-letter surnames: Jamie Benn, Rick Nash, Roman Josi, Taylor Hall
+- Surnames ending in -ER: Blake Wheeler, Chris Kreider, Clayton Keller, Jiri Hudler
+- 55+ goals in an NHL season (since 2011–12): Auston Matthews, Leon Draisaitl, Mikko Rantanen, Sam Reinhart
+- Top 5 in points, 2011–12 NHL: Claude Giroux, Evgeni Malkin, Ilya Kovalchuk, Jason Spezza
+
+**Day 86** (NBA)
+
+- Surnames ending in -LEY: Cuttino Mobley, Jamaal Tinsley, Malik Beasley, Mike Conley
+- Same first and last initial: Cade Cunningham, DeMar DeRozan, Gerald Green, Jim Jackson
+- Led the NBA in made threes (since 2001–02): Aaron Brooks, Gilbert Arenas, Peja Stojakovic, Rashard Lewis
+- Led the NBA in points (since 2001–02): Dwyane Wade, Jayson Tatum, Russell Westbrook, Stephen Curry
+
+**Day 87** (NFL)
+
+- Surnames starting with RO: Aaron Rodgers, James Robinson, Laurent Robinson, Tony Romo
+- Same first and last initial: Blake Bortles, Eric Ebron, Jauan Jennings, Tua Tagovailoa
+- 5,000+ passing yards in an NFL season (since 2011): Jameis Winston, Justin Herbert, Matthew Stafford, Peyton Manning
+- Top 5 running backs in rushing yards, 2024 NFL: Derrick Henry, Jahmyr Gibbs, Jonathan Taylor, Saquon Barkley
+
+**Day 88** (mixed)
+
+- Same first and last initial: Justin Jefferson, Payton Pritchard, Ricky Rubio, Wes Welker
+- Surnames from the great outdoors: Jeremy Hill, Jordan Reed, Philip Rivers, Tyreek Hill
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Nikita Kucherov, Patrick Kane, Sidney Crosby
+- Top 5 in assists, 2016–17 NBA: James Harden, John Wall, LeBron James, Russell Westbrook
+
+**Day 89** (NHL)
+
+- Surnames starting with PA: David Pastrnak, Joe Pavelski, Max Pacioretty, Zach Parise
+- Surnames ending in -ER: Chris Kreider, Jeff Carter, Jeff Skinner, William Nylander
+- Led the NHL in points (since 2011–12): Evgeni Malkin, Jamie Benn, Leon Draisaitl, Patrick Kane
+- Led the NHL in assists (since 2011–12): Erik Karlsson, Henrik Sedin, Jonathan Huberdeau, Nathan MacKinnon
+
+**Day 90** (NBA)
+
+- Same first and last initial: Bradley Beal, Brent Barry, Cade Cunningham, DeMar DeRozan
+- 2,300+ points in an NBA season (since 2001–02): Allen Iverson, Dwyane Wade, Gilbert Arenas, Luka Doncic
+- 750+ assists in an NBA season (since 2001–02): Andre Miller, Chris Paul, Trae Young, Tyrese Haliburton
+- Top 5 in made threes, 2012–13 NBA: Damian Lillard, Klay Thompson, Ryan Anderson, Stephen Curry
+
+### Blind Rank
+
+1. NHL goals, as dealt: Connor McDavid 2022–23 (64); Jiri Hudler 2014–15 (31); Nathan MacKinnon 2019–20 (35); Kirill Kaprizov 2020–21 (27); Vladimir Tarasenko 2016–17 (39)
+2. NBA points, as dealt: Kevin Durant 2009–10 (2,472); Antoine Walker 2001–02 (1,794); CJ McCollum 2015–16 (1,666); Wesley Matthews 2013–14 (1,343); Darius Garland 2021–22 (1,473)
+3. NFL passing yards, as dealt: Dak Prescott 2017 (3,324); Andrew Luck 2014 (4,761); Tony Romo 2014 (3,705); Jared Goff 2020 (3,952); Josh Allen 2020 (4,544)
+4. NHL assists, as dealt: Connor McDavid 2018–19 (75); Blake Wheeler 2016–17 (48); Erik Karlsson 2016–17 (54); Ryan Nugent-Hopkins 2019–20 (39); Jakub Voracek 2014–15 (59)
+5. NBA assists, as dealt: Damian Lillard 2019–20 (530); Devin Booker 2018–19 (433); Kevin Durant 2018–19 (457); LeBron James 2017–18 (747); Goran Dragic 2017–18 (359)
+6. NFL rushing yards, as dealt: Le'Veon Bell 2016 (1,268); James Conner 2020 (721); Najee Harris 2023 (1,035); Christian McCaffrey 2023 (1,459); Alvin Kamara 2024 (950)
+7. NHL points, as dealt: Patrice Bergeron 2013–14 (62); Joe Pavelski 2015–16 (78); Roman Josi 2019–20 (65); Kirill Kaprizov 2025–26 (89); Connor McDavid 2022–23 (153)
+8. NBA made threes, as dealt: Zach LaVine 2021–22 (185); Kyle Lowry 2019–20 (164); Ray Allen 2005–06 (269); Eddie Jones 2005–06 (133); Tim Hardaway Jr. 2023–24 (211)
+9. NFL receiving touchdowns, as dealt: Antonio Brown 2017 (9); DeAndre Hopkins 2023 (7); Brandon Marshall 2012 (11); Allen Robinson 2015 (14); Victor Cruz 2012 (10)
+10. NHL goals, as dealt: Aleksander Barkov 2015–16 (28); Phil Kessel 2013–14 (37); Max Pacioretty 2015–16 (30); Alex Ovechkin 2019–20 (48); Chris Kreider 2023–24 (39)
+11. NBA points, as dealt: LaMelo Ball 2025–26 (1,445); Pau Gasol 2002–03 (1,555); Chris Bosh 2004–05 (1,361); Russell Westbrook 2014–15 (1,886); Dirk Nowitzki 2013–14 (1,735)
+12. NFL passing yards, as dealt: Drew Brees 2015 (4,870); Blake Bortles 2016 (3,905); Dak Prescott 2025 (4,552); Jameis Winston 2016 (4,090); Tua Tagovailoa 2022 (3,548)
+13. NHL assists, as dealt: Ryan Getzlaf 2012–13 (34); Brad Marchand 2016–17 (46); William Nylander 2025–26 (49); Johnny Gaudreau 2018–19 (63); Taylor Hall 2013–14 (53)
+14. NBA assists, as dealt: Stephen Curry 2020–21 (363); Chauncey Billups 2001–02 (450); Jason Kidd 2004–05 (545); Nicolas Batum 2015–16 (403); Russell Westbrook 2015–16 (834)
+15. NFL rushing yards, as dealt: Christian McCaffrey 2025 (1,202); Josh Jacobs 2021 (872); Aaron Jones 2019 (1,084); Alfred Morris 2012 (1,613); Jonathan Stewart 2014 (809)
+16. NHL points, as dealt: Nikita Kucherov 2015–16 (66); Artemi Panarin 2015–16 (77); Matthew Tkachuk 2022–23 (109); Jamie Benn 2014–15 (87); Daniel Sedin 2012–13 (40)
+17. NBA made threes, as dealt: Channing Frye 2014–15 (136); Danny Granger 2008–09 (182); Ryan Anderson 2012–13 (213); Rashard Lewis 2003–04 (145); Gerald Green 2013–14 (204)
+18. NFL receiving touchdowns, as dealt: Dez Bryant 2016 (8); Marvin Jones 2019 (9); Tee Higgins 2022 (7); Courtland Sutton 2023 (10); Davante Adams 2016 (12)
+19. NHL goals, as dealt: David Pastrnak 2019–20 (48); Alex DeBrincat 2020–21 (32); Matthew Tkachuk 2018–19 (34); Jeff Carter 2013–14 (27); John Tavares 2014–15 (38)
+20. NBA points, as dealt: Mike Bibby 2005–06 (1,728); Tim Duncan 2004–05 (1,342); James Harden 2018–19 (2,818); Donovan Mitchell 2017–18 (1,616); Steve Nash 2001–02 (1,466)
+21. NFL passing yards, as dealt: Brock Purdy 2023 (4,280); Jameis Winston 2017 (3,504); Aaron Rodgers 2022 (3,695); Cam Newton 2011 (4,051); Matthew Stafford 2012 (4,967)
+22. NHL assists, as dealt: Ryan Getzlaf 2015–16 (50); Mitch Marner 2023–24 (59); Kris Letang 2014–15 (43); Nathan MacKinnon 2023–24 (89); Brad Marchand 2020–21 (40)
+23. NBA assists, as dealt: Deron Williams 2012–13 (604); Kevin Garnett 2001–02 (422); Chris Paul 2011–12 (543); Tony Parker 2011–12 (463); Monta Ellis 2015–16 (383)
+24. NFL rushing yards, as dealt: Chris Carson 2019 (1,230); Frank Gore 2014 (1,106); Ezekiel Elliott 2018 (1,434); Melvin Gordon 2016 (997); C.J. Anderson 2015 (720)
+25. NHL points, as dealt: Joe Thornton 2011–12 (77); John Tavares 2018–19 (88); Anze Kopitar 2013–14 (70); Nicklas Backstrom 2012–13 (48); Nathan MacKinnon 2018–19 (99)
+26. NBA made threes, as dealt: Duncan Robinson 2020–21 (250); Malik Beasley 2018–19 (163); Kyle Lowry 2015–16 (212); Jason Richardson 2005–06 (183); Quentin Richardson 2001–02 (133)
+27. NFL receiving touchdowns, as dealt: Calvin Ridley 2023 (8); Antonio Brown 2014 (13); Davante Adams 2017 (10); Rob Gronkowski 2014 (12); Amari Cooper 2018 (7)
+28. NHL goals, as dealt: Auston Matthews 2023–24 (69); J.T. Miller 2019–20 (27); Jake Guentzel 2025–26 (38); Elias Pettersson 2021–22 (32); Steven Stamkos 2012–13 (29)
+29. NBA points, as dealt: Derrick Rose 2009–10 (1,619); Devin Booker 2020–21 (1,712); Paul George 2012–13 (1,377); Carmelo Anthony 2005–06 (2,122); Tony Parker 2011–12 (1,095)
+30. NFL passing yards, as dealt: Russell Wilson 2018 (3,448); Derek Carr 2015 (3,987); Matthew Stafford 2011 (5,091); Brock Purdy 2024 (3,864); Tom Brady 2017 (4,577)
+31. NHL assists, as dealt: Kyle Connor 2025–26 (53); Johnny Gaudreau 2020–21 (30); Joe Thornton 2011–12 (59); Artemi Panarin 2015–16 (47); Roman Josi 2021–22 (73)
+32. NBA assists, as dealt: Dennis Schroder 2024–25 (404); Chauncey Billups 2003–04 (446); Mike Conley 2014–15 (375); James Harden 2019–20 (512); Jason Kidd 2002–03 (711)
+33. NFL rushing yards, as dealt: D'Andre Swift 2024 (959); Todd Gurley 2019 (857); Saquon Barkley 2024 (2,005); Ryan Mathews 2011 (1,091); Dalvin Cook 2019 (1,135)
+34. NHL points, as dealt: John Tavares 2014–15 (86); Mikko Rantanen 2020–21 (66); Alex Ovechkin 2016–17 (69); Jonathan Huberdeau 2021–22 (115); Matt Duchene 2024–25 (82)
+35. NBA made threes, as dealt: Stephen Curry 2017–18 (212); Chauncey Billups 2003–04 (130); Rashard Lewis 2007–08 (226); Mike Bibby 2010–11 (153); Jason Kidd 2009–10 (176)
+36. NFL receiving touchdowns, as dealt: Stefon Diggs 2022 (11); Jordy Nelson 2016 (14); Rob Gronkowski 2020 (7); Alshon Jeffery 2017 (9); George Kittle 2024 (8)
+37. NHL goals, as dealt: Nikita Kucherov 2025–26 (44); Sebastian Aho 2019–20 (38); Sidney Crosby 2020–21 (24); Leon Draisaitl 2020–21 (31); Jason Spezza 2015–16 (33)
+38. NBA points, as dealt: Blake Griffin 2016–17 (1,316); LeBron James 2003–04 (1,654); Kevin Martin 2010–11 (1,876); Eddie Jones 2001–02 (1,480); Amar'e Stoudemire 2007–08 (1,989)
+39. NFL passing yards, as dealt: Geno Smith 2023 (3,624); Bo Nix 2025 (3,931); Baker Mayfield 2024 (4,500); Andy Dalton 2016 (4,206); Philip Rivers 2015 (4,792)
+40. NHL assists, as dealt: Henrik Sedin 2013–14 (39); Victor Hedman 2017–18 (46); Mitch Marner 2025–26 (56); Nikita Kucherov 2022–23 (83); Blake Wheeler 2015–16 (52)
+41. NBA assists, as dealt: LeBron James 2010–11 (554); Gary Payton 2001–02 (737); Kyle Lowry 2012–13 (435); Kobe Bryant 2002–03 (481); Kyrie Irving 2014–15 (389)
+42. NFL rushing yards, as dealt: Stevan Ridley 2012 (1,263); Arian Foster 2012 (1,424); Lamar Miller 2014 (1,099); Ezekiel Elliott 2017 (983); Jonathan Taylor 2022 (861)
+43. NHL points, as dealt: Johnny Gaudreau 2021–22 (115); Brad Marchand 2020–21 (69); Artemi Panarin 2016–17 (74); Matt Duchene 2012–13 (43); Sam Reinhart 2021–22 (82)
+44. NBA made threes, as dealt: Shane Battier 2006–07 (157); Ricky Davis 2006–07 (123); Rashard Lewis 2008–09 (220); Al Harrington 2008–09 (171); Aaron Brooks 2009–10 (209)
+45. NFL receiving touchdowns, as dealt: Amari Cooper 2019 (8); Jarvis Landry 2017 (9); DeAndre Hopkins 2019 (7); Mike Evans 2021 (14); Rob Gronkowski 2012 (11)
+46. NHL goals, as dealt: John Tavares 2011–12 (31); Elias Pettersson 2022–23 (39); Jake Guentzel 2020–21 (23); Jamie Benn 2017–18 (36); Alex Ovechkin 2021–22 (50)
+47. NBA points, as dealt: Jalen Brunson 2025–26 (1,927); Tim Duncan 2007–08 (1,508); Steve Nash 2009–10 (1,333); Zach LaVine 2024–25 (1,724); Leandro Barbosa 2006–07 (1,444)
+48. NFL passing yards, as dealt: Matt Ryan 2011 (4,177); Andy Dalton 2019 (3,494); Aaron Rodgers 2011 (4,636); Ryan Fitzpatrick 2015 (3,905); Eli Manning 2015 (4,432)
+49. NHL assists, as dealt: Nathan MacKinnon 2020–21 (45); Jamie Benn 2014–15 (52); Macklin Celebrini 2025–26 (70); Mike Ribeiro 2015–16 (43); Mikko Rantanen 2025–26 (55)
+50. NBA assists, as dealt: Gilbert Arenas 2006–07 (443); Chris Paul 2021–22 (702); Joe Johnson 2003–04 (362); Deron Williams 2011–12 (481); John Wall 2011–12 (530)
+51. NFL rushing yards, as dealt: Leonard Fournette 2021 (812); Lamar Miller 2017 (888); Le'Veon Bell 2014 (1,361); Jordan Howard 2017 (1,122); Antonio Gibson 2021 (1,037)
+52. NHL points, as dealt: Mitch Marner 2020–21 (67); Patrick Kane 2016–17 (89); Nathan MacKinnon 2019–20 (93); Phil Kessel 2012–13 (52); Jack Hughes 2025–26 (77)
+53. NBA made threes, as dealt: JJ Redick 2016–17 (201); Peja Stojakovic 2008–09 (145); LeBron James 2009–10 (129); Paul George 2013–14 (182); Stephen Curry 2021–22 (285)
+54. NFL receiving touchdowns, as dealt: Tyler Lockett 2019 (8); Keenan Allen 2024 (7); Jordan Reed 2015 (11); Marvin Jones 2017 (9); Travis Kelce 2022 (12)
+55. NHL goals, as dealt: Sam Reinhart 2023–24 (57); James Neal 2011–12 (40); Joe Pavelski 2014–15 (37); Blake Wheeler 2012–13 (19); Nathan MacKinnon 2024–25 (32)
+56. NBA points, as dealt: DeMar DeRozan 2011–12 (1,054); Tony Parker 2008–09 (1,581); Jayson Tatum 2021–22 (2,046); Nikola Jokic 2017–18 (1,385); Paul Pierce 2003–04 (1,836)
+57. NFL passing yards, as dealt: Bo Nix 2024 (3,775); Russell Wilson 2023 (3,070); Carson Palmer 2015 (4,671); Kirk Cousins 2018 (4,298); Alex Smith 2017 (4,042)
+58. NHL assists, as dealt: Jack Eichel 2019–20 (42); Kris Letang 2015–16 (51); Nikita Kucherov 2018–19 (87); Nathan MacKinnon 2018–19 (58); Evgeny Kuznetsov 2016–17 (40)
+59. NBA assists, as dealt: Jrue Holiday 2010–11 (531); Antoine Walker 2001–02 (407); Chauncey Billups 2006–07 (502); Kevin Durant 2015–16 (361); James Harden 2015–16 (612)
+60. NFL rushing yards, as dealt: DeAngelo Williams 2013 (843); Jeremy Hill 2014 (1,124); Ezekiel Elliott 2019 (1,357); Najee Harris 2022 (1,034); Frank Gore 2017 (961)
+61. NHL points, as dealt: John Tavares 2024–25 (74); Jakub Voracek 2014–15 (81); Auston Matthews 2023–24 (107); Henrik Sedin 2012–13 (45); Jake Guentzel 2025–26 (88)
+62. NBA made threes, as dealt: Damian Lillard 2014–15 (196); Michael Redd 2005–06 (163); Paul George 2023–24 (243); Shane Battier 2007–08 (139); Klay Thompson 2011–12 (111)
+63. NFL receiving touchdowns, as dealt: Antonio Gates 2012 (7); Chris Godwin Jr. 2019 (9); Dez Bryant 2013 (13); Puka Nacua 2025 (10); DeAndre Hopkins 2021 (8)
+64. NHL goals, as dealt: Brent Burns 2015–16 (27); Corey Perry 2011–12 (37); Cole Caufield 2025–26 (51); Tyler Seguin 2017–18 (40); Nazem Kadri 2016–17 (32)
+65. NBA points, as dealt: DeMar DeRozan 2010–11 (1,410); Stephen Curry 2015–16 (2,375); Trae Young 2018–19 (1,549); Blake Griffin 2010–11 (1,845); Mike Conley 2013–14 (1,256)
+66. NFL passing yards, as dealt: Philip Rivers 2013 (4,478); Russell Wilson 2020 (4,212); Jordan Love 2025 (3,381); Lamar Jackson 2023 (3,678); Patrick Mahomes 2020 (4,740)
+67. NHL assists, as dealt: Evgeny Kuznetsov 2015–16 (57); John Tavares 2011–12 (50); Eric Staal 2012–13 (35); Nathan MacKinnon 2025–26 (74); Matt Duchene 2013–14 (47)
+68. NBA assists, as dealt: Luka Doncic 2018–19 (429); Monta Ellis 2013–14 (471); Raymond Felton 2013–14 (365); LeBron James 2008–09 (587); Stephon Marbury 2004–05 (668)
+69. NFL rushing yards, as dealt: Jonathan Taylor 2025 (1,585); Chris Ivory 2014 (821); Arian Foster 2014 (1,246); James Robinson 2020 (1,070); Jahmyr Gibbs 2023 (945)
+70. NHL points, as dealt: Nicklas Backstrom 2013–14 (79); Sidney Crosby 2017–18 (89); Henrik Zetterberg 2012–13 (48); John Carlson 2019–20 (75); Matthew Tkachuk 2021–22 (104)
+71. NBA made threes, as dealt: Kevin Martin 2010–11 (176); Stephen Curry 2015–16 (402); Brandon Jennings 2011–12 (129); Trae Young 2019–20 (205); Kevin Durant 2010–11 (145)
+72. NFL receiving touchdowns, as dealt: Amon-Ra St. Brown 2025 (11); Stefon Diggs 2023 (8); Julius Thomas 2013 (12); Rob Gronkowski 2021 (6); Odell Beckham Jr. 2016 (10)
+73. NHL goals, as dealt: Brad Marchand 2017–18 (34); Artemi Panarin 2016–17 (31); Blake Wheeler 2013–14 (28); William Nylander 2024–25 (45); Max Pacioretty 2013–14 (39)
+74. NBA points, as dealt: Blake Griffin 2013–14 (1,930); Jason Richardson 2007–08 (1,788); Kyle Lowry 2014–15 (1,244); Anthony Davis 2014–15 (1,656); Rudy Gay 2013–14 (1,457)
+75. NFL passing yards, as dealt: Baker Mayfield 2023 (4,044); Tom Brady 2011 (5,235); Andy Dalton 2022 (2,871); Matthew Stafford 2024 (3,762); Geno Smith 2024 (4,320)
+76. NHL assists, as dealt: Jamie Benn 2015–16 (48); Cale Makar 2021–22 (58); Mark Scheifele 2016–17 (50); Nicklas Backstrom 2016–17 (63); Phil Kessel 2012–13 (32)
+77. NBA assists, as dealt: Ben Simmons 2018–19 (610); Elfrid Payton 2016–17 (529); Ricky Rubio 2020–21 (433); Fred VanVleet 2019–20 (357); James Harden 2020–21 (475)
+78. NFL rushing yards, as dealt: LeGarrette Blount 2013 (772); LeSean McCoy 2011 (1,309); Devin Singletary 2023 (898); Derrick Henry 2023 (1,167); James Conner 2023 (1,040)
+79. NHL points, as dealt: Sidney Crosby 2014–15 (84); Kyle Connor 2021–22 (93); Blake Wheeler 2020–21 (46); Vladimir Tarasenko 2016–17 (75); Erik Karlsson 2011–12 (78)
+80. NBA made threes, as dealt: Ryan Anderson 2016–17 (204); Jason Terry 2009–10 (136); Pat Garrity 2002–03 (161); Isaiah Thomas 2016–17 (245); Mo Williams 2008–09 (183)
+81. NFL receiving touchdowns, as dealt: Brandin Cooks 2016 (8); Stefon Diggs 2018 (9); Calvin Johnson 2011 (16); George Kittle 2025 (7); DeAndre Hopkins 2015 (11)
+82. NHL goals, as dealt: Alex Ovechkin 2025–26 (32); Leon Draisaitl 2024–25 (52); Nathan MacKinnon 2017–18 (39); Corey Perry 2015–16 (34); Patrick Kane 2014–15 (27)
+83. NBA points, as dealt: Russell Westbrook 2021–22 (1,441); Klay Thompson 2012–13 (1,359); Bradley Beal 2017–18 (1,857); Jayson Tatum 2024–25 (1,932); Paul Pierce 2008–09 (1,658)
+84. NFL passing yards, as dealt: Tom Brady 2014 (4,109); Matt Ryan 2013 (4,515); Philip Rivers 2012 (3,606); Drew Brees 2016 (5,208); Justin Herbert 2024 (3,870)
+85. NHL assists, as dealt: Nikita Kucherov 2017–18 (61); Anze Kopitar 2011–12 (51); Leon Draisaitl 2016–17 (48); Phil Kessel 2013–14 (43); Connor McDavid 2023–24 (100)
+86. NBA assists, as dealt: Ricky Rubio 2011–12 (336); Elfrid Payton 2014–15 (533); Russell Westbrook 2018–19 (784); Allen Iverson 2002–03 (454); Kobe Bryant 2001–02 (438)
+87. NFL rushing yards, as dealt: Lamar Miller 2015 (872); Kareem Hunt 2017 (1,327); Frank Gore 2015 (967); Nick Chubb 2020 (1,067); LeSean McCoy 2017 (1,138)
+88. NHL points, as dealt: Jakub Voracek 2016–17 (61); Leon Draisaitl 2019–20 (110); Kyle Connor 2019–20 (73); Patrick Kane 2020–21 (66); Tyler Seguin 2013–14 (84)
+89. NBA made threes, as dealt: Jason Richardson 2010–11 (189); Joe Johnson 2009–10 (129); James Harden 2013–14 (177); JJ Redick 2018–19 (240); Jason Terry 2003–04 (146)
+90. NFL receiving touchdowns, as dealt: Antonio Brown 2015 (10); Keenan Allen 2023 (7); Laurent Robinson 2011 (11); Rob Gronkowski 2011 (17); Calvin Johnson 2015 (9)
+
+### Bust
+
+1. NBA assists, target 2,409: Pascal Siakam 2021–22 (360); Andre Miller 2004–05 (569); LeBron James 2017–18 (747); Bradley Beal 2018–19 (448); Ricky Davis 2006–07 (385); Dwyane Wade 2009–10 (501); Sam Cassell 2003–04 (592); Tyreke Evans 2013–14 (363)
+2. NFL rushing yards, target 4,099: Kyren Williams 2023 (1,144); Michael Turner 2011 (1,340); Damien Harris 2020 (691); Najee Harris 2022 (1,034); Ezekiel Elliott 2020 (979); Derrick Henry 2024 (1,921); Doug Martin 2015 (1,402); Mark Ingram 2014 (964)
+3. NHL assists, target 199: Nathan MacKinnon 2018–19 (58); Nikita Kucherov 2018–19 (87); Patrik Elias 2011–12 (52); Connor McDavid 2022–23 (89); Mathew Barzal 2025–26 (53); Jakub Voracek 2017–18 (65); Joe Pavelski 2015–16 (40); Sidney Crosby 2014–15 (56)
+4. NBA made threes, target 826: Jordan Poole 2024–25 (235); Damian Lillard 2018–19 (237); Kyrie Irving 2022–23 (188); Kyle Korver 2014–15 (221); CJ McCollum 2022–23 (211); Ray Allen 2005–06 (269); Dirk Nowitzki 2002–03 (148); Donovan Mitchell 2021–22 (232)
+5. NFL receiving touchdowns, target 35: Courtland Sutton 2023 (10); Antonio Brown 2016 (12); Michael Thomas 2018 (9); DK Metcalf 2019 (7); Tee Higgins 2025 (11); Calvin Johnson 2011 (16); Allen Robinson 2015 (14); Tyreek Hill 2023 (13)
+6. NHL points, target 296: Brent Burns 2015–16 (75); David Pastrnak 2021–22 (77); Nicklas Backstrom 2013–14 (79); Sidney Crosby 2013–14 (104); Nikita Kucherov 2022–23 (113); Nathan MacKinnon 2021–22 (88); Leon Draisaitl 2023–24 (106); Max Pacioretty 2015–16 (64)
+7. NBA points, target 5,191: Anthony Davis 2017–18 (2,110); LeBron James 2003–04 (1,654); Deron Williams 2012–13 (1,476); CJ McCollum 2016–17 (1,837); Bradley Beal 2020–21 (1,878); Kevin Durant 2009–10 (2,472); LaMarcus Aldridge 2010–11 (1,769); Allen Iverson 2001–02 (1,883)
+8. NFL passing yards, target 16,667: Kirk Cousins 2022 (4,547); Jared Goff 2020 (3,952); Deshaun Watson 2018 (4,165); Matthew Stafford 2014 (4,257); Josh Allen 2025 (3,668); Tom Brady 2017 (4,577); Tua Tagovailoa 2022 (3,548); Bo Nix 2024 (3,775)
+9. NHL goals, target 153: Connor McDavid 2025–26 (48); Rick Nash 2012–13 (21); Sidney Crosby 2018–19 (35); Nathan MacKinnon 2018–19 (41); Steven Stamkos 2023–24 (40); Patrik Laine 2019–20 (28); Jamie Benn 2017–18 (36); Leon Draisaitl 2021–22 (55)
+10. NBA assists, target 1,731: Mo Williams 2004–05 (484); Antoine Walker 2002–03 (373); Rajon Rondo 2016–17 (461); Jason Kidd 2005–06 (672); Dennis Schroder 2017–18 (417); Steve Nash 2002–03 (598); Spencer Dinwiddie 2017–18 (524); James Harden 2017–18 (630)
+11. NFL rushing yards, target 3,464: Adrian Peterson 2011 (970); James Cook 2023 (1,122); DeMarco Murray 2016 (1,287); Todd Gurley 2015 (1,106); Miles Sanders 2019 (818); Derrick Henry 2019 (1,540); Aaron Jones 2024 (1,138); Christian McCaffrey 2023 (1,459)
+12. NHL assists, target 183: Sidney Crosby 2013–14 (68); Nicklas Backstrom 2014–15 (60); Jonathan Huberdeau 2020–21 (41); Kris Letang 2015–16 (51); Erik Karlsson 2015–16 (66); J.T. Miller 2020–21 (31); Quinn Hughes 2025–26 (69); Blake Wheeler 2015–16 (52)
+13. NBA made threes, target 659: Baron Davis 2001–02 (170); Allan Houston 2002–03 (178); Jason Richardson 2010–11 (189); Danny Green 2014–15 (191); Kyle Korver 2010–11 (120); Ryan Anderson 2016–17 (204); Kon Knueppel 2025–26 (273); James Harden 2015–16 (236)
+14. NFL receiving touchdowns, target 39: Laurent Robinson 2011 (11); Dez Bryant 2016 (8); Marvin Jones 2017 (9); Mike Williams 2018 (10); Jordy Nelson 2011 (15); Eric Ebron 2018 (13); Doug Baldwin 2015 (14); A.J. Brown 2025 (7)
+15. NHL points, target 330: David Pastrnak 2022–23 (113); Mikko Rantanen 2020–21 (66); Jonathan Huberdeau 2021–22 (115); Nikita Kucherov 2024–25 (121); Claude Giroux 2017–18 (102); Alex Ovechkin 2024–25 (73); Jonathan Toews 2012–13 (48); Kirill Kaprizov 2023–24 (96)
+16. NBA points, target 7,381: Stephen Curry 2012–13 (1,786); Anthony Davis 2015–16 (1,481); Klay Thompson 2015–16 (1,771); Giannis Antetokounmpo 2024–25 (2,036); Amar'e Stoudemire 2006–07 (1,671); Michael Redd 2005–06 (2,028); Paul Pierce 2003–04 (1,836); Joel Embiid 2022–23 (2,183)
+17. NFL passing yards, target 14,623: Russell Wilson 2017 (3,983); Andy Dalton 2022 (2,871); Matt Ryan 2011 (4,177); Matthew Stafford 2023 (3,965); Philip Rivers 2019 (4,615); Aaron Rodgers 2011 (4,636); Jared Goff 2017 (3,804); Ben Roethlisberger 2011 (4,077)
+18. NHL goals, target 192: Brad Marchand 2016–17 (39); Connor McDavid 2016–17 (30); Alex Ovechkin 2019–20 (48); Nathan MacKinnon 2025–26 (53); Sam Reinhart 2023–24 (57); Leon Draisaitl 2024–25 (52); David Pastrnak 2022–23 (61); Tage Thompson 2024–25 (44)
+19. NBA assists, target 2,310: Mark Jackson 2001–02 (605); Domantas Sabonis 2022–23 (573); Spencer Dinwiddie 2022–23 (515); Chris Paul 2012–13 (678); Monta Ellis 2013–14 (471); Deron Williams 2010–11 (667); Derrick Rose 2008–09 (512); John Wall 2015–16 (789)
+20. NFL rushing yards, target 3,077: DeAngelo Williams 2012 (737); James Conner 2024 (1,094); Ray Rice 2011 (1,364); Adrian Peterson 2012 (2,097); Bijan Robinson 2023 (976); DeMarco Murray 2014 (1,845); Joe Mixon 2018 (1,168); Eddie Lacy 2014 (1,139)
+21. NHL assists, target 237: John Tavares 2011–12 (50); Artemi Panarin 2023–24 (71); Cale Makar 2023–24 (69); Jack Eichel 2024–25 (66); Aleksander Barkov 2018–19 (61); Mikko Rantanen 2020–21 (36); Taylor Hall 2015–16 (39); Elias Pettersson 2023–24 (55)
+22. NBA made threes, target 864: Buddy Hield 2018–19 (278); Jason Richardson 2009–10 (157); Isaiah Thomas 2016–17 (245); Dorell Wright 2011–12 (105); Stephen Curry 2016–17 (324); Vince Carter 2001–02 (121); Payton Pritchard 2024–25 (255); Channing Frye 2014–15 (136)
+23. NFL receiving touchdowns, target 45: Calvin Johnson 2013 (12); Antonio Brown 2018 (15); Rob Gronkowski 2011 (17); Doug Baldwin 2016 (7); Brandin Cooks 2015 (9); Ja'Marr Chase 2021 (13); Cooper Kupp 2021 (16); Julio Jones 2015 (8)
+24. NHL points, target 266: Alex Ovechkin 2012–13 (56); Nathan MacKinnon 2018–19 (99); Jake Guentzel 2025–26 (88); Nicklas Backstrom 2015–16 (70); David Pastrnak 2018–19 (81); Connor McDavid 2017–18 (108); Alex DeBrincat 2025–26 (85); Patrick Kane 2015–16 (106)
+25. NBA points, target 7,567: DeMar DeRozan 2021–22 (2,118); Karl Malone 2002–03 (1,667); Pau Gasol 2002–03 (1,555); Giannis Antetokounmpo 2018–19 (1,994); Anthony Davis 2013–14 (1,394); Kobe Bryant 2004–05 (1,819); Karl-Anthony Towns 2016–17 (2,061); Trae Young 2021–22 (2,155)
+26. NFL passing yards, target 16,737: Andy Dalton 2011 (3,398); Brock Purdy 2023 (4,280); Baker Mayfield 2025 (3,693); Philip Rivers 2013 (4,478); Matt Ryan 2020 (4,581); Eli Manning 2012 (3,948); Aaron Rodgers 2016 (4,428); Dak Prescott 2021 (4,449)
+27. NHL goals, target 115: William Nylander 2021–22 (34); Sidney Crosby 2013–14 (36); Jake Guentzel 2025–26 (38); Evgeni Malkin 2016–17 (33); Alex Ovechkin 2024–25 (44); Auston Matthews 2020–21 (41); Filip Forsberg 2014–15 (26); Nikita Kucherov 2016–17 (40)
+28. NBA assists, target 2,655: Russell Westbrook 2016–17 (840); Chauncey Billups 2007–08 (529); Chris Paul 2007–08 (925); Kyrie Irving 2016–17 (418); Damian Lillard 2020–21 (505); Jason Kidd 2003–04 (618); Trae Young 2023–24 (583); James Harden 2021–22 (667)
+29. NFL rushing yards, target 4,725: Jonathan Taylor 2024 (1,431); Josh Jacobs 2024 (1,329); D'Andre Swift 2024 (959); Marshawn Lynch 2013 (1,257); Devin Singletary 2023 (898); Dalvin Cook 2019 (1,135); Najee Harris 2021 (1,200); Todd Gurley 2017 (1,305)
+30. NHL assists, target 190: Jason Spezza 2014–15 (45); Cale Makar 2025–26 (59); Phil Kessel 2016–17 (47); Roman Josi 2021–22 (73); Leon Draisaitl 2021–22 (55); Anze Kopitar 2017–18 (57); Artemi Panarin 2020–21 (41); Blake Wheeler 2018–19 (71)
+31. NBA made threes, target 616: JR Smith 2013–14 (189); Kevin Durant 2012–13 (139); Dejounte Murray 2023–24 (201); Raja Bell 2005–06 (197); Jayson Tatum 2021–22 (230); Jamal Crawford 2003–04 (165); Stephen Curry 2021–22 (285); Evan Fournier 2021–22 (241)
+32. NFL receiving touchdowns, target 41: Julio Jones 2018 (8); Dez Bryant 2014 (16); Mark Andrews 2019 (10); Julius Thomas 2014 (12); Odell Beckham Jr. 2015 (13); Rob Gronkowski 2012 (11); Jordy Nelson 2016 (14); Tyler Lockett 2022 (9)
+33. NHL points, target 234: Jamie Benn 2014–15 (87); Henrik Sedin 2011–12 (81); Ryan O'Reilly 2019–20 (61); Sidney Crosby 2024–25 (91); Mike Ribeiro 2012–13 (49); Nicklas Backstrom 2016–17 (86); Tyler Seguin 2017–18 (78); David Pastrnak 2016–17 (70)
+34. NBA points, target 5,898: Tim Duncan 2001–02 (2,089); Monta Ellis 2007–08 (1,636); Kevin Durant 2017–18 (1,792); Carmelo Anthony 2007–08 (1,978); LeBron James 2012–13 (2,036); Vince Carter 2006–07 (2,070); James Harden 2016–17 (2,356); Donovan Mitchell 2024–25 (1,701)
+35. NFL passing yards, target 16,959: Tom Brady 2015 (4,770); Andrew Luck 2016 (4,240); Aaron Rodgers 2020 (4,299); Matthew Stafford 2017 (4,446); Matt Ryan 2012 (4,719); Derek Carr 2020 (4,103); Jalen Hurts 2022 (3,701); Eli Manning 2015 (4,432)
+36. NHL goals, target 108: Alex Ovechkin 2022–23 (42); Vladimir Tarasenko 2017–18 (33); Patrik Laine 2017–18 (44); Tyler Seguin 2014–15 (37); Joe Pavelski 2011–12 (31); Max Pacioretty 2013–14 (39); Sebastian Aho 2022–23 (36); Jonathan Toews 2014–15 (28)
+37. NBA assists, target 1,634: Jose Calderon 2012–13 (518); Chris Paul 2023–24 (393); Chauncey Billups 2009–10 (409); Baron Davis 2006–07 (509); Joe Johnson 2007–08 (474); Russell Westbrook 2012–13 (607); LeBron James 2023–24 (589); Kobe Bryant 2007–08 (441)
+38. NFL rushing yards, target 4,427: Chris Carson 2018 (1,151); Jordan Howard 2016 (1,313); Ezekiel Elliott 2017 (983); C.J. Spiller 2013 (933); Ray Rice 2012 (1,143); Josh Jacobs 2019 (1,150); Saquon Barkley 2025 (1,140); Matt Forte 2011 (997)
+39. NHL assists, target 245: David Pastrnak 2023–24 (63); Joe Thornton 2013–14 (65); David Krejci 2013–14 (50); Nathan MacKinnon 2025–26 (74); Martin St. Louis 2012–13 (43); Nikita Kucherov 2025–26 (86); Evgeni Malkin 2011–12 (59); John Carlson 2025–26 (46)
+40. NBA made threes, target 651: Reed Sheppard 2025–26 (227); Rashard Lewis 2006–07 (151); Ray Allen 2003–04 (148); Deron Williams 2012–13 (169); Stephen Curry 2022–23 (273); Steve Nash 2007–08 (179); James Harden 2018–19 (378); Quentin Richardson 2004–05 (226)
+41. NFL receiving touchdowns, target 30: Chris Godwin Jr. 2018 (7); Christian Kirk 2022 (8); Davante Adams 2016 (12); Ja'Marr Chase 2022 (9); Alshon Jeffery 2014 (10); Mike Evans 2020 (13); Travis Kelce 2020 (11); Tyreek Hill 2020 (15)
+42. NHL points, target 362: Auston Matthews 2021–22 (106); Connor McDavid 2021–22 (123); Blake Wheeler 2015–16 (78); Joe Pavelski 2014–15 (70); Joe Thornton 2015–16 (82); Alex Ovechkin 2014–15 (81); Brad Marchand 2021–22 (80); Tyler Seguin 2013–14 (84)
+43. NBA points, target 5,336: Tyrese Haliburton 2023–24 (1,389); Tony Parker 2012–13 (1,341); Mike Bibby 2004–05 (1,571); Michael Redd 2003–04 (1,776); Nikola Vucevic 2020–21 (1,639); James Harden 2015–16 (2,376); Russell Westbrook 2020–21 (1,445); Peja Stojakovic 2003–04 (1,964)
+44. NFL passing yards, target 13,629: Baker Mayfield 2018 (3,725); Peyton Manning 2014 (4,727); Tom Brady 2012 (4,827); Dak Prescott 2022 (2,860); Drew Brees 2012 (5,177); Philip Rivers 2018 (4,308); Andy Dalton 2012 (3,669); Patrick Mahomes 2025 (3,587)
+45. NHL goals, target 104: Brad Marchand 2019–20 (28); Joe Pavelski 2012–13 (16); Connor McDavid 2020–21 (33); John Tavares 2022–23 (36); Kyle Connor 2025–26 (39); Ryan Nugent-Hopkins 2022–23 (37); Zach Hyman 2023–24 (54); Leon Draisaitl 2022–23 (52)
+46. NBA assists, target 2,272: Brent Barry 2001–02 (426); LeBron James 2018–19 (454); Eric Snow 2002–03 (544); Chris Paul 2013–14 (663); Andre Miller 2006–07 (625); Ty Lawson 2014–15 (720); Kyle Lowry 2012–13 (435); Russell Westbrook 2010–11 (670)
+47. NFL rushing yards, target 4,340: Doug Martin 2012 (1,454); Devonta Freeman 2016 (1,079); Alvin Kamara 2020 (932); Chris Ivory 2015 (1,070); Matt Forte 2015 (898); Jonathan Taylor 2025 (1,585); Nick Chubb 2021 (1,259); Jahmyr Gibbs 2023 (945)
+48. NHL assists, target 254: Claude Giroux 2016–17 (44); Johnny Gaudreau 2023–24 (48); Connor McDavid 2017–18 (67); Mike Ribeiro 2014–15 (47); Nathan MacKinnon 2024–25 (84); J.T. Miller 2023–24 (66); Evan Bouchard 2025–26 (74); Mitch Marner 2021–22 (62)
+49. NBA made threes, target 657: Duncan Robinson 2021–22 (232); Peja Stojakovic 2001–02 (129); Nicolas Batum 2011–12 (107); Bradley Beal 2019–20 (170); JR Smith 2006–07 (149); Buddy Hield 2016–17 (148); Jamal Crawford 2004–05 (185); Ray Allen 2008–09 (199)
+50. NFL receiving touchdowns, target 44: Mike Evans 2014 (12); DeAndre Hopkins 2018 (11); Allen Robinson 2019 (7); Julio Jones 2012 (10); Vernon Davis 2013 (13); Rashod Bateman 2024 (9); Jared Cook 2018 (6); Antonio Brown 2013 (8)
+51. NHL points, target 316: Erik Karlsson 2011–12 (78); Brad Marchand 2020–21 (69); Phil Kessel 2018–19 (82); Eric Staal 2011–12 (70); David Pastrnak 2019–20 (95); Nikita Kucherov 2025–26 (130); Joe Pavelski 2013–14 (79); Victor Hedman 2021–22 (85)
+52. NBA points, target 5,223: Steve Nash 2005–06 (1,489); Dirk Nowitzki 2013–14 (1,735); Luka Doncic 2020–21 (1,830); LeBron James 2004–05 (2,175); Paul Pierce 2008–09 (1,658); Russell Westbrook 2012–13 (1,903); Kobe Bryant 2002–03 (2,461); Buddy Hield 2018–19 (1,695)
+53. NFL passing yards, target 13,936: Ben Roethlisberger 2018 (5,129); Tom Brady 2020 (4,633); Andy Dalton 2016 (4,206); Matt Ryan 2013 (4,515); Patrick Mahomes 2018 (5,097); Drew Brees 2016 (5,208); Eli Manning 2017 (3,468); Cam Newton 2015 (3,837)
+54. NHL goals, target 185: William Karlsson 2017–18 (43); Corey Perry 2014–15 (33); Kyle Connor 2019–20 (38); Alex Ovechkin 2014–15 (53); Kirill Kaprizov 2021–22 (47); Steven Stamkos 2021–22 (42); Alex DeBrincat 2021–22 (41); Eric Staal 2012–13 (18)
+55. NBA assists, target 2,017: Ben Simmons 2018–19 (610); Isaiah Thomas 2013–14 (454); Brandon Jennings 2016–17 (395); Jason Terry 2001–02 (444); Devin Booker 2023–24 (472); Deron Williams 2011–12 (481); Russell Westbrook 2018–19 (784); Giannis Antetokounmpo 2016–17 (434)
+56. NFL rushing yards, target 4,359: Christian McCaffrey 2019 (1,387); Miles Sanders 2022 (1,269); Adrian Peterson 2019 (898); Ezekiel Elliott 2018 (1,434); Steven Jackson 2012 (1,045); Derrick Henry 2020 (2,027); Tony Pollard 2024 (1,079); Josh Jacobs 2021 (872)
+57. NHL assists, target 217: Henrik Sedin 2013–14 (39); Blake Wheeler 2019–20 (43); Cale Makar 2024–25 (62); Nikita Kucherov 2017–18 (61); Erik Karlsson 2013–14 (54); Brent Burns 2015–16 (48); Artemi Panarin 2017–18 (55); Victor Hedman 2023–24 (63)
+58. NBA made threes, target 937: Chris Duhon 2008–09 (127); Carmelo Anthony 2017–18 (169); Paul George 2018–19 (292); Kemba Walker 2018–19 (260); Ray Allen 2001–02 (229); Dorell Wright 2010–11 (194); Vince Carter 2006–07 (156); Malik Beasley 2024–25 (319)
+59. NFL receiving touchdowns, target 53: A.J. Green 2017 (8); Terry McLaurin 2024 (13); Anquan Boldin 2013 (7); Jimmy Graham 2013 (16); Ja'Marr Chase 2024 (17); Eric Decker 2015 (12); Victor Cruz 2011 (9); James Jones 2012 (14)
+60. NHL points, target 268: Patrick Kane 2018–19 (110); Daniel Sedin 2011–12 (67); Martin St. Louis 2011–12 (74); Connor McDavid 2018–19 (116); Erik Karlsson 2022–23 (101); Taylor Hall 2017–18 (93); Steven Stamkos 2011–12 (97); Nazem Kadri 2023–24 (75)
+61. NBA points, target 5,913: Devin Booker 2019–20 (1,863); Nikola Jokic 2020–21 (1,898); Paul Pierce 2001–02 (2,144); Danny Granger 2007–08 (1,567); Kevin Durant 2008–09 (1,871); Allen Iverson 2004–05 (2,302); Joel Embiid 2021–22 (2,079); Cade Cunningham 2025–26 (1,531)
+62. NFL passing yards, target 15,636: Ben Roethlisberger 2020 (3,803); Aaron Rodgers 2018 (4,442); Ryan Fitzpatrick 2015 (3,905); Russell Wilson 2020 (4,212); Kirk Cousins 2016 (4,917); Jalen Hurts 2024 (2,903); Philip Rivers 2016 (4,386); Trevor Lawrence 2023 (4,016)
+63. NHL goals, target 150: Steven Stamkos 2014–15 (43); Patrice Bergeron 2015–16 (32); Filip Forsberg 2025–26 (40); Nathan MacKinnon 2023–24 (51); Jason Spezza 2015–16 (33); John Tavares 2018–19 (47); Kirill Kaprizov 2020–21 (27); Connor McDavid 2019–20 (34)
+64. NBA assists, target 2,774: Cade Cunningham 2025–26 (634); Sam Cassell 2002–03 (450); Rajon Rondo 2017–18 (533); Steve Nash 2006–07 (884); James Harden 2022–23 (618); Jason Kidd 2007–08 (806); Jalen Johnson 2025–26 (566); Goran Dragic 2012–13 (569)
+65. NFL rushing yards, target 4,382: Saquon Barkley 2022 (1,312); Steven Jackson 2011 (1,145); Jordan Howard 2017 (1,122); Elijah Mitchell 2021 (963); Ryan Mathews 2011 (1,091); Todd Gurley 2019 (857); Matt Forte 2016 (813); Adrian Peterson 2015 (1,485)
+66. NHL assists, target 165: Leon Draisaitl 2019–20 (67); Blake Wheeler 2017–18 (68); Ryan Johansen 2016–17 (47); Eric Staal 2013–14 (40); Connor McDavid 2023–24 (100); Claude Giroux 2013–14 (58); Quinn Hughes 2024–25 (60); Nathan MacKinnon 2020–21 (45)
+67. NBA made threes, target 492: Joe Johnson 2004–05 (177); Danilo Gallinari 2019–20 (178); Reggie Miller 2003–04 (134); Paul George 2013–14 (182); D'Angelo Russell 2019–20 (158); Chucky Atkins 2004–05 (176); Damian Lillard 2013–14 (218); Donte DiVincenzo 2025–26 (244)
+68. NFL receiving touchdowns, target 40: Davante Adams 2020 (18); Doug Baldwin 2017 (8); Jauan Jennings 2025 (9); Justin Jefferson 2024 (10); Demaryius Thomas 2013 (14); Tyreek Hill 2018 (12); A.J. Green 2013 (11); Rob Gronkowski 2020 (7)
+69. NHL points, target 222: Mark Stone 2019–20 (63); Connor McDavid 2025–26 (138); Claude Giroux 2013–14 (86); Jack Eichel 2019–20 (78); Phil Kessel 2016–17 (70); Jonathan Toews 2018–19 (81); John Carlson 2019–20 (75); Aleksander Barkov 2020–21 (58)
+70. NBA points, target 6,759: Shai Gilgeous-Alexander 2023–24 (2,254); Damian Lillard 2017–18 (1,962); Tony Parker 2008–09 (1,581); Amar'e Stoudemire 2004–05 (2,080); Trae Young 2019–20 (1,778); Dwyane Wade 2014–15 (1,331); Antoine Walker 2002–03 (1,570); Dirk Nowitzki 2011–12 (1,342)
+71. NFL passing yards, target 17,849: Tom Brady 2019 (4,057); Cam Newton 2012 (3,869); Drew Brees 2015 (4,870); Patrick Mahomes 2021 (4,839); Tony Romo 2013 (3,828); Dak Prescott 2019 (4,902); Ryan Tannehill 2015 (4,208); Jameis Winston 2016 (4,090)
+72. NHL goals, target 170: Chris Kreider 2021–22 (52); Jeff Skinner 2013–14 (33); Marian Gaborik 2011–12 (41); Phil Kessel 2017–18 (34); Mark Scheifele 2024–25 (39); Macklin Celebrini 2025–26 (45); Corey Perry 2011–12 (37); Tyler Toffoli 2020–21 (28)
+73. NBA assists, target 2,141: Andre Iguodala 2011–12 (339); Jose Calderon 2011–12 (468); Luka Doncic 2020–21 (567); Domantas Sabonis 2020–21 (415); LeBron James 2012–13 (551); Russell Westbrook 2017–18 (820); John Wall 2011–12 (530); Nikola Jokic 2025–26 (697)
+74. NFL rushing yards, target 4,513: Jonathan Taylor 2020 (1,169); Kareem Hunt 2018 (824); Le'Veon Bell 2014 (1,361); David Montgomery 2020 (1,070); Todd Gurley 2018 (1,251); Dalvin Cook 2021 (1,159); Saquon Barkley 2023 (962); Nick Chubb 2018 (996)
+75. NHL assists, target 233: Nikita Kucherov 2023–24 (100); Evgeni Malkin 2016–17 (39); Mitch Marner 2018–19 (68); Jonathan Huberdeau 2021–22 (85); Anze Kopitar 2014–15 (48); Mikko Rantanen 2017–18 (55); Jakub Voracek 2014–15 (59); Ryan Getzlaf 2016–17 (58)
+76. NBA made threes, target 1,005: James Harden 2016–17 (262); Damian Lillard 2020–21 (275); Kevin Love 2013–14 (190); Damon Jones 2004–05 (225); Michael Redd 2002–03 (182); Stephen Curry 2014–15 (286); Baron Davis 2003–04 (187); Jason Terry 2002–03 (160)
+77. NFL receiving touchdowns, target 35: Davante Adams 2021 (11); Greg Jennings 2011 (9); Mike Evans 2021 (14); Tyler Lockett 2018 (10); DeAndre Hopkins 2023 (7); Calvin Johnson 2014 (8); Dez Bryant 2012 (12); Antonio Brown 2014 (13)
+78. NHL points, target 342: Patrik Laine 2017–18 (70); John Tavares 2018–19 (88); Johnny Gaudreau 2015–16 (78); Mark Scheifele 2016–17 (82); Mitch Marner 2024–25 (102); Jamie Benn 2016–17 (69); Joe Thornton 2012–13 (40); Ryan O'Reilly 2018–19 (77)
+79. NBA points, target 7,453: Jason Richardson 2004–05 (1,559); Dirk Nowitzki 2007–08 (1,817); Paul George 2018–19 (2,159); Kevin Durant 2011–12 (1,850); Blake Griffin 2012–13 (1,440); Kevin Garnett 2002–03 (1,883); Nikola Jokic 2021–22 (2,004); Karl-Anthony Towns 2017–18 (1,743)
+80. NFL passing yards, target 16,775: Matt Ryan 2014 (4,694); Matthew Stafford 2015 (4,262); Derek Carr 2017 (3,496); Jameis Winston 2015 (4,042); Philip Rivers 2017 (4,515); Cam Newton 2013 (3,379); Russell Wilson 2022 (3,524); Peyton Manning 2012 (4,659)
+81. NHL goals, target 98: Jake Guentzel 2022–23 (36); James Neal 2012–13 (21); Elias Pettersson 2019–20 (27); Nathan MacKinnon 2017–18 (39); Brad Marchand 2015–16 (37); Jamie Benn 2015–16 (41); William Nylander 2024–25 (45); Jeff Carter 2012–13 (26)
+82. NBA assists, target 1,848: Tracy McGrady 2004–05 (448); Monta Ellis 2015–16 (383); LeBron James 2004–05 (577); Brandon Jennings 2011–12 (365); Stephen Curry 2014–15 (619); Russell Westbrook 2024–25 (457); Mike Conley 2018–19 (449); Kirk Hinrich 2003–04 (517)
+83. NFL rushing yards, target 3,515: Derrick Henry 2017 (744); Chris Carson 2019 (1,230); Javonte Williams 2025 (1,201); Aaron Jones 2019 (1,084); Joe Mixon 2019 (1,137); Jonathan Taylor 2021 (1,811); Ezekiel Elliott 2016 (1,631); Maurice Jones-Drew 2011 (1,606)
+84. NHL assists, target 184: Corey Perry 2013–14 (39); Mikko Rantanen 2018–19 (56); Sidney Crosby 2015–16 (49); Steven Stamkos 2012–13 (28); Tyler Seguin 2013–14 (47); Mitch Marner 2019–20 (51); Claude Giroux 2011–12 (65); Brent Burns 2017–18 (55)
+85. NBA made threes, target 612: Klay Thompson 2014–15 (239); Devonte' Graham 2019–20 (218); Donovan Mitchell 2022–23 (245); Eddie Jones 2001–02 (149); Kevin Durant 2009–10 (128); Damian Lillard 2022–23 (244); Tyler Herro 2022–23 (203); Joe Johnson 2013–14 (162)
+86. NFL receiving touchdowns, target 33: Rishard Matthews 2016 (9); DeAndre Hopkins 2015 (11); Adam Thielen 2020 (14); Brandin Cooks 2016 (8); A.J. Brown 2024 (7); Dez Bryant 2013 (13); Demaryius Thomas 2012 (10); Brandon Marshall 2013 (12)
+87. NHL points, target 331: Martin St. Louis 2013–14 (69); Nikita Kucherov 2023–24 (144); Johnny Gaudreau 2021–22 (115); Aleksander Barkov 2021–22 (88); Martin Necas 2025–26 (100); J.T. Miller 2023–24 (103); Blake Wheeler 2016–17 (74); Connor McDavid 2019–20 (97)
+88. NBA points, target 5,690: Rudy Gay 2013–14 (1,457); Lou Williams 2017–18 (1,782); Jason Richardson 2007–08 (1,788); James Harden 2019–20 (2,335); Tracy McGrady 2006–07 (1,747); Kevin Durant 2010–11 (2,161); CJ McCollum 2017–18 (1,732); Devin Booker 2023–24 (1,841)
+89. NFL passing yards, target 13,172: Lamar Jackson 2024 (4,172); Joe Flacco 2014 (3,986); Carson Wentz 2016 (3,782); Matt Ryan 2017 (4,095); Drew Brees 2014 (4,952); Matthew Stafford 2011 (5,091); Carson Palmer 2013 (4,274); Ryan Fitzpatrick 2012 (3,400)
+90. NHL goals, target 98: J.T. Miller 2019–20 (27); Jonathan Huberdeau 2020–21 (20); Mikko Rantanen 2022–23 (55); Sebastian Aho 2021–22 (37); Evgeni Malkin 2011–12 (50); Jake Guentzel 2024–25 (41); Tyler Seguin 2017–18 (40); Matt Duchene 2024–25 (30)
+
+### Nameplate
+
+1. HERBERT: Justin Herbert, NFL quarterback, 2020 to 2025; Chargers
+2. TKACHUK: Matthew Tkachuk, NHL forward, 2018–19 to 2023–24; Calgary Flames, Florida Panthers
+3. BROWN: Jaylen Brown, NBA guard, 2020–21 to 2025–26; Boston Celtics
+4. CHUBB: Nick Chubb, NFL running back, 2018 to 2022; Browns
+5. CONNOR: Kyle Connor, NHL forward, 2017–18 to 2025–26; Winnipeg Jets
+6. JONES: Damon Jones, NBA guard, 2003–04 to 2005–06; Milwaukee Bucks, Miami Heat, Cleveland Cavaliers
+7. GURLEY: Todd Gurley, NFL running back, 2015 to 2019; Rams
+8. PASTRNAK: David Pastrnak, NHL forward, 2016–17 to 2025–26; Boston Bruins
+9. BIBBY: Mike Bibby, NBA guard, 2001–02 to 2010–11; Sacramento Kings, Atlanta Hawks
+10. ANDREWS: Mark Andrews, NFL tight end, 2019 to 2024; Ravens
+11. SKINNER: Jeff Skinner, NHL forward, 2013–14 to 2022–23; Carolina Hurricanes, Buffalo Sabres
+12. NOWITZKI: Dirk Nowitzki, NBA forward, 2001–02 to 2015–16; Dallas Mavericks
+13. CARR: Derek Carr, NFL quarterback, 2014 to 2023; Raiders, Saints
+14. HYMAN: Zach Hyman, NHL forward, 2022–23 to 2025–26; Edmonton Oilers
+15. LOWRY: Kyle Lowry, NBA guard, 2010–11 to 2021–22; Houston Rockets, Toronto Raptors, Miami Heat
+16. ROBINSON: Allen Robinson, NFL wide receiver, 2015 to 2019; Jaguars, Bears
+17. SPEZZA: Jason Spezza, NHL forward, 2011–12 to 2015–16; Ottawa Senators, Dallas Stars
+18. THOMAS: Isaiah Thomas, NBA guard, 2013–14 to 2016–17; Sacramento Kings, Boston Celtics
+19. ELLIOTT: Ezekiel Elliott, NFL running back, 2016 to 2022; Cowboys
+20. EICHEL: Jack Eichel, NHL forward, 2018–19 to 2025–26; Buffalo Sabres, Vegas Golden Knights
+21. YOUNG: Trae Young, NBA guard, 2018–19 to 2024–25; Atlanta Hawks
+22. HOPKINS: DeAndre Hopkins, NFL wide receiver, 2015 to 2023; Texans, Cardinals, Titans
+23. MATTHEWS: Auston Matthews, NHL forward, 2016–17 to 2024–25; Toronto Maple Leafs
+24. JOKIC: Nikola Jokic, NBA center, 2017–18 to 2025–26; Denver Nuggets
+25. NEWTON: Cam Newton, NFL quarterback, 2011 to 2018; Panthers
+26. THOMPSON: Tage Thompson, NHL forward, 2021–22 to 2025–26; Buffalo Sabres
+27. ELLIS: Monta Ellis, NBA guard, 2007–08 to 2015–16; Golden State Warriors, Milwaukee Bucks, Dallas Mavericks, Indiana Pacers
+28. BALDWIN: Doug Baldwin, NFL wide receiver, 2015 to 2017; Seahawks
+29. KAPRIZOV: Kirill Kaprizov, NHL forward, 2020–21 to 2025–26; Minnesota Wild
+30. BROOKS: Aaron Brooks, NBA guard, 2009–10 to 2009–10; Houston Rockets
+31. ROMO: Tony Romo, NFL quarterback, 2011 to 2014; Cowboys
+32. CARTER: Jeff Carter, NHL forward, 2012–13 to 2016–17; Los Angeles Kings
+33. MCGRADY: Tracy McGrady, NBA guard, 2001–02 to 2007–08; Orlando Magic, Houston Rockets
+34. GORE: Frank Gore, NFL running back, 2011 to 2017; 49ers, Colts
+35. SUZUKI: Nick Suzuki, NHL forward, 2023–24 to 2025–26; Montreal Canadiens
+36. BRYANT: Kobe Bryant, NBA forward, 2001–02 to 2015–16; Los Angeles Lakers
+37. MCLAURIN: Terry McLaurin, NFL wide receiver, 2019 to 2024; Washington
+38. FORSBERG: Filip Forsberg, NHL forward, 2014–15 to 2025–26; Nashville Predators
+39. WALL: John Wall, NBA guard, 2010–11 to 2017–18; Washington Wizards
+40. MARSHALL: Brandon Marshall, NFL wide receiver, 2012 to 2015; Bears, Jets
+41. GUENTZEL: Jake Guentzel, NHL forward, 2018–19 to 2025–26; Pittsburgh Penguins, Carolina Hurricanes, Tampa Bay Lightning
+42. WALKER: Kemba Walker, NBA guard, 2011–12 to 2019–20; Charlotte Bobcats, Charlotte Hornets, Boston Celtics
+43. WINSTON: Jameis Winston, NFL quarterback, 2015 to 2019; Buccaneers
+44. GIROUX: Claude Giroux, NHL forward, 2011–12 to 2022–23; Philadelphia Flyers, Ottawa Senators
+45. GARNETT: Kevin Garnett, NBA forward, 2001–02 to 2006–07; Minnesota Timberwolves
+46. BRADY: Tom Brady, NFL quarterback, 2011 to 2022; Patriots, Buccaneers
+47. KADRI: Nazem Kadri, NHL forward, 2012–13 to 2024–25; Toronto Maple Leafs, Colorado Avalanche, Calgary Flames
+48. LAWSON: Ty Lawson, NBA guard, 2011–12 to 2014–15; Denver Nuggets
+49. DIGGS: Stefon Diggs, NFL wide receiver, 2017 to 2023; Vikings, Bills
+50. POINT: Brayden Point, NHL forward, 2017–18 to 2024–25; Tampa Bay Lightning
+51. EDWARDS: Anthony Edwards, NBA guard, 2020–21 to 2025–26; Minnesota Timberwolves
+52. PETERSON: Adrian Peterson, NFL running back, 2011 to 2019; Vikings, Washington
+53. KARLSSON: Erik Karlsson, NHL defenseman, 2011–12 to 2025–26; Ottawa Senators, San Jose Sharks, Pittsburgh Penguins
+54. DAVIS: Anthony Davis, NBA forward, 2013–14 to 2023–24; New Orleans Pelicans, Los Angeles Lakers
+55. GOFF: Jared Goff, NFL quarterback, 2017 to 2025; Rams, Lions
+56. SEDIN: Daniel Sedin, NHL forward, 2011–12 to 2015–16; Vancouver Canucks
+57. SIMMONS: Ben Simmons, NBA guard, 2017–18 to 2020–21; Philadelphia 76ers
+58. LAMB: CeeDee Lamb, NFL wide receiver, 2022 to 2023; Cowboys
+59. HALL: Taylor Hall, NHL forward, 2012–13 to 2017–18; Edmonton Oilers, New Jersey Devils
+60. PAYTON: Gary Payton, NBA guard, 2001–02 to 2004–05; Seattle SuperSonics, Los Angeles Lakers, Boston Celtics
+61. ADAMS: Davante Adams, NFL wide receiver, 2016 to 2025; Packers, Raiders, Jets, Rams
+62. KESSEL: Phil Kessel, NHL forward, 2011–12 to 2020–21; Toronto Maple Leafs, Pittsburgh Penguins, Arizona Coyotes
+63. WILLIAMS: Deron Williams, NBA guard, 2006–07 to 2016–17; Utah Jazz, New Jersey Nets, Brooklyn Nets, Dallas Mavericks
+64. MURRAY: DeMarco Murray, NFL running back, 2011 to 2016; Cowboys, Titans
+65. MALKIN: Evgeni Malkin, NHL forward, 2011–12 to 2022–23; Pittsburgh Penguins
+66. HIELD: Buddy Hield, NBA guard, 2016–17 to 2024–25; Sacramento Kings, Indiana Pacers, Golden State Warriors
+67. HUNT: Kareem Hunt, NFL running back, 2017 to 2020; Chiefs, Browns
+68. KREIDER: Chris Kreider, NHL forward, 2016–17 to 2023–24; New York Rangers
+69. RONDO: Rajon Rondo, NBA guard, 2007–08 to 2017–18; Boston Celtics, Sacramento Kings, Chicago Bulls, New Orleans Pelicans
+70. BREES: Drew Brees, NFL quarterback, 2011 to 2020; Saints
+71. KANE: Patrick Kane, NHL forward, 2011–12 to 2021–22; Chicago Blackhawks
+72. KIDD: Jason Kidd, NBA guard, 2001–02 to 2010–11; New Jersey Nets, Dallas Mavericks
+73. RYAN: Matt Ryan, NFL quarterback, 2011 to 2022; Falcons, Colts
+74. MARCHAND: Brad Marchand, NHL forward, 2011–12 to 2021–22; Boston Bruins
+75. JOHNSON: Joe Johnson, NBA guard, 2003–04 to 2013–14; Phoenix Suns, Atlanta Hawks, Brooklyn Nets
+76. MCCOY: LeSean McCoy, NFL running back, 2011 to 2017; Eagles, Bills
+77. MILLER: J.T. Miller, NHL forward, 2019–20 to 2024–25; Vancouver Canucks, New York Rangers
+78. BEASLEY: Malik Beasley, NBA guard, 2018–19 to 2024–25; Denver Nuggets, Minnesota Timberwolves, Milwaukee Bucks, Detroit Pistons
+79. LUCK: Andrew Luck, NFL quarterback, 2012 to 2018; Colts
+80. PANARIN: Artemi Panarin, NHL forward, 2015–16 to 2025–26; Chicago Blackhawks, Columbus Blue Jackets, New York Rangers, Los Angeles Kings
+81. NASH: Steve Nash, NBA guard, 2001–02 to 2011–12; Dallas Mavericks, Phoenix Suns
+82. EBRON: Eric Ebron, NFL tight end, 2018 to 2018; Colts
+83. BARKOV: Aleksander Barkov, NHL forward, 2015–16 to 2024–25; Florida Panthers
+84. DEROZAN: DeMar DeRozan, NBA forward, 2010–11 to 2025–26; Toronto Raptors, San Antonio Spurs, Chicago Bulls, Sacramento Kings
+85. PRESCOTT: Dak Prescott, NFL quarterback, 2016 to 2025; Cowboys
+86. STAAL: Eric Staal, NHL forward, 2011–12 to 2017–18; Carolina Hurricanes, Minnesota Wild
+87. CONLEY: Mike Conley, NBA guard, 2009–10 to 2023–24; Memphis Grizzlies, Utah Jazz, Minnesota Timberwolves
+88. EVANS: Mike Evans, NFL wide receiver, 2014 to 2024; Buccaneers
+89. MAKAR: Cale Makar, NHL defenseman, 2020–21 to 2025–26; Colorado Avalanche
+90. WRIGHT: Dorell Wright, NBA forward, 2010–11 to 2011–12; Golden State Warriors
+
+## Themed packs and daily specials
+
+A pack is a rule that picks questions out of the 360 above, so it has no file of its own. Each pack is played in 6 sets of 5, and on its weekday five of its questions are that day’s special. A question can sit in more than one pack.
+
+| Pack            |   Weekday |                                     Covers | Questions that fit | Sets |
+| --------------- | --------: | -----------------------------------------: | -----------------: | ---: |
+| Football Sunday |    Sunday | NFL rushing yards and receiving touchdowns |                 79 |    6 |
+| Gunslingers     |    Monday |                          NFL passing yards |                 41 |    6 |
+| Dime Time       |   Tuesday |                        NBA and NHL assists |                 80 |    6 |
+| Snipers         | Wednesday |              NHL goals and NBA made threes |                 80 |    6 |
+| Throwback       |  Thursday |              Seasons from 2013 and earlier |                101 |    6 |
+| New School      |    Friday |                 The newest seasons on file |                 59 |    6 |
+| Point Night     |  Saturday |                         NHL and NBA points |                 80 |    6 |
+
+**Football Sunday**
+
+- Set 1: #311, #318, #300, #245, #243
+- Set 2: #326, #324, #342, #330, #336
+- Set 3: #302, #351, #261, #317, #249
+- Set 4: #352, #264, #282, #260, #305
+- Set 5: #267, #242, #346, #332, #272
+- Set 6: #270, #275, #278, #343, #303
+
+**Gunslingers**
+
+- Set 1: #295, #262, #353, #298, #286
+- Set 2: #277, #259, #247, #322, #325
+- Set 3: #292, #244, #331, #347, #283
+- Set 4: #265, #334, #337, #359, #356
+- Set 5: #350, #316, #341, #340, #307
+- Set 6: #304, #301, #328, #313, #280
+
+**Dime Time**
+
+- Set 1: #231, #117, #059, #029, #152
+- Set 2: #122, #209, #143, #182, #038
+- Set 3: #017, #041, #218, #020, #185
+- Set 4: #098, #146, #056, #203, #197
+- Set 5: #155, #011, #212, #071, #026
+- Set 6: #164, #014, #206, #194, #080
+
+**Snipers**
+
+- Set 1: #180, #052, #210, #168, #132
+- Set 2: #201, #171, #153, #183, #226
+- Set 3: #138, #189, #070, #004, #207
+- Set 4: #025, #113, #061, #198, #101
+- Set 5: #147, #064, #088, #107, #159
+- Set 6: #040, #192, #235, #162, #022
+
+**Throwback**
+
+- Set 1: #162, #268, #252, #230, #011
+- Set 2: #194, #178, #220, #221, #219
+- Set 3: #342, #295, #191, #144, #213
+- Set 4: #037, #250, #130, #133, #296
+- Set 5: #134, #350, #132, #269, #223
+- Set 6: #217, #167, #090, #297, #063
+
+**New School**
+
+- Set 1: #069, #044, #053, #307, #078
+- Set 2: #027, #228, #086, #009, #265
+- Set 3: #284, #147, #285, #026, #349
+- Set 4: #257, #068, #187, #008, #076
+- Set 5: #326, #309, #348, #207, #276
+- Set 6: #293, #034, #164, #045, #036
+
+**Point Night**
+
+- Set 1: #160, #027, #009, #127, #099
+- Set 2: #184, #169, #208, #075, #090
+- Set 3: #030, #236, #033, #060, #118
+- Set 4: #196, #039, #139, #106, #063
+- Set 5: #018, #151, #024, #166, #124
+- Set 6: #133, #220, #163, #066, #042
+
+Numbers are the question ids in the pool above. The special for a date is five of the pack’s questions, moving on each week and skipping anything that would show a total from that day’s four rounds; `npm run content:validate` checks every published day.

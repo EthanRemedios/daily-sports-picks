@@ -11,7 +11,7 @@ import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import { ROUNDS } from '../../src/shared/catalog';
 import type { Question } from '../../src/shared/types';
-import { NOW, TODAY, index, next, openAt, questionsOf } from './helpers';
+import { NOW, TODAY, index, next, openAt, questionsOf, saved } from './helpers';
 
 /** The arcade: Sudden Death, Blitz, Mystery Player and Imposter. Expected values come from the published files. */
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
@@ -34,11 +34,15 @@ const wrong = (question: Question): number => (correctChoice(question) + 1) % ch
 const pick = (page: Page, choice: number) => page.locator(`.choice[data-choice="${choice}"]`).click();
 
 test.describe('arcade shelf', () => {
-  test('the lineup offers four modes, and their data is fetched only when one is opened', async ({ page }) => {
+  test('the lineup offers the arcade and party shelves, and their data is fetched only when a game is opened', async ({ page }) => {
     const requests: string[] = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
     await openAt(page, NOW);
-    await expect(page.locator('.modes a.mode')).toHaveCount(4);
+    await expect(page.locator('h2.shelf')).toHaveText(['Today’s games', 'Arcade', 'Party']);
+    await expect(page.locator('nav[aria-label="Arcade modes"] a.mode')).toHaveCount(4);
+    await expect(page.locator('nav[aria-label="Party games"] a.mode')).toHaveCount(2);
+    await expect(page.locator('.mode[data-mode="pack"]')).toContainText('Packs');
+    await expect(page.locator('.mode[data-mode="closest"]')).toContainText('Closest Wins');
     await expect(page.locator('.mode[data-mode="streak"]')).toContainText('Sudden Death');
     await expect(page.locator('.mode[data-mode="blitz"]')).toContainText('Blitz');
     await expect(page.locator('.mode[data-mode="mystery"]')).toContainText('Mystery Player');
@@ -116,27 +120,76 @@ test.describe('sudden death', () => {
     await next(page);
     await expect(page.locator('.result--streak')).toHaveAttribute('data-practice', 'true');
     await expect(page.locator('.share')).toHaveCount(0);
-    await expect(page.locator('.result--streak')).toContainText('Your best this visit: 3');
+    await expect(page.locator('.result--streak')).toContainText('Your best run: 3 in a row.');
   });
 
-  test('the day’s deck is the same on every visit, and a different day deals a different one', async ({ page }) => {
-    const firstThree = async (path: string): Promise<string[]> => {
-      await page.goto(path);
+  test('the day’s deck is the same for everyone, carries on after a reload, and differs from another day’s', async ({ page, browser }) => {
+    const firstThree = async (on: Page, path: string): Promise<string[]> => {
+      await on.goto(path);
       const ids: string[] = [];
       for (let i = 0; i < 3; i += 1) {
-        await expect(page.locator('.round--streak')).toHaveAttribute('data-question', String(i + 1));
-        const question = await onScreen(page);
+        await expect(on.locator('.round--streak')).toHaveAttribute('data-question', String(i + 1));
+        const question = await onScreen(on);
         ids.push(question.id);
-        await pick(page, right(question));
-        await next(page);
+        await pick(on, right(question));
+        await next(on);
       }
       return ids;
     };
     await page.clock.install({ time: new Date(NOW) });
-    const today = await firstThree('./?mode=streak');
-    expect(await firstThree('./?mode=streak')).toEqual(today);
+    const today = await firstThree(page, './?mode=streak');
+
+    // somebody else, on another device, gets the same three
+    const other = await browser.newContext({ baseURL: new URL(page.url()).origin });
+    const theirs = await other.newPage();
+    await theirs.clock.install({ time: new Date(NOW) });
+    expect(await firstThree(theirs, './?mode=streak')).toEqual(today);
+    await other.close();
+
+    // a reload carries the run on at question four, three in a row
+    await page.reload();
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-question', '4');
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-streak', '3');
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-practice', 'false');
+    expect(today).not.toContain((await onScreen(page)).id);
+
     const earlier = index.days[index.days.indexOf(TODAY) - 1]!;
-    expect(await firstThree(`./?mode=streak&day=${earlier}`)).not.toEqual(today);
+    expect(await firstThree(page, `./?mode=streak&day=${earlier}`)).not.toEqual(today);
+  });
+
+  test('the day’s run goes in the record book once, and later runs are practice', async ({ page }) => {
+    await openAt(page, NOW, './?mode=streak');
+    await pick(page, right(await onScreen(page)));
+    await next(page);
+    await pick(page, wrong(await onScreen(page)));
+    await next(page);
+    await expect(page.locator('.result--streak')).toHaveAttribute('data-score', '1');
+    await expect(page.locator('[data-news="streak"]')).toHaveText('Streak started: day 1');
+    expect((await saved(page))!.days[TODAY]!.done!.streak).toEqual({ score: 1, max: expect.any(Number), on: TODAY });
+
+    // coming back later shows the same result, still with its share box
+    await page.reload();
+    await expect(page.locator('.result--streak')).toHaveAttribute('data-score', '1');
+    await expect(page.locator('.result--streak')).toHaveAttribute('data-practice', 'false');
+    await expect(page.locator('.share')).toHaveCount(1);
+    await expect(page.locator('.news')).toHaveCount(0);
+
+    // a practice run can set a new best, but never changes the day's result
+    await page.locator('[data-again]').click();
+    for (let i = 0; i < 2; i += 1) {
+      await pick(page, right(await onScreen(page)));
+      await next(page);
+    }
+    await pick(page, wrong(await onScreen(page)));
+    await next(page);
+    await expect(page.locator('.result--streak')).toHaveAttribute('data-practice', 'true');
+    await expect(page.locator('[data-news="best"]')).toHaveText('New personal best');
+    const after = (await saved(page))!;
+    expect(after.days[TODAY]!.done!.streak!.score).toBe(1);
+    expect(after.totals.streak).toMatchObject({ played: 1, best: 2 });
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('.mode[data-mode="streak"]')).toContainText('Today: 1 in a row');
+    await expect(page.locator('.mode[data-mode="streak"]')).toHaveClass(/is-done/);
   });
 });
 
