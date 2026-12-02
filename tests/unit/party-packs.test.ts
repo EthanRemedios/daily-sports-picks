@@ -26,7 +26,7 @@ import { DAILY_MODES, MODES, MODE_NAME, PACKS_SEARCH, isDailyMode, modeSearch, p
 import { addDays } from '../../src/shared/dates';
 import type { MysteryPlayer } from '../../src/shared/extras';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
-import { PACKS, PACK_SETS, PACK_SET_SIZE, SPECIAL_SIZE, packById, packForDay, packSets, specialQuestions, weekdayOf } from '../../src/shared/packs';
+import { PACKS, PACK_SETS, PACK_SET_SIZE, SPECIAL_SIZE, packById, packForDay, packSets, specialQuestions, specialSets, weekdayOf } from '../../src/shared/packs';
 import type { Question } from '../../src/shared/types';
 import { bustShareText, cutsShareText, nameplateShareText, packShareText, rankShareText, specialShareText, squadsShareText } from '../../src/share';
 import { ADVANCE_GUARD_MS, advance, answer, isFinished, newSitting, results, score } from '../../src/state';
@@ -144,15 +144,32 @@ describe('the day’s special', () => {
     expect(new Set(players).size).toBe(players.length);
   });
 
-  it('moves on a week at a time without repeating until the pack has been through', () => {
-    const seen = new Set<string>();
-    // 64 matching questions, five a week: twelve weeks before anything can come round again.
-    for (let week = 0; week < 9; week += 1) {
-      for (const question of specialQuestions(questions, 'v1', addDays(TODAY, week * 7)).questions) {
-        expect(seen.has(question.id), `week ${week + 1}`).toBe(false);
-        seen.add(question.id);
+  it('gives each week its own set, and never uses a question for two different packs', () => {
+    const everywhere = new Set<string>();
+    for (const pack of PACKS) {
+      const { sets, spare } = specialSets(questions, 'v1', pack);
+      expect(sets.length, pack.id).toBeGreaterThanOrEqual(2);
+      for (const question of [...sets.flat(), ...spare]) {
+        expect(pack.match(question), pack.id).toBe(true);
+        expect(everywhere.has(question.id), question.id).toBe(false);
+        everywhere.add(question.id);
       }
+      // One pass through the pack's sets: a week each, nothing twice.
+      const first = PACKS.indexOf(pack);
+      const start = addDays('2026-12-06', pack.weekday);
+      const seen = new Set<string>();
+      for (let week = 0; week < sets.length; week += 1) {
+        const special = specialQuestions(questions, 'v1', addDays(start, week * 7));
+        expect(special.pack.id, `${first}`).toBe(pack.id);
+        for (const question of special.questions) {
+          expect(seen.has(question.id), `${pack.id} week ${week + 1}`).toBe(false);
+          seen.add(question.id);
+        }
+      }
+      expect(seen.size).toBe(sets.length * SPECIAL_SIZE);
     }
+    // every question in the pool belongs to exactly one pack's specials
+    expect(everywhere.size).toBe(questions.length);
   });
 
   it('never shows a total that is in the same day’s rounds', () => {

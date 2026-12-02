@@ -1,3 +1,5 @@
+import { boardKey } from '../../src/shared/games';
+import { NOTHING_RESERVED, type Reserved } from './reserve';
 import { ROUNDS, type League, type RoundId } from '../../src/shared/catalog';
 import { addDays, daysBetween, isDay } from '../../src/shared/dates';
 import { correctChoice, distances, problemsWith } from '../../src/shared/evaluate';
@@ -39,6 +41,8 @@ export interface GenerateInput {
   facts: FactStore;
   ledger: Ledger;
   blocklist?: Blocklist;
+  /** What each date's other games show (see reserve.ts). The rounds of that date keep clear of it. */
+  reserved?: (day: string) => Reserved;
   seed: string;
   /** New dates, ascending and consecutive, all after the last published date. */
   days: string[];
@@ -344,9 +348,10 @@ export function generate(input: GenerateInput): GenerateResult {
     const state: DayState = { facts: new Set(), players: new Set(), seasons: new Map() };
     const rounds = Object.fromEntries(ROUNDS.map((round) => [round, [] as Question[]])) as Record<RoundId, Question[]>;
 
+    const reserved = input.reserved?.(day) ?? NOTHING_RESERVED;
     for (const slot of planDay(day, input.seed)) {
       const label = `${input.seed}|${day}|${slot.round}|${slot.index}`;
-      const picked = fillSlot({ slot, day, label, pool, history, state, blockedPlayers, blockedFacts, blockedKeys });
+      const picked = fillSlot({ slot, day, label, pool, history, state, blockedPlayers, blockedFacts, blockedKeys, reserved });
       for (const what of picked.relaxed) {
         relaxations.push({ day, slot: `${slot.round} ${slot.index + 1}`, what });
       }
@@ -378,6 +383,7 @@ interface SlotContext {
   blockedPlayers: Set<string>;
   blockedFacts: Set<string>;
   blockedKeys: Set<string>;
+  reserved: Reserved;
 }
 
 function fillSlot(context: SlotContext): { candidate: Candidate; relaxed: string[] } {
@@ -462,6 +468,17 @@ function candidatesFor(
       !context.blockedPlayers.has(playerRef(record.league, record.playerId)) && !context.blockedFacts.has(recordKey(record)),
   );
   stages.push({ label: 'not on the blocklist', remaining: records.length });
+
+  const { reserved } = context;
+  if (reserved.facts.size + reserved.boards.size + reserved.players.size > 0) {
+    records = records.filter(
+      (record) =>
+        !reserved.facts.has(recordKey(record)) &&
+        !reserved.boards.has(boardKey(record.league, record.stat, record.season)) &&
+        !reserved.players.has(playerRef(record.league, record.playerId)),
+    );
+    stages.push({ label: "not shown by that day's other games", remaining: records.length });
+  }
 
   records = records.filter(
     (record) => !state.facts.has(recordKey(record)) && !state.players.has(playerRef(record.league, record.playerId)),

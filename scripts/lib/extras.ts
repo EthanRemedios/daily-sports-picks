@@ -27,8 +27,9 @@ import { TUNING } from './tuning';
  * sports terms for the party mode, which are words, not statistics.
  */
 
-export const ARCADE_QUOTA: Record<Mechanic, number> = { more: 60, line: 40, closest: 20 };
-export const MYSTERY_PLAYERS = 60;
+export const ARCADE_QUOTA: Record<Mechanic, number> = { more: 105, line: 70, closest: 35 };
+/** One per day of a cycle, so the daily mystery player never comes round twice inside it. */
+export const MYSTERY_PLAYERS = 90;
 export const PARTY_PLAYERS = 40;
 /** No player appears more often than this in the arcade pool. */
 export const ARCADE_PLAYER_CAP = 4;

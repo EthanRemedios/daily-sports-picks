@@ -13,6 +13,7 @@ import { factsShown } from '../../src/modes/deck';
 import { nameplateEntry } from '../../src/modes/nameplate';
 import { rankPuzzle } from '../../src/modes/rank';
 import { squadPuzzle } from '../../src/modes/squads';
+import { dailyMystery } from '../../src/modes/mystery';
 import { LEAGUES, STATS } from '../../src/shared/catalog';
 import { addDays } from '../../src/shared/dates';
 import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
@@ -29,6 +30,7 @@ import {
   SQUAD_SIZE,
   bestBust,
   boardKey,
+  dayOffset,
   onBoard,
   plateAnswer,
   squadBoards,
@@ -255,18 +257,72 @@ describe('packs and specials on the published pool', () => {
     }
   });
 
-  it('does not bring a pack’s question back the following week', () => {
-    // A question can sit in two packs (a recent goals total is both New School and Snipers), so this is per pack.
+  it('never repeats a special question in a whole cycle, on any weekday', () => {
+    const rounds = new Map(days.map(({ day, manifest }) => [day, factsShown(Object.values(manifest.rounds).flat())]));
     const seen = new Map<string, string>();
-    for (const { day, manifest } of days) {
-      const special = specialQuestions(arcade.questions, arcade.id, day, factsShown(Object.values(manifest.rounds).flat()));
+    for (let i = 0; i < GAME_CYCLE; i += 1) {
+      const day = addDays(FROM, i);
+      const special = specialQuestions(arcade.questions, arcade.id, day, rounds.get(day) ?? new Set());
+      expect(special.questions, day).toHaveLength(SPECIAL_SIZE);
       for (const question of special.questions) {
-        const key = `${special.pack.id}|${question.id}`;
-        expect(seen.get(key), `${question.id} on ${day}`).toBeUndefined();
-        seen.set(key, day);
+        expect(seen.get(question.id), `${question.id} on ${day}`).toBeUndefined();
+        seen.set(question.id, day);
       }
     }
-    expect(seen.size).toBe(days.length * SPECIAL_SIZE);
+    expect(seen.size).toBe(GAME_CYCLE * SPECIAL_SIZE);
+  });
+});
+
+describe('nothing comes round twice', () => {
+  const shownOn = new Map(days.map(({ day, manifest }) => [day, dayShown(manifest)]));
+  const cycle = Array.from({ length: GAME_CYCLE }, (_, i) => addDays(FROM, i));
+  const distinct = (keys: string[]): number => new Set(keys).size;
+
+  it('plays Squads, Blind Rank, Bust, Nameplate and Mystery Player straight through: a different one every day of the cycle', () => {
+    expect(distinct(cycle.map((day) => JSON.stringify(squadPuzzle(squads, day, FROM, shownOn.get(day) ?? dayShown(null)).groups.map((group) => group.members))))).toBe(GAME_CYCLE);
+    expect(distinct(cycle.map((day) => JSON.stringify(rankPuzzle(rank, day, FROM, shownOn.get(day) ?? dayShown(null)).cards)))).toBe(GAME_CYCLE);
+    expect(distinct(cycle.map((day) => JSON.stringify(bustPuzzle(bust, day, FROM, shownOn.get(day) ?? dayShown(null)).cards)))).toBe(GAME_CYCLE);
+    expect(distinct(cycle.map((day) => nameplateEntry(nameplate, day, FROM, shownOn.get(day) ?? dayShown(null)).id))).toBe(GAME_CYCLE);
+    for (const league of LEAGUES) {
+      const players = cycle.map((day) => dailyMystery(mystery.leagues[league], day, FROM, (shownOn.get(day) ?? dayShown(null)).players[league]).id);
+      expect(distinct(players), league).toBe(GAME_CYCLE);
+    }
+  });
+
+  it('never uses a card twice in Blind Rank or in Bust', () => {
+    for (const set of [rank, bust]) {
+      const cards = set.puzzles.flatMap((puzzle) => puzzle.cards.map((card) => `${puzzle.league}|${puzzle.stat}|${card.season}|${card.id}`));
+      expect(distinct(cards)).toBe(cards.length);
+    }
+  });
+
+  it('shows every Deep Cuts leaderboard once before any comes back', () => {
+    for (const league of LEAGUES) {
+      const boards = cycle.map((day) => {
+        const board = cutsBoards(cuts, day, FROM, shownOn.get(day) ?? dayShown(null))[LEAGUES.indexOf(league)]!;
+        return boardKey(board.league, board.stat, board.season);
+      });
+      const supply = cuts.boards.filter((board) => board.league === league).length;
+      // A league has three stats a season, so there are only so many leaderboards; each is used once per pass.
+      expect(distinct(boards.slice(0, Math.min(supply, GAME_CYCLE))), league).toBe(Math.min(supply, GAME_CYCLE));
+    }
+  });
+
+  it('never makes a game step aside for the rounds of a published day', () => {
+    for (const { day } of days) {
+      const shown = shownOn.get(day)!;
+      const at = dayOffset(day, FROM, GAME_CYCLE);
+      expect(squadPuzzle(squads, day, FROM, shown), day).toBe(squads.puzzles[at]);
+      expect(rankPuzzle(rank, day, FROM, shown), day).toBe(rank.puzzles[at]);
+      expect(bustPuzzle(bust, day, FROM, shown), day).toBe(bust.puzzles[at]);
+      expect(nameplateEntry(nameplate, day, FROM, shown), day).toBe(nameplate.entries[at]);
+      cutsBoards(cuts, day, FROM, shown).forEach((board, i) => expect(board, day).toBe(cuts.boards[cuts.order[LEAGUES[i]!][at]!]));
+      for (const league of LEAGUES) {
+        const list = mystery.leagues[league].players;
+        expect(dailyMystery(mystery.leagues[league], day, FROM, shown.players[league]), day).toBe(list[dayOffset(day, FROM, list.length)]);
+      }
+      expect(specialQuestions(arcade.questions, arcade.id, day, shown.facts).questions, day).toEqual(specialQuestions(arcade.questions, arcade.id, day).questions);
+    }
   });
 });
 

@@ -9,6 +9,7 @@ import { EMPTY_BLOCKLIST, generate, type Blocklist, type Relaxation } from './ge
 import { allQuestions, dailyKeys, latestExtras, ledgerDay, loadLedger, serializeLedger, type Ledger, type LedgerExtras } from './ledger';
 import { dayFile, extrasFile, readJsonIfExists, sha256, stableJson, writeText, type ContentPaths } from './paths';
 import { batchReport, extrasReport } from './report';
+import { reservations } from './reserve';
 import { formatIssues, readIndex, readPublished, readPublishedExtras, validateContent, type Issue, type PublishedDay, type PublishedExtras } from './validate';
 
 export interface ContentConfig {
@@ -113,6 +114,7 @@ export function appendDays(options: AppendOptions): AppendResult {
     facts,
     ledger,
     blocklist: loadBlocklist(paths),
+    reserved: reservations(extras, index?.extras),
     seed: options.seed ?? config.seed,
     days: dates,
   });

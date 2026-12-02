@@ -103,32 +103,97 @@ export function packSets(pool: readonly Question[], poolId: string, pack: Pack):
   return sets;
 }
 
+/** Split a queue into sets of `size` in which no player appears twice. What cannot fill a set is left in the queue. */
+function intoSets(queue: Question[], size: number, most: number): Question[][] {
+  const sets: Question[][] = [];
+  while (sets.length < most) {
+    const set: Question[] = [];
+    const at: number[] = [];
+    const players = new Set<string>();
+    for (let i = 0; i < queue.length && set.length < size; i += 1) {
+      const question = queue[i] as Question;
+      const ids = playersOf(question);
+      if (ids.some((id) => players.has(id))) continue;
+      for (const id of ids) players.add(id);
+      set.push(question);
+      at.push(i);
+    }
+    if (set.length < size) break;
+    for (const i of at.reverse()) queue.splice(i, 1);
+    sets.push(set);
+  }
+  return sets;
+}
+
 /**
- * The day's special: five questions from the pack whose weekday it is. The
- * pack's questions are walked a week at a time, so a question does not come
- * back until the pack has been through. `exclude` holds the totals behind
- * that day's four rounds; nothing that would show one of them is used, and
- * no player appears twice.
+ * Which pack's special each question belongs to. Many questions fit two packs
+ * (a 2012 passing total is both Gunslingers and Throwback); each is given to
+ * one of them, so no question is ever a special on two different weekdays.
+ * A question goes to whichever of its packs has fewer so far, which keeps the
+ * packs level.
+ */
+function specialHomes(pool: readonly Question[]): Map<Question, string> {
+  const sorted = [...pool].sort((x, y) => x.id.localeCompare(y.id));
+  const homes = new Map<Question, string>();
+  const counts = new Map<string, number>(PACKS.map((pack) => [pack.id, 0]));
+  const give = (question: Question, pack: Pack): void => {
+    homes.set(question, pack.id);
+    counts.set(pack.id, (counts.get(pack.id) as number) + 1);
+  };
+  const open: Array<{ question: Question; fits: Pack[] }> = [];
+  for (const question of sorted) {
+    const fits = PACKS.filter((pack) => pack.match(question));
+    if (fits.length === 1) give(question, fits[0] as Pack);
+    else if (fits.length > 1) open.push({ question, fits });
+  }
+  for (const { question, fits } of open) {
+    give(question, fits.reduce((least, pack) => ((counts.get(pack.id) as number) < (counts.get(least.id) as number) ? pack : least)));
+  }
+  return homes;
+}
+
+/**
+ * A pack's specials, one set of five per week, in order. The sets share no
+ * question with each other or with any other pack's specials, and no player
+ * appears twice within one. `spare` is what was left over.
+ */
+export function specialSets(pool: readonly Question[], poolId: string, pack: Pack): { sets: Question[][]; spare: Question[] } {
+  const homes = specialHomes(pool);
+  const queue = inOrder(pool, pack, `${poolId}|special`).filter((question) => homes.get(question) === pack.id);
+  const sets = intoSets(queue, SPECIAL_SIZE, Number.POSITIVE_INFINITY);
+  return { sets, spare: queue };
+}
+
+/**
+ * The day's special: five questions from the pack whose weekday it is. Each
+ * week takes the pack's next set, so nothing comes back until every set has
+ * had its week. `exclude` holds the totals behind that day's four rounds; a
+ * question that would show one of them is swapped for a spare, and no player
+ * appears twice.
  */
 export function specialQuestions(pool: readonly Question[], poolId: string, day: string, exclude: ReadonlySet<string> = new Set()): { pack: Pack; questions: Question[] } {
   const pack = packForDay(day);
-  const order = inOrder(pool, pack, `${poolId}|special`);
+  const { sets, spare } = specialSets(pool, poolId, pack);
   const questions: Question[] = [];
-  if (order.length === 0) return { pack, questions };
-  const week = Math.floor(dayNumber(day) / 7);
-  const start = (((week * SPECIAL_SIZE) % order.length) + order.length) % order.length;
   const players = new Set<string>();
-  const take = (at: number): void => {
-    const question = order[((at % order.length) + order.length) % order.length] as Question;
+  const take = (question: Question): void => {
+    if (questions.length >= SPECIAL_SIZE) return;
     const ids = playersOf(question);
     if (questions.includes(question) || ids.some((id) => players.has(id)) || factKeysOf(question).some((key) => exclude.has(key))) return;
     for (const id of ids) players.add(id);
     questions.push(question);
   };
-  // This week's five first. A question that cannot be used is replaced from half a pack away,
-  // not from next week's five.
-  for (let step = 0; step < SPECIAL_SIZE; step += 1) take(start + step);
-  const far = start + Math.floor(order.length / 2);
-  for (let step = 0; step < order.length && questions.length < SPECIAL_SIZE; step += 1) take(far + step);
+  const week = Math.floor(dayNumber(day) / 7);
+  if (sets.length > 0) {
+    const turn = (((week % sets.length) + sets.length) % sets.length);
+    for (const question of sets[turn] as Question[]) take(question);
+    for (const question of spare) take(question);
+    // Last resort: borrow from the sets furthest from their own week.
+    for (let step = 0; step < sets.length && questions.length < SPECIAL_SIZE; step += 1) {
+      for (const question of sets[(turn + Math.floor(sets.length / 2) + step) % sets.length] as Question[]) take(question);
+    }
+  }
+  // A pool too thin for a single set: anything on the theme will do.
+  for (const question of inOrder(pool, pack, `${poolId}|special`)) take(question);
   return { pack, questions };
 }

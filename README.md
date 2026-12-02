@@ -80,7 +80,7 @@ Published questions are never rewritten by an import. If a source later corrects
 
 ### Before launch only: starting over
 
-Nothing here is live yet, so the launch batch can still be thrown away, for example to change `launchDay` or `seed` in `content/config.json`. Delete `public/data/days/*.json`, the `public/data/extras/` folder, `public/data/index.json`, `content/ledger.json` and `content/batches/*.md`, then run `npm run content:append` followed by `npm run content:extras`. With nothing else changed, this rebuilds the same files byte for byte. The launch batch was last rebuilt this way on 2026-12-02, twice: when rounds went from three questions to five, and again when the daily games were added. The second rebuild left all 280 daily questions and all 360 arcade questions as they were and added one thing to them, each player's place in that season (see [The reveal](#the-reveal)). Do not do this once the site is public: links people have shared would open different questions.
+Nothing here is live yet, so the launch batch can still be thrown away, for example to change `launchDay` or `seed` in `content/config.json`. Delete `public/data/days/*.json`, the `public/data/extras/` folder, `public/data/index.json`, `content/ledger.json` and `content/batches/*.md`, then run `npm run content:extras` followed by `npm run content:append` (in that order: the rounds are generated around the games, see [Nothing repeats](#nothing-repeats)). With nothing else changed, this rebuilds the same files byte for byte. The launch batch was last rebuilt this way on 2026-12-02, before the site went public, so that no game ever repeats inside a cycle (see [Nothing repeats](#nothing-repeats)). Do not do this once the site is public: links people have shared would open different questions.
 
 ## Today's games
 
@@ -97,7 +97,7 @@ Six cards sit under the four rounds. Each is one puzzle a day, the same for ever
 
 What holds for all of them, each covered by tests:
 
-- **Nothing gives the day's rounds away, and no game gives another away.** Deep Cuts never opens a leaderboard that one of the day's twenty questions draws on; Blind Rank, Bust and the special never show a total from them; Squads never groups players by a leaderboard in play that day; Nameplate and Mystery Player are never the same person on the same day, and never someone the rounds ask about. Most of this is settled when the lists are built. The rest is settled when a game opens: the puzzle whose turn it is steps aside for the one half a list away, and the fixed order carries on the next day.
+- **Nothing gives the day's rounds away, and no game gives another away.** Deep Cuts never opens a leaderboard that one of the day's twenty questions draws on; Blind Rank, Bust and the special never show a total from them; Squads never groups players by a leaderboard in play that day; Nameplate and Mystery Player are never the same person on the same day, and never someone the rounds ask about. This is settled when content is generated: the lists are built first, and each date's rounds are then generated around whatever the games show that date. The games keep a fallback for a clash (the puzzle whose turn it is steps aside for the one half a list away), but nothing published needs it, and the tests check that.
 - **Every puzzle is machine-checked against the fact records.** A board is used only if it is whole (the tenth total is above the smallest total on file, so nobody level with tenth can be missing). A Squads grid is published only if its sixteen names can be split into the four groups in exactly one way, counting every heading each name could fit. Blind Rank totals are far enough apart to call. A Bust target is the best total a perfect player can reach.
 - **The lists run 90 days.** Each game has a fixed list in `public/data/extras/v1/`, and a date's puzzle is its place in the list counted from the day the version took over. After 90 days a list starts again; publish a new version before then (see below) for fresh puzzles.
 - **Squads headings are true for the players the game keeps**, which is the top 20 to 40 per league, season and stat. "Top 5 in points, 2016–17 NBA" and "750+ assists in an NBA season" are exact for that reason: both are far above the cut-off.
@@ -130,7 +130,7 @@ Party games keep nothing at all: a table lasts as long as the tab.
 
 Rules that hold across the arcade and the party games, each covered by tests:
 
-- **No overlap with the day's rounds.** Sudden Death and Blitz never deal a total that appears in that day's four rounds. The Mystery Player of the day is never someone who is in them: when the player whose turn it is appears there, the turn passes to the player half a cycle away, and the fixed order carries on the next day.
+- **No overlap with the day's rounds.** Sudden Death and Blitz never deal a total that appears in that day's four rounds. The Mystery Player of the day is never someone who is in them, because the rounds are generated around him.
 - **Dated like a round.** The day is in the address from the moment a game opens. A dated link such as `/?mode=streak&day=2026-12-03` opens the same deck or the same player for everyone, and a game that has not opened yet says when it opens.
 - **Results do not give answers away.** The share text carries the score and the link, never the questions, the player or the word.
 - **A card is only open while its name is held.** In Imposter the word is removed from the page when the name is released, when the hold is interrupted, or when the page goes to the background. The imposter's card has the same colors and shape as everyone else's.
@@ -139,12 +139,12 @@ Rules that hold across the arcade and the party games, each covered by tests:
 
 `npm run content:extras` builds eight files from `content/facts/` and publishes them together as a version, currently `public/data/extras/v1/`, which applies from 2026-12-01. A game downloads only its own file.
 
-- `arcade.json`: 360 questions for Sudden Death, Blitz, the specials, the packs and Closest Wins. Per league: 60 who-had-more, 40 higher-or-lower and 20 closest-guess. No meaning repeats inside the pool or matches a published daily question, no total is used twice, and no player appears more than four times. Blitz uses the 300 two-choice questions.
+- `arcade.json`: 630 questions for Sudden Death, Blitz, the specials, the packs and Closest Wins. Per league: 105 who-had-more, 70 higher-or-lower and 35 closest-guess. No meaning repeats inside the pool or matches a published daily question, no total is used twice, and no player appears more than four times. Blitz uses the 525 two-choice questions.
 - `cuts.json`: every season leaderboard that is whole (165 of them), the list of names a guess can be picked from, and the 90-day order per league.
 - `squads.json`: 90 grids, in turn NHL, NBA, NFL and mixed, each with its four headings as rules a program can check.
 - `rank.json` and `bust.json`: 90 puzzles each, cycling through the leagues and stats.
 - `nameplate.json`: 90 players whose surname is one word of four to eight letters, with the same clue material as a mystery player. No spelling is used twice.
-- `mystery.json`: 60 players per league, each with the answers to the six questions (position, seasons, league leads, best season, teams, initials), plus the list of names a guess can be picked from. Every answer is derived from the fact records and re-checked against them.
+- `mystery.json`: 90 players per league, one for each day of the cycle, each with the answers to the six questions (position, seasons, league leads, best season, teams, initials), plus the list of names a guess can be picked from. Every answer is derived from the fact records and re-checked against them.
 - `party.json`: the Imposter words with the hint an imposter sees: 40 players per league, the 94 current teams, and four groups of twelve sports terms.
 
 The themed packs and the daily specials have no file of their own. A pack is a rule over `arcade.json` (`src/shared/packs.ts`): which questions fit, split into six sets by a seeded shuffle with no player twice in a set. A special is five of the weekday pack's questions, moving on each week. Validation checks that the published pool fills every pack and that every published day gets a full special that shows none of that day's totals. A question can sit in two packs (a recent goals total is both New School and Snipers).
@@ -256,6 +256,21 @@ How the site behaves:
 - **Look.** A pixel-art system built on one 4-pixel unit: notched corners, hard shadows, sprites drawn in code, and each league shown as its playing surface. Names, numbers and questions are set in Jersey 10 and running text in Pixelify Sans. Digits inside running text are drawn with Jersey 10's block numerals, through a digits-only font face, because a game about numbers cannot have a 5 that reads as an 8. Right and wrong are always a drawn mark, a word and a border style, never color alone. Motion only ever moves things up and down or in place, so nothing is pushed past the edge of a narrow screen, and it stops when the device asks for reduced motion.
 - **Policy.** The built page carries a Content-Security-Policy that allows only its own files, so "no third-party requests" is enforced by the browser.
 
+## Nothing repeats
+
+What a player sees on one date is never what they saw on another, within these limits:
+
+| Game | Different every day for | Why it ends there |
+| --- | --- | --- |
+| The four rounds | as long as days are published | The ledger refuses a question that was ever asked, in the rounds or in the arcade pool. The facts on file can supply about 160 more days after the launch batch. |
+| Squads, Blind Rank, Bust, Nameplate, Mystery Player | 90 days (one cycle) | Each list holds 90 puzzles and is played straight through. No card appears twice anywhere in Blind Rank or in Bust. |
+| The special | 90 days | Every question belongs to one pack's specials only, and each week takes that pack's next set of five. |
+| Deep Cuts | 45 days for NHL and NFL, 75 for NBA | There are only that many season leaderboards on file (three stats a season). Each is shown once before any comes back. |
+
+Two things make this hold. First, `npm run content:append` generates each date's rounds around what that date's games show (`scripts/lib/reserve.ts`), so no game ever steps aside and shows a puzzle out of turn. Second, the lists themselves hold no duplicates. `tests/content/games.test.ts` ("nothing comes round twice") checks all of it against the published files.
+
+After 90 days the lists start again unless a new version is published with `npm run content:extras`. A new version made from the same facts reshuffles the same players and totals; adding a season or a stat (`npm run content:import`) is what brings new material. Sudden Death, Blitz, the packs and Closest Wins are replayable modes that draw at random from the arcade pool, so they can show a question that is also in a special.
+
 ## Hosting
 
 The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The same job runs every Monday and publishes the next 14 days of questions when fewer than 14 are left. It also rewrites the link in `404.html` for the site's folder. The notes below apply to any other host.
@@ -283,7 +298,7 @@ Recorded on 2026-12-02 (UTC), on the finished project.
 
 - `npm test`: 275 passed (16 files).
 - `npm run test:e2e`: 131 passed.
-- `npm run content:validate`: 14 days, 280 questions, arcade and daily-game data v1 with 360 arcade questions, all rules pass. This includes all 90 days of each daily game, every pack, and the special for each published day.
+- `npm run content:validate`: 14 days, 280 questions, arcade and daily-game data v1 with 630 arcade questions, all rules pass. This includes all 90 days of each daily game, every pack, and the special for each published day.
 - `npm run content:verify-sources`: all 374 published numbers match the source files downloaded on 2026-12-02 (126 NHL, 125 NBA, 123 NFL).
 - Import: 5,320 fact records; 68 independent spot-check totals reproduced exactly.
 - One launch-day answer per league was also checked by hand against the cited file with tools separate from this project's code (Python's csv module, awk and grep): Nathan MacKinnon 2025–26, 53 goals in 80 regular-season games (NHL); Donovan Mitchell 2025–26, 1,952 points (NBA); Jared Cook 2019, 9 receiving touchdowns (NFL). The MacKinnon total also matches NHL.com's season recap. This was done before the daily games were added; the questions and their numbers have not changed since.

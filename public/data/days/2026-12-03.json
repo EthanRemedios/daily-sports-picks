@@ -22,7 +22,7 @@
     "nhl": [
       {
         "id": "2026-12-03:nhl:1",
-        "key": "nhl|assists|regular|2022|8478550",
+        "key": "nhl|assists|regular|2022|8476468",
         "league": "nhl",
         "stat": "assists",
         "unit": "assists",
@@ -32,23 +32,23 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "closest",
         "subject": {
-          "id": "8478550",
-          "name": "Artemi Panarin",
-          "value": 74,
+          "id": "8476468",
+          "name": "J.T. Miller",
+          "value": 67,
           "teams": [
-            "NYR"
+            "VAN"
           ],
-          "place": 4
+          "place": 6
         },
         "options": [
-          64,
-          74,
-          84
+          57,
+          66,
+          75
         ]
       },
       {
         "id": "2026-12-03:nhl:2",
-        "key": "nhl|points|regular|2025|8480800",
+        "key": "nhl|points|regular|2025|8475166",
         "league": "nhl",
         "stat": "points",
         "unit": "points",
@@ -58,20 +58,20 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "line",
         "subject": {
-          "id": "8480800",
-          "name": "Quinn Hughes",
-          "value": 76,
+          "id": "8475166",
+          "name": "John Tavares",
+          "value": 74,
           "teams": [
-            "VAN"
+            "TOR"
           ],
-          "place": 31,
+          "place": 34,
           "tied": true
         },
-        "benchmark": 70
+        "benchmark": 65
       },
       {
         "id": "2026-12-03:nhl:3",
-        "key": "nhl|goals|regular|2012|8468483+8471214",
+        "key": "nhl|goals|regular|2012|8468483+8469454",
         "league": "nhl",
         "stat": "goals",
         "unit": "goals",
@@ -81,13 +81,14 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "more",
         "a": {
-          "id": "8471214",
-          "name": "Alex Ovechkin",
-          "value": 38,
+          "id": "8469454",
+          "name": "Ilya Kovalchuk",
+          "value": 37,
           "teams": [
-            "WSH"
+            "NJD"
           ],
-          "place": 5
+          "place": 6,
+          "tied": true
         },
         "b": {
           "id": "8468483",
@@ -101,7 +102,7 @@
       },
       {
         "id": "2026-12-03:nhl:4",
-        "key": "nhl|assists|regular|2019|8477493",
+        "key": "nhl|assists|regular|2019|8474564",
         "league": "nhl",
         "stat": "assists",
         "unit": "assists",
@@ -111,19 +112,20 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "line",
         "subject": {
-          "id": "8477493",
-          "name": "Aleksander Barkov",
-          "value": 61,
+          "id": "8474564",
+          "name": "Steven Stamkos",
+          "value": 53,
           "teams": [
-            "FLA"
+            "TBL"
           ],
-          "place": 12
+          "place": 22,
+          "tied": true
         },
-        "benchmark": 65
+        "benchmark": 60
       },
       {
         "id": "2026-12-03:nhl:5",
-        "key": "nhl|points|regular|2017|8471675",
+        "key": "nhl|points|regular|2017|8473419",
         "league": "nhl",
         "stat": "points",
         "unit": "points",
@@ -133,19 +135,19 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "closest",
         "subject": {
-          "id": "8471675",
-          "name": "Sidney Crosby",
-          "value": 89,
+          "id": "8473419",
+          "name": "Brad Marchand",
+          "value": 85,
           "teams": [
-            "PIT"
+            "BOS"
           ],
-          "place": 2,
+          "place": 5,
           "tied": true
         },
         "options": [
-          89,
-          102,
-          115
+          83,
+          93,
+          103
         ]
       }
     ],
@@ -178,7 +180,7 @@
       },
       {
         "id": "2026-12-03:nba:2",
-        "key": "nba|points|regular|2011|1975+3989",
+        "key": "nba|points|regular|2011|2751+3456",
         "league": "nba",
         "stat": "points",
         "unit": "points",
@@ -188,25 +190,27 @@
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "more",
         "a": {
-          "id": "1975",
-          "name": "Carmelo Anthony",
-          "value": 1970,
-          "combined": true,
-          "place": 6
+          "id": "3456",
+          "name": "Derrick Rose",
+          "value": 2026,
+          "teams": [
+            "Chicago Bulls"
+          ],
+          "place": 4
         },
         "b": {
-          "id": "3989",
-          "name": "Blake Griffin",
-          "value": 1845,
+          "id": "2751",
+          "name": "Monta Ellis",
+          "value": 1929,
           "teams": [
-            "LA Clippers"
+            "Golden State Warriors"
           ],
-          "place": 10
+          "place": 8
         }
       },
       {
         "id": "2026-12-03:nba:3",
-        "key": "nba|assists|regular|2021|6589",
+        "key": "nba|assists|regular|2021|4277905",
         "league": "nba",
         "stat": "assists",
         "unit": "assists",
@@ -217,77 +221,79 @@
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "line",
         "subject": {
-          "id": "6589",
-          "name": "Draymond Green",
-          "value": 558,
+          "id": "4277905",
+          "name": "Trae Young",
+          "value": 594,
           "teams": [
-            "Golden State Warriors"
+            "Atlanta Hawks"
           ],
-          "place": 6
+          "place": 4
         },
-        "benchmark": 525
+        "benchmark": 550
       },
       {
         "id": "2026-12-03:nba:4",
-        "key": "nba|threes|regular|2006|61+974",
+        "key": "nba|threes|regular|2005|61+656",
         "league": "nba",
         "stat": "threes",
         "unit": "threes",
-        "season": 2006,
-        "seasonLabel": "2005–06",
-        "scope": "regular",
-        "source": "hoopr-nba-player-season-stats",
-        "mechanic": "more",
-        "a": {
-          "id": "974",
-          "name": "Gilbert Arenas",
-          "value": 199,
-          "teams": [
-            "Washington Wizards"
-          ],
-          "place": 2
-        },
-        "b": {
-          "id": "61",
-          "name": "Mike Bibby",
-          "value": 192,
-          "teams": [
-            "Sacramento Kings"
-          ],
-          "place": 4
-        }
-      },
-      {
-        "id": "2026-12-03:nba:5",
-        "key": "nba|points|regular|2005|609",
-        "league": "nba",
-        "stat": "points",
-        "unit": "points",
         "season": 2005,
         "seasonLabel": "2004–05",
         "scope": "regular",
         "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "61",
+          "name": "Mike Bibby",
+          "value": 131,
+          "teams": [
+            "Sacramento Kings"
+          ],
+          "place": 21,
+          "tied": true
+        },
+        "b": {
+          "id": "656",
+          "name": "Morris Peterson",
+          "value": 129,
+          "teams": [
+            "Toronto Raptors"
+          ],
+          "place": 23,
+          "tied": true
+        }
+      },
+      {
+        "id": "2026-12-03:nba:5",
+        "key": "nba|points|regular|2006|662",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2006,
+        "seasonLabel": "2005–06",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
         "mechanic": "closest",
         "subject": {
-          "id": "609",
-          "name": "Dirk Nowitzki",
-          "value": 2032,
+          "id": "662",
+          "name": "Paul Pierce",
+          "value": 2116,
           "teams": [
-            "Dallas Mavericks"
+            "Boston Celtics"
           ],
-          "place": 5
+          "place": 7
         },
         "options": [
-          1950,
-          2225,
-          2500
+          2075,
+          2300,
+          2525
         ]
       }
     ],
     "nfl": [
       {
         "id": "2026-12-03:nfl:1",
-        "key": "nfl|rushing_yards|regular|2011|00-0024217+00-0025399",
+        "key": "nfl|rushing_yards|regular|2011|00-0024242+00-0028009",
         "league": "nfl",
         "stat": "rushing_yards",
         "unit": "yards",
@@ -297,16 +303,16 @@
         "source": "nflverse-stats-player",
         "mechanic": "more",
         "a": {
-          "id": "00-0024217",
-          "name": "Reggie Bush",
-          "value": 1086,
-          "place": 11
+          "id": "00-0024242",
+          "name": "DeAngelo Williams",
+          "value": 836,
+          "place": 23
         },
         "b": {
-          "id": "00-0025399",
-          "name": "Marshawn Lynch",
-          "value": 1204,
-          "place": 7
+          "id": "00-0028009",
+          "name": "DeMarco Murray",
+          "value": 897,
+          "place": 22
         }
       },
       {
@@ -353,7 +359,7 @@
       },
       {
         "id": "2026-12-03:nfl:4",
-        "key": "nfl|passing_yards|regular|2024|00-0034857+00-0036355",
+        "key": "nfl|passing_yards|regular|2024|00-0030565+00-0034796",
         "league": "nfl",
         "stat": "passing_yards",
         "unit": "yards",
@@ -363,21 +369,21 @@
         "source": "nflverse-stats-player",
         "mechanic": "more",
         "a": {
-          "id": "00-0036355",
-          "name": "Justin Herbert",
-          "value": 3870,
-          "place": 9
+          "id": "00-0030565",
+          "name": "Geno Smith",
+          "value": 4320,
+          "place": 4
         },
         "b": {
-          "id": "00-0034857",
-          "name": "Josh Allen",
-          "value": 3731,
-          "place": 14
+          "id": "00-0034796",
+          "name": "Lamar Jackson",
+          "value": 4172,
+          "place": 6
         }
       },
       {
         "id": "2026-12-03:nfl:5",
-        "key": "nfl|rushing_yards|regular|2021|00-0034791",
+        "key": "nfl|rushing_yards|regular|2021|00-0033897",
         "league": "nfl",
         "stat": "rushing_yards",
         "unit": "yards",
@@ -387,10 +393,10 @@
         "source": "nflverse-stats-player",
         "mechanic": "line",
         "subject": {
-          "id": "00-0034791",
-          "name": "Nick Chubb",
-          "value": 1259,
-          "place": 2
+          "id": "00-0033897",
+          "name": "Joe Mixon",
+          "value": 1205,
+          "place": 3
         },
         "benchmark": 1100
       }
@@ -398,7 +404,7 @@
     "mixed": [
       {
         "id": "2026-12-03:mixed:1",
-        "key": "nfl|rushing_yards|regular|2015|00-0027029+00-0030513",
+        "key": "nfl|rushing_yards|regular|2015|00-0026184+00-0027531",
         "league": "nfl",
         "stat": "rushing_yards",
         "unit": "yards",
@@ -408,21 +414,21 @@
         "source": "nflverse-stats-player",
         "mechanic": "more",
         "a": {
-          "id": "00-0027029",
-          "name": "LeSean McCoy",
-          "value": 895,
-          "place": 12
+          "id": "00-0026184",
+          "name": "Matt Forte",
+          "value": 898,
+          "place": 11
         },
         "b": {
-          "id": "00-0030513",
-          "name": "Latavius Murray",
-          "value": 1066,
-          "place": 6
+          "id": "00-0027531",
+          "name": "Chris Ivory",
+          "value": 1070,
+          "place": 5
         }
       },
       {
         "id": "2026-12-03:mixed:2",
-        "key": "nba|assists|regular|2010|3997",
+        "key": "nba|assists|regular|2010|2386",
         "league": "nba",
         "stat": "assists",
         "unit": "assists",
@@ -432,23 +438,24 @@
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "closest",
         "subject": {
-          "id": "3997",
-          "name": "Brandon Jennings",
-          "value": 470,
+          "id": "2386",
+          "name": "Andre Iguodala",
+          "value": 472,
           "teams": [
-            "Milwaukee Bucks"
+            "Philadelphia 76ers"
           ],
-          "place": 12
+          "place": 10,
+          "tied": true
         },
         "options": [
-          380,
-          470,
-          560
+          410,
+          480,
+          550
         ]
       },
       {
         "id": "2026-12-03:mixed:3",
-        "key": "nhl|goals|regular|2026|8482116",
+        "key": "nhl|goals|regular|2026|8475754",
         "league": "nhl",
         "stat": "goals",
         "unit": "goals",
@@ -458,50 +465,52 @@
         "source": "fastrhockey-nhl-player-box",
         "mechanic": "line",
         "subject": {
-          "id": "8482116",
-          "name": "Tim Stützle",
-          "value": 34,
+          "id": "8475754",
+          "name": "Brock Nelson",
+          "value": 33,
           "teams": [
-            "OTT"
+            "COL"
           ],
-          "place": 25,
+          "place": 28,
           "tied": true
         },
-        "benchmark": 40
+        "benchmark": 35
       },
       {
         "id": "2026-12-03:mixed:4",
-        "key": "nba|threes|regular|2013|2011+3992",
+        "key": "nba|threes|regular|2012|2798+9",
         "league": "nba",
         "stat": "threes",
         "unit": "threes",
-        "season": 2013,
-        "seasonLabel": "2012–13",
+        "season": 2012,
+        "seasonLabel": "2011–12",
+        "seasonNote": "66 games per team",
         "scope": "regular",
         "source": "hoopr-nba-player-season-stats",
         "mechanic": "more",
         "a": {
-          "id": "3992",
-          "name": "James Harden",
-          "value": 179,
+          "id": "9",
+          "name": "Ray Allen",
+          "value": 106,
           "teams": [
-            "Houston Rockets"
+            "Boston Celtics"
           ],
-          "place": 6
+          "place": 19,
+          "tied": true
         },
         "b": {
-          "id": "2011",
-          "name": "Kyle Korver",
-          "value": 189,
+          "id": "2798",
+          "name": "Deron Williams",
+          "value": 115,
           "teams": [
-            "Atlanta Hawks"
+            "New Jersey Nets"
           ],
-          "place": 4
+          "place": 11
         }
       },
       {
         "id": "2026-12-03:mixed:5",
-        "key": "nfl|receiving_tds|regular|2019|00-0033932",
+        "key": "nfl|receiving_tds|regular|2019|00-0033908",
         "league": "nfl",
         "stat": "receiving_tds",
         "unit": "touchdowns",
@@ -511,15 +520,16 @@
         "source": "nflverse-stats-player",
         "mechanic": "closest",
         "subject": {
-          "id": "00-0033932",
-          "name": "Kenny Golladay",
-          "value": 11,
-          "place": 1
+          "id": "00-0033908",
+          "name": "Cooper Kupp",
+          "value": 10,
+          "place": 2,
+          "tied": true
         },
         "options": [
-          10,
-          14,
-          18
+          11,
+          15,
+          19
         ]
       }
     ]

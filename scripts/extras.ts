@@ -12,7 +12,8 @@
  * version they had.
  *
  *   --from DAY   first UTC day the new version applies to
- *                (first version: the launch day; later versions: tomorrow)
+ *                (first version: the launch day; later versions: the day after the
+ *                last published day, or tomorrow if that is later)
  *   --dry-run    build and check everything, print the report, write nothing
  */
 import { addDays, utcDay } from '../src/shared/dates';
@@ -33,7 +34,13 @@ function main(): void {
   }
   const paths = contentPaths();
   const hasEarlier = Object.keys(loadLedger(paths).extras ?? {}).length > 0;
-  if (!from && hasEarlier) from = addDays(utcDay(Date.now()), 1);
+  if (!from && hasEarlier) {
+    // After the last published day when there is one ahead: those days' rounds were generated
+    // around the version they have, and a new version under them could make a game step aside.
+    const tomorrow = addDays(utcDay(Date.now()), 1);
+    const afterLast = addDays(Object.keys(loadLedger(paths).days).sort().at(-1) ?? tomorrow, 1);
+    from = afterLast > tomorrow ? afterLast : tomorrow;
+  }
 
   const result = publishExtras({ paths, from, dryRun });
   console.log(result.report);

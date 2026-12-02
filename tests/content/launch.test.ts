@@ -226,7 +226,8 @@ describe('freshness', () => {
 
   it('rotates eras, players and stat categories', () => {
     const summary = summarize(launch.map((day) => day.manifest), facts);
-    expect(summary.maxPlayerUses).toBeLessThanOrEqual(3);
+    // The rounds also keep clear of whatever that day's other games show, which narrows the choice a little.
+    expect(summary.maxPlayerUses).toBeLessThanOrEqual(4);
     expect(summary.distinctPlayers).toBeGreaterThanOrEqual(250);
     for (const league of LEAGUES) {
       const own = launchQuestions.filter(({ question }) => question.league === league).map(({ question }) => question);

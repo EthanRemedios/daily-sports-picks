@@ -297,8 +297,8 @@ describe('the checker catches what it claims to', () => {
 
 describe('publishing a version', () => {
   it('is reproducible and equal to what is published here', () => {
-    const rebuilt = serializeExtras(buildExtras({ facts, usedKeys: dailyKeys(ledger), id: latest.id, seed: 'daily-sports-picks-2026', through: latest.entry.through }));
-    // The published pool was built before any later daily lineups existed; with the same inputs it comes out the same.
+    const rebuilt = serializeExtras(buildExtras({ facts, usedKeys: new Set(), id: latest.id, seed: 'daily-sports-picks-2026', through: latest.entry.through }));
+    // The published pool was built before any daily lineup existed (the rounds are generated around it); with the same inputs it comes out the same.
     for (const name of EXTRAS_FILES) expect(sha256(rebuilt[name]), name).toBe(latest.entry.files[name]);
   });
 

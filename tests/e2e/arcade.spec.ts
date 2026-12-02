@@ -378,7 +378,7 @@ test.describe('mystery player and the daily rounds', () => {
   test('the player of the day is never someone in that day’s rounds', async ({ page }) => {
     const subjects = (day: string, of: string): Set<string> =>
       new Set(ROUNDS.flatMap((round) => questionsOf(day, round)).filter((question) => question.league === of).flatMap((question) => subjectsOf(question).map((subject) => subject.id)));
-    // every published day and league: find the days where the turn had to pass on
+    // every published day and league: find any day where the turn had to pass on
     const passed: Array<{ day: string; league: 'nhl' | 'nba' | 'nfl'; turn: string; standIn: string }> = [];
     for (const day of index.days) {
       for (const of of ['nhl', 'nba', 'nfl'] as const) {
@@ -389,13 +389,14 @@ test.describe('mystery player and the daily rounds', () => {
         if (turn.id !== chosen.id) passed.push({ day, league: of, turn: turn.name, standIn: chosen.name });
       }
     }
-    // the launch batch has at least one such day, so the rule is exercised for real
-    expect(passed.length).toBeGreaterThan(0);
-    const { day, league: of, turn, standIn } = passed[0]!;
-    await openAt(page, `${day}T12:00:00Z`, `./?mode=mystery&league=${of}`);
+    // The rounds are generated around the day's mystery players, so the turn never has to pass on
+    // (a player who stood in would come round again on his own day).
+    expect(passed).toEqual([]);
+    const day = index.days[0]!;
+    const turn = dailyMystery(mystery.leagues.nhl, day, VERSION.from);
+    await openAt(page, `${day}T12:00:00Z`, './?mode=mystery&league=nhl');
     await page.locator('[data-giveup]').click();
-    await expect(page.locator('[data-answer]')).toHaveText(standIn.replaceAll("'", '’'));
-    await expect(page.locator('[data-answer]')).not.toHaveText(turn.replaceAll("'", '’'));
+    await expect(page.locator('[data-answer]')).toHaveText(turn.name.replaceAll("'", '’'));
   });
 });
 
