@@ -7,8 +7,8 @@
  * the file, open it from disk, or drop it into a previewer.
  *
  * This is a demo copy, not the production build. It differs on purpose:
- *   - all published days travel inside the file (the real site downloads only
- *     the day being played)
+ *   - all published days and the arcade data travel inside the file (the real
+ *     site downloads only the day or the mode being played)
  *   - the typefaces are embedded in the file, with Google Fonts as a second
  *     source for previewers that refuse embedded fonts
  *   - there is no content-security policy tag, because the scripts are inline
@@ -40,30 +40,47 @@ function inlineSafe(text) {
 
 let html = readFileSync(join(dist, 'index.html'), 'utf8');
 
-// 1. The stylesheet, with the main font files embedded. The Google Fonts link stays as a
-//    second source for previewers that refuse embedded fonts; a later @font-face wins when it loads.
+// 1. The stylesheet, with every font file embedded. Google Fonts stays as a second source for
+//    previewers that refuse embedded fonts; a later @font-face wins when it loads.
 const cssTag = mustMatch(html, /<link rel="stylesheet"[^>]*href="\.\/(assets\/[^"]+\.css)"[^>]*>/, 'the stylesheet link');
 let embeddedFonts = 0;
-const css = readFileSync(join(dist, cssTag[1]), 'utf8').replace(/@font-face\s*\{[^}]*\}/g, (rule) => {
+let css = readFileSync(join(dist, cssTag[1]), 'utf8').replace(/@font-face\s*\{[^}]*\}/g, (rule) => {
   const file = /url\(["']?\.?\/?([^)"']+\.woff2)["']?\)/.exec(rule)?.[1];
   if (!file) throw new Error(`Unexpected @font-face rule in the build: ${rule.slice(0, 80)}`);
-  // The extended-Latin files are only needed for rare accented names; leave them to the fallback.
-  if (file.includes('latin-ext')) return '';
   const name = file.split('/').pop();
   const data = readFileSync(join(dist, 'assets', name)).toString('base64');
   embeddedFonts += 1;
   return rule.replace(/url\([^)]+\)/, () => `url(data:font/woff2;base64,${data})`);
 });
 if (embeddedFonts === 0) throw new Error('No fonts were embedded. Did the build output change?');
-const fonts =
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap" />';
+
+// Digits are drawn by a digits-only face made from the embedded Jersey 10 file. If a previewer
+// refuses embedded fonts, a digits-only copy of its sister face Jersey 15 from Google Fonts steps in,
+// so the numbers stay unmistakable either way.
+const TEXT_STACK = /(--font-text:\s*["']?DSP Digits["']?\s*,)/;
+if (!TEXT_STACK.test(css)) throw new Error('Could not find the text font stack in the build. Did the styles change?');
+css = css.replace(TEXT_STACK, (_, start) => `${start}"Jersey 15",`);
+const fonts = [
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&display=swap" />',
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&text=0123456789&display=swap" />',
+].join('\n    ');
 // (Function replacers throughout: the inlined text may contain "$", which a string replacement would interpret.)
 html = html.replace(cssTag[0], () => `${fonts}\n    <style>${inlineSafe(css)}</style>`);
 
-// 2. Every published day, answered from memory instead of from the network.
+// 2. Every published day and every arcade data file, answered from memory instead of from the network.
 const files = { 'data/index.json': JSON.parse(readFileSync(join(dist, 'data', 'index.json'), 'utf8')) };
 for (const name of readdirSync(join(dist, 'data', 'days')).sort()) {
   files[`data/days/${name}`] = JSON.parse(readFileSync(join(dist, 'data', 'days', name), 'utf8'));
+}
+const extrasDir = join(dist, 'data', 'extras');
+let extrasFiles = 0;
+if (existsSync(extrasDir)) {
+  for (const version of readdirSync(extrasDir).sort()) {
+    for (const name of readdirSync(join(extrasDir, version)).sort()) {
+      files[`data/extras/${version}/${name}`] = JSON.parse(readFileSync(join(extrasDir, version, name), 'utf8'));
+      extrasFiles += 1;
+    }
+  }
 }
 const embedded = JSON.stringify(files).replace(/</g, '\\u003c');
 const shim = `<script>
@@ -102,5 +119,5 @@ for (const leftover of ['./assets/', 'url(./', 'Content-Security-Policy', './lic
 }
 
 writeFileSync(output, html);
-const days = Object.keys(files).length - 1;
-console.log(`Wrote ${output} (${Math.round(html.length / 1024)} KB, ${days} days embedded).`);
+const days = Object.keys(files).length - 1 - extrasFiles;
+console.log(`Wrote ${output} (${Math.round(html.length / 1024)} KB, ${days} days and ${extrasFiles} arcade data files embedded).`);

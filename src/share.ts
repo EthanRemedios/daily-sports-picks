@@ -15,6 +15,11 @@ export interface ShareInput {
   url: string;
 }
 
+/** Title, date, one line of result, link: the shape of everything this game shares. */
+export function shareLines(title: string, day: string, result: string, url: string): string {
+  return [`${SITE_NAME}: ${title}`, formatDayShort(day), result, url].join('\n');
+}
+
 /**
  * The text people paste into a group chat. It names the league and date, shows
  * one square per question without giving any answer away, and ends with the
@@ -23,12 +28,24 @@ export interface ShareInput {
 export function buildShareText(input: ShareInput): string {
   const score = input.results.filter(Boolean).length;
   const squares = input.results.map((hit) => (hit ? HIT : MISS)).join('');
-  return [
-    `${SITE_NAME}: ${ROUND_NAME[input.round]}`,
-    formatDayShort(input.day),
-    `${squares} ${score}/${input.results.length}`,
-    input.url,
-  ].join('\n');
+  return shareLines(ROUND_NAME[input.round], input.day, `${squares} ${score}/${input.results.length}`, input.url);
+}
+
+/** Sudden Death: how many in a row. Nothing about which questions. */
+export function streakShareText(day: string, streak: number, url: string): string {
+  return shareLines('Sudden Death', day, `🔥 ${streak} in a row`, url);
+}
+
+/** Blitz: correct answers and the length of the clock. */
+export function blitzShareText(day: string, correct: number, seconds: number, url: string): string {
+  return shareLines('Blitz', day, `⏱️ ${correct} right in ${seconds} seconds`, url);
+}
+
+/** Mystery Player: the outcome and what it cost, never the name. */
+export function mysteryShareText(day: string, league: string, solved: boolean, points: number, clues: number, url: string): string {
+  const cost = clues === 1 ? '1 clue' : `${clues} clues`;
+  const result = solved ? `🕵️ Solved for ${points} points, using ${cost}` : `🕵️ Not solved, after ${cost}`;
+  return shareLines(`Mystery Player (${league})`, day, result, url);
 }
 
 export type ShareOutcome = 'shared' | 'cancelled' | 'copied' | 'manual';

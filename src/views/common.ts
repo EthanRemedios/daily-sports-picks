@@ -1,11 +1,16 @@
 import { surfaceArt } from '../art';
 import { h, srOnly } from '../dom';
-import { ARCHIVE_SEARCH, HOME_SEARCH, daySearch, roundSearch } from '../router';
+import { MODE_NAME, ARCHIVE_SEARCH, HOME_SEARCH, daySearch, modeSearch, roundSearch, type ModeId } from '../router';
 import { QUESTIONS_PER_ROUND, ROUND_NAME, type RoundId } from '../shared/catalog';
 import { formatDayShort } from '../shared/dates';
+import type { SourceRef } from '../shared/types';
+import { canShareNatively, shareText } from '../share';
+import { flicker, icon, mark } from '../sprites';
 import { getAttempt, isFinished, results, score } from '../state';
+import type { Tier } from '../modes/tiers';
+import { TIERS } from '../modes/tiers';
 
-/** What a view may ask the app to do. */
+/** What a screen may ask the app to do. */
 export interface App {
   /** Go to another place in the site. */
   go(search: string): void;
@@ -18,24 +23,27 @@ export interface App {
 }
 
 const TILE_COPY: Record<RoundId, string> = {
-  nhl: 'Play 3 hockey questions',
-  nba: 'Play 3 basketball questions',
-  nfl: 'Play 3 football questions',
-  mixed: 'Play 1 from each league',
+  nhl: 'Play 3 questions',
+  nba: 'Play 3 questions',
+  nfl: 'Play 3 questions',
+  mixed: 'Play 1 per league',
 };
 
-/** Result marks carry a symbol as well as a tint, so they never rely on color. */
+/** For screen readers, where the short visible label is not enough. */
+const TILE_SPOKEN: Record<RoundId, string> = {
+  nhl: 'hockey',
+  nba: 'basketball',
+  nfl: 'football',
+  mixed: 'all three leagues',
+};
+
+/** Result marks carry a drawn symbol as well as a fill, so they never rely on color. */
 export function squares(hits: readonly boolean[], total: number, label: string): HTMLElement {
   const items = Array.from({ length: total }, (_, i) => {
     const hit = hits[i];
     const state = hit === undefined ? 'todo' : hit ? 'hit' : 'miss';
     const text = hit === undefined ? 'not answered' : hit ? 'correct' : 'missed';
-    return h(
-      'li',
-      { class: `square square--${state}` },
-      h('span', { 'aria-hidden': 'true' }, hit === undefined ? '' : hit ? '✓' : '✗'),
-      srOnly(`Question ${i + 1}: ${text}`),
-    );
+    return h('li', { class: `square square--${state}` }, hit === undefined ? null : mark(hit ? 'check' : 'cross', 1), srOnly(`Question ${i + 1}: ${text}`));
   });
   return h('ol', { class: 'squares', 'aria-label': label }, ...items);
 }
@@ -55,7 +63,7 @@ export function roundTile(day: string, round: RoundId, options: { small?: boolea
     const at = Math.min(attempt.index + 1, QUESTIONS_PER_ROUND);
     status = h('span', { class: 'tile__sub' }, options.small ? 'Continue' : `Continue at question ${at}`);
   } else {
-    status = h('span', { class: 'tile__sub' }, options.small ? 'Play' : TILE_COPY[round]);
+    status = h('span', { class: 'tile__sub' }, options.small ? 'Play' : TILE_COPY[round], options.small ? null : srOnly(`, ${TILE_SPOKEN[round]}`));
   }
   return h(
     'a',
@@ -73,24 +81,143 @@ export function roundTile(day: string, round: RoundId, options: { small?: boolea
   );
 }
 
+const MODE_COPY: Record<ModeId, string> = {
+  streak: 'Go until you miss',
+  blitz: 'Beat the clock',
+  mystery: 'Ask, then name him',
+  imposter: 'Pass-and-play party game',
+};
+
+function modeSprite(mode: ModeId): Element {
+  if (mode === 'streak') return flicker(3);
+  return icon(mode === 'blitz' ? 'clock' : mode === 'mystery' ? 'mystery' : 'mask', { scale: 3 });
+}
+
+/** A card on the arcade shelf. */
+export function modeCard(mode: ModeId): HTMLAnchorElement {
+  return h(
+    'a',
+    { class: 'mode', href: modeSearch(mode), 'data-nav': modeSearch(mode), 'data-mode': mode },
+    h('span', { class: 'mode__art' }, modeSprite(mode)),
+    h('span', { class: 'mode__name' }, MODE_NAME[mode]),
+    h('span', { class: 'mode__sub' }, MODE_COPY[mode]),
+  );
+}
+
 /** A line only people with a keyboard see (hidden on touch screens by the stylesheet). */
 export function keyboardHint(text: string): HTMLElement {
   return h('p', { class: 'keys' }, text);
 }
 
+function backLink(text: string, href: string, search: string, home: boolean): HTMLAnchorElement {
+  return h('a', { class: 'back', href, 'data-nav': search, ...(home ? { 'data-home': true } : {}) }, mark('back', 2), h('span', {}, text));
+}
+
 export function homeLink(text: string, className = 'link'): HTMLAnchorElement {
   // "./" is the page itself without a query, wherever the site is hosted.
+  if (className === 'back') return backLink(text, './', HOME_SEARCH, true);
   return h('a', { class: className, href: './', 'data-nav': HOME_SEARCH, 'data-home': true }, text);
 }
 
 /** Back to the lineup a round belongs to: home for today, the day page for an earlier day. */
 export function lineupLink(day: string, today: string, text: string, className = 'link'): HTMLAnchorElement {
   if (day === today) return homeLink(text, className);
+  if (className === 'back') return backLink(text, daySearch(day), daySearch(day), false);
   return h('a', { class: className, href: daySearch(day), 'data-nav': daySearch(day) }, text);
 }
 
 export function archiveLink(text: string): HTMLAnchorElement {
   return h('a', { class: 'link', href: ARCHIVE_SEARCH, 'data-nav': ARCHIVE_SEARCH }, text);
+}
+
+/** The strip at the top of every game screen: a way back, and where you are. */
+export function topBar(back: HTMLAnchorElement, where: string): HTMLElement {
+  return h('header', { class: 'bar' }, back, h('p', { class: 'bar__where' }, where));
+}
+
+/** "Source: nflverse, CC BY 4.0", linking to the dataset. Opens only when tapped. */
+export function sourceLine(source: SourceRef | undefined, className = 'reveal__source'): HTMLElement | null {
+  if (!source) return null;
+  return h(
+    'p',
+    { class: className },
+    'Source: ',
+    h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.name, srOnly(' (opens in a new tab)')),
+    `, ${source.license}`,
+  );
+}
+
+/** A title on the career ladder, with one star per rung. */
+export function tierBadge(tier: Tier): HTMLElement {
+  const rung = TIERS.indexOf(tier);
+  return h(
+    'p',
+    { class: 'tier', 'data-tier': tier },
+    h('span', { class: 'tier__stars', 'aria-hidden': 'true' }, ...Array.from({ length: rung }, () => icon('star', { scale: 2 }))),
+    h('span', { class: 'tier__name' }, tier),
+  );
+}
+
+/**
+ * Share and copy buttons with every fallback: the native share sheet where
+ * there is one, the clipboard otherwise, and the text itself to copy by hand
+ * when neither is allowed.
+ */
+export function shareBox(text: string): HTMLElement {
+  const status = h('p', { class: 'share__status', role: 'status', 'aria-live': 'polite' });
+  const manualText = h('textarea', { class: 'share__text', readonly: true, rows: 4, 'aria-label': 'Your result, ready to copy' }, text);
+  const manual = h(
+    'div',
+    { class: 'share__manual', hidden: true },
+    h('p', { class: 'note' }, 'Copying is blocked in this browser. Select the text and copy it yourself.'),
+    manualText,
+  );
+
+  async function run(preferNative: boolean): Promise<void> {
+    const outcome = await shareText(text, preferNative);
+    if (outcome === 'copied') status.textContent = 'Copied. Paste it into your group chat.';
+    else if (outcome === 'shared') status.textContent = 'Shared.';
+    else if (outcome === 'cancelled') status.textContent = '';
+    else {
+      // Last resort, for browsers without the clipboard API (plain http, old WebViews):
+      // show the text selected, and try the legacy copy command on it.
+      manual.hidden = false;
+      manualText.focus();
+      manualText.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      if (copied) {
+        manual.hidden = true;
+        status.textContent = 'Copied. Paste it into your group chat.';
+      } else {
+        status.textContent = '';
+      }
+    }
+  }
+
+  const native = canShareNatively();
+  return h(
+    'div',
+    { class: 'share' },
+    h(
+      'div',
+      { class: 'share__buttons' },
+      native
+        ? h('button', { class: 'button button--primary', type: 'button', 'data-share': 'native', onclick: () => void run(true) }, 'Share result')
+        : null,
+      h(
+        'button',
+        { class: native ? 'button button--quiet' : 'button button--primary', type: 'button', 'data-share': 'copy', onclick: () => void run(false) },
+        'Copy result',
+      ),
+    ),
+    status,
+    manual,
+  );
 }
 
 /** Days that can be played right now: published and not in the future. Newest first. */

@@ -5,15 +5,19 @@ import { NOW, TODAY, choose, next, openAt, questionsOf, right, roundPath, wrong 
 /** Runs on a 360×740 phone and again on a 320×568 one (see playwright.config.ts). */
 
 async function expectNoSidewaysScroll(page: Page, where: string): Promise<void> {
-  const overflow = await page.evaluate(() => {
+  // Measured against the real screen width. A phone browser quietly widens its layout viewport when
+  // content overflows, so window.innerWidth cannot be trusted to show an overflow.
+  const screen = page.viewportSize()!.width;
+  const overflow = await page.evaluate((width) => {
     const doc = document.documentElement;
     const wide = [...document.querySelectorAll<HTMLElement>('#app *')]
-      .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 0.5 && !el.closest('.sr-only') && !el.closest('[aria-hidden="true"]'))
+      .filter((el) => el.getBoundingClientRect().right > width + 0.5 && !el.closest('.sr-only') && !el.closest('[aria-hidden="true"]'))
       .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
     return { scroll: doc.scrollWidth, inner: window.innerWidth, wide: wide.slice(0, 5) };
-  });
+  }, screen);
   expect(overflow.wide, `${where}: elements wider than the screen`).toEqual([]);
-  expect(overflow.scroll, `${where}: page scrolls sideways`).toBeLessThanOrEqual(overflow.inner);
+  expect(overflow.scroll, `${where}: page scrolls sideways`).toBeLessThanOrEqual(screen);
+  expect(overflow.inner, `${where}: the browser widened the page to fit something`).toBe(screen);
 }
 
 async function expectTapTargets(page: Page, selector: string, min = 44): Promise<void> {
@@ -92,5 +96,104 @@ test.describe('small screens', () => {
     await page.goto('./#how');
     await expect(page.locator('#how')).toHaveAttribute('open', '');
     await expectNoSidewaysScroll(page, 'how it works');
+  });
+});
+
+test.describe('small screens, arcade', () => {
+  test('the arcade shelf and every Sudden Death and Blitz screen fit', async ({ page }) => {
+    await openAt(page, NOW);
+    await expectNoSidewaysScroll(page, 'lineup with arcade');
+    await expectTapTargets(page, '.mode', 64);
+    // names never break in the middle of a word
+    for (const name of await page.locator('.mode__name').all()) {
+      const lines = await name.evaluate((el) => Math.round(el.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(el).lineHeight)));
+      const words = ((await name.textContent()) ?? '').trim().split(/\s+/).length;
+      expect(lines, await name.textContent() ?? '').toBeLessThanOrEqual(words);
+    }
+
+    await page.goto('./?mode=streak');
+    await expect(page.locator('.round--streak')).toBeVisible();
+    await expectNoSidewaysScroll(page, 'sudden death question');
+    await expectTapTargets(page, '.choice', 48);
+    await page.locator('.choice').first().click();
+    await page.waitForTimeout(700);
+    await expectNoSidewaysScroll(page, 'sudden death reveal');
+    await next(page);
+    if (await page.locator('.result--streak').count()) await expectNoSidewaysScroll(page, 'sudden death result');
+
+    await page.goto('./?mode=blitz');
+    await expectNoSidewaysScroll(page, 'blitz intro');
+    await expectTapTargets(page, '.chip', 44);
+    await expectTapTargets(page, '[data-start]', 48);
+    await page.locator('[data-start]').click();
+    await expectNoSidewaysScroll(page, 'blitz question');
+    await expectTapTargets(page, '.choice', 48);
+    // the clock, the question and both answers are on the first screen
+    const viewport = page.viewportSize()!;
+    const lastChoice = (await page.locator('.choice').last().boundingBox())!;
+    expect(lastChoice.y + lastChoice.height).toBeLessThanOrEqual(viewport.height);
+    await page.locator('.choice').first().click();
+    await expectNoSidewaysScroll(page, 'blitz answer');
+    await page.clock.runFor(61_000);
+    await expect(page.locator('.result--blitz')).toBeVisible();
+    await page.locator('.review summary').click();
+    await expectNoSidewaysScroll(page, 'blitz result');
+  });
+
+  test('Mystery Player and Imposter fit, with every control big enough to tap', async ({ page }) => {
+    await openAt(page, NOW, './?mode=mystery');
+    await expectNoSidewaysScroll(page, 'mystery picker');
+    await expectTapTargets(page, '.mystery--pick .tile', 64);
+    for (const league of ['nhl', 'nba', 'nfl']) {
+      await page.goto(`./?mode=mystery&league=${league}`);
+      await expect(page.locator('.sheet--mystery')).toBeVisible();
+      await expectTapTargets(page, '.clue__ask', 44);
+      // each answer replaces its button, so always take the first one still closed
+      while ((await page.locator('[data-clue]').count()) > 0) await page.locator('[data-clue]').first().click();
+      await expectNoSidewaysScroll(page, `mystery ${league}, every clue open`);
+      await page.locator('[data-guess]').fill('ar');
+      await expectTapTargets(page, '.suggest__name', 44);
+      await expectTapTargets(page, '.guess__input', 44);
+      await expectNoSidewaysScroll(page, `mystery ${league}, suggestions`);
+      await page.locator('[data-giveup]').click();
+      await expect(page.locator('.result--mystery')).toBeVisible();
+      await expectNoSidewaysScroll(page, `mystery ${league} result`);
+    }
+
+    await page.goto('./?mode=imposter');
+    for (let i = 0; i < 2; i += 1) await page.locator('[data-more]').click();
+    // the longest names allowed
+    for (let seat = 0; seat < 6; seat += 1) await page.locator(`[data-name="${seat}"]`).fill('WWWWWWWWWWWW');
+    await page.locator('[data-imposters="2"]').click();
+    await expectNoSidewaysScroll(page, 'imposter setup');
+    await expectTapTargets(page, '.stepper__button', 44);
+    await expectTapTargets(page, '.chip', 44);
+    await expectTapTargets(page, '[data-name]', 44);
+    await page.locator('[data-deal]').click();
+    await expectNoSidewaysScroll(page, 'imposter pass');
+    await expectTapTargets(page, '.seat', 48);
+    for (let seat = 0; seat < 6; seat += 1) {
+      // lower names need a scroll on a short screen; the card follows, so it can still be read
+      await page.locator(`.seat[data-seat="${seat}"]`).scrollIntoViewIfNeeded();
+      const box = (await page.locator(`.seat[data-seat="${seat}"]`).boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.clock.runFor(400);
+      await expect(page.locator('[data-card]')).toHaveAttribute('data-open', 'true');
+      if (seat === 0) await expectNoSidewaysScroll(page, 'imposter card open');
+      // the card being read is on screen together with the name being held
+      const card = (await page.locator('[data-card]').boundingBox())!;
+      expect(card.y, `card top while seat ${seat} is held`).toBeGreaterThanOrEqual(0);
+      expect(card.y + card.height, `card bottom while seat ${seat} is held`).toBeLessThanOrEqual(page.viewportSize()!.height);
+      expect(card.y + card.height, `card clears the name being held (seat ${seat})`).toBeLessThanOrEqual(box.y + 1);
+      await page.mouse.up();
+    }
+    await page.locator('[data-ready]').click();
+    await expectNoSidewaysScroll(page, 'imposter talk');
+    await expectTapTargets(page, '.seat--vote', 48);
+    await page.locator('[data-vote="0"]').click();
+    await page.locator('[data-vote="1"]').click();
+    await page.locator('[data-reveal]').click();
+    await expectNoSidewaysScroll(page, 'imposter reveal');
   });
 });

@@ -119,7 +119,7 @@ test.describe('scoring', () => {
     await page.locator('.bar .back').tap();
     await expect(page.locator('.tile[data-round="nhl"]')).toContainText('You got 2 of 3');
     await expect(page.locator('.tile[data-round="nba"]')).toContainText('Continue at question 1');
-    await expect(page.locator('.tile[data-round="nfl"]')).toContainText('Play 3 football questions');
+    await expect(page.locator('.tile[data-round="nfl"]')).toContainText('Play 3 questions');
     // a finished round opens on its result, not on the questions again
     await page.locator('.tile[data-round="nhl"]').tap();
     await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
@@ -183,7 +183,7 @@ test.describe('reload', () => {
     await playRound(page, questions, [true, true, true]);
     await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
     await page.goto('./');
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('Play 1 from each league');
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('Play 1 per league');
   });
 });
 
@@ -195,20 +195,29 @@ test.describe('result feedback without color', () => {
     await choose(page, wrong(first));
     const picked = page.locator('.choice.is-picked');
     const answer = page.locator('.choice.is-correct');
-    await expect(picked).toContainText('✗ Your pick');
+    // a drawn cross and the words, for the eye and for a screen reader
+    await expect(picked.locator('.choice__tag .icon--cross')).toBeVisible();
+    await expect(picked.locator('.choice__tag')).toContainText('Your pick');
     await expect(picked).toContainText('Your pick, not correct');
-    await expect(answer).toContainText('✓ Answer');
+    await expect(answer.locator('.choice__tag .icon--check')).toBeVisible();
+    await expect(answer.locator('.choice__tag')).toContainText('Answer');
     await expect(answer).toContainText('The correct answer');
+    // the two marks are different shapes, not one shape in two colors
+    const shapes = await page.evaluate(() => [document.querySelector('.choice__tag .icon--cross')!.innerHTML, document.querySelector('.choice__tag .icon--check')!.innerHTML]);
+    expect(shapes[0]).not.toBe(shapes[1]);
     expect(await picked.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe('dashed');
     expect(await answer.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe('solid');
     expect(await answer.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('4px');
-    await expect(page.locator('.verdict__mark')).toHaveText('✗');
-    await expect(page.locator('.progress__step--miss')).toContainText('✗');
+    await expect(page.locator('.verdict__mark .icon--cross')).toBeVisible();
+    await expect(page.locator('.verdict__text')).toHaveText('Not this time');
+    await expect(page.locator('.progress__step--miss .icon--cross')).toBeVisible();
     await expect(page.locator('.progress__step--miss')).toContainText('Question 1: missed');
     await next(page);
     await choose(page, right(questions[1]!));
-    await expect(page.locator('.choice.is-picked')).toContainText('✓ Your pick');
-    await expect(page.locator('.verdict__mark')).toHaveText('✓');
+    await expect(page.locator('.choice.is-picked .choice__tag .icon--check')).toBeVisible();
+    await expect(page.locator('.choice.is-picked .choice__tag')).toContainText('Your pick');
+    await expect(page.locator('.verdict__mark .icon--check')).toBeVisible();
+    await expect(page.locator('.verdict__text')).toHaveText('Correct');
     await expect(page.locator('.progress__step--hit')).toContainText('Question 2: correct');
   });
 });

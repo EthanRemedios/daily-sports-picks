@@ -1,8 +1,9 @@
 import { h } from '../dom';
+import { MODES } from '../router';
 import { ROUNDS } from '../shared/catalog';
 import { formatDayLong, formatDayShort, msUntilNextDay } from '../shared/dates';
 import { SITE_NAME } from '../share';
-import { archiveLink, homeLink, keyboardHint, roundTile, type App } from './common';
+import { archiveLink, homeLink, keyboardHint, modeCard, roundTile, type App } from './common';
 
 function localTime(ms: number): string {
   return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -15,6 +16,8 @@ export interface LineupOptions {
   home: boolean;
   /** A new day started while the page was open. */
   justRolledOver?: boolean;
+  /** Show the arcade shelf. False when no arcade data is published. */
+  arcade?: boolean;
   app: App;
 }
 
@@ -48,6 +51,8 @@ export function lineupView(options: LineupOptions): HTMLElement {
       { class: 'tiles', 'aria-label': home ? 'Today’s rounds' : `Rounds for ${formatDayShort(day)}` },
       ...ROUNDS.map((round, i) => roundTile(day, round, { shortcut: i + 1 })),
     ),
+    home && options.arcade ? h('h2', { class: 'shelf' }, 'Arcade') : null,
+    home && options.arcade ? h('nav', { class: 'modes', 'aria-label': 'Arcade modes' }, ...MODES.map((mode) => modeCard(mode))) : null,
     home ? h('p', { class: 'lineup__next' }, `The next lineup arrives at ${nextAt} your time.`) : null,
     keyboardHint('Keyboard: press 1 to 4 to start a round.'),
     h('p', { class: 'lineup__links' }, archiveLink('Earlier lineups'), h('a', { class: 'link', href: '#how' }, 'How it works')),

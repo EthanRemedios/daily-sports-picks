@@ -4,10 +4,11 @@ import { QUESTIONS_PER_ROUND, ROUND_NAME } from '../shared/catalog';
 import { formatDayCompact } from '../shared/dates';
 import { correctChoice, distances, isCorrect } from '../shared/evaluate';
 import { formatNumber } from '../shared/format';
-import type { DayManifest, Question } from '../shared/types';
+import type { DayManifest, Question, SourceRef } from '../shared/types';
+import { mark } from '../sprites';
 import { currentQuestion, results, type Attempt } from '../state';
 import { tape } from '../tape';
-import { keyboardHint, lineupLink } from './common';
+import { keyboardHint, lineupLink, sourceLine, topBar } from './common';
 
 export interface RoundHandlers {
   choose(choice: number): void;
@@ -25,12 +26,11 @@ function progress(attempt: Attempt): HTMLElement {
     const hit = done[i];
     const current = i === attempt.index;
     const state = hit === undefined ? (current ? 'now' : 'todo') : hit ? 'hit' : 'miss';
-    const symbol = hit === undefined ? String(i + 1) : hit ? '✓' : '✗';
     const text = hit === undefined ? (current ? 'current question' : 'not answered yet') : hit ? 'correct' : 'missed';
     return h(
       'li',
       { class: `progress__step progress__step--${state}`, ...(current ? { 'aria-current': 'step' } : {}) },
-      h('span', { 'aria-hidden': 'true' }, symbol),
+      hit === undefined ? h('span', { 'aria-hidden': 'true' }, String(i + 1)) : mark(hit ? 'check' : 'cross', 2),
       srOnly(`Question ${i + 1}: ${text}`),
     );
   });
@@ -42,15 +42,24 @@ function progress(attempt: Attempt): HTMLElement {
   );
 }
 
-function choiceButton(
-  question: Question,
-  index: number,
-  label: string,
-  attempt: Attempt,
-  handlers: RoundHandlers,
-): HTMLButtonElement {
-  const revealed = attempt.revealed;
-  const picked = revealed && attempt.answers[attempt.index] === index;
+/** What the sheet needs to know about the question on screen. */
+export interface SheetState {
+  /** True once the question has been answered. */
+  revealed: boolean;
+  /** The choice that was picked, when revealed. */
+  choice: number | null;
+}
+
+export interface SheetOptions {
+  /** Blitz: show right and wrong on the choices, skip the written reveal and the tape. */
+  compact?: boolean;
+  /** Put the question in an h2 instead of the h1 (when the screen has its own h1). */
+  heading?: 'h1' | 'h2';
+}
+
+function choiceButton(question: Question, index: number, label: string, state: SheetState, choose: (choice: number) => void): HTMLButtonElement {
+  const revealed = state.revealed;
+  const picked = revealed && state.choice === index;
   const correct = revealed && correctChoice(question) === index;
   const classes = ['choice', `choice--${question.mechanic}`];
   if (picked) classes.push('is-picked');
@@ -68,16 +77,15 @@ function choiceButton(
     detail = h('span', { class: 'choice__off' }, off === 0 ? 'exact' : `off by ${formatNumber(off)}`);
   }
 
-  // Symbol plus words; the longer wording is for screen readers.
-  const tagged = (symbol: string, seen: string, spoken: string): HTMLElement =>
-    h('span', { class: 'choice__tag' }, h('span', { 'aria-hidden': 'true' }, `${symbol} ${seen}`), srOnly(spoken));
+  // A drawn symbol plus words; the longer wording is for screen readers.
+  const tagged = (symbol: 'check' | 'cross', seen: string, spoken: string): HTMLElement =>
+    h('span', { class: `choice__tag choice__tag--${symbol}` }, mark(symbol, 2), h('span', { 'aria-hidden': 'true' }, seen), srOnly(spoken));
   let tag: HTMLElement | null = null;
-  if (picked && correct) tag = tagged('✓', 'Your pick', 'Your pick, correct');
-  else if (picked) tag = tagged('✗', 'Your pick', 'Your pick, not correct');
-  else if (correct) tag = tagged('✓', 'Answer', 'The correct answer');
+  if (picked && correct) tag = tagged('check', 'Your pick', 'Your pick, correct');
+  else if (picked) tag = tagged('cross', 'Your pick', 'Your pick, not correct');
+  else if (correct) tag = tagged('check', 'Answer', 'The correct answer');
 
-  const icon =
-    question.mechanic === 'line' ? h('span', { class: 'choice__arrow', 'aria-hidden': 'true' }, index === 0 ? '▲' : '▼') : null;
+  const arrow = question.mechanic === 'line' ? h('span', { class: 'choice__arrow' }, mark(index === 0 ? 'up' : 'down', 2)) : null;
 
   return h(
     'button',
@@ -87,93 +95,74 @@ function choiceButton(
       'data-choice': index,
       // Answered questions keep their buttons readable but inert.
       ...(revealed ? { disabled: true } : {}),
-      onclick: () => handlers.choose(index),
+      onclick: () => choose(index),
     },
-    h('span', { class: 'choice__main' }, icon, h('span', { class: 'choice__label' }, showName(label)), detail),
+    h('span', { class: 'choice__main' }, arrow, h('span', { class: 'choice__label' }, showName(label)), detail),
     tag,
   );
 }
 
-function reveal(question: Question, attempt: Attempt, manifest: DayManifest): HTMLElement {
-  const choice = attempt.answers[attempt.index] as number;
+function revealBlock(question: Question, choice: number, source: SourceRef | undefined): HTMLElement {
   const hit = isCorrect(question, choice);
-  const source = manifest.sources[question.source];
   return h(
     'div',
     { class: `reveal reveal--${hit ? 'hit' : 'miss'}` },
-    h(
-      'p',
-      { class: 'verdict' },
-      h('span', { class: 'verdict__mark', 'aria-hidden': 'true' }, hit ? '✓' : '✗'),
-      h('span', { class: 'verdict__text' }, verdictLine(hit)),
-    ),
+    h('p', { class: 'verdict' }, h('span', { class: 'verdict__mark' }, mark(hit ? 'check' : 'cross', 3)), h('span', { class: 'verdict__text' }, verdictLine(hit))),
     ...revealLines(question, choice).map((line) => h('p', { class: 'reveal__line' }, showName(line))),
     tape(question, choice),
-    source
-      ? h(
-          'p',
-          { class: 'reveal__source' },
-          'Source: ',
-          h(
-            'a',
-            { href: source.url, target: '_blank', rel: 'noopener noreferrer' },
-            source.name,
-            srOnly(' (opens in a new tab)'),
-          ),
-          `, ${source.license}`,
-        )
-      : null,
+    sourceLine(source),
   );
+}
+
+/**
+ * One question on its league's surface: context, question, choices and, once
+ * answered, the reveal. Used by the daily rounds, Sudden Death and Blitz.
+ */
+export function questionSheet(
+  question: Question,
+  state: SheetState,
+  sources: Record<string, SourceRef>,
+  choose: (choice: number) => void,
+  options: SheetOptions = {},
+): HTMLElement {
+  const hint = hintLine(question);
+  const explain = explainLine(question);
+  const subject = question.mechanic === 'more' ? null : question.subject;
+  const quiet = state.revealed || options.compact;
+  return h(
+    'article',
+    { class: `sheet sheet--${question.mechanic}${options.compact ? ' sheet--compact' : ''}`, 'data-surface': question.league, 'data-qid': question.id },
+    h('p', { class: 'sheet__context' }, contextLine(question)),
+    subject ? h('p', { class: 'sheet__subject' }, showName(subject.name)) : null,
+    h(options.heading ?? 'h1', { class: 'sheet__ask', tabindex: -1, 'data-focus': true }, askLine(question)),
+    hint && !quiet ? h('p', { class: 'sheet__hint' }, hint) : null,
+    h(
+      'div',
+      { class: `choices choices--${question.mechanic}`, role: 'group', 'aria-label': 'Your choices' },
+      ...choiceLabels(question).map((label, i) => choiceButton(question, i, label, state, choose)),
+    ),
+    explain && !quiet ? h('p', { class: 'sheet__explain' }, explain) : null,
+    quiet ? null : keyboardHint(question.mechanic === 'closest' ? 'Keyboard: press 1, 2 or 3.' : 'Keyboard: press 1 or 2.'),
+    state.revealed && !options.compact && state.choice !== null ? revealBlock(question, state.choice, sources[question.source]) : null,
+  );
+}
+
+/** The sticky button that moves on from a reveal. */
+export function nextButton(label: string, next: () => void): HTMLElement {
+  return h('div', { class: 'actions' }, h('button', { class: 'button button--primary', type: 'button', 'data-next': true, onclick: () => next() }, label));
 }
 
 export function roundView(attempt: Attempt, manifest: DayManifest, today: string, handlers: RoundHandlers): HTMLElement {
   const question = currentQuestion(attempt) as Question;
   const last = attempt.index === attempt.questions.length - 1;
-  const hint = hintLine(question);
-  const explain = explainLine(question);
-  const subject = question.mechanic === 'more' ? null : question.subject;
-
-  const sheet = h(
-    'article',
-    { class: `sheet sheet--${question.mechanic}`, 'data-surface': question.league },
-    h('p', { class: 'sheet__context' }, contextLine(question)),
-    subject ? h('p', { class: 'sheet__subject' }, showName(subject.name)) : null,
-    h('h1', { class: 'sheet__ask', tabindex: -1, 'data-focus': true }, askLine(question)),
-    hint && !attempt.revealed ? h('p', { class: 'sheet__hint' }, hint) : null,
-    h(
-      'div',
-      { class: `choices choices--${question.mechanic}`, role: 'group', 'aria-label': 'Your choices' },
-      ...choiceLabels(question).map((label, i) => choiceButton(question, i, label, attempt, handlers)),
-    ),
-    explain && !attempt.revealed ? h('p', { class: 'sheet__explain' }, explain) : null,
-    attempt.revealed
-      ? null
-      : keyboardHint(question.mechanic === 'closest' ? 'Keyboard: press 1, 2 or 3.' : 'Keyboard: press 1 or 2.'),
-    attempt.revealed ? reveal(question, attempt, manifest) : null,
-  );
-
+  const state: SheetState = { revealed: attempt.revealed, choice: attempt.revealed ? (attempt.answers[attempt.index] as number) : null };
   return h(
     'section',
     { class: 'round', 'data-day': attempt.day, 'data-round': attempt.round, 'data-question': attempt.index + 1 },
-    h(
-      'header',
-      { class: 'bar' },
-      lineupLink(attempt.day, today, 'Lineup', 'back'),
-      h('p', { class: 'bar__where' }, `${ROUND_NAME[attempt.round]}, ${formatDayCompact(attempt.day)}`),
-    ),
+    topBar(lineupLink(attempt.day, today, 'Lineup', 'back'), `${ROUND_NAME[attempt.round]}, ${formatDayCompact(attempt.day)}`),
     progress(attempt),
-    sheet,
-    attempt.revealed
-      ? h(
-          'div',
-          { class: 'actions' },
-          h(
-            'button',
-            { class: 'button button--primary', type: 'button', 'data-next': true, onclick: () => handlers.next() },
-            last ? 'See your score' : 'Next question',
-          ),
-        )
-      : null,
+    questionSheet(question, state, manifest.sources, handlers.choose),
+    attempt.revealed ? nextButton(last ? 'See your score' : 'Next question', handlers.next) : null,
   );
 }
 

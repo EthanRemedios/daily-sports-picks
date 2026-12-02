@@ -1,4 +1,5 @@
 import { h, s } from './dom';
+import { mark } from './sprites';
 import { formatNumber } from './shared/format';
 import type { Question } from './shared/types';
 
@@ -116,11 +117,11 @@ function strip(spec: TapeSpec): SVGElement {
   return s('svg', { class: 'tape__strip', viewBox: '0 0 1000 24', preserveAspectRatio: 'none', focusable: 'false' }, ...lines);
 }
 
-function mark(spec: TapeSpec, entry: TapeMark): HTMLElement {
+function tapeMark(spec: TapeSpec, entry: TapeMark): HTMLElement {
   const element = h(
     'div',
     { class: `tape__mark tape__mark--${entry.side} tape__mark--${entry.kind}` },
-    h('span', { class: 'tape__pointer' }),
+    h('span', { class: 'tape__pointer' }, mark(entry.side === 'above' ? 'down' : 'up', 2)),
     h('span', { class: 'tape__label' }, entry.label, entry.note ? h('span', { class: 'tape__note' }, entry.note) : null),
   );
   // Set through the CSSOM (not a style attribute) so a strict style-src policy allows it.
@@ -158,9 +159,9 @@ export function tape(question: Question, choice: number): HTMLElement {
   const root = h(
     'div',
     { class: `tape tape--${question.mechanic}`, 'aria-hidden': 'true' },
-    h('div', { class: 'tape__row tape__row--above' }, ...above.map((entry) => mark(spec, entry))),
+    h('div', { class: 'tape__row tape__row--above' }, ...above.map((entry) => tapeMark(spec, entry))),
     strip(spec),
-    h('div', { class: 'tape__row tape__row--below' }, ...below.map((entry) => mark(spec, entry))),
+    h('div', { class: 'tape__row tape__row--below' }, ...below.map((entry) => tapeMark(spec, entry))),
   );
   // Runs once the tape is on the page and again whenever its width changes.
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => fitLabels(root)).observe(root);

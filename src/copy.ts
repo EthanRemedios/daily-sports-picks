@@ -56,6 +56,20 @@ export function choiceLabels(question: Question): string[] {
   }
 }
 
+/** One line that names a question after the fact: who it was about, which stat, which season. */
+export function recapLine(question: Question): string {
+  const stat = statInfo(question.league, question.stat);
+  const season = `${question.seasonLabel} ${question.league.toUpperCase()}`;
+  switch (question.mechanic) {
+    case 'more':
+      return `${question.a.name} or ${question.b.name}, ${stat.name}, ${season}`;
+    case 'line':
+      return `${question.subject.name}, higher or lower than ${formatNumber(question.benchmark)} ${stat.name}, ${season}`;
+    case 'closest':
+      return `${question.subject.name}, ${stat.name}, ${season}`;
+  }
+}
+
 export function verdictLine(hit: boolean): string {
   return hit ? 'Correct' : 'Not this time';
 }

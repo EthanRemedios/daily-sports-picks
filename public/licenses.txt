@@ -11,7 +11,9 @@ names are used only to say whose statistics a question is about.
 
 Every number in the game is a regular-season total taken from one of the
 open datasets below. Only a small selection of players, seasons and columns
-is used.
+is used. The same records supply the arcade games: the questions in Sudden
+Death and Blitz, the clues in Mystery Player (position, seasons, teams, best
+season) and the player and team names in Imposter.
 
 NFL: nflverse-data, "stats_player" release
   https://github.com/nflverse/nflverse-data
@@ -63,13 +65,16 @@ SOFTWARE.
 2. TYPEFACES
 ------------
 
-League Gothic
-  Copyright 2020 The League Gothic Project Authors
-  (https://github.com/theleagueof/league-gothic)
+Jersey 10
+  Copyright 2023 The Soft Type Project Authors
+  (https://github.com/scfried/soft-type-jersey)
 
-Libre Franklin
-  Copyright 2020 The Libre Franklin Project Authors
-  (https://github.com/googlefonts/Libre-Franklin)
+Pixelify Sans
+  Copyright 2021 The Pixelify Sans Project Authors
+  (https://github.com/eifetx/Pixelify-Sans)
+
+The font files are served unmodified. The pixel drawings in the game (icons,
+playing surfaces, the measuring tape) are original to this site.
 
 Both are licensed under the SIL Open Font License, Version 1.1:
 

@@ -1,0 +1,33 @@
+/**
+ * A little career ladder for arcade results. Purely for fun: the number is the
+ * score, the title is how it feels.
+ */
+export const TIERS = ['Benched', 'Rookie', 'Starter', 'All-Star', 'MVP', 'Hall of Famer'] as const;
+export type Tier = (typeof TIERS)[number];
+
+function ladder(value: number, steps: readonly [number, number, number, number, number]): Tier {
+  let rung = 0;
+  for (const step of steps) if (value >= step) rung += 1;
+  return TIERS[rung] as Tier;
+}
+
+/** Sudden Death: correct answers in a row. */
+export function streakTier(streak: number): Tier {
+  return ladder(streak, [1, 3, 6, 10, 15]);
+}
+
+/** Blitz: correct answers, scaled to a 60-second run so every clock length is judged alike. */
+export function blitzTier(correct: number, seconds: number): Tier {
+  const perMinute = seconds > 0 ? (correct * 60) / seconds : 0;
+  return ladder(perMinute, [1, 5, 10, 15, 20]);
+}
+
+/** Mystery Player: points left when the name was found. */
+export function mysteryTier(points: number): Tier {
+  return ladder(points, [1, 20, 40, 60, 80]);
+}
+
+/** A daily round: three questions. */
+export function roundTier(score: number): Tier {
+  return (['Benched', 'Rookie', 'All-Star', 'Hall of Famer'] as const)[Math.max(0, Math.min(3, score))] as Tier;
+}

@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0D2137"/>
-  <rect x="10" y="12" width="44" height="11" rx="2" fill="#EAF4F9"/>
-  <rect x="10" y="26.5" width="44" height="11" rx="2" fill="#E4B878"/>
-  <rect x="10" y="41" width="44" height="11" rx="2" fill="#2C7A4B"/>
-  <rect x="29" y="12" width="3" height="11" fill="#C8102E"/>
-  <rect x="24" y="41" width="2" height="11" fill="#fff"/>
-  <rect x="38" y="41" width="2" height="11" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- A notched pixel tile holding the three playing surfaces: ice, hardwood, turf. -->
+  <path fill="#17132e" d="M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/>
+  <rect x="2" y="2" width="12" height="4" fill="#dff3ff"/>
+  <rect x="2" y="6" width="12" height="4" fill="#f0b866"/>
+  <rect x="2" y="10" width="12" height="4" fill="#2fae58"/>
+  <rect x="7" y="2" width="2" height="4" fill="#d92f45"/>
+  <rect x="4" y="3" width="1" height="2" fill="#2f6fe0"/>
+  <rect x="11" y="3" width="1" height="2" fill="#2f6fe0"/>
+  <path fill="#3a1c08" d="M6 6h4v1H6zM6 7h1v2H6zM9 7h1v2H9z"/>
+  <rect x="5" y="10" width="1" height="4" fill="#ffffff"/>
+  <rect x="10" y="10" width="1" height="4" fill="#ffffff"/>
+  <rect x="7" y="11" width="2" height="1" fill="#ffffff"/>
 </svg>

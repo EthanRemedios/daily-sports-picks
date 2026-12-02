@@ -1,18 +1,22 @@
 import './styles.css';
-import { LoadError, loadDay, loadIndex, resetData } from './data';
+import { LoadError, loadDay, loadExtras, loadIndex, resetData } from './data';
 import { h } from './dom';
-import { parseRoute, roundSearch } from './router';
-import { ROUND_NAME, type RoundId } from './shared/catalog';
+import { factsShown } from './modes/deck';
+import { subjectsOf } from './shared/keys';
+import { MODE_NAME, modeSearch, parseRoute, roundSearch, type ModeId, type Route } from './router';
+import { openBlitz } from './screens/blitz';
+import { openImposter } from './screens/imposter';
+import { openMystery, openMysteryPicker } from './screens/mystery';
+import { openRound } from './screens/round';
+import { openStreak } from './screens/streak';
+import type { Screen, Stage } from './screens/types';
 import { formatDayShort, utcDay } from './shared/dates';
-import { choiceCount } from './shared/evaluate';
-import type { DayIndex, DayManifest, Question } from './shared/types';
+import { extrasFor, type ArcadePool, type MysterySet, type PartySet } from './shared/extras';
+import type { DayIndex, DayManifest } from './shared/types';
 import { SITE_NAME } from './share';
-import { advance, answer, currentQuestion, isFinished, startAttempt, type Attempt } from './state';
 import { archiveView } from './views/archive';
 import { noticeView, type App } from './views/common';
 import { lineupView } from './views/lineup';
-import { resultView } from './views/result';
-import { announcement, roundView, type RoundHandlers } from './views/round';
 
 const root = document.getElementById('app') as HTMLElement;
 const announcer = document.getElementById('announcer') as HTMLElement;
@@ -24,7 +28,8 @@ let renderToken = 0;
 /** The day the home screen is currently showing, or null on any other screen. */
 let homeDay: string | null = null;
 let rolledOver = false;
-let active: { attempt: Attempt; manifest: DayManifest; today: string } | null = null;
+/** The game screen that is up, if any. It gets the keys and is told when it leaves. */
+let current: Screen | null = null;
 
 const app: App = {
   go,
@@ -97,6 +102,18 @@ function dayProblem(day: string, today: string, index: DayIndex): { title: strin
   return null;
 }
 
+function loadFailure(error: unknown, today: string, focus: boolean): void {
+  const reason = error instanceof LoadError ? error.message : 'Something went wrong.';
+  mount(noticeView({ title: 'The game did not load', body: [`${reason} Check your connection and try again.`], today, action: retryButton() }), 'Not loaded', focus);
+}
+
+const INVALID: Record<'day' | 'round' | 'mode' | 'league', (value: string, today: string) => string> = {
+  day: (value, today) => `“${value}” is not a date. A lineup link uses a day like ${today}.`,
+  round: (value) => `“${value}” is not a round. The rounds are nhl, nba, nfl and mixed.`,
+  mode: (value) => `“${value}” is not a game mode. The modes are streak, blitz, mystery and imposter.`,
+  league: (value) => `“${value}” is not a league. The leagues are nhl, nba and nfl.`,
+};
+
 async function render(focus: boolean): Promise<void> {
   const token = (renderToken += 1);
   const today = utcDay(app.now());
@@ -104,29 +121,20 @@ async function render(focus: boolean): Promise<void> {
   const justRolledOver = rolledOver;
   rolledOver = false;
   homeDay = null;
-  active = null;
+  current?.dispose?.();
+  current = null;
 
   let index: DayIndex;
   try {
     index = await loadIndex();
   } catch (error) {
-    if (token !== renderToken) return;
-    const reason = error instanceof LoadError ? error.message : 'Something went wrong.';
-    mount(
-      noticeView({ title: 'The lineup did not load', body: [`${reason} Check your connection and try again.`], today, action: retryButton() }),
-      'Not loaded',
-      focus,
-    );
+    if (token === renderToken) loadFailure(error, today, focus);
     return;
   }
   if (token !== renderToken) return;
 
   if (route.view === 'invalid') {
-    const body =
-      route.reason === 'day'
-        ? `“${route.value}” is not a date. A lineup link uses a day like ${today}.`
-        : `“${route.value}” is not a round. The rounds are nhl, nba, nfl and mixed.`;
-    mount(noticeView({ title: 'That link does not match a lineup', body: [body], published: index.days, today }), 'Link not recognized', focus);
+    mount(noticeView({ title: 'That link does not match a lineup', body: [INVALID[route.reason](route.value, today)], published: index.days, today }), 'Link not recognized', focus);
     return;
   }
 
@@ -135,25 +143,21 @@ async function render(focus: boolean): Promise<void> {
     return;
   }
 
+  if (route.view === 'mode') {
+    await renderMode(route, index, today, token, focus);
+    return;
+  }
+
   if (route.view === 'home') {
+    const arcade = extrasFor(index.extras, today) !== null;
     if (!index.days.includes(today)) {
       const last = index.days.at(-1);
       const title = !last || today > last ? 'Today’s lineup is not published yet' : 'No lineup today';
-      mount(
-        noticeView({
-          title,
-          body: [`${coverageSentence(index)} Earlier lineups are still open.`],
-          published: index.days,
-          today,
-          action: null,
-        }),
-        SITE_NAME,
-        focus,
-      );
+      mount(noticeView({ title, body: [`${coverageSentence(index)} Earlier lineups are still open.`], published: index.days, today, action: null }), SITE_NAME, focus);
       return;
     }
     homeDay = today;
-    mount(lineupView({ day: today, today, home: true, justRolledOver, app }), SITE_NAME, focus);
+    mount(lineupView({ day: today, today, home: true, justRolledOver, arcade, app }), SITE_NAME, focus);
     // Fetch today's questions now, so tapping a round shows question one at once.
     void loadDay(today).catch(() => undefined);
     return;
@@ -166,7 +170,8 @@ async function render(focus: boolean): Promise<void> {
   }
 
   if (route.view === 'day') {
-    mount(lineupView({ day: route.day, today, home: route.day === today, app }), `Lineup for ${formatDayShort(route.day)}`, focus);
+    const home = route.day === today;
+    mount(lineupView({ day: route.day, today, home, arcade: home && extrasFor(index.extras, today) !== null, app }), `Lineup for ${formatDayShort(route.day)}`, focus);
     void loadDay(route.day).catch(() => undefined);
     return;
   }
@@ -179,53 +184,92 @@ async function render(focus: boolean): Promise<void> {
   try {
     manifest = await loadDay(route.day);
   } catch (error) {
-    if (token !== renderToken) return;
-    const reason = error instanceof LoadError ? error.message : 'Something went wrong.';
+    if (token === renderToken) loadFailure(error, today, focus);
+    return;
+  }
+  if (token !== renderToken) return;
+  current = openRound(stage(today), manifest, route.day, route.round, focus);
+}
+
+function stage(today: string): Stage {
+  return {
+    app,
+    show: mount,
+    announce: (text) => {
+      announcer.textContent = text;
+    },
+    root,
+    today,
+  };
+}
+
+/** The arcade modes. Each loads only the one file it needs. */
+async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayIndex, today: string, token: number, focus: boolean): Promise<void> {
+  const name = MODE_NAME[route.mode];
+
+  if (route.mode === 'imposter') {
+    const ref = extrasFor(index.extras, today);
+    if (!ref) {
+      mount(noticeView({ title: `${name} is not available yet`, body: ['This game has not been published on this site.'], today }), name, focus);
+      return;
+    }
+    try {
+      const words = await loadExtras<PartySet>(ref.id, 'party');
+      if (token === renderToken) current = openImposter(stage(today), words, focus);
+    } catch (error) {
+      if (token === renderToken) loadFailure(error, today, focus);
+    }
+    return;
+  }
+
+  if (route.day > today) {
     mount(
-      noticeView({ title: 'The lineup did not load', body: [`${reason} Check your connection and try again.`], today, action: retryButton() }),
-      'Not loaded',
+      noticeView({ title: `This ${name} opens ${formatDayShort(route.day)}`, body: ['Every daily game opens at 00:00 UTC on its date, for everyone at the same moment.'], published: index.days, today }),
+      name,
       focus,
     );
     return;
   }
-  if (token !== renderToken) return;
+  const ref = extrasFor(index.extras, route.day);
+  if (!ref) {
+    mount(noticeView({ title: `No ${name} for ${formatDayShort(route.day)}`, body: ['That date is from before this game was added.'], published: index.days, today }), name, focus);
+    return;
+  }
+  // Fixed for as long as the game is on screen, exactly like a round.
+  if (!route.pinned) go(modeSearch(route.mode as ModeId, route.day, route.league), true);
 
-  const attempt = startAttempt(route.day, route.round, manifest.rounds[route.round]);
-  active = { attempt, manifest, today };
-  drawRound(focus);
-}
-
-function roundTitle(round: RoundId, day: string): string {
-  return `${ROUND_NAME[round]} round, ${formatDayShort(day)}`;
-}
-
-const handlers: RoundHandlers = {
-  choose(choice) {
-    if (!active) return;
-    const { attempt } = active;
-    const question = currentQuestion(attempt);
-    if (!question || !answer(attempt, choice, app.now())) return;
-    drawRound(false);
-    announcer.textContent = announcement(question, choice);
-    const next = root.querySelector<HTMLElement>('[data-next]');
-    next?.focus({ preventScroll: true });
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.querySelector('.reveal')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-  },
-  next() {
-    if (!active || !advance(active.attempt, app.now())) return;
-    announcer.textContent = '';
-    drawRound(true);
-    window.scrollTo(0, 0);
-  },
-};
-
-function drawRound(focus: boolean): void {
-  if (!active) return;
-  const { attempt, manifest, today } = active;
-  const title = roundTitle(attempt.round, attempt.day);
-  if (isFinished(attempt)) mount(resultView(attempt, today, app), `Your score, ${title}`, focus);
-  else mount(roundView(attempt, manifest, today, handlers), title, focus);
+  try {
+    if (route.mode === 'mystery') {
+      if (!route.league) {
+        current = openMysteryPicker(stage(today), route.day, focus);
+        return;
+      }
+      // The day's player is never someone who is in that day's daily rounds.
+      const league = route.league;
+      const [set, manifest] = await Promise.all([loadExtras<MysterySet>(ref.id, 'mystery'), index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null)]);
+      if (token !== renderToken) return;
+      const inRounds = new Set(
+        manifest
+          ? Object.values(manifest.rounds)
+              .flat()
+              .filter((question) => question.league === league)
+              .flatMap((question) => subjectsOf(question).map((subject) => subject.id))
+          : [],
+      );
+      current = openMystery(stage(today), set, ref.from, league, route.day, inRounds, focus);
+      return;
+    }
+    // Sudden Death and Blitz never deal a total that is in that day's daily rounds.
+    const [pool, manifest] = await Promise.all([
+      loadExtras<ArcadePool>(ref.id, 'arcade'),
+      index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null),
+    ]);
+    if (token !== renderToken) return;
+    const exclude = manifest ? factsShown(Object.values(manifest.rounds).flat()) : new Set<string>();
+    current = route.mode === 'streak' ? openStreak(stage(today), pool, route.day, exclude, focus) : openBlitz(stage(today), pool, route.day, exclude, focus);
+  } catch (error) {
+    if (token === renderToken) loadFailure(error, today, focus);
+  }
 }
 
 // ---- navigation inside the site
@@ -236,8 +280,8 @@ document.addEventListener('click', (event) => {
   if (!link) return;
   event.preventDefault();
   // The home screen promises today's lineup. If the UTC day changed while it
-  // sat open, show the new lineup instead of quietly starting yesterday's round.
-  if (homeDay && utcDay(app.now()) !== homeDay && link.matches('.tile')) {
+  // sat open, show the new lineup instead of quietly starting yesterday's game.
+  if (homeDay && utcDay(app.now()) !== homeDay && link.matches('.tile, .mode')) {
     rolledOver = true;
     resetData();
     void render(true);
@@ -258,24 +302,11 @@ document.addEventListener('keydown', (event) => {
   const target = event.target;
   if (target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement) return;
 
-  if (active && !isFinished(active.attempt)) {
-    const { attempt } = active;
-    const question = currentQuestion(attempt) as Question;
-    if (!attempt.revealed) {
-      let choice = -1;
-      if (/^[1-3]$/.test(event.key)) choice = Number(event.key) - 1;
-      else if (question.mechanic === 'line' && event.key === 'ArrowUp') choice = 0;
-      else if (question.mechanic === 'line' && event.key === 'ArrowDown') choice = 1;
-      if (choice >= 0 && choice < choiceCount(question)) {
-        event.preventDefault();
-        handlers.choose(choice);
-      }
-    } else if (event.key === 'ArrowRight' || event.key === 'n' || event.key === 'N') {
-      event.preventDefault();
-      handlers.next();
-    }
+  if (current?.onKey?.(event)) {
+    event.preventDefault();
     return;
   }
+  if (current) return;
 
   if (/^[1-4]$/.test(event.key)) {
     const tile = root.querySelector<HTMLAnchorElement>(`.tiles:not(.tiles--small) a[data-shortcut="${event.key}"]`);

@@ -26,8 +26,9 @@ test.describe('single-file preview copy', () => {
   test('is one file with every published day inside and no references to other local files', () => {
     const html = readFileSync(file, 'utf8');
     for (const day of index.days) expect(html).toContain(`data/days/${day}.json`);
+    for (const version of index.extras ?? []) for (const name of ['arcade', 'mystery', 'party']) expect(html).toContain(`data/extras/${version.id}/${name}.json`);
     expect(html).not.toMatch(/(src|href)="\.\//);
-    expect(html).not.toMatch(/url\((?!data:)/); // fonts travel inside the file
+    expect(html).not.toMatch(/url\((?!["']?data:)/); // fonts travel inside the file
     expect(html).not.toContain('Content-Security-Policy');
     const hosts = new Set([...html.matchAll(/(?:src|href)="https?:\/\/([^/"]+)/g)].map((match) => match[1]));
     expect([...hosts].sort()).toEqual(['creativecommons.org', 'fonts.googleapis.com', 'github.com']);
@@ -57,6 +58,32 @@ test.describe('single-file preview copy', () => {
     // nothing but the page itself and the optional font stylesheet was asked for
     const outside = requests.filter((url) => !url.startsWith('file:'));
     expect(outside.every((url) => url.startsWith('https://fonts.googleapis.com/')), outside.join('\n')).toBe(true);
+    expect(requests.filter((url) => url.startsWith('file:'))).toHaveLength(1);
+  });
+
+  test('the arcade plays from disk too: Sudden Death, Mystery Player and Imposter', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await page.route(/^https?:\/\//, (route) => route.abort());
+    await page.clock.install({ time: new Date(NOW) });
+    await page.goto(pathToFileURL(file).href);
+
+    await page.locator('.mode[data-mode="streak"]').tap();
+    await expect(page.locator('.round--streak')).toHaveAttribute('data-question', '1');
+    await page.locator('.choice').first().tap();
+    await expect(page.locator('.reveal')).toBeVisible();
+
+    await page.locator('.bar .back').tap();
+    await page.locator('.mode[data-mode="mystery"]').tap();
+    await page.locator('.mystery--pick .tile[data-league="nfl"]').tap();
+    await page.locator('[data-clue="position"]').tap();
+    await expect(page.locator('.mystery')).toHaveAttribute('data-points', '90');
+
+    await page.locator('.bar .back').tap();
+    await page.locator('.mode[data-mode="imposter"]').tap();
+    await page.locator('[data-deal]').tap();
+    await expect(page.locator('.party--pass .seat')).toHaveCount(4);
+
     expect(requests.filter((url) => url.startsWith('file:'))).toHaveLength(1);
   });
 });

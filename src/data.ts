@@ -1,5 +1,6 @@
 import { ROUNDS } from './shared/catalog';
 import { isDay } from './shared/dates';
+import type { ExtrasFile } from './shared/extras';
 import type { DayIndex, DayManifest } from './shared/types';
 
 /**
@@ -49,7 +50,8 @@ export function loadIndex(): Promise<DayIndex> {
       if (index.v !== 1 || !Array.isArray(index.days) || !index.days.every(isDay)) {
         throw new LoadError('The list of published days could not be read.', false);
       }
-      return { v: 1, days: [...index.days].sort() } satisfies DayIndex;
+      const extras = Array.isArray(index.extras) ? index.extras.filter((ref) => typeof ref?.id === 'string' && isDay(ref?.from)) : [];
+      return { v: 1, days: [...index.days].sort(), extras } satisfies DayIndex;
     });
     // A failed load should be retried on the next attempt, not cached.
     indexRequest.catch(() => {
@@ -81,8 +83,32 @@ export function loadDay(day: string): Promise<DayManifest> {
   return request;
 }
 
+const extrasRequests = new Map<string, Promise<unknown>>();
+
+/**
+ * One file of the arcade data ("arcade", "mystery" or "party") for a version.
+ * Fetched only when a mode that needs it is opened.
+ */
+export function loadExtras<T extends { v: number; id: string }>(id: string, file: ExtrasFile): Promise<T> {
+  const key = `${id}/${file}`;
+  let request = extrasRequests.get(key) as Promise<T> | undefined;
+  if (!request) {
+    request = getJson(`extras/${id}/${file}.json`, false).then((raw) => {
+      const data = raw as Partial<T>;
+      if (data.v !== 1 || data.id !== id) throw new LoadError('The game file could not be read.', false);
+      return data as T;
+    });
+    request.catch(() => {
+      extrasRequests.delete(key);
+    });
+    extrasRequests.set(key, request);
+  }
+  return request;
+}
+
 /** Forget everything fetched. Used by "Try again". */
 export function resetData(): void {
   indexRequest = null;
   dayRequests.clear();
+  extrasRequests.clear();
 }
