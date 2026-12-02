@@ -1,0 +1,70 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, type Page } from '@playwright/test';
+import type { RoundId } from '../../src/shared/catalog';
+import { addDays } from '../../src/shared/dates';
+import { choiceCount, correctChoice } from '../../src/shared/evaluate';
+import type { DayIndex, DayManifest, Question } from '../../src/shared/types';
+
+/** Everything is read from dist/, the same files the browser gets. */
+const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
+
+export const index = JSON.parse(readFileSync(join(DIST, 'data', 'index.json'), 'utf8')) as DayIndex;
+export const FIRST_DAY = index.days[0] as string;
+export const LAST_DAY = index.days.at(-1) as string;
+/** The day most tests treat as "today": the third published day, mid-afternoon UTC. */
+export const TODAY = addDays(FIRST_DAY, 2);
+export const NOW = `${TODAY}T15:00:00Z`;
+
+export function readDay(day: string): DayManifest {
+  return JSON.parse(readFileSync(join(DIST, 'data', 'days', `${day}.json`), 'utf8')) as DayManifest;
+}
+
+export function questionsOf(day: string, round: RoundId): Question[] {
+  return readDay(day).rounds[round];
+}
+
+export function distHtml(): string {
+  return readFileSync(join(DIST, 'index.html'), 'utf8');
+}
+
+/** Set the browser's clock, then open a page. The app only ever sees this time. */
+export async function openAt(page: Page, iso: string, path = './'): Promise<void> {
+  await page.clock.install({ time: new Date(iso) });
+  await page.goto(path);
+}
+
+export function right(question: Question): number {
+  return correctChoice(question);
+}
+
+export function wrong(question: Question): number {
+  return (correctChoice(question) + 1) % choiceCount(question);
+}
+
+export async function choose(page: Page, choice: number): Promise<void> {
+  await page.locator(`.choice[data-choice="${choice}"]`).click();
+  await expect(page.locator('.reveal')).toBeVisible();
+}
+
+/** Step past the short pause that stops a double tap from skipping the reveal, then go on. */
+export async function next(page: Page): Promise<void> {
+  await page.clock.fastForward(500);
+  await page.locator('[data-next]').click();
+}
+
+/** Play a whole round. `picks` says, per question, whether to answer correctly. */
+export async function playRound(page: Page, questions: Question[], picks: boolean[]): Promise<void> {
+  for (let i = 0; i < questions.length; i += 1) {
+    await expect(page.locator('.round')).toHaveAttribute('data-question', String(i + 1));
+    const question = questions[i] as Question;
+    await choose(page, picks[i] ? right(question) : wrong(question));
+    await next(page);
+  }
+  await expect(page.locator('.result')).toBeVisible();
+}
+
+export function roundPath(day: string, round: RoundId): string {
+  return `./?day=${day}&round=${round}`;
+}

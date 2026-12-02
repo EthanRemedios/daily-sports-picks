@@ -1,0 +1,296 @@
+{
+  "v": 1,
+  "date": "2026-12-07",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-07:nhl:1",
+        "key": "nhl|points|regular|2013|8467371",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2013,
+        "seasonLabel": "2012–13",
+        "seasonNote": "48 games per team",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8467371",
+          "name": "Mike Ribeiro",
+          "value": 49,
+          "teams": [
+            "WSH"
+          ]
+        },
+        "options": [
+          33,
+          42,
+          51
+        ]
+      },
+      {
+        "id": "2026-12-07:nhl:2",
+        "key": "nhl|goals|regular|2026|8476460",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2026,
+        "seasonLabel": "2025–26",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8476460",
+          "name": "Mark Scheifele",
+          "value": 36,
+          "teams": [
+            "WPG"
+          ]
+        },
+        "benchmark": 30
+      },
+      {
+        "id": "2026-12-07:nhl:3",
+        "key": "nhl|assists|regular|2021|8474102+8478483",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2021,
+        "seasonLabel": "2020–21",
+        "seasonNote": "56 games per team",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8474102",
+          "name": "David Perron",
+          "value": 39,
+          "teams": [
+            "STL"
+          ]
+        },
+        "b": {
+          "id": "8478483",
+          "name": "Mitch Marner",
+          "value": 47,
+          "teams": [
+            "TOR"
+          ]
+        }
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-07:nba:1",
+        "key": "nba|points|regular|2026|3917376+3945274",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2026,
+        "seasonLabel": "2025–26",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "3945274",
+          "name": "Luka Doncic",
+          "value": 2143
+        },
+        "b": {
+          "id": "3917376",
+          "name": "Jaylen Brown",
+          "value": 2038
+        }
+      },
+      {
+        "id": "2026-12-07:nba:2",
+        "key": "nba|assists|regular|2014|2798",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2014,
+        "seasonLabel": "2013–14",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "2798",
+          "name": "Deron Williams",
+          "value": 392
+        },
+        "benchmark": 375
+      },
+      {
+        "id": "2026-12-07:nba:3",
+        "key": "nba|threes|regular|2010|2426",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2010,
+        "seasonLabel": "2009–10",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "2426",
+          "name": "Trevor Ariza",
+          "value": 136
+        },
+        "options": [
+          80,
+          105,
+          130
+        ]
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-07:nfl:1",
+        "key": "nfl|rushing_yards|regular|2017|00-0032241",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2017,
+        "seasonLabel": "2017",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0032241",
+          "name": "Todd Gurley",
+          "value": 1305
+        },
+        "options": [
+          1050,
+          1275,
+          1500
+        ]
+      },
+      {
+        "id": "2026-12-07:nfl:2",
+        "key": "nfl|receiving_tds|regular|2013|00-0027874+00-0027902",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2013,
+        "seasonLabel": "2013",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0027902",
+          "name": "Dez Bryant",
+          "value": 13
+        },
+        "b": {
+          "id": "00-0027874",
+          "name": "Demaryius Thomas",
+          "value": 14
+        }
+      },
+      {
+        "id": "2026-12-07:nfl:3",
+        "key": "nfl|passing_yards|regular|2023|00-0039163",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2023,
+        "seasonLabel": "2023",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0039163",
+          "name": "C.J. Stroud",
+          "value": 4108
+        },
+        "benchmark": 4500
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-07:mixed:1",
+        "key": "nhl|assists|regular|2019|8473419",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2019,
+        "seasonLabel": "2018–19",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8473419",
+          "name": "Brad Marchand",
+          "value": 64,
+          "teams": [
+            "BOS"
+          ]
+        },
+        "benchmark": 70
+      },
+      {
+        "id": "2026-12-07:mixed:2",
+        "key": "nfl|rushing_yards|regular|2015|00-0027029+00-0029615",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2015,
+        "seasonLabel": "2015",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0027029",
+          "name": "LeSean McCoy",
+          "value": 895
+        },
+        "b": {
+          "id": "00-0029615",
+          "name": "Lamar Miller",
+          "value": 872
+        }
+      },
+      {
+        "id": "2026-12-07:mixed:3",
+        "key": "nba|assists|regular|2025|6589",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2025,
+        "seasonLabel": "2024–25",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "6589",
+          "name": "Draymond Green",
+          "value": 383
+        },
+        "options": [
+          390,
+          430,
+          470
+        ]
+      }
+    ]
+  }
+}

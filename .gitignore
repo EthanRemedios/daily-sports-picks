@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+daily-sports-picks-preview.html

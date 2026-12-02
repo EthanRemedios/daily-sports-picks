@@ -1,0 +1,296 @@
+{
+  "v": 1,
+  "date": "2026-12-08",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-08:nhl:1",
+        "key": "nhl|assists|regular|2014|8471675",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2014,
+        "seasonLabel": "2013–14",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8471675",
+          "name": "Sidney Crosby",
+          "value": 68,
+          "teams": [
+            "PIT"
+          ]
+        },
+        "benchmark": 60
+      },
+      {
+        "id": "2026-12-08:nhl:2",
+        "key": "nhl|points|regular|2022|8478550+8480027",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8480027",
+          "name": "Jason Robertson",
+          "value": 79,
+          "teams": [
+            "DAL"
+          ]
+        },
+        "b": {
+          "id": "8478550",
+          "name": "Artemi Panarin",
+          "value": 96,
+          "teams": [
+            "NYR"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-08:nhl:3",
+        "key": "nhl|goals|regular|2021|8475158",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2021,
+        "seasonLabel": "2020–21",
+        "seasonNote": "56 games per team",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8475158",
+          "name": "Ryan O'Reilly",
+          "value": 24,
+          "teams": [
+            "STL"
+          ]
+        },
+        "options": [
+          17,
+          23,
+          29
+        ]
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-08:nba:1",
+        "key": "nba|threes|regular|2025|3907822",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2025,
+        "seasonLabel": "2024–25",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "3907822",
+          "name": "Malik Beasley",
+          "value": 319
+        },
+        "benchmark": 340
+      },
+      {
+        "id": "2026-12-08:nba:2",
+        "key": "nba|points|regular|2011|996",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2011,
+        "seasonLabel": "2010–11",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "996",
+          "name": "Pau Gasol",
+          "value": 1541
+        },
+        "options": [
+          1250,
+          1475,
+          1700
+        ]
+      },
+      {
+        "id": "2026-12-08:nba:3",
+        "key": "nba|assists|regular|2009|194+63",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2009,
+        "seasonLabel": "2008–09",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "63",
+          "name": "Chauncey Billups",
+          "value": 506,
+          "combined": true
+        },
+        "b": {
+          "id": "194",
+          "name": "Baron Davis",
+          "value": 501
+        }
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-08:nfl:1",
+        "key": "nfl|passing_yards|regular|2019|00-0031280+00-0034855",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2019,
+        "seasonLabel": "2019",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0034855",
+          "name": "Baker Mayfield",
+          "value": 3827
+        },
+        "b": {
+          "id": "00-0031280",
+          "name": "Derek Carr",
+          "value": 4054
+        }
+      },
+      {
+        "id": "2026-12-08:nfl:2",
+        "key": "nfl|rushing_yards|regular|2015|00-0026184",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2015,
+        "seasonLabel": "2015",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0026184",
+          "name": "Matt Forte",
+          "value": 898
+        },
+        "options": [
+          900,
+          1025,
+          1150
+        ]
+      },
+      {
+        "id": "2026-12-08:nfl:3",
+        "key": "nfl|receiving_tds|regular|2021|00-0033908",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2021,
+        "seasonLabel": "2021",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0033908",
+          "name": "Cooper Kupp",
+          "value": 16
+        },
+        "benchmark": 14
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-08:mixed:1",
+        "key": "nfl|receiving_tds|regular|2016|00-0030085+00-0031235",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2016,
+        "seasonLabel": "2016",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0031235",
+          "name": "Odell Beckham Jr.",
+          "value": 10
+        },
+        "b": {
+          "id": "00-0030085",
+          "name": "Kenny Stills",
+          "value": 9
+        }
+      },
+      {
+        "id": "2026-12-08:mixed:2",
+        "key": "nhl|points|regular|2024|8480069",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2024,
+        "seasonLabel": "2023–24",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8480069",
+          "name": "Cale Makar",
+          "value": 90,
+          "teams": [
+            "COL"
+          ]
+        },
+        "benchmark": 100
+      },
+      {
+        "id": "2026-12-08:mixed:3",
+        "key": "nba|threes|regular|2004|692",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2004,
+        "seasonLabel": "2003–04",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "692",
+          "name": "Michael Redd",
+          "value": 127
+        },
+        "options": [
+          75,
+          105,
+          135
+        ]
+      }
+    ]
+  }
+}

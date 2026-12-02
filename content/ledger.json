@@ -1,0 +1,243 @@
+{
+  "v": 1,
+  "days": {
+    "2026-12-01": {
+      "sha256": "f4d8698e24d4d38443fd40b669bab83efa399a722472e06b27f6798f633572a5",
+      "questions": [
+        {"id":"2026-12-01:nhl:1","key":"nhl|points|regular|2026|8476453","mechanic":"closest","league":"nhl","subjects":["8476453"]},
+        {"id":"2026-12-01:nhl:2","key":"nhl|goals|regular|2018|8477492","mechanic":"line","league":"nhl","subjects":["8477492"]},
+        {"id":"2026-12-01:nhl:3","key":"nhl|assists|regular|2015|8471675+8474161","mechanic":"more","league":"nhl","subjects":["8474161","8471675"]},
+        {"id":"2026-12-01:nba:1","key":"nba|points|regular|2018|3032977+6609","mechanic":"more","league":"nba","subjects":["6609","3032977"]},
+        {"id":"2026-12-01:nba:2","key":"nba|assists|regular|2007|1979","mechanic":"line","league":"nba","subjects":["1979"]},
+        {"id":"2026-12-01:nba:3","key":"nba|threes|regular|2023|2990984","mechanic":"closest","league":"nba","subjects":["2990984"]},
+        {"id":"2026-12-01:nfl:1","key":"nfl|rushing_yards|regular|2014|00-0026796","mechanic":"closest","league":"nfl","subjects":["00-0026796"]},
+        {"id":"2026-12-01:nfl:2","key":"nfl|receiving_tds|regular|2023|00-0031408+00-0036358","mechanic":"more","league":"nfl","subjects":["00-0036358","00-0031408"]},
+        {"id":"2026-12-01:nfl:3","key":"nfl|passing_yards|regular|2016|00-0027973","mechanic":"line","league":"nfl","subjects":["00-0027973"]},
+        {"id":"2026-12-01:mixed:1","key":"nhl|goals|regular|2023|8477939","mechanic":"line","league":"nhl","subjects":["8477939"]},
+        {"id":"2026-12-01:mixed:2","key":"nfl|passing_yards|regular|2018|00-0020531+00-0023459","mechanic":"more","league":"nfl","subjects":["00-0020531","00-0023459"]},
+        {"id":"2026-12-01:mixed:3","key":"nba|points|regular|2010|2760","mechanic":"closest","league":"nba","subjects":["2760"]}
+      ]
+    },
+    "2026-12-02": {
+      "sha256": "a65e8428c60f078ec56696e5d9c6cee66a826a0e240afe7b76c10a708d69b031",
+      "questions": [
+        {"id":"2026-12-02:nhl:1","key":"nhl|assists|regular|2024|8478550","mechanic":"line","league":"nhl","subjects":["8478550"]},
+        {"id":"2026-12-02:nhl:2","key":"nhl|points|regular|2019|8473604+8477493","mechanic":"more","league":"nhl","subjects":["8477493","8473604"]},
+        {"id":"2026-12-02:nhl:3","key":"nhl|goals|regular|2012|8473512","mechanic":"closest","league":"nhl","subjects":["8473512"]},
+        {"id":"2026-12-02:nba:1","key":"nba|threes|regular|2014|3992","mechanic":"line","league":"nba","subjects":["3992"]},
+        {"id":"2026-12-02:nba:2","key":"nba|points|regular|2008|497","mechanic":"closest","league":"nba","subjects":["497"]},
+        {"id":"2026-12-02:nba:3","key":"nba|assists|regular|2023|3195+4396907","mechanic":"more","league":"nba","subjects":["4396907","3195"]},
+        {"id":"2026-12-02:nfl:1","key":"nfl|passing_yards|regular|2013|00-0010346+00-0026498","mechanic":"more","league":"nfl","subjects":["00-0026498","00-0010346"]},
+        {"id":"2026-12-02:nfl:2","key":"nfl|rushing_yards|regular|2021|00-0035657","mechanic":"closest","league":"nfl","subjects":["00-0035657"]},
+        {"id":"2026-12-02:nfl:3","key":"nfl|receiving_tds|regular|2016|00-0026176","mechanic":"line","league":"nfl","subjects":["00-0026176"]},
+        {"id":"2026-12-02:mixed:1","key":"nfl|rushing_yards|regular|2022|00-0034791+00-0035700","mechanic":"more","league":"nfl","subjects":["00-0035700","00-0034791"]},
+        {"id":"2026-12-02:mixed:2","key":"nhl|assists|regular|2013|8467875","mechanic":"line","league":"nhl","subjects":["8467875"]},
+        {"id":"2026-12-02:mixed:3","key":"nba|assists|regular|2018|3012","mechanic":"closest","league":"nba","subjects":["3012"]}
+      ]
+    },
+    "2026-12-03": {
+      "sha256": "a0b8b07ddaf84311aa05c504b6b5ab3aa728a7eae95739fe89fcef09cceb3669",
+      "questions": [
+        {"id":"2026-12-03:nhl:1","key":"nhl|goals|regular|2012|8470621+8471214","mechanic":"more","league":"nhl","subjects":["8471214","8470621"]},
+        {"id":"2026-12-03:nhl:2","key":"nhl|assists|regular|2025|8478398","mechanic":"line","league":"nhl","subjects":["8478398"]},
+        {"id":"2026-12-03:nhl:3","key":"nhl|points|regular|2017|8474141","mechanic":"closest","league":"nhl","subjects":["8474141"]},
+        {"id":"2026-12-03:nba:1","key":"nba|assists|regular|2021|6609","mechanic":"closest","league":"nba","subjects":["6609"]},
+        {"id":"2026-12-03:nba:2","key":"nba|threes|regular|2011|4032+61","mechanic":"more","league":"nba","subjects":["4032","61"]},
+        {"id":"2026-12-03:nba:3","key":"nba|points|regular|2005|366","mechanic":"line","league":"nba","subjects":["366"]},
+        {"id":"2026-12-03:nfl:1","key":"nfl|receiving_tds|regular|2017|00-0030564","mechanic":"closest","league":"nfl","subjects":["00-0030564"]},
+        {"id":"2026-12-03:nfl:2","key":"nfl|passing_yards|regular|2011|00-0023459","mechanic":"line","league":"nfl","subjects":["00-0023459"]},
+        {"id":"2026-12-03:nfl:3","key":"nfl|rushing_yards|regular|2025|00-0032764+00-0038542","mechanic":"more","league":"nfl","subjects":["00-0038542","00-0032764"]},
+        {"id":"2026-12-03:mixed:1","key":"nba|points|regular|2017|4238","mechanic":"line","league":"nba","subjects":["4238"]},
+        {"id":"2026-12-03:mixed:2","key":"nfl|passing_yards|regular|2024|00-0035228","mechanic":"closest","league":"nfl","subjects":["00-0035228"]},
+        {"id":"2026-12-03:mixed:3","key":"nhl|goals|regular|2016|8474157+8476460","mechanic":"more","league":"nhl","subjects":["8476460","8474157"]}
+      ]
+    },
+    "2026-12-04": {
+      "sha256": "bc024fd7b64518742fe523602aa583ea9983c8f916b60961a6c4182c4c4cce20",
+      "questions": [
+        {"id":"2026-12-04:nhl:1","key":"nhl|points|regular|2015|8475793","mechanic":"line","league":"nhl","subjects":["8475793"]},
+        {"id":"2026-12-04:nhl:2","key":"nhl|goals|regular|2022|8476346","mechanic":"closest","league":"nhl","subjects":["8476346"]},
+        {"id":"2026-12-04:nhl:3","key":"nhl|assists|regular|2018|8476453+8478445","mechanic":"more","league":"nhl","subjects":["8478445","8476453"]},
+        {"id":"2026-12-04:nba:1","key":"nba|points|regular|2022|4278073+4432816","mechanic":"more","league":"nba","subjects":["4278073","4432816"]},
+        {"id":"2026-12-04:nba:2","key":"nba|assists|regular|2014|4237","mechanic":"closest","league":"nba","subjects":["4237"]},
+        {"id":"2026-12-04:nba:3","key":"nba|threes|regular|2004|372","mechanic":"line","league":"nba","subjects":["372"]},
+        {"id":"2026-12-04:nfl:1","key":"nfl|rushing_yards|regular|2019|00-0033045","mechanic":"line","league":"nfl","subjects":["00-0033045"]},
+        {"id":"2026-12-04:nfl:2","key":"nfl|receiving_tds|regular|2012|00-0026986+00-0027944","mechanic":"more","league":"nfl","subjects":["00-0027944","00-0026986"]},
+        {"id":"2026-12-04:nfl:3","key":"nfl|passing_yards|regular|2022|00-0033873","mechanic":"closest","league":"nfl","subjects":["00-0033873"]},
+        {"id":"2026-12-04:mixed:1","key":"nhl|assists|regular|2021|8479323","mechanic":"closest","league":"nhl","subjects":["8479323"]},
+        {"id":"2026-12-04:mixed:2","key":"nba|assists|regular|2020|3978+6430","mechanic":"more","league":"nba","subjects":["6430","3978"]},
+        {"id":"2026-12-04:mixed:3","key":"nfl|rushing_yards|regular|2011|00-0026195","mechanic":"line","league":"nfl","subjects":["00-0026195"]}
+      ]
+    },
+    "2026-12-05": {
+      "sha256": "c94be0fa656d836d2e32bdfff0423086e6b3b3c678fd9df95555b19df313d9d3",
+      "questions": [
+        {"id":"2026-12-05:nhl:1","key":"nhl|assists|regular|2012|8466148","mechanic":"closest","league":"nhl","subjects":["8466148"]},
+        {"id":"2026-12-05:nhl:2","key":"nhl|points|regular|2025|8478402+8480018","mechanic":"more","league":"nhl","subjects":["8480018","8478402"]},
+        {"id":"2026-12-05:nhl:3","key":"nhl|goals|regular|2021|8477934","mechanic":"line","league":"nhl","subjects":["8477934"]},
+        {"id":"2026-12-05:nba:1","key":"nba|threes|regular|2024|3975","mechanic":"closest","league":"nba","subjects":["3975"]},
+        {"id":"2026-12-05:nba:2","key":"nba|points|regular|2015|6583","mechanic":"line","league":"nba","subjects":["6583"]},
+        {"id":"2026-12-05:nba:3","key":"nba|assists|regular|2006|1981+974","mechanic":"more","league":"nba","subjects":["974","1981"]},
+        {"id":"2026-12-05:nfl:1","key":"nfl|passing_yards|regular|2018|00-0029604+00-0033106","mechanic":"more","league":"nfl","subjects":["00-0033106","00-0029604"]},
+        {"id":"2026-12-05:nfl:2","key":"nfl|rushing_yards|regular|2014|00-0025399","mechanic":"line","league":"nfl","subjects":["00-0025399"]},
+        {"id":"2026-12-05:nfl:3","key":"nfl|receiving_tds|regular|2023|00-0036963","mechanic":"closest","league":"nfl","subjects":["00-0036963"]},
+        {"id":"2026-12-05:mixed:1","key":"nba|threes|regular|2002|349+429","mechanic":"more","league":"nba","subjects":["349","429"]},
+        {"id":"2026-12-05:mixed:2","key":"nhl|points|regular|2022|8478427","mechanic":"closest","league":"nhl","subjects":["8478427"]},
+        {"id":"2026-12-05:mixed:3","key":"nfl|receiving_tds|regular|2017|00-0027793","mechanic":"line","league":"nfl","subjects":["00-0027793"]}
+      ]
+    },
+    "2026-12-06": {
+      "sha256": "d5d15f565800aab24618f9784f9e287b1e5eab0c52be6eb32d134571526bb556",
+      "questions": [
+        {"id":"2026-12-06:nhl:1","key":"nhl|goals|regular|2016|8471707+8475166","mechanic":"more","league":"nhl","subjects":["8471707","8475166"]},
+        {"id":"2026-12-06:nhl:2","key":"nhl|assists|regular|2022|8475744","mechanic":"closest","league":"nhl","subjects":["8475744"]},
+        {"id":"2026-12-06:nhl:3","key":"nhl|points|regular|2019|8470638","mechanic":"line","league":"nhl","subjects":["8470638"]},
+        {"id":"2026-12-06:nba:1","key":"nba|assists|regular|2024|3934672","mechanic":"line","league":"nba","subjects":["3934672"]},
+        {"id":"2026-12-06:nba:2","key":"nba|threes|regular|2011|2444+841","mechanic":"more","league":"nba","subjects":["841","2444"]},
+        {"id":"2026-12-06:nba:3","key":"nba|points|regular|2006|110","mechanic":"closest","league":"nba","subjects":["110"]},
+        {"id":"2026-12-06:nfl:1","key":"nfl|receiving_tds|regular|2019|00-0034753","mechanic":"line","league":"nfl","subjects":["00-0034753"]},
+        {"id":"2026-12-06:nfl:2","key":"nfl|passing_yards|regular|2015|00-0026143","mechanic":"closest","league":"nfl","subjects":["00-0026143"]},
+        {"id":"2026-12-06:nfl:3","key":"nfl|rushing_yards|regular|2021|00-0032144+00-0035250","mechanic":"more","league":"nfl","subjects":["00-0032144","00-0035250"]},
+        {"id":"2026-12-06:mixed:1","key":"nfl|passing_yards|regular|2024|00-0030565","mechanic":"closest","league":"nfl","subjects":["00-0030565"]},
+        {"id":"2026-12-06:mixed:2","key":"nba|points|regular|2018|3136193","mechanic":"line","league":"nba","subjects":["3136193"]},
+        {"id":"2026-12-06:mixed:3","key":"nhl|goals|regular|2014|8470543+8475784","mechanic":"more","league":"nhl","subjects":["8475784","8470543"]}
+      ]
+    },
+    "2026-12-07": {
+      "sha256": "dfd21b0d6a4d59a69a3b3093119ae703019249ed3c00a062f496305591fa6b1d",
+      "questions": [
+        {"id":"2026-12-07:nhl:1","key":"nhl|points|regular|2013|8467371","mechanic":"closest","league":"nhl","subjects":["8467371"]},
+        {"id":"2026-12-07:nhl:2","key":"nhl|goals|regular|2026|8476460","mechanic":"line","league":"nhl","subjects":["8476460"]},
+        {"id":"2026-12-07:nhl:3","key":"nhl|assists|regular|2021|8474102+8478483","mechanic":"more","league":"nhl","subjects":["8474102","8478483"]},
+        {"id":"2026-12-07:nba:1","key":"nba|points|regular|2026|3917376+3945274","mechanic":"more","league":"nba","subjects":["3945274","3917376"]},
+        {"id":"2026-12-07:nba:2","key":"nba|assists|regular|2014|2798","mechanic":"line","league":"nba","subjects":["2798"]},
+        {"id":"2026-12-07:nba:3","key":"nba|threes|regular|2010|2426","mechanic":"closest","league":"nba","subjects":["2426"]},
+        {"id":"2026-12-07:nfl:1","key":"nfl|rushing_yards|regular|2017|00-0032241","mechanic":"closest","league":"nfl","subjects":["00-0032241"]},
+        {"id":"2026-12-07:nfl:2","key":"nfl|receiving_tds|regular|2013|00-0027874+00-0027902","mechanic":"more","league":"nfl","subjects":["00-0027902","00-0027874"]},
+        {"id":"2026-12-07:nfl:3","key":"nfl|passing_yards|regular|2023|00-0039163","mechanic":"line","league":"nfl","subjects":["00-0039163"]},
+        {"id":"2026-12-07:mixed:1","key":"nhl|assists|regular|2019|8473419","mechanic":"line","league":"nhl","subjects":["8473419"]},
+        {"id":"2026-12-07:mixed:2","key":"nfl|rushing_yards|regular|2015|00-0027029+00-0029615","mechanic":"more","league":"nfl","subjects":["00-0027029","00-0029615"]},
+        {"id":"2026-12-07:mixed:3","key":"nba|assists|regular|2025|6589","mechanic":"closest","league":"nba","subjects":["6589"]}
+      ]
+    },
+    "2026-12-08": {
+      "sha256": "3895d9089b48d6fd2f6a641cb02621e1fb98287277e9a651f5a58c86a759eb6c",
+      "questions": [
+        {"id":"2026-12-08:nhl:1","key":"nhl|assists|regular|2014|8471675","mechanic":"line","league":"nhl","subjects":["8471675"]},
+        {"id":"2026-12-08:nhl:2","key":"nhl|points|regular|2022|8478550+8480027","mechanic":"more","league":"nhl","subjects":["8480027","8478550"]},
+        {"id":"2026-12-08:nhl:3","key":"nhl|goals|regular|2021|8475158","mechanic":"closest","league":"nhl","subjects":["8475158"]},
+        {"id":"2026-12-08:nba:1","key":"nba|threes|regular|2025|3907822","mechanic":"line","league":"nba","subjects":["3907822"]},
+        {"id":"2026-12-08:nba:2","key":"nba|points|regular|2011|996","mechanic":"closest","league":"nba","subjects":["996"]},
+        {"id":"2026-12-08:nba:3","key":"nba|assists|regular|2009|194+63","mechanic":"more","league":"nba","subjects":["63","194"]},
+        {"id":"2026-12-08:nfl:1","key":"nfl|passing_yards|regular|2019|00-0031280+00-0034855","mechanic":"more","league":"nfl","subjects":["00-0034855","00-0031280"]},
+        {"id":"2026-12-08:nfl:2","key":"nfl|rushing_yards|regular|2015|00-0026184","mechanic":"closest","league":"nfl","subjects":["00-0026184"]},
+        {"id":"2026-12-08:nfl:3","key":"nfl|receiving_tds|regular|2021|00-0033908","mechanic":"line","league":"nfl","subjects":["00-0033908"]},
+        {"id":"2026-12-08:mixed:1","key":"nfl|receiving_tds|regular|2016|00-0030085+00-0031235","mechanic":"more","league":"nfl","subjects":["00-0031235","00-0030085"]},
+        {"id":"2026-12-08:mixed:2","key":"nhl|points|regular|2024|8480069","mechanic":"line","league":"nhl","subjects":["8480069"]},
+        {"id":"2026-12-08:mixed:3","key":"nba|threes|regular|2004|692","mechanic":"closest","league":"nba","subjects":["692"]}
+      ]
+    },
+    "2026-12-09": {
+      "sha256": "67547c9d0be944edb6400788d0e7930b5043ac5fa1cc531f33d6040a3b169ba3",
+      "questions": [
+        {"id":"2026-12-09:nhl:1","key":"nhl|goals|regular|2017|8475172+8477956","mechanic":"more","league":"nhl","subjects":["8475172","8477956"]},
+        {"id":"2026-12-09:nhl:2","key":"nhl|assists|regular|2012|8466138","mechanic":"line","league":"nhl","subjects":["8466138"]},
+        {"id":"2026-12-09:nhl:3","key":"nhl|points|regular|2023|8476468","mechanic":"closest","league":"nhl","subjects":["8476468"]},
+        {"id":"2026-12-09:nba:1","key":"nba|assists|regular|2004|1966","mechanic":"closest","league":"nba","subjects":["1966"]},
+        {"id":"2026-12-09:nba:2","key":"nba|threes|regular|2022|2991230+3908809","mechanic":"more","league":"nba","subjects":["2991230","3908809"]},
+        {"id":"2026-12-09:nba:3","key":"nba|points|regular|2017|3136195","mechanic":"line","league":"nba","subjects":["3136195"]},
+        {"id":"2026-12-09:nfl:1","key":"nfl|receiving_tds|regular|2025|00-0034351","mechanic":"closest","league":"nfl","subjects":["00-0034351"]},
+        {"id":"2026-12-09:nfl:2","key":"nfl|passing_yards|regular|2016|00-0029263","mechanic":"line","league":"nfl","subjects":["00-0029263"]},
+        {"id":"2026-12-09:nfl:3","key":"nfl|rushing_yards|regular|2015|00-0025394+00-0029613","mechanic":"more","league":"nfl","subjects":["00-0029613","00-0025394"]},
+        {"id":"2026-12-09:mixed:1","key":"nba|assists|regular|2008|592","mechanic":"line","league":"nba","subjects":["592"]},
+        {"id":"2026-12-09:mixed:2","key":"nfl|rushing_yards|regular|2019|00-0034844","mechanic":"closest","league":"nfl","subjects":["00-0034844"]},
+        {"id":"2026-12-09:mixed:3","key":"nhl|assists|regular|2026|8476453+8477492","mechanic":"more","league":"nhl","subjects":["8477492","8476453"]}
+      ]
+    },
+    "2026-12-10": {
+      "sha256": "7c576db820ce85c415b80e373a5175af8ded2520ccddb2557f7ca4ab1b256885",
+      "questions": [
+        {"id":"2026-12-10:nhl:1","key":"nhl|points|regular|2017|8475765","mechanic":"line","league":"nhl","subjects":["8475765"]},
+        {"id":"2026-12-10:nhl:2","key":"nhl|goals|regular|2015|8475794","mechanic":"closest","league":"nhl","subjects":["8475794"]},
+        {"id":"2026-12-10:nhl:3","key":"nhl|assists|regular|2022|8478420+8478864","mechanic":"more","league":"nhl","subjects":["8478864","8478420"]},
+        {"id":"2026-12-10:nba:1","key":"nba|points|regular|2009|385+662","mechanic":"more","league":"nba","subjects":["662","385"]},
+        {"id":"2026-12-10:nba:2","key":"nba|assists|regular|2022|3907497","mechanic":"closest","league":"nba","subjects":["3907497"]},
+        {"id":"2026-12-10:nba:3","key":"nba|threes|regular|2011|2394","mechanic":"line","league":"nba","subjects":["2394"]},
+        {"id":"2026-12-10:nfl:1","key":"nfl|rushing_yards|regular|2025|00-0036275","mechanic":"line","league":"nfl","subjects":["00-0036275"]},
+        {"id":"2026-12-10:nfl:2","key":"nfl|receiving_tds|regular|2017|00-0028434+00-0029293","mechanic":"more","league":"nfl","subjects":["00-0029293","00-0028434"]},
+        {"id":"2026-12-10:nfl:3","key":"nfl|passing_yards|regular|2015|00-0019596","mechanic":"closest","league":"nfl","subjects":["00-0019596"]},
+        {"id":"2026-12-10:mixed:1","key":"nhl|points|regular|2013|8470595","mechanic":"closest","league":"nhl","subjects":["8470595"]},
+        {"id":"2026-12-10:mixed:2","key":"nba|threes|regular|2013|3992+6606","mechanic":"more","league":"nba","subjects":["6606","3992"]},
+        {"id":"2026-12-10:mixed:3","key":"nfl|receiving_tds|regular|2021|00-0032211","mechanic":"line","league":"nfl","subjects":["00-0032211"]}
+      ]
+    },
+    "2026-12-11": {
+      "sha256": "3df75bfe1ef63789bd011bf82113b99250cdc2c1f4728ca87e56de0ca12da3b3",
+      "questions": [
+        {"id":"2026-12-11:nhl:1","key":"nhl|assists|regular|2020|8478403","mechanic":"closest","league":"nhl","subjects":["8478403"]},
+        {"id":"2026-12-11:nhl:2","key":"nhl|points|regular|2014|8471215+8473994","mechanic":"more","league":"nhl","subjects":["8471215","8473994"]},
+        {"id":"2026-12-11:nhl:3","key":"nhl|goals|regular|2026|8474564","mechanic":"line","league":"nhl","subjects":["8474564"]},
+        {"id":"2026-12-11:nba:1","key":"nba|threes|regular|2006|2011","mechanic":"closest","league":"nba","subjects":["2011"]},
+        {"id":"2026-12-11:nba:2","key":"nba|points|regular|2022|4594268","mechanic":"line","league":"nba","subjects":["4594268"]},
+        {"id":"2026-12-11:nba:3","key":"nba|assists|regular|2011|2779+3468","mechanic":"more","league":"nba","subjects":["2779","3468"]},
+        {"id":"2026-12-11:nfl:1","key":"nfl|passing_yards|regular|2025|00-0039851+00-0039918","mechanic":"more","league":"nfl","subjects":["00-0039851","00-0039918"]},
+        {"id":"2026-12-11:nfl:2","key":"nfl|rushing_yards|regular|2016|00-0029615","mechanic":"line","league":"nfl","subjects":["00-0029615"]},
+        {"id":"2026-12-11:nfl:3","key":"nfl|receiving_tds|regular|2012|00-0024334","mechanic":"closest","league":"nfl","subjects":["00-0024334"]},
+        {"id":"2026-12-11:mixed:1","key":"nba|points|regular|2023|4066259+6442","mechanic":"more","league":"nba","subjects":["4066259","6442"]},
+        {"id":"2026-12-11:mixed:2","key":"nhl|goals|regular|2021|8479337","mechanic":"closest","league":"nhl","subjects":["8479337"]},
+        {"id":"2026-12-11:mixed:3","key":"nfl|passing_yards|regular|2011|00-0026498","mechanic":"line","league":"nfl","subjects":["00-0026498"]}
+      ]
+    },
+    "2026-12-12": {
+      "sha256": "5c9dbb6a5f2bcce80304b814c107c2e6f7f3613e593e36a618f6bb73d2816b31",
+      "questions": [
+        {"id":"2026-12-12:nhl:1","key":"nhl|goals|regular|2017|8470794+8475166","mechanic":"more","league":"nhl","subjects":["8475166","8470794"]},
+        {"id":"2026-12-12:nhl:2","key":"nhl|assists|regular|2012|8471218","mechanic":"closest","league":"nhl","subjects":["8471218"]},
+        {"id":"2026-12-12:nhl:3","key":"nhl|points|regular|2022|8477934","mechanic":"line","league":"nhl","subjects":["8477934"]},
+        {"id":"2026-12-12:nba:1","key":"nba|assists|regular|2006|592","mechanic":"line","league":"nba","subjects":["592"]},
+        {"id":"2026-12-12:nba:2","key":"nba|threes|regular|2019|3024+6475","mechanic":"more","league":"nba","subjects":["3024","6475"]},
+        {"id":"2026-12-12:nba:3","key":"nba|points|regular|2016|6588","mechanic":"closest","league":"nba","subjects":["6588"]},
+        {"id":"2026-12-12:nfl:1","key":"nfl|receiving_tds|regular|2021|00-0036322","mechanic":"line","league":"nfl","subjects":["00-0036322"]},
+        {"id":"2026-12-12:nfl:2","key":"nfl|passing_yards|regular|2016|00-0029668","mechanic":"closest","league":"nfl","subjects":["00-0029668"]},
+        {"id":"2026-12-12:nfl:3","key":"nfl|rushing_yards|regular|2015|00-0024242+00-0026153","mechanic":"more","league":"nfl","subjects":["00-0026153","00-0024242"]},
+        {"id":"2026-12-12:mixed:1","key":"nfl|rushing_yards|regular|2018|00-0033897","mechanic":"closest","league":"nfl","subjects":["00-0033897"]},
+        {"id":"2026-12-12:mixed:2","key":"nba|assists|regular|2010|3195","mechanic":"line","league":"nba","subjects":["3195"]},
+        {"id":"2026-12-12:mixed:3","key":"nhl|assists|regular|2024|8474679+8476346","mechanic":"more","league":"nhl","subjects":["8476346","8474679"]}
+      ]
+    },
+    "2026-12-13": {
+      "sha256": "b5ecef75ed7fca7fb12ce478529b93badce0ef286bb4082cc10bc62ef6a4fead",
+      "questions": [
+        {"id":"2026-12-13:nhl:1","key":"nhl|points|regular|2018|8475791","mechanic":"closest","league":"nhl","subjects":["8475791"]},
+        {"id":"2026-12-13:nhl:2","key":"nhl|goals|regular|2012|8468085","mechanic":"line","league":"nhl","subjects":["8468085"]},
+        {"id":"2026-12-13:nhl:3","key":"nhl|assists|regular|2024|8475692+8477939","mechanic":"more","league":"nhl","subjects":["8477939","8475692"]},
+        {"id":"2026-12-13:nba:1","key":"nba|points|regular|2005|532+9","mechanic":"more","league":"nba","subjects":["9","532"]},
+        {"id":"2026-12-13:nba:2","key":"nba|assists|regular|2023|4396993","mechanic":"line","league":"nba","subjects":["4396993"]},
+        {"id":"2026-12-13:nba:3","key":"nba|threes|regular|2013|2798","mechanic":"closest","league":"nba","subjects":["2798"]},
+        {"id":"2026-12-13:nfl:1","key":"nfl|rushing_yards|regular|2021|00-0035831","mechanic":"closest","league":"nfl","subjects":["00-0035831"]},
+        {"id":"2026-12-13:nfl:2","key":"nfl|receiving_tds|regular|2018|00-0031381+00-0033040","mechanic":"more","league":"nfl","subjects":["00-0031381","00-0033040"]},
+        {"id":"2026-12-13:nfl:3","key":"nfl|passing_yards|regular|2015|00-0029604","mechanic":"line","league":"nfl","subjects":["00-0029604"]},
+        {"id":"2026-12-13:mixed:1","key":"nhl|points|regular|2014|8469455","mechanic":"line","league":"nhl","subjects":["8469455"]},
+        {"id":"2026-12-13:mixed:2","key":"nfl|receiving_tds|regular|2025|00-0036410+00-0038543","mechanic":"more","league":"nfl","subjects":["00-0036410","00-0038543"]},
+        {"id":"2026-12-13:mixed:3","key":"nba|threes|regular|2011|61","mechanic":"closest","league":"nba","subjects":["61"]}
+      ]
+    },
+    "2026-12-14": {
+      "sha256": "f689ce98566c715f47c4d37bb430d035e311331fcbc97572bcd1e5f0b1375fab",
+      "questions": [
+        {"id":"2026-12-14:nhl:1","key":"nhl|assists|regular|2018|8471675","mechanic":"line","league":"nhl","subjects":["8471675"]},
+        {"id":"2026-12-14:nhl:2","key":"nhl|points|regular|2013|8471214+8474141","mechanic":"more","league":"nhl","subjects":["8471214","8474141"]},
+        {"id":"2026-12-14:nhl:3","key":"nhl|goals|regular|2026|8481557","mechanic":"closest","league":"nhl","subjects":["8481557"]},
+        {"id":"2026-12-14:nba:1","key":"nba|threes|regular|2007|974","mechanic":"line","league":"nba","subjects":["974"]},
+        {"id":"2026-12-14:nba:2","key":"nba|points|regular|2020|3032977","mechanic":"closest","league":"nba","subjects":["3032977"]},
+        {"id":"2026-12-14:nba:3","key":"nba|assists|regular|2013|6479+6606","mechanic":"more","league":"nba","subjects":["6479","6606"]},
+        {"id":"2026-12-14:nfl:1","key":"nfl|passing_yards|regular|2022|00-0034857+00-0036355","mechanic":"more","league":"nfl","subjects":["00-0034857","00-0036355"]},
+        {"id":"2026-12-14:nfl:2","key":"nfl|rushing_yards|regular|2020|00-0033553","mechanic":"closest","league":"nfl","subjects":["00-0033553"]},
+        {"id":"2026-12-14:nfl:3","key":"nfl|receiving_tds|regular|2012|00-0027981","mechanic":"line","league":"nfl","subjects":["00-0027981"]},
+        {"id":"2026-12-14:mixed:1","key":"nfl|passing_yards|regular|2014|00-0022942+00-0026143","mechanic":"more","league":"nfl","subjects":["00-0022942","00-0026143"]},
+        {"id":"2026-12-14:mixed:2","key":"nhl|goals|regular|2019|8473419","mechanic":"line","league":"nhl","subjects":["8473419"]},
+        {"id":"2026-12-14:mixed:3","key":"nba|points|regular|2025|3975","mechanic":"closest","league":"nba","subjects":["3975"]}
+      ]
+    }
+  }
+}

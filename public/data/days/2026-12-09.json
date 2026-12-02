@@ -1,0 +1,297 @@
+{
+  "v": 1,
+  "date": "2026-12-09",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-09:nhl:1",
+        "key": "nhl|goals|regular|2017|8475172+8477956",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2017,
+        "seasonLabel": "2016–17",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8475172",
+          "name": "Nazem Kadri",
+          "value": 32,
+          "teams": [
+            "TOR"
+          ]
+        },
+        "b": {
+          "id": "8477956",
+          "name": "David Pastrnak",
+          "value": 34,
+          "teams": [
+            "BOS"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-09:nhl:2",
+        "key": "nhl|assists|regular|2012|8466138",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2012,
+        "seasonLabel": "2011–12",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8466138",
+          "name": "Joe Thornton",
+          "value": 59,
+          "teams": [
+            "SJS"
+          ]
+        },
+        "benchmark": 55
+      },
+      {
+        "id": "2026-12-09:nhl:3",
+        "key": "nhl|points|regular|2023|8476468",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2023,
+        "seasonLabel": "2022–23",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8476468",
+          "name": "J.T. Miller",
+          "value": 82,
+          "teams": [
+            "VAN"
+          ]
+        },
+        "options": [
+          67,
+          83,
+          99
+        ]
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-09:nba:1",
+        "key": "nba|assists|regular|2004|1966",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2004,
+        "seasonLabel": "2003–04",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "1966",
+          "name": "LeBron James",
+          "value": 465
+        },
+        "options": [
+          470,
+          540,
+          610
+        ]
+      },
+      {
+        "id": "2026-12-09:nba:2",
+        "key": "nba|threes|regular|2022|2991230+3908809",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "2991230",
+          "name": "Fred VanVleet",
+          "value": 242
+        },
+        "b": {
+          "id": "3908809",
+          "name": "Donovan Mitchell",
+          "value": 232
+        }
+      },
+      {
+        "id": "2026-12-09:nba:3",
+        "key": "nba|points|regular|2017|3136195",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2017,
+        "seasonLabel": "2016–17",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "3136195",
+          "name": "Karl-Anthony Towns",
+          "value": 2061
+        },
+        "benchmark": 1800
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-09:nfl:1",
+        "key": "nfl|receiving_tds|regular|2025|00-0034351",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2025,
+        "seasonLabel": "2025",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0034351",
+          "name": "Dallas Goedert",
+          "value": 11
+        },
+        "options": [
+          11,
+          14,
+          17
+        ]
+      },
+      {
+        "id": "2026-12-09:nfl:2",
+        "key": "nfl|passing_yards|regular|2016|00-0029263",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2016,
+        "seasonLabel": "2016",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0029263",
+          "name": "Russell Wilson",
+          "value": 4219
+        },
+        "benchmark": 4500
+      },
+      {
+        "id": "2026-12-09:nfl:3",
+        "key": "nfl|rushing_yards|regular|2015|00-0025394+00-0029613",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2015,
+        "seasonLabel": "2015",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0029613",
+          "name": "Doug Martin",
+          "value": 1402
+        },
+        "b": {
+          "id": "00-0025394",
+          "name": "Adrian Peterson",
+          "value": 1485
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-09:mixed:1",
+        "key": "nba|assists|regular|2008|592",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2008,
+        "seasonLabel": "2007–08",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "592",
+          "name": "Steve Nash",
+          "value": 898
+        },
+        "benchmark": 950
+      },
+      {
+        "id": "2026-12-09:mixed:2",
+        "key": "nfl|rushing_yards|regular|2019|00-0034844",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2019,
+        "seasonLabel": "2019",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0034844",
+          "name": "Saquon Barkley",
+          "value": 1003
+        },
+        "options": [
+          625,
+          800,
+          975
+        ]
+      },
+      {
+        "id": "2026-12-09:mixed:3",
+        "key": "nhl|assists|regular|2026|8476453+8477492",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2026,
+        "seasonLabel": "2025–26",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8477492",
+          "name": "Nathan MacKinnon",
+          "value": 74,
+          "teams": [
+            "COL"
+          ]
+        },
+        "b": {
+          "id": "8476453",
+          "name": "Nikita Kucherov",
+          "value": 86,
+          "teams": [
+            "TBL"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "v": 1,
+  "date": "2026-12-13",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-13:nhl:1",
+        "key": "nhl|points|regular|2018|8475791",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2018,
+        "seasonLabel": "2017–18",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8475791",
+          "name": "Taylor Hall",
+          "value": 93,
+          "teams": [
+            "NJD"
+          ]
+        },
+        "options": [
+          67,
+          81,
+          95
+        ]
+      },
+      {
+        "id": "2026-12-13:nhl:2",
+        "key": "nhl|goals|regular|2012|8468085",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2012,
+        "seasonLabel": "2011–12",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8468085",
+          "name": "Radim Vrbata",
+          "value": 35,
+          "teams": [
+            "PHX"
+          ]
+        },
+        "benchmark": 30
+      },
+      {
+        "id": "2026-12-13:nhl:3",
+        "key": "nhl|assists|regular|2024|8475692+8477939",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2024,
+        "seasonLabel": "2023–24",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8477939",
+          "name": "William Nylander",
+          "value": 58,
+          "teams": [
+            "TOR"
+          ]
+        },
+        "b": {
+          "id": "8475692",
+          "name": "Mats Zuccarello",
+          "value": 51,
+          "teams": [
+            "MIN"
+          ]
+        }
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-13:nba:1",
+        "key": "nba|points|regular|2005|532+9",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2005,
+        "seasonLabel": "2004–05",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "9",
+          "name": "Ray Allen",
+          "value": 1867
+        },
+        "b": {
+          "id": "532",
+          "name": "Tracy McGrady",
+          "value": 2003
+        }
+      },
+      {
+        "id": "2026-12-13:nba:2",
+        "key": "nba|assists|regular|2023|4396993",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2023,
+        "seasonLabel": "2022–23",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "4396993",
+          "name": "Tyrese Haliburton",
+          "value": 585
+        },
+        "benchmark": 525
+      },
+      {
+        "id": "2026-12-13:nba:3",
+        "key": "nba|threes|regular|2013|2798",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2013,
+        "seasonLabel": "2012–13",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "2798",
+          "name": "Deron Williams",
+          "value": 169
+        },
+        "options": [
+          135,
+          165,
+          195
+        ]
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-13:nfl:1",
+        "key": "nfl|rushing_yards|regular|2021|00-0035831",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2021,
+        "seasonLabel": "2021",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0035831",
+          "name": "James Robinson",
+          "value": 767
+        },
+        "options": [
+          750,
+          850,
+          950
+        ]
+      },
+      {
+        "id": "2026-12-13:nfl:2",
+        "key": "nfl|receiving_tds|regular|2018|00-0031381+00-0033040",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2018,
+        "seasonLabel": "2018",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0031381",
+          "name": "Davante Adams",
+          "value": 13
+        },
+        "b": {
+          "id": "00-0033040",
+          "name": "Tyreek Hill",
+          "value": 12
+        }
+      },
+      {
+        "id": "2026-12-13:nfl:3",
+        "key": "nfl|passing_yards|regular|2015|00-0029604",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2015,
+        "seasonLabel": "2015",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0029604",
+          "name": "Kirk Cousins",
+          "value": 4166
+        },
+        "benchmark": 4700
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-13:mixed:1",
+        "key": "nhl|points|regular|2014|8469455",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2014,
+        "seasonLabel": "2013–14",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8469455",
+          "name": "Jason Spezza",
+          "value": 66,
+          "teams": [
+            "OTT"
+          ]
+        },
+        "benchmark": 70
+      },
+      {
+        "id": "2026-12-13:mixed:2",
+        "key": "nfl|receiving_tds|regular|2025|00-0036410+00-0038543",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2025,
+        "seasonLabel": "2025",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0036410",
+          "name": "Tee Higgins",
+          "value": 11
+        },
+        "b": {
+          "id": "00-0038543",
+          "name": "Jaxon Smith-Njigba",
+          "value": 10
+        }
+      },
+      {
+        "id": "2026-12-13:mixed:3",
+        "key": "nba|threes|regular|2011|61",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2011,
+        "seasonLabel": "2010–11",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "61",
+          "name": "Mike Bibby",
+          "value": 153,
+          "combined": true
+        },
+        "options": [
+          85,
+          120,
+          155
+        ]
+      }
+    ]
+  }
+}

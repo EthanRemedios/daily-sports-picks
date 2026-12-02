@@ -1,0 +1,295 @@
+{
+  "v": 1,
+  "date": "2026-12-05",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-05:nhl:1",
+        "key": "nhl|assists|regular|2012|8466148",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2012,
+        "seasonLabel": "2011–12",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8466148",
+          "name": "Marian Hossa",
+          "value": 48,
+          "teams": [
+            "CHI"
+          ]
+        },
+        "options": [
+          38,
+          49,
+          60
+        ]
+      },
+      {
+        "id": "2026-12-05:nhl:2",
+        "key": "nhl|points|regular|2025|8478402+8480018",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2025,
+        "seasonLabel": "2024–25",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8480018",
+          "name": "Nick Suzuki",
+          "value": 89,
+          "teams": [
+            "MTL"
+          ]
+        },
+        "b": {
+          "id": "8478402",
+          "name": "Connor McDavid",
+          "value": 100,
+          "teams": [
+            "EDM"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-05:nhl:3",
+        "key": "nhl|goals|regular|2021|8477934",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2021,
+        "seasonLabel": "2020–21",
+        "seasonNote": "56 games per team",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8477934",
+          "name": "Leon Draisaitl",
+          "value": 31,
+          "teams": [
+            "EDM"
+          ]
+        },
+        "benchmark": 25
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-05:nba:1",
+        "key": "nba|threes|regular|2024|3975",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2024,
+        "seasonLabel": "2023–24",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "3975",
+          "name": "Stephen Curry",
+          "value": 357
+        },
+        "options": [
+          350,
+          395,
+          440
+        ]
+      },
+      {
+        "id": "2026-12-05:nba:2",
+        "key": "nba|points|regular|2015|6583",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2015,
+        "seasonLabel": "2014–15",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "6583",
+          "name": "Anthony Davis",
+          "value": 1656
+        },
+        "benchmark": 1800
+      },
+      {
+        "id": "2026-12-05:nba:3",
+        "key": "nba|assists|regular|2006|1981+974",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2006,
+        "seasonLabel": "2005–06",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "974",
+          "name": "Gilbert Arenas",
+          "value": 484
+        },
+        "b": {
+          "id": "1981",
+          "name": "Kirk Hinrich",
+          "value": 514
+        }
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-05:nfl:1",
+        "key": "nfl|passing_yards|regular|2018|00-0029604+00-0033106",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2018,
+        "seasonLabel": "2018",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0033106",
+          "name": "Jared Goff",
+          "value": 4688
+        },
+        "b": {
+          "id": "00-0029604",
+          "name": "Kirk Cousins",
+          "value": 4298
+        }
+      },
+      {
+        "id": "2026-12-05:nfl:2",
+        "key": "nfl|rushing_yards|regular|2014|00-0025399",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2014,
+        "seasonLabel": "2014",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0025399",
+          "name": "Marshawn Lynch",
+          "value": 1306
+        },
+        "benchmark": 1350
+      },
+      {
+        "id": "2026-12-05:nfl:3",
+        "key": "nfl|receiving_tds|regular|2023|00-0036963",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2023,
+        "seasonLabel": "2023",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0036963",
+          "name": "Amon-Ra St. Brown",
+          "value": 10
+        },
+        "options": [
+          5,
+          8,
+          11
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-05:mixed:1",
+        "key": "nba|threes|regular|2002|349+429",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2002,
+        "seasonLabel": "2001–02",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "349",
+          "name": "Allan Houston",
+          "value": 136
+        },
+        "b": {
+          "id": "429",
+          "name": "Jason Kidd",
+          "value": 117
+        }
+      },
+      {
+        "id": "2026-12-05:mixed:2",
+        "key": "nhl|points|regular|2022|8478427",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8478427",
+          "name": "Sebastian Aho",
+          "value": 81,
+          "teams": [
+            "CAR"
+          ]
+        },
+        "options": [
+          80,
+          92,
+          104
+        ]
+      },
+      {
+        "id": "2026-12-05:mixed:3",
+        "key": "nfl|receiving_tds|regular|2017|00-0027793",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2017,
+        "seasonLabel": "2017",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0027793",
+          "name": "Antonio Brown",
+          "value": 9
+        },
+        "benchmark": 7
+      }
+    ]
+  }
+}

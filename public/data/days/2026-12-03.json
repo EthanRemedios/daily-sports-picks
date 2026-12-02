@@ -1,0 +1,299 @@
+{
+  "v": 1,
+  "date": "2026-12-03",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-03:nhl:1",
+        "key": "nhl|goals|regular|2012|8470621+8471214",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2012,
+        "seasonLabel": "2011–12",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8471214",
+          "name": "Alex Ovechkin",
+          "value": 38,
+          "teams": [
+            "WSH"
+          ]
+        },
+        "b": {
+          "id": "8470621",
+          "name": "Corey Perry",
+          "value": 37,
+          "teams": [
+            "ANA"
+          ]
+        }
+      },
+      {
+        "id": "2026-12-03:nhl:2",
+        "key": "nhl|assists|regular|2025|8478398",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2025,
+        "seasonLabel": "2024–25",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8478398",
+          "name": "Kyle Connor",
+          "value": 56,
+          "teams": [
+            "WPG"
+          ]
+        },
+        "benchmark": 50
+      },
+      {
+        "id": "2026-12-03:nhl:3",
+        "key": "nhl|points|regular|2017|8474141",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2017,
+        "seasonLabel": "2016–17",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8474141",
+          "name": "Patrick Kane",
+          "value": 89,
+          "teams": [
+            "CHI"
+          ]
+        },
+        "options": [
+          70,
+          87,
+          104
+        ]
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-03:nba:1",
+        "key": "nba|assists|regular|2021|6609",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2021,
+        "seasonLabel": "2020–21",
+        "seasonNote": "72 games per team",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "6609",
+          "name": "Khris Middleton",
+          "value": 370
+        },
+        "options": [
+          370,
+          430,
+          490
+        ]
+      },
+      {
+        "id": "2026-12-03:nba:2",
+        "key": "nba|threes|regular|2011|4032+61",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2011,
+        "seasonLabel": "2010–11",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "4032",
+          "name": "Wesley Matthews",
+          "value": 154
+        },
+        "b": {
+          "id": "61",
+          "name": "Mike Bibby",
+          "value": 153,
+          "combined": true
+        }
+      },
+      {
+        "id": "2026-12-03:nba:3",
+        "key": "nba|points|regular|2005|366",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2005,
+        "seasonLabel": "2004–05",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "366",
+          "name": "Allen Iverson",
+          "value": 2302
+        },
+        "benchmark": 2200
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-03:nfl:1",
+        "key": "nfl|receiving_tds|regular|2017|00-0030564",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2017,
+        "seasonLabel": "2017",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0030564",
+          "name": "DeAndre Hopkins",
+          "value": 13
+        },
+        "options": [
+          7,
+          12,
+          17
+        ]
+      },
+      {
+        "id": "2026-12-03:nfl:2",
+        "key": "nfl|passing_yards|regular|2011|00-0023459",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2011,
+        "seasonLabel": "2011",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0023459",
+          "name": "Aaron Rodgers",
+          "value": 4636
+        },
+        "benchmark": 5200
+      },
+      {
+        "id": "2026-12-03:nfl:3",
+        "key": "nfl|rushing_yards|regular|2025|00-0032764+00-0038542",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2025,
+        "seasonLabel": "2025",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0038542",
+          "name": "Bijan Robinson",
+          "value": 1478
+        },
+        "b": {
+          "id": "00-0032764",
+          "name": "Derrick Henry",
+          "value": 1595
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-03:mixed:1",
+        "key": "nba|points|regular|2017|4238",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2017,
+        "seasonLabel": "2016–17",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "4238",
+          "name": "Eric Bledsoe",
+          "value": 1390
+        },
+        "benchmark": 1550
+      },
+      {
+        "id": "2026-12-03:mixed:2",
+        "key": "nfl|passing_yards|regular|2024|00-0035228",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2024,
+        "seasonLabel": "2024",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0035228",
+          "name": "Kyler Murray",
+          "value": 3851
+        },
+        "options": [
+          3150,
+          3500,
+          3850
+        ]
+      },
+      {
+        "id": "2026-12-03:mixed:3",
+        "key": "nhl|goals|regular|2016|8474157+8476460",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2016,
+        "seasonLabel": "2015–16",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8476460",
+          "name": "Mark Scheifele",
+          "value": 29,
+          "teams": [
+            "WPG"
+          ]
+        },
+        "b": {
+          "id": "8474157",
+          "name": "Max Pacioretty",
+          "value": 30,
+          "teams": [
+            "MTL"
+          ]
+        }
+      }
+    ]
+  }
+}

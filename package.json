@@ -1,0 +1,33 @@
+{
+  "name": "daily-sports-picks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first daily sports trivia. Static site, prebuilt question data, no backend.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "serve": "node scripts/serve.mjs dist 4173",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "check": "npm run test && npm run test:e2e",
+    "content:import": "tsx scripts/import.ts",
+    "content:preview": "tsx scripts/generate.ts --dry-run",
+    "content:append": "tsx scripts/generate.ts",
+    "content:validate": "tsx scripts/validate.ts",
+    "content:verify-sources": "tsx scripts/verify-sources.ts",
+    "preview:single": "node scripts/single-file.mjs dist daily-sports-picks-preview.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

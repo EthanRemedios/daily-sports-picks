@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- content-security-policy -->
+    <title>Daily Sports Picks</title>
+    <meta
+      name="description"
+      content="A one-minute daily sports trivia game. Four rounds, three questions each, from real NHL, NBA and NFL season totals. Share your score with the group chat."
+    />
+    <meta property="og:title" content="Daily Sports Picks" />
+    <meta property="og:description" content="Four rounds, three questions each. New lineup every day. Can you beat the group chat?" />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E8EDF1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D2137" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#app">Skip to the game</a>
+
+    <div class="shell">
+      <main id="app" tabindex="-1">
+        <p class="boot">Loading today’s lineup…</p>
+      </main>
+
+      <noscript>
+        <p class="boot">Daily Sports Picks needs JavaScript to deal the questions and keep score. Turn it on and reload.</p>
+      </noscript>
+
+      <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+      <footer class="foot">
+        <details class="how" id="how">
+          <summary>How it works</summary>
+          <div class="how__body">
+            <h2>Playing</h2>
+            <p>
+              Pick a round. Each one has three questions, you get one answer per question, and every correct answer is
+              worth one point. When you finish, share your score and the link. The link opens the same three questions
+              for anyone.
+            </p>
+            <ul>
+              <li><strong>Who had more?</strong> Two players, one stat, one season. Pick the higher total.</li>
+              <li>
+                <strong>Higher or lower?</strong> One player and a benchmark, which is a round number set near the real
+                total and never equal to it.
+              </li>
+              <li><strong>Closest guess.</strong> Three numbers. Pick the one nearest the real total.</li>
+            </ul>
+            <p>
+              Every number is a full regular-season total. A player traded during a season carries his combined total
+              for that season.
+            </p>
+
+            <h2>A new lineup every day</h2>
+            <p>
+              Lineups change at 00:00 UTC and everyone gets the same questions for the same date. Earlier lineups stay
+              open, and old links keep working.
+            </p>
+
+            <h2>Nothing is saved</h2>
+            <p>
+              There are no accounts, cookies, ads or trackers, and the page stores nothing on your device. Your progress
+              lives in this tab only. Reloading starts the round again with the same questions.
+            </p>
+
+            <h2>Keyboard</h2>
+            <p>
+              On a lineup, press <kbd>1</kbd> to <kbd>4</kbd> to start a round. In a round, press <kbd>1</kbd>,
+              <kbd>2</kbd> or <kbd>3</kbd> to answer, then <kbd>Enter</kbd> or <kbd>N</kbd> for the next question.
+            </p>
+
+            <h2>Where the numbers come from</h2>
+            <ul>
+              <li>
+                NHL:
+                <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores" target="_blank" rel="noopener noreferrer">fastRhockey player box scores</a>
+                from SportsDataverse (MIT license), built from NHL game data. Season totals are added up here from each
+                skater’s regular-season games.
+              </li>
+              <li>
+                NBA:
+                <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats" target="_blank" rel="noopener noreferrer">hoopR player season stats</a>
+                from SportsDataverse (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), built from ESPN data. Totals are used as published.
+              </li>
+              <li>
+                NFL:
+                <a href="https://github.com/nflverse/nflverse-data/releases/tag/stats_player" target="_blank" rel="noopener noreferrer">nflverse player stats</a>
+                (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Totals are used as published.
+              </li>
+            </ul>
+            <p>
+              Typefaces: League Gothic and Libre Franklin, both under the SIL Open Font License.
+              <a href="./licenses.txt">Full notices and licenses</a>.
+            </p>
+          </div>
+        </details>
+        <p class="foot__note">
+          Daily Sports Picks is an independent game. It is not affiliated with or endorsed by the NHL, the NBA, the NFL
+          or any team.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { expect, test } from '@playwright/test';
+import { askLine } from '../../src/copy';
+import { formatDayLong, formatDayShort } from '../../src/shared/dates';
+import { NOW, TODAY, index, playRound, questionsOf } from './helpers';
+
+/**
+ * `npm run preview:single` packs the build and its published days into one
+ * HTML file for demos. It must play exactly like the hosted site, opened
+ * straight from disk with no server at all.
+ */
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+test.describe('single-file preview copy', () => {
+  let file = '';
+
+  test.beforeAll(() => {
+    file = join(mkdtempSync(join(tmpdir(), 'dsp-single-')), 'preview.html');
+    execFileSync('node', [join(ROOT, 'scripts', 'single-file.mjs'), join(ROOT, 'dist'), file], { stdio: 'pipe' });
+  });
+
+  test('is one file with every published day inside and no references to other local files', () => {
+    const html = readFileSync(file, 'utf8');
+    for (const day of index.days) expect(html).toContain(`data/days/${day}.json`);
+    expect(html).not.toMatch(/(src|href)="\.\//);
+    expect(html).not.toMatch(/url\((?!data:)/); // fonts travel inside the file
+    expect(html).not.toContain('Content-Security-Policy');
+    const hosts = new Set([...html.matchAll(/(?:src|href)="https?:\/\/([^/"]+)/g)].map((match) => match[1]));
+    expect([...hosts].sort()).toEqual(['creativecommons.org', 'fonts.googleapis.com', 'github.com']);
+  });
+
+  test('plays from disk with no server: lineup, a full round, the result and the archive', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => requests.push(request.url()));
+    await page.route(/^https?:\/\//, (route) => route.abort()); // fonts are optional; nothing else may be needed
+    await page.clock.install({ time: new Date(NOW) });
+    await page.goto(pathToFileURL(file).href);
+
+    await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(TODAY));
+    await expect(page.locator('.tiles a.tile')).toHaveCount(4);
+    await page.locator('.tile[data-round="mixed"]').tap();
+    const questions = questionsOf(TODAY, 'mixed');
+    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
+    await playRound(page, questions, [true, true, false]);
+    await expect(page.locator('.result')).toHaveAttribute('data-score', '2');
+    await expect(page.locator('.share__text')).toHaveValue(new RegExp(`Daily Sports Picks: Mixed\\n${formatDayShort(TODAY)}\\n🟩🟩⬛ 2/3\\n.*day=${TODAY}&round=mixed$`));
+
+    await page.locator('.bar .back').tap();
+    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('You got 2 of 3');
+    await page.getByRole('link', { name: 'Earlier lineups' }).tap();
+    await expect(page.locator('.days__link')).toHaveCount(3);
+
+    // nothing but the page itself and the optional font stylesheet was asked for
+    const outside = requests.filter((url) => !url.startsWith('file:'));
+    expect(outside.every((url) => url.startsWith('https://fonts.googleapis.com/')), outside.join('\n')).toBe(true);
+    expect(requests.filter((url) => url.startsWith('file:'))).toHaveLength(1);
+  });
+});

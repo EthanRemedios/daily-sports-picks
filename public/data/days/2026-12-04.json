@@ -1,0 +1,296 @@
+{
+  "v": 1,
+  "date": "2026-12-04",
+  "sources": {
+    "fastrhockey-nhl-player-box": {
+      "name": "fastRhockey",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores",
+      "license": "MIT"
+    },
+    "hoopr-nba-player-season-stats": {
+      "name": "hoopR",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_season_stats",
+      "license": "CC BY 4.0"
+    },
+    "nflverse-stats-player": {
+      "name": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_player",
+      "license": "CC BY 4.0"
+    }
+  },
+  "rounds": {
+    "nhl": [
+      {
+        "id": "2026-12-04:nhl:1",
+        "key": "nhl|points|regular|2015|8475793",
+        "league": "nhl",
+        "stat": "points",
+        "unit": "points",
+        "season": 2015,
+        "seasonLabel": "2014–15",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "line",
+        "subject": {
+          "id": "8475793",
+          "name": "Ryan Johansen",
+          "value": 71,
+          "teams": [
+            "CBJ"
+          ]
+        },
+        "benchmark": 65
+      },
+      {
+        "id": "2026-12-04:nhl:2",
+        "key": "nhl|goals|regular|2022|8476346",
+        "league": "nhl",
+        "stat": "goals",
+        "unit": "goals",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8476346",
+          "name": "Johnny Gaudreau",
+          "value": 40,
+          "teams": [
+            "CGY"
+          ]
+        },
+        "options": [
+          39,
+          47,
+          55
+        ]
+      },
+      {
+        "id": "2026-12-04:nhl:3",
+        "key": "nhl|assists|regular|2018|8476453+8478445",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2018,
+        "seasonLabel": "2017–18",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "more",
+        "a": {
+          "id": "8478445",
+          "name": "Mathew Barzal",
+          "value": 63,
+          "teams": [
+            "NYI"
+          ]
+        },
+        "b": {
+          "id": "8476453",
+          "name": "Nikita Kucherov",
+          "value": 61,
+          "teams": [
+            "TBL"
+          ]
+        }
+      }
+    ],
+    "nba": [
+      {
+        "id": "2026-12-04:nba:1",
+        "key": "nba|points|regular|2022|4278073+4432816",
+        "league": "nba",
+        "stat": "points",
+        "unit": "points",
+        "season": 2022,
+        "seasonLabel": "2021–22",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "4278073",
+          "name": "Shai Gilgeous-Alexander",
+          "value": 1371
+        },
+        "b": {
+          "id": "4432816",
+          "name": "LaMelo Ball",
+          "value": 1508
+        }
+      },
+      {
+        "id": "2026-12-04:nba:2",
+        "key": "nba|assists|regular|2014|4237",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2014,
+        "seasonLabel": "2013–14",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "closest",
+        "subject": {
+          "id": "4237",
+          "name": "John Wall",
+          "value": 721
+        },
+        "options": [
+          470,
+          580,
+          690
+        ]
+      },
+      {
+        "id": "2026-12-04:nba:3",
+        "key": "nba|threes|regular|2004|372",
+        "league": "nba",
+        "stat": "threes",
+        "unit": "threes",
+        "season": 2004,
+        "seasonLabel": "2003–04",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "line",
+        "subject": {
+          "id": "372",
+          "name": "Jim Jackson",
+          "value": 162
+        },
+        "benchmark": 180
+      }
+    ],
+    "nfl": [
+      {
+        "id": "2026-12-04:nfl:1",
+        "key": "nfl|rushing_yards|regular|2019|00-0033045",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2019,
+        "seasonLabel": "2019",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0033045",
+          "name": "Ezekiel Elliott",
+          "value": 1357
+        },
+        "benchmark": 1500
+      },
+      {
+        "id": "2026-12-04:nfl:2",
+        "key": "nfl|receiving_tds|regular|2012|00-0026986+00-0027944",
+        "league": "nfl",
+        "stat": "receiving_tds",
+        "unit": "touchdowns",
+        "season": 2012,
+        "seasonLabel": "2012",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "more",
+        "a": {
+          "id": "00-0027944",
+          "name": "Julio Jones",
+          "value": 10
+        },
+        "b": {
+          "id": "00-0026986",
+          "name": "Michael Crabtree",
+          "value": 9
+        }
+      },
+      {
+        "id": "2026-12-04:nfl:3",
+        "key": "nfl|passing_yards|regular|2022|00-0033873",
+        "league": "nfl",
+        "stat": "passing_yards",
+        "unit": "yards",
+        "season": 2022,
+        "seasonLabel": "2022",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "closest",
+        "subject": {
+          "id": "00-0033873",
+          "name": "Patrick Mahomes",
+          "value": 5250
+        },
+        "options": [
+          4350,
+          4800,
+          5250
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "id": "2026-12-04:mixed:1",
+        "key": "nhl|assists|regular|2021|8479323",
+        "league": "nhl",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2021,
+        "seasonLabel": "2020–21",
+        "seasonNote": "56 games per team",
+        "scope": "regular",
+        "source": "fastrhockey-nhl-player-box",
+        "mechanic": "closest",
+        "subject": {
+          "id": "8479323",
+          "name": "Adam Fox",
+          "value": 42,
+          "teams": [
+            "NYR"
+          ]
+        },
+        "options": [
+          32,
+          40,
+          48
+        ]
+      },
+      {
+        "id": "2026-12-04:mixed:2",
+        "key": "nba|assists|regular|2020|3978+6430",
+        "league": "nba",
+        "stat": "assists",
+        "unit": "assists",
+        "season": 2020,
+        "seasonLabel": "2019–20",
+        "seasonNote": "shortened season",
+        "scope": "regular",
+        "source": "hoopr-nba-player-season-stats",
+        "mechanic": "more",
+        "a": {
+          "id": "6430",
+          "name": "Jimmy Butler III",
+          "value": 350
+        },
+        "b": {
+          "id": "3978",
+          "name": "DeMar DeRozan",
+          "value": 380
+        }
+      },
+      {
+        "id": "2026-12-04:mixed:3",
+        "key": "nfl|rushing_yards|regular|2011|00-0026195",
+        "league": "nfl",
+        "stat": "rushing_yards",
+        "unit": "yards",
+        "season": 2011,
+        "seasonLabel": "2011",
+        "scope": "regular",
+        "source": "nflverse-stats-player",
+        "mechanic": "line",
+        "subject": {
+          "id": "00-0026195",
+          "name": "Ray Rice",
+          "value": 1364
+        },
+        "benchmark": 1200
+      }
+    ]
+  }
+}

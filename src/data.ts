@@ -1,0 +1,88 @@
+import { ROUNDS } from './shared/catalog';
+import { isDay } from './shared/dates';
+import type { DayIndex, DayManifest } from './shared/types';
+
+/**
+ * The browser only ever downloads two kinds of data file: the index of
+ * published days (a short list of dates) and the single day being played.
+ * Both live next to the page and are plain static JSON.
+ */
+
+const DATA_BASE = 'data/';
+
+export class LoadError extends Error {
+  constructor(
+    message: string,
+    readonly missing: boolean,
+  ) {
+    super(message);
+    this.name = 'LoadError';
+  }
+}
+
+async function getJson(path: string, revalidate: boolean): Promise<unknown> {
+  let response: Response;
+  try {
+    // A relative address: the browser resolves it next to the page, wherever the site is hosted.
+    // The index changes when a batch is appended, so always revalidate it.
+    // Day files never change, so the normal cache is right for them.
+    response = await fetch(DATA_BASE + path, { cache: revalidate ? 'no-cache' : 'default', credentials: 'omit' });
+  } catch {
+    throw new LoadError('The connection dropped before the lineup loaded.', false);
+  }
+  if (response.status === 404) throw new LoadError('That file is not published.', true);
+  if (!response.ok) throw new LoadError(`The server answered ${response.status}.`, false);
+  try {
+    return (await response.json()) as unknown;
+  } catch {
+    throw new LoadError('The lineup file could not be read.', false);
+  }
+}
+
+let indexRequest: Promise<DayIndex> | null = null;
+const dayRequests = new Map<string, Promise<DayManifest>>();
+
+export function loadIndex(): Promise<DayIndex> {
+  if (!indexRequest) {
+    indexRequest = getJson('index.json', true).then((raw) => {
+      const index = raw as Partial<DayIndex>;
+      if (index.v !== 1 || !Array.isArray(index.days) || !index.days.every(isDay)) {
+        throw new LoadError('The list of published days could not be read.', false);
+      }
+      return { v: 1, days: [...index.days].sort() } satisfies DayIndex;
+    });
+    // A failed load should be retried on the next attempt, not cached.
+    indexRequest.catch(() => {
+      indexRequest = null;
+    });
+  }
+  return indexRequest;
+}
+
+export function loadDay(day: string): Promise<DayManifest> {
+  let request = dayRequests.get(day);
+  if (!request) {
+    request = getJson(`days/${day}.json`, false).then((raw) => {
+      const manifest = raw as Partial<DayManifest>;
+      const rounds = manifest.rounds;
+      const complete =
+        manifest.v === 1 &&
+        manifest.date === day &&
+        rounds !== undefined &&
+        ROUNDS.every((round) => Array.isArray(rounds[round]) && rounds[round].length > 0);
+      if (!complete) throw new LoadError('The lineup file could not be read.', false);
+      return manifest as DayManifest;
+    });
+    request.catch(() => {
+      dayRequests.delete(day);
+    });
+    dayRequests.set(day, request);
+  }
+  return request;
+}
+
+/** Forget everything fetched. Used by "Try again". */
+export function resetData(): void {
+  indexRequest = null;
+  dayRequests.clear();
+}
