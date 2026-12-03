@@ -59,6 +59,23 @@ export interface GamesBundle {
   nameplate: NameplateSet;
 }
 
+/**
+ * How a list is built. The defaults are the original lists (all three leagues,
+ * every season on file, a full cycle or an error). A daily pick (one league,
+ * the last few seasons) narrows `leagues`, builds from fewer facts and may end
+ * short: a thin slice of the records cannot always fill a whole cycle, and a
+ * shorter list simply comes round sooner.
+ */
+export interface ListOptions {
+  leagues?: readonly League[];
+  /** Stop at the first day that cannot be built, instead of failing, once at least this many days are built. */
+  shortAfter?: number;
+}
+
+function shortOk(options: ListOptions, built: number): boolean {
+  return options.shortAfter !== undefined && built >= options.shortAfter;
+}
+
 /** A player is fair game for a tile or a card when a casual fan could know the name. */
 export const FAMILIAR = 0.6;
 
@@ -123,12 +140,14 @@ function rotated<T>(items: readonly T[], by: number): T[] {
   return [...items.slice(shift), ...items.slice(0, shift)];
 }
 
-export function buildCuts(facts: FactStore, pool: Pool, id: string, seed: string): CutsSet {
+export function buildCuts(facts: FactStore, pool: Pool, id: string, seed: string, options: ListOptions = {}): CutsSet {
+  const leagues = options.leagues ?? LEAGUES;
+  if (leagues.length === 1) return buildLeagueCuts(facts, pool, id, seed, leagues[0] as League);
   const names = {} as Record<League, string[]>;
   const boards: CutsBoard[] = [];
-  const order = {} as Record<League, number[]>;
+  const order = {} as Record<string, number[]>;
 
-  for (const league of LEAGUES) {
+  for (const league of leagues) {
     const own = [...new Set(facts.records.filter((record) => record.league === league).map((record) => record.player))].sort(byText);
     names[league] = own;
     const at = new Map(own.map((name, i) => [name, i]));
@@ -166,6 +185,41 @@ export function buildCuts(facts: FactStore, pool: Pool, id: string, seed: string
 }
 
 /**
+ * Deep Cuts for one league: three boards a day, one per stat, each from a
+ * different season where it can be. Each stat's list runs through every
+ * usable season before any comes back.
+ */
+function buildLeagueCuts(facts: FactStore, pool: Pool, id: string, seed: string, league: League): CutsSet {
+  const own = [...new Set(facts.records.filter((record) => record.league === league).map((record) => record.player))].sort(byText);
+  const at = new Map(own.map((name, i) => [name, i]));
+  const boards: CutsBoard[] = [];
+  const order: Record<string, number[]> = {};
+  const seasons = pool.seasons.get(league) ?? [];
+  const base = shuffled(seasons, rngFor(seed, id, 'cuts', league));
+  STATS[league].forEach((stat, j) => {
+    const usable: number[] = [];
+    for (const season of rotated(base, Math.round((j * base.length) / STATS[league].length))) {
+      const rows = seasonRows(pool, league, stat.key, season);
+      if (!boardIsWhole(rows.map((row) => row.value))) continue;
+      const first = rows[0] as FactRecord;
+      boards.push({
+        league,
+        stat: stat.key,
+        season,
+        seasonLabel: first.seasonLabel,
+        ...(first.seasonNote ? { seasonNote: first.seasonNote } : {}),
+        source: first.source,
+        rows: rows.map((row) => [at.get(row.player) as number, row.value]),
+      });
+      usable.push(boards.length - 1);
+    }
+    if (usable.length === 0) throw new Error(`Deep Cuts: no usable ${league.toUpperCase()} ${stat.key} season in this range.`);
+    order[stat.key] = usable;
+  });
+  return { v: 1, id, sources: sourceRefs(facts), names: { [league]: own } as Record<League, string[]>, boards, order };
+}
+
+/**
  * The season leaderboards Deep Cuts can show on the day at `offset`: the board
  * whose turn it is in each league, and the stand-ins that take over when that
  * board would touch the day's four rounds.
@@ -173,9 +227,9 @@ export function buildCuts(facts: FactStore, pool: Pool, id: string, seed: string
 export function cutsBoardsOn(cuts: CutsSet, offset: number): Set<string> {
   const half = Math.floor(GAME_CYCLE / 2);
   const out = new Set<string>();
-  for (const league of LEAGUES) {
+  for (const list of Object.values(cuts.order)) {
     for (const step of [0, half, half + 1, half + 2]) {
-      const board = cuts.boards[cuts.order[league][(offset + step) % GAME_CYCLE] as number] as CutsBoard;
+      const board = cuts.boards[list[(offset + step) % list.length] as number] as CutsBoard;
       out.add(boardKey(board.league, board.stat, board.season));
     }
   }
@@ -206,21 +260,21 @@ function isSorted(values: readonly number[]): boolean {
 }
 
 /** Which league and stat the puzzle at a place in the list is about. Blind Rank and Bust never share a league on a day. */
-export function rankSubject(offset: number): { league: League; stat: string } {
-  const league = LEAGUES[offset % LEAGUES.length] as League;
-  return { league, stat: STATS[league][Math.floor(offset / LEAGUES.length) % 3]!.key };
+export function rankSubject(offset: number, leagues: readonly League[] = LEAGUES): { league: League; stat: string } {
+  const league = leagues[offset % leagues.length] as League;
+  return { league, stat: STATS[league][Math.floor(offset / leagues.length) % 3]!.key };
 }
 
-export function bustSubject(offset: number): { league: League; stat: string } {
-  const league = LEAGUES[(offset + 1) % LEAGUES.length] as League;
-  return { league, stat: STATS[league][(Math.floor(offset / LEAGUES.length) + 1) % 3]!.key };
+export function bustSubject(offset: number, leagues: readonly League[] = LEAGUES): { league: League; stat: string } {
+  const league = leagues[(offset + 1) % leagues.length] as League;
+  return { league, stat: STATS[league][(Math.floor(offset / leagues.length) + 1) % 3]!.key };
 }
 
-export function buildRank(pool: Pool, id: string, seed: string, cuts: CutsSet): RankSet {
+export function buildRank(pool: Pool, id: string, seed: string, cuts: CutsSet, options: ListOptions = {}): RankSet {
   const used = new Set<string>();
   const puzzles: RankPuzzle[] = [];
   for (let day = 0; day < GAME_CYCLE; day += 1) {
-    const { league, stat } = rankSubject(day);
+    const { league, stat } = rankSubject(day, options.leagues);
     const avoid = cutsBoardsOn(cuts, day);
     const records = familiarRecords(pool, league, stat, (record) => used.has(recordKey(record)) || avoid.has(boardKey(league, stat, record.season)));
     let picked: FactRecord[] | null = null;
@@ -241,6 +295,7 @@ export function buildRank(pool: Pool, id: string, seed: string, cuts: CutsSet): 
       }
       if (hand.length === RANK_CARDS) picked = hand;
     }
+    if (!picked && shortOk(options, puzzles.length)) break;
     if (!picked) throw new Error(`Blind Rank: not enough ${league.toUpperCase()} ${stat} totals for day ${day + 1} of ${GAME_CYCLE}. Import more seasons or keep more players per season.`);
     for (const record of picked) used.add(recordKey(record));
     // Dealt in a shuffled order that is never simply the answer.
@@ -251,11 +306,11 @@ export function buildRank(pool: Pool, id: string, seed: string, cuts: CutsSet): 
   return { v: 1, id, sources: sourceRefs(pool.store), puzzles };
 }
 
-export function buildBust(pool: Pool, id: string, seed: string, cuts: CutsSet): BustSet {
+export function buildBust(pool: Pool, id: string, seed: string, cuts: CutsSet, options: ListOptions = {}): BustSet {
   const used = new Set<string>();
   const puzzles: BustPuzzle[] = [];
   for (let day = 0; day < GAME_CYCLE; day += 1) {
-    const { league, stat } = bustSubject(day);
+    const { league, stat } = bustSubject(day, options.leagues);
     const avoid = cutsBoardsOn(cuts, day);
     const records = familiarRecords(pool, league, stat, (record) => used.has(recordKey(record)) || avoid.has(boardKey(league, stat, record.season)));
     let puzzle: BustPuzzle | null = null;
@@ -281,6 +336,7 @@ export function buildBust(pool: Pool, id: string, seed: string, cuts: CutsSet): 
       const candidate: BustPuzzle = { league, stat, source: (deck[0] as FactRecord).source, target, cards: deck.map(cardOf) };
       if (bestBust(candidate) === target) puzzle = candidate;
     }
+    if (!puzzle && shortOk(options, puzzles.length)) break;
     if (!puzzle) throw new Error(`Bust: not enough ${league.toUpperCase()} ${stat} totals for day ${day + 1} of ${GAME_CYCLE}. Import more seasons or keep more players per season.`);
     for (const record of deck) used.add(recordKey(record));
     puzzles.push(puzzle);
@@ -399,7 +455,7 @@ export function squadWorld(facts: FactStore, pool: Pool = new Pool(facts)): Squa
     pool,
     people: peopleOf(facts, pool),
     leaders: seasonLeaders(facts),
-    since: Object.fromEntries(LEAGUES.map((league) => [league, firstSeasonLabel(facts, league)])) as Record<League, string>,
+    since: Object.fromEntries(LEAGUES.filter((league) => facts.records.some((record) => record.league === league)).map((league) => [league, firstSeasonLabel(facts, league)])) as Record<League, string>,
     members: new Map(),
   };
 }
@@ -696,16 +752,18 @@ export function squadProblems(puzzle: SquadPuzzle, world: SquadWorld): string[] 
   return problems;
 }
 
-export function buildSquads(facts: FactStore, pool: Pool, id: string, seed: string, cuts: CutsSet): SquadSet {
+export function buildSquads(facts: FactStore, pool: Pool, id: string, seed: string, cuts: CutsSet, options: ListOptions = {}): SquadSet {
   const world = squadWorld(facts, pool);
-  const scoped = new Map(SQUAD_SCOPES.map((scope) => [scope, categoriesFor(scope, world)] as const));
+  // One league: every grid is that league's. All three: the leagues in turn, and a mixed grid.
+  const scopes: ReadonlyArray<League | 'mixed'> = options.leagues && options.leagues.length === 1 ? options.leagues : SQUAD_SCOPES;
+  const scoped = new Map(scopes.map((scope) => [scope, categoriesFor(scope, world)] as const));
   const ruleUses = new Map<string, number>();
   const tileUses = new Map<string, number>();
   const foursomes = new Set<string>();
   const puzzles: SquadPuzzle[] = [];
 
   for (let day = 0; day < GAME_CYCLE; day += 1) {
-    const scope = squadScope(day);
+    const scope = scopes[day % scopes.length] as League | 'mixed';
     const { categories } = scoped.get(scope) as { tiles: Person[]; categories: Category[] };
     const avoid = cutsBoardsOn(cuts, day);
     let made: SquadPuzzle | null = null;
@@ -793,6 +851,7 @@ export function buildSquads(facts: FactStore, pool: Pool, id: string, seed: stri
       if (puzzle.groups.some((group) => foursomes.has(`${ruleKey(group.rule)}|${group.members.join('|')}`))) continue;
       if (squadProblems(puzzle, world).length === 0) made = puzzle;
     }
+    if (!made && shortOk(options, puzzles.length)) break;
     if (!made) throw new Error(`Squads: could not build a fair grid for day ${day + 1} of ${GAME_CYCLE} (${scope}).`);
     for (const group of made.groups) {
       ruleUses.set(`${made.scope}|${ruleKey(group.rule)}`, (ruleUses.get(`${made.scope}|${ruleKey(group.rule)}`) ?? 0) + 1);
@@ -807,8 +866,8 @@ export function buildSquads(facts: FactStore, pool: Pool, id: string, seed: stri
 // ---------------------------------------------------------------- Nameplate
 
 /** Which league the nameplate at a place in the list comes from. */
-export function nameplateLeague(offset: number): League {
-  return LEAGUES[(offset + 2) % LEAGUES.length] as League;
+export function nameplateLeague(offset: number, leagues: readonly League[] = LEAGUES): League {
+  return leagues[(offset + 2) % leagues.length] as League;
 }
 
 /**
@@ -831,22 +890,36 @@ export function mysteryPlacesNear(offset: number, mysteryCount: number): number[
   return [...out].sort((x, y) => x - y);
 }
 
-export function buildNameplate(facts: FactStore, id: string, seed: string, mystery: MysterySet): NameplateSet {
-  const leaders = seasonLeaders(facts);
-  const perLeague = Math.ceil(GAME_CYCLE / LEAGUES.length);
+export function buildNameplate(facts: FactStore, id: string, seed: string, mystery: MysterySet, options: ListOptions & { clues?: FactStore } = {}): NameplateSet {
+  const leagues = options.leagues ?? LEAGUES;
+  // Clues describe the whole career on file, even when the player was chosen from a few seasons.
+  const clueFacts = options.clues ?? facts;
+  const leaders = seasonLeaders(clueFacts);
+  const careers = new Map<string, FactRecord[]>();
+  if (options.clues) {
+    for (const record of clueFacts.records) {
+      const ref = playerRef(record.league, record.playerId);
+      const list = careers.get(ref);
+      if (list) list.push(record);
+      else careers.set(ref, [record]);
+    }
+    for (const list of careers.values()) list.sort((x, y) => x.season - y.season);
+  }
+  const perLeague = Math.ceil(GAME_CYCLE / leagues.length);
   const chosen = new Map<number, NameplateEntry>();
   // No two nameplates in the list share a spelling, so a repeat is never a giveaway.
   const spellings = new Set<string>();
 
-  for (const league of LEAGUES) {
+  for (const league of leagues) {
     const order = mystery.leagues[league].players.map((player) => player.id);
     const everyone = knownPlayers(facts, league);
     const known = everyone
       .slice(0, MYSTERY_PLAYERS + perLeague)
       // A surname that fits the tiles, and a name only one player in the league has.
       .filter((player) => plateAnswer(player.name) !== null && everyone.filter((other) => other.name === player.name).length === 1);
-    const offsets = Array.from({ length: GAME_CYCLE }, (_, offset) => offset).filter((offset) => nameplateLeague(offset) === league);
+    const offsets = Array.from({ length: GAME_CYCLE }, (_, offset) => offset).filter((offset) => nameplateLeague(offset, leagues) === league);
     let placed: Map<number, string> | null = null;
+    let fullest = new Map<number, string>();
     for (let attempt = 0; attempt < 500 && !placed; attempt += 1) {
       const rng = rngFor(seed, id, 'nameplate', league, attempt);
       const open = shuffled(known, rng);
@@ -861,28 +934,35 @@ export function buildNameplate(facts: FactStore, id: string, seed: string, myste
         answers.add(plateAnswer(player.name) as string);
       }
       if (trial.size === offsets.length) placed = trial;
+      else if (trial.size > fullest.size) fullest = trial;
     }
+    if (!placed && options.shortAfter !== undefined) placed = fullest;
     if (!placed) throw new Error(`Nameplate: not enough well-known ${league.toUpperCase()} players with a surname of 4 to 8 letters.`);
     for (const [offset, playerId] of placed) {
       const player = known.find((entry) => entry.id === playerId) as (typeof known)[number];
-      chosen.set(offset, { ...mysteryPlayer(league, player.id, player.records, leaders), league, answer: plateAnswer(player.name) as string });
+      const career = careers.get(playerRef(league, player.id)) ?? player.records;
+      chosen.set(offset, { ...mysteryPlayer(league, player.id, career, leaders), league, answer: plateAnswer(player.name) as string });
       spellings.add(plateAnswer(player.name) as string);
     }
   }
-  return { v: 1, id, sources: sourceRefs(facts), entries: Array.from({ length: GAME_CYCLE }, (_, offset) => chosen.get(offset) as NameplateEntry) };
+  // The list runs up to the first day that could not be filled.
+  const entries: NameplateEntry[] = [];
+  for (let offset = 0; offset < GAME_CYCLE && chosen.has(offset); offset += 1) entries.push(chosen.get(offset) as NameplateEntry);
+  if (entries.length < GAME_CYCLE && !shortOk(options, entries.length)) throw new Error(`Nameplate: only ${entries.length} days could be filled.`);
+  return { v: 1, id, sources: sourceRefs(clueFacts), entries };
 }
 
 // ------------------------------------------------------------------ bundle
 
-export function buildGames(facts: FactStore, id: string, seed: string, mystery: MysterySet): GamesBundle {
+export function buildGames(facts: FactStore, id: string, seed: string, mystery: MysterySet, options: ListOptions & { clues?: FactStore } = {}): GamesBundle {
   const pool = new Pool(facts);
-  const cuts = buildCuts(facts, pool, id, seed);
+  const cuts = buildCuts(facts, pool, id, seed, options);
   return {
     cuts,
-    squads: buildSquads(facts, pool, id, seed, cuts),
-    rank: buildRank(pool, id, seed, cuts),
-    bust: buildBust(pool, id, seed, cuts),
-    nameplate: buildNameplate(facts, id, seed, mystery),
+    squads: buildSquads(facts, pool, id, seed, cuts, options),
+    rank: buildRank(pool, id, seed, cuts, options),
+    bust: buildBust(pool, id, seed, cuts, options),
+    nameplate: buildNameplate(facts, id, seed, mystery, options),
   };
 }
 
@@ -891,8 +971,8 @@ export function serializeGames(bundle: GamesBundle): Record<keyof GamesBundle, s
   const lines = (items: unknown[], indent: string): string => items.map((item) => `${indent}${JSON.stringify(item)}`).join(',\n');
   const head = (id: string, sources?: unknown): string => `{\n  "v": 1,\n  "id": ${JSON.stringify(id)},${sources ? `\n  "sources": ${JSON.stringify(sources)},` : ''}`;
   const { cuts, squads, rank, bust, nameplate } = bundle;
-  const names = LEAGUES.map((league) => `    ${JSON.stringify(league)}: ${JSON.stringify(cuts.names[league])}`).join(',\n');
-  const order = LEAGUES.map((league) => `    ${JSON.stringify(league)}: ${JSON.stringify(cuts.order[league])}`).join(',\n');
+  const names = Object.entries(cuts.names).map(([league, list]) => `    ${JSON.stringify(league)}: ${JSON.stringify(list)}`).join(',\n');
+  const order = Object.entries(cuts.order).map(([slot, list]) => `    ${JSON.stringify(slot)}: ${JSON.stringify(list)}`).join(',\n');
   return {
     cuts: `${head(cuts.id, cuts.sources)}\n  "names": {\n${names}\n  },\n  "boards": [\n${lines(cuts.boards, '    ')}\n  ],\n  "order": {\n${order}\n  }\n}\n`,
     squads: `${head(squads.id)}\n  "puzzles": [\n${lines(squads.puzzles, '    ')}\n  ]\n}\n`,

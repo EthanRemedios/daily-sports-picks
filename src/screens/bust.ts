@@ -2,13 +2,15 @@ import { record, takeNews } from '../celebrate';
 import { h } from '../dom';
 import { burst, counted, replay } from '../fx';
 import { bestLine, bustCard, bustOver, bustPassesLeft, bustPuzzle, bustScore, bustTier, bustTotal, isBust, newBust, passCard, saveBust, stopBust, takeCard, type BustSaved } from '../modes/bust';
-import type { DayShown } from '../modes/daily';
-import { modeChallengeUrl } from '../router';
+import { dayShown } from '../modes/daily';
+import { dailyChallengeUrl } from '../router';
 import { LEAGUE_INFO, statInfo } from '../shared/catalog';
 import { formatDayCompact, formatDayShort } from '../shared/dates';
 import { formatNumber, formatUnits } from '../shared/format';
 import { BUST_PASSES, bestBust, type BustSet, type StatCard } from '../shared/games';
-import { bustShareText } from '../share';
+import { bustShareText, taggedShare } from '../share';
+import { pickTag, pickedId, type Pick } from '../shared/picks';
+import { pickBar } from '../views/pick';
 import { icon, mark } from '../sprites';
 import { store } from '../store';
 import { lineupLink, newsBanner, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
@@ -21,13 +23,18 @@ function seasonOf(card: StatCard): string {
 }
 
 /** A target and eight cards, played like blackjack: hit, pass, and stand before you go over. */
-export function openBust(stage: Stage, set: BustSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
+export function openBust(stage: Stage, set: BustSet, from: string, day: string, pick: Pick, focus: boolean): Screen {
+  // Nothing else on the site is tied to a day's puzzles any more, so nothing has to step aside.
+  const shown = dayShown(null);
+  /** Results and progress are kept per pick: each pick is its own puzzle. */
+  const id = pickedId('bust', pick);
+  const tag = pickTag(pick);
   const puzzle = bustPuzzle(set, day, from, shown);
-  const game = newBust(day, puzzle, store.state<BustSaved>(day, 'bust'));
+  const game = newBust(day, puzzle, store.state<BustSaved>(day, id));
   const stat = statInfo(puzzle.league, puzzle.stat);
   const league = LEAGUE_INFO[puzzle.league].name;
-  const title = `Bust, ${formatDayShort(day)}`;
-  const where = `Bust, ${formatDayCompact(day)}`;
+  const title = `Bust${tag ? ` (${tag})` : ''}, ${formatDayShort(day)}`;
+  const where = `Bust${tag ? ` · ${tag}` : ''}, ${formatDayCompact(day)}`;
   const target = formatNumber(puzzle.target);
   /** The total before the latest move, so the meter can grow from it. Null when nothing just happened. */
   let before: number | null = null;
@@ -35,8 +42,8 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
   let moved = false;
 
   function keep(): void {
-    store.saveState(day, 'bust', saveBust(game));
-    if (bustOver(game)) record(day, 'bust', bustScore(game), puzzle.target, stage.today);
+    store.saveState(day, id, saveBust(game));
+    if (bustOver(game)) record(day, id, bustScore(game), puzzle.target, stage.today);
   }
 
   function after(card: StatCard, took: boolean): void {
@@ -143,6 +150,7 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
       'section',
       { class: 'bust', 'data-mode': 'bust', 'data-day': day, 'data-card': game.moves.length + 1, 'data-total': total },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('bust', day, pick),
       h('div', { class: 'hud' }, h('p', { class: 'hud__count' }, icon('card', { scale: 2 }), 'Card ', h('strong', { class: 'hud__number' }, String(game.moves.length + 1)), ` of ${puzzle.cards.length}`), h('p', { class: 'hud__note' }, passes === 1 ? '1 pass left' : `${passes} passes left`)),
       h(
         'article',
@@ -188,12 +196,13 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
     const taken = game.moves.filter((move) => move === 'take').length;
     const line = bestLine(puzzle).map((index) => puzzle.cards[index] as StatCard);
     const unseen = puzzle.cards.slice(game.moves.length);
-    const text = bustShareText(day, formatNumber(total), target, taken, bust, modeChallengeUrl(stage.app.pageUrl(), 'bust', day));
+    const text = bustShareText(day, formatNumber(total), target, taken, bust, dailyChallengeUrl(stage.app.pageUrl(), 'bust', day, pick));
     const perfect = !bust && total === best;
     return h(
       'section',
       { class: 'result result--bust', 'data-mode': 'bust', 'data-day': day, 'data-score': bustScore(game), 'data-bust': String(bust) },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('bust', day, pick),
       h(
         'article',
         { class: 'sheet sheet--result sheet--bust' },
@@ -201,7 +210,7 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
         h('p', { class: `verdict verdict--${bust ? 'miss' : 'hit'}` }, h('span', { class: 'verdict__mark' }, mark(bust ? 'cross' : 'check', 3)), h('span', { class: 'verdict__text' }, bust ? 'Bust' : perfect ? 'Blackjack' : 'You stood')),
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__number score__number--small' }, `${formatNumber(total)} of ${target}`)),
         tierBadge(bustTier(game)),
-        newsBanner(takeNews(day, 'bust'), { best: false }),
+        newsBanner(takeNews(day, id), { best: false }),
         h('p', { class: 'score__line' }, bust ? `${formatUnits(total - puzzle.target, stat)} over. A bust scores nothing.` : perfect ? 'Right on the number, not one to spare.' : `${formatUnits(short, stat)} short.`),
         meter(),
         log(),
@@ -221,7 +230,7 @@ export function openBust(stage: Stage, set: BustSet, from: string, day: string, 
               showName(`A perfect game: ${line.map((card) => `${card.name} (${formatNumber(card.value)})`).join(' + ')} = ${formatNumber(best)}.`),
             ),
         sourceLine(set.sources[puzzle.source]),
-        shareBox(text),
+        shareBox(taggedShare(text, tag)),
       ),
       dailyShelf(day, stage.today, 'bust'),
     );

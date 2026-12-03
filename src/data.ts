@@ -1,6 +1,8 @@
 import { ROUNDS } from './shared/catalog';
 import { isDay } from './shared/dates';
 import type { ExtrasFile } from './shared/extras';
+import type { GameFile } from './shared/games';
+import { isPickLeague, isPickSpan, type DailyIndex } from './shared/picks';
 import type { DayIndex, DayManifest } from './shared/types';
 
 /**
@@ -106,9 +108,52 @@ export function loadExtras<T extends { v: number; id: string }>(id: string, file
   return request;
 }
 
+let dailyIndexRequest: Promise<DailyIndex> | null = null;
+
+/** The published versions of the daily-game lists. A site without them gets an empty list. */
+export function loadDailyIndex(): Promise<DailyIndex> {
+  if (!dailyIndexRequest) {
+    dailyIndexRequest = getJson('daily/index.json', true)
+      .then((raw) => {
+        const index = raw as Partial<DailyIndex>;
+        const versions = Array.isArray(index.versions) ? index.versions.filter((ref) => typeof ref?.id === 'string' && /^[a-z0-9]{1,8}$/.test(ref.id) && isDay(ref?.from)) : [];
+        return { v: 1, versions } satisfies DailyIndex;
+      })
+      .catch((error: unknown) => {
+        if (error instanceof LoadError && error.missing) return { v: 1, versions: [] } satisfies DailyIndex;
+        throw error;
+      });
+    dailyIndexRequest.catch(() => {
+      dailyIndexRequest = null;
+    });
+  }
+  return dailyIndexRequest;
+}
+
+/** One daily game's list for one pick ("nhl-5"). */
+export function loadDaily<T extends { v: number; id: string }>(id: string, game: GameFile, key: string): Promise<T> {
+  const [league, span] = key.split('-');
+  if (!isPickLeague(league) || !isPickSpan(span)) return Promise.reject(new LoadError('That pick is not published.', true));
+  const path = `daily/${id}/${game}/${key}.json`;
+  let request = extrasRequests.get(path) as Promise<T> | undefined;
+  if (!request) {
+    request = getJson(path, false).then((raw) => {
+      const data = raw as Partial<T>;
+      if (data.v !== 1 || data.id !== id) throw new LoadError('The game file could not be read.', false);
+      return data as T;
+    });
+    request.catch(() => {
+      extrasRequests.delete(path);
+    });
+    extrasRequests.set(path, request);
+  }
+  return request;
+}
+
 /** Forget everything fetched. Used by "Try again". */
 export function resetData(): void {
   indexRequest = null;
+  dailyIndexRequest = null;
   dayRequests.clear();
   extrasRequests.clear();
 }

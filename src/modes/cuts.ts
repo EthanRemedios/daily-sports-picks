@@ -1,4 +1,3 @@
-import { LEAGUES, type League } from '../shared/catalog';
 import { boardKey, dailyPick, judgeCut, type CutsBoard, type CutsOutcome, type CutsSet } from '../shared/games';
 import type { DayShown } from './daily';
 import { TIERS, type Tier } from './tiers';
@@ -26,10 +25,10 @@ export interface CutsSaved {
   revealed: boolean;
 }
 
-/** The day's three boards. A board that would show a leaderboard the day's four rounds draw on steps aside. */
+/** The day's three boards: one per league, or for a single-league pick one per stat. */
 export function cutsBoards(set: CutsSet, day: string, from: string, shown: DayShown): CutsBoard[] {
-  return LEAGUES.map((league: League) => {
-    const list = set.order[league].map((at) => set.boards[at] as CutsBoard);
+  return Object.values(set.order).map((order) => {
+    const list = order.map((at) => set.boards[at] as CutsBoard);
     return dailyPick(list, day, from, (board) => shown.boards.has(boardKey(board.league, board.stat, board.season)));
   });
 }

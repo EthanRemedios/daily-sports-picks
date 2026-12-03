@@ -4,10 +4,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { askLine } from '../../src/copy';
 import { formatDayLong, formatDayShort } from '../../src/shared/dates';
 import { EXTRAS_FILES } from '../../src/shared/extras';
-import { MIXED_PICKS, NOW, TODAY, index, playRound, questionsOf, tab } from './helpers';
+import { NOW, TODAY, index, tab } from './helpers';
 
 /**
  * `npm run preview:single` packs the build and its published days into one
@@ -43,16 +42,17 @@ test.describe('single-file preview copy', () => {
     await page.goto(pathToFileURL(file).href);
 
     await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(TODAY));
-    await expect(page.locator('.tiles a.tile')).toHaveCount(4);
-    await page.locator('.tile[data-round="mixed"]').tap();
-    const questions = questionsOf(TODAY, 'mixed');
-    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
-    await playRound(page, questions, MIXED_PICKS);
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
-    await expect(page.locator('.share__text')).toHaveValue(new RegExp(`Daily Sports Picks: Mixed\\n${formatDayShort(TODAY)}\\n🟩⬛🟩🟩⬛ 3/5\\n.*day=${TODAY}&round=mixed$`));
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
+    await page.locator('.mode[data-mode="rank"]').tap();
+    for (let slot = 1; slot <= 5; slot += 1) await page.locator(`.slot--open[data-slot="${slot}"]`).click();
+    await expect(page.locator('.result--rank')).toBeVisible();
+    await expect(page.locator('.share__text')).toHaveValue(new RegExp(`^The Daily Tally: Blind Rank\\n${formatDayShort(TODAY)}\\n`));
+    // a pick is a different list, and it is inside the file too
+    await page.locator('.pickbar [data-pick="league:nfl"]').tap();
+    await expect(page.locator('.rank')).toHaveAttribute('data-placed', '0');
 
     await page.locator('.bar .back').tap();
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText('You got 3 of 5');
+    await expect(page.locator('.mode[data-mode="rank"]')).toContainText('NFL');
     await page.getByRole('link', { name: 'Earlier lineups' }).tap();
     await expect(page.locator('.days__link')).toHaveCount(3);
 

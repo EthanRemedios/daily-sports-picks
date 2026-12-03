@@ -3,6 +3,7 @@ import { allPacksProgress } from '../modes/packs';
 import { MODE_NAME, type DailyModeId } from '../router';
 import { LEAGUES, LEAGUE_INFO, QUESTIONS_PER_ROUND, ROUNDS, ROUND_NAME } from '../shared/catalog';
 import { formatDayShort } from '../shared/dates';
+import { ALL_PICKS, pickTag, pickedId } from '../shared/picks';
 import { flicker, icon } from '../sprites';
 import { BLITZ_SECONDS } from '../modes/blitz';
 import { roundRecord } from '../state';
@@ -58,10 +59,14 @@ export function recordsView(options: RecordsOptions): HTMLElement {
     const own = totals[roundRecord(round)];
     return own ? [row(ROUND_NAME[round], `${plays(own.played)} · average ${average(own)} of ${QUESTIONS_PER_ROUND} · ${own.perfect} perfect`)] : [];
   });
-  const games = (['cuts', 'squads', 'rank', 'bust', 'nameplate'] as const).flatMap((mode) => {
-    const own = totals[mode];
-    return own ? [row(MODE_NAME[mode], gameLine(mode, own))] : [];
-  });
+  // One row per game and pick played: each pick is its own puzzle, so its bests are its own.
+  const games = (['cuts', 'squads', 'rank', 'bust', 'nameplate'] as const).flatMap((mode) =>
+    ALL_PICKS.flatMap((pick) => {
+      const own = totals[pickedId(mode, pick)];
+      const tag = pickTag(pick);
+      return own ? [row(tag ? `${MODE_NAME[mode]} · ${tag}` : MODE_NAME[mode], gameLine(mode, own))] : [];
+    }),
+  );
   const special = totals.special ? [row('Daily special', `${plays(totals.special.played)} · average ${average(totals.special)} of ${QUESTIONS_PER_ROUND} · ${totals.special.perfect} perfect`)] : [];
   const mystery = LEAGUES.flatMap((league) => {
     const own = totals[`mystery:${league}`];
@@ -166,9 +171,9 @@ export function recordsView(options: RecordsOptions): HTMLElement {
           );
         }),
       ),
-      h('p', { class: 'note' }, 'A day counts when you finish any of its rounds or games on its own date. Days turn over at 00:00 UTC.'),
+      h('p', { class: 'note' }, 'A day counts when you finish any of its games on its own date. Days turn over at 00:00 UTC.'),
       nothing ? h('p', { class: 'records__empty' }, 'Nothing played yet. Your results will collect here.') : null,
-      rounds.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily rounds') : null,
+      rounds.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily rounds (retired)') : null,
       rounds.length > 0 ? h('ul', { class: 'ledger' }, ...rounds) : null,
       games.length + special.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily games') : null,
       games.length + special.length > 0 ? h('ul', { class: 'ledger' }, ...games, ...special) : null,

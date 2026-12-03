@@ -71,8 +71,11 @@ export interface CutsSet {
   /** Every name that can be typed, per league, sorted. Board rows point into these lists. */
   names: Record<League, string[]>;
   boards: CutsBoard[];
-  /** The daily order per league: GAME_CYCLE indexes into `boards`. */
-  order: Record<League, number[]>;
+  /**
+   * The boards in turn, one list per board shown each day: one per league, or
+   * for a single-league pick one per stat. Keys are in the order shown.
+   */
+  order: Record<string, number[]>;
 }
 
 /** A board is the top ten, plus anyone tied with tenth. */

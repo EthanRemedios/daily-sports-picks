@@ -2,13 +2,15 @@ import { record, takeNews } from '../celebrate';
 import { h, srOnly } from '../dom';
 import { burst, replay } from '../fx';
 import { CUTS_BEST, advanceCut, cutsAt, cutsBoards, cutsOver, cutsPoints, cutsResult, cutsScore, cutsTier, newCuts, pickCut, saveCuts, type CutsResult, type CutsSaved } from '../modes/cuts';
-import type { DayShown } from '../modes/daily';
-import { modeChallengeUrl } from '../router';
+import { dayShown } from '../modes/daily';
+import { dailyChallengeUrl } from '../router';
 import { LEAGUE_INFO, leaderNoun, seasonContext, statInfo, type League } from '../shared/catalog';
 import { formatDayCompact, formatDayShort } from '../shared/dates';
 import { formatNumber, ordinal } from '../shared/format';
 import { onBoard, type CutsBoard, type CutsSet } from '../shared/games';
-import { cutsShareText } from '../share';
+import { cutsShareText, taggedShare } from '../share';
+import { pickTag, pickedId, type Pick } from '../shared/picks';
+import { pickBar } from '../views/pick';
 import { icon, mark } from '../sprites';
 import { store } from '../store';
 import { lineupLink, newsBanner, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
@@ -41,17 +43,22 @@ function detailLine(board: CutsBoard, names: readonly string[], pick: number | n
 }
 
 /** Three leaderboards a day. Name anyone on each; the deeper the cut, the more it is worth. */
-export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
-  const game = newCuts(day, cutsBoards(set, day, from, shown), store.state<CutsSaved>(day, 'cuts'));
-  const title = `Deep Cuts, ${formatDayShort(day)}`;
-  const where = `Deep Cuts, ${formatDayCompact(day)}`;
+export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, pick: Pick, focus: boolean): Screen {
+  // Nothing else on the site is tied to a day's puzzles any more, so nothing has to step aside.
+  const shown = dayShown(null);
+  /** Results and progress are kept per pick: each pick is its own puzzle. */
+  const id = pickedId('cuts', pick);
+  const tag = pickTag(pick);
+  const game = newCuts(day, cutsBoards(set, day, from, shown), store.state<CutsSaved>(day, id));
+  const title = `Deep Cuts${tag ? ` (${tag})` : ''}, ${formatDayShort(day)}`;
+  const where = `Deep Cuts${tag ? ` · ${tag}` : ''}, ${formatDayCompact(day)}`;
 
   function keep(): void {
-    store.saveState(day, 'cuts', saveCuts(game));
-    if (cutsOver(game)) record(day, 'cuts', cutsScore(game), CUTS_BEST, stage.today);
+    store.saveState(day, id, saveCuts(game));
+    if (cutsOver(game)) record(day, id, cutsScore(game), CUTS_BEST, stage.today);
   }
 
-  function pick(name: number | null): void {
+  function answerWith(name: number | null): void {
     const at = cutsAt(game);
     if (!pickCut(game, name)) return;
     keep();
@@ -105,6 +112,7 @@ export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, 
       'section',
       { class: 'cuts', 'data-mode': 'cuts', 'data-day': day, 'data-board': at + 1, 'data-revealed': String(game.revealed), 'data-score': cutsScore(game) },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('cuts', day, pick),
       h(
         'div',
         { class: 'hud' },
@@ -143,8 +151,8 @@ export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, 
           : h(
               'div',
               { class: 'cuts__answer' },
-              guessBox({ id: 'cuts-guess', label: 'Your answer', names, pick: (index) => pick(index), none: `No ${LEAGUE_INFO[board.league].name} player by that name in this game.` }),
-              h('div', { class: 'again' }, h('button', { class: 'button button--quiet', type: 'button', 'data-pass': true, onclick: () => pick(null) }, 'Pass on this one')),
+              guessBox({ id: 'cuts-guess', label: 'Your answer', names, pick: (index) => answerWith(index), none: `No ${LEAGUE_INFO[board.league].name} player by that name in this game.` }),
+              h('div', { class: 'again' }, h('button', { class: 'button button--quiet', type: 'button', 'data-pass': true, onclick: () => answerWith(null) }, 'Pass on this one')),
             ),
       ),
       result ? nextButton(last ? 'See your score' : 'Next board', next) : null,
@@ -160,21 +168,22 @@ export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, 
     });
     const text = cutsShareText(
       day,
-      lines.map((line) => ({ league: LEAGUE_INFO[line.board.league].name, place: line.result.kind === 'board' ? line.result.row.place : null })),
+      lines.map((line) => ({ league: pick.league === 'all' ? LEAGUE_INFO[line.board.league].name : statInfo(line.board.league, line.board.stat).name, place: line.result.kind === 'board' ? line.result.row.place : null })),
       score,
-      modeChallengeUrl(stage.app.pageUrl(), 'cuts', day),
+      dailyChallengeUrl(stage.app.pageUrl(), 'cuts', day, pick),
     );
     return h(
       'section',
       { class: 'result result--cuts', 'data-mode': 'cuts', 'data-day': day, 'data-score': score },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('cuts', day, pick),
       h(
         'article',
         { class: 'sheet sheet--result', 'data-surface': 'mixed' },
         score >= CUTS_BEST ? h('div', { class: 'prize' }, icon('trophy', { scale: 4 })) : null,
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__number score__number--small' }, `${score} points`)),
         tierBadge(cutsTier(score)),
-        newsBanner(takeNews(day, 'cuts')),
+        newsBanner(takeNews(day, id)),
         h('p', { class: 'score__line' }, `Out of a possible ${CUTS_BEST}.`),
         h(
           'ul',
@@ -199,7 +208,7 @@ export function openCuts(stage: Stage, set: CutsSet, from: string, day: string, 
             ),
           ),
         ),
-        shareBox(text),
+        shareBox(taggedShare(text, tag)),
       ),
       dailyShelf(day, stage.today, 'cuts'),
     );

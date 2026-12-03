@@ -1,13 +1,15 @@
 import { record, takeNews } from '../celebrate';
 import { h, srOnly } from '../dom';
 import { burst, replay } from '../fx';
-import type { DayShown } from '../modes/daily';
+import { dayShown } from '../modes/daily';
 import { SQUAD_MISTAKES, clearPicks, newSquads, saveSquads, shuffleTiles, squadPuzzle, squadsMissed, squadsOver, squadsScore, squadsTier, squadsWon, submitSquad, togglePick, type SquadSaved } from '../modes/squads';
-import { modeChallengeUrl } from '../router';
+import { dailyChallengeUrl } from '../router';
 import { LEAGUE_INFO } from '../shared/catalog';
 import { formatDayCompact, formatDayShort } from '../shared/dates';
 import { SQUAD_GROUPS, SQUAD_SIZE, type SquadSet } from '../shared/games';
-import { squadsShareText } from '../share';
+import { squadsShareText, taggedShare } from '../share';
+import { pickTag, pickedId, type Pick } from '../shared/picks';
+import { pickBar } from '../views/pick';
 import { icon, mark } from '../sprites';
 import { store } from '../store';
 import { lineupLink, newsBanner, shareBox, tierBadge, topBar } from '../views/common';
@@ -19,11 +21,16 @@ import type { Screen, Stage } from './types';
 const GROUP_SHAPE = ['●', '■', '▲', '◆'];
 
 /** Sixteen players, four hidden groups of four. */
-export function openSquads(stage: Stage, set: SquadSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
+export function openSquads(stage: Stage, set: SquadSet, from: string, day: string, pick: Pick, focus: boolean): Screen {
+  // Nothing else on the site is tied to a day's puzzles any more, so nothing has to step aside.
+  const shown = dayShown(null);
+  /** Results and progress are kept per pick: each pick is its own puzzle. */
+  const id = pickedId('squads', pick);
+  const tag = pickTag(pick);
   const puzzle = squadPuzzle(set, day, from, shown);
-  const game = newSquads(day, puzzle, set.id, store.state<SquadSaved>(day, 'squads'));
-  const title = `Squads, ${formatDayShort(day)}`;
-  const where = `Squads, ${formatDayCompact(day)}`;
+  const game = newSquads(day, puzzle, set.id, store.state<SquadSaved>(day, id));
+  const title = `Squads${tag ? ` (${tag})` : ''}, ${formatDayShort(day)}`;
+  const where = `Squads${tag ? ` · ${tag}` : ''}, ${formatDayCompact(day)}`;
   let message = '';
   /** The group found by the latest guess, so only it makes an entrance. */
   let fresh = -1;
@@ -31,8 +38,8 @@ export function openSquads(stage: Stage, set: SquadSet, from: string, day: strin
   let slipped = false;
 
   function keep(): void {
-    store.saveState(day, 'squads', saveSquads(game));
-    if (squadsOver(game)) record(day, 'squads', squadsScore(game), SQUAD_GROUPS, stage.today);
+    store.saveState(day, id, saveSquads(game));
+    if (squadsOver(game)) record(day, id, squadsScore(game), SQUAD_GROUPS, stage.today);
   }
 
   function say(text: string): void {
@@ -111,11 +118,12 @@ export function openSquads(stage: Stage, set: SquadSet, from: string, day: strin
     const won = squadsWon(game);
     const left = SQUAD_MISTAKES - game.mistakes;
     const scopeName = puzzle.scope === 'mixed' ? 'All three leagues' : `${LEAGUE_INFO[puzzle.scope].name} players`;
-    const text = squadsShareText(day, game.guesses, game.solved.length, game.mistakes, modeChallengeUrl(stage.app.pageUrl(), 'squads', day));
+    const text = squadsShareText(day, game.guesses, game.solved.length, game.mistakes, dailyChallengeUrl(stage.app.pageUrl(), 'squads', day, pick));
     return h(
       'section',
       { class: over ? 'squads result result--squads' : 'squads', 'data-mode': 'squads', 'data-day': day, 'data-solved': game.solved.length, 'data-mistakes': game.mistakes, 'data-over': String(over) },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('squads', day, pick),
       over
         ? null
         : h(
@@ -149,7 +157,7 @@ export function openSquads(stage: Stage, set: SquadSet, from: string, day: strin
             : 'Find four groups of four',
         ),
         over ? tierBadge(squadsTier(game)) : h('p', { class: 'sheet__hint' }, 'Pick four players who share something, then submit. Four mistakes and the grid is over.'),
-        over ? newsBanner(takeNews(day, 'squads'), { best: false }) : null,
+        over ? newsBanner(takeNews(day, id), { best: false }) : null,
         game.solved.length > 0 || over
           ? h('ol', { class: 'squad-list', 'aria-label': 'Groups' }, ...game.solved.map((index) => groupBar(index, false)), ...(over ? squadsMissed(game).map((index) => groupBar(index, true)) : []))
           : null,
@@ -204,7 +212,7 @@ export function openSquads(stage: Stage, set: SquadSet, from: string, day: strin
               ),
               h('button', { class: 'button button--primary', type: 'button', 'data-submit': true, ...(game.picked.length === SQUAD_SIZE ? {} : { disabled: true }), onclick: submit }, 'Submit'),
             ),
-        over ? shareBox(text) : null,
+        over ? shareBox(taggedShare(text, tag)) : null,
       ),
       over ? dailyShelf(day, stage.today, 'squads') : null,
     );

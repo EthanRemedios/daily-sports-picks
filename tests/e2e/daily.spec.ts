@@ -15,8 +15,9 @@ import { formatDayShort } from '../../src/shared/dates';
 import type { ArcadePool } from '../../src/shared/extras';
 import { formatNumber } from '../../src/shared/format';
 import { onBoard, type BustSet, type CutsSet, type NameplateSet, type RankSet, type SquadSet } from '../../src/shared/games';
+import type { DailyIndex } from '../../src/shared/picks';
 import { PACKS, PACK_SETS, packById, packForDay, packSets, specialQuestions } from '../../src/shared/packs';
-import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, index, openAt, playRound, questionsOf, readDay, saved, tab } from './helpers';
+import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, index, openAt, playRound, questionsOf, saved, tab } from './helpers';
 
 /**
  * The daily games, the special, the packs, Closest Wins and the record book.
@@ -27,7 +28,12 @@ const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
 const VERSION = index.extras![0]!;
 const extras = <T>(name: string): T => JSON.parse(readFileSync(join(DIST, 'data', 'extras', VERSION.id, `${name}.json`), 'utf8')) as T;
 const arcade = extras<ArcadePool>('arcade');
-const shown = dayShown(readDay(TODAY));
+/** The daily games read their own lists, one per pick. A game opened with no pick in its link gets all leagues and every season. */
+const DAILY = (JSON.parse(readFileSync(join(DIST, 'data', 'daily', 'index.json'), 'utf8')) as DailyIndex).versions[0]!;
+const daily = <T>(game: string, key = 'all-all'): T => JSON.parse(readFileSync(join(DIST, 'data', 'daily', DAILY.id, game, `${key}.json`), 'utf8')) as T;
+const shown = dayShown(null);
+/** The address a daily game settles on: its pick and its day. */
+const pinned = (mode: string, day = TODAY, key = 'all-all'): string => `?mode=${mode}&league=${key.split('-')[0]}&span=${key.split('-')[1]}&day=${day}`;
 const rounds = ROUNDS.flatMap((round) => questionsOf(TODAY, round));
 const DATE = formatDayShort(TODAY);
 
@@ -41,12 +47,12 @@ test.describe('the daily shelf', () => {
     const cards = page.locator('.modes--daily a.mode');
     await expect(cards).toHaveCount(6);
     await expect(cards.locator('.mode__name')).toHaveText([packForDay(TODAY).name, 'Deep Cuts', 'Squads', 'Blind Rank', 'Bust', 'Nameplate']);
-    await expect(page.locator('.daybar')).toHaveText('Today’s card: 10 to play');
+    await expect(page.locator('.daybar')).toHaveText('Today’s card: 6 to play');
     await expect(page.locator('.streak-chip')).toHaveText('Start a streak: finish any game today');
     for (const mode of ['cuts', 'squads', 'rank', 'bust', 'nameplate', 'special']) {
       await page.goto(`./?mode=${mode}`);
       await expect(page.locator(`[data-mode="${mode}"]`).first()).toBeVisible();
-      expect(new URL(page.url()).search, mode).toBe(`?mode=${mode}&day=${TODAY}`);
+      expect(new URL(page.url()).search, mode).toBe(mode === 'special' ? `?mode=special&day=${TODAY}` : pinned(mode));
     }
   });
 
@@ -59,8 +65,8 @@ test.describe('the daily shelf', () => {
     await expect(page.locator('.mode[data-mode="special"]')).toContainText(packForDay(earlier).name);
     await page.locator('.mode[data-mode="rank"]').tap();
     await expect(page.locator('.rank')).toHaveAttribute('data-day', earlier);
-    expect(new URL(page.url()).search).toBe(`?mode=rank&day=${earlier}`);
-    const theirs = rankPuzzle(extras<RankSet>('rank'), earlier, VERSION.from, dayShown(readDay(earlier)));
+    expect(new URL(page.url()).search).toBe(pinned('rank', earlier));
+    const theirs = rankPuzzle(daily<RankSet>('rank'), earlier, DAILY.from, shown);
     await expect(page.locator('.dealt__name')).toHaveText(theirs.cards[0]!.name.replace(/'/g, '’'));
 
     await page.goto(`./?mode=squads&day=${tomorrow}`);
@@ -87,16 +93,17 @@ test.describe('tabs', () => {
     await page.goto('./?mode=rank');
     await page.locator('.bar .back').tap();
     await expect(page.locator('[data-tab="daily"]')).toHaveAttribute('aria-selected', 'true');
-    // an earlier day has only its own rounds and games: no tabs
+    // an earlier day has only its own games: no tabs, and no rounds
     await page.goto(`./?day=${index.days[index.days.indexOf(TODAY) - 1]}`);
-    await expect(page.locator('.tile')).toHaveCount(4);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
+    await expect(page.locator('.tile')).toHaveCount(0);
     await expect(page.locator('.tabs')).toHaveCount(0);
   });
 });
 
 test.describe('Deep Cuts', () => {
-  const cuts = extras<CutsSet>('cuts');
-  const boards = cutsBoards(cuts, TODAY, VERSION.from, shown);
+  const cuts = daily<CutsSet>('cuts');
+  const boards = cutsBoards(cuts, TODAY, DAILY.from, shown);
 
   test('pays for the depth of the answer, shows the whole board, and keeps the result', async ({ page }) => {
     await openAt(page, NOW, './?mode=cuts');
@@ -140,10 +147,10 @@ test.describe('Deep Cuts', () => {
     await expect(page.locator('.score')).toHaveText('100 points');
     await expect(page.locator('.recap__row')).toHaveCount(3);
     expect((await shareText(page)).split('\n')).toEqual([
-      'Daily Sports Picks: Deep Cuts',
+      'The Daily Tally: Deep Cuts',
       DATE,
       `⛏️ ${LEAGUE_INFO[first.league].name} #${deep.place} · ${LEAGUE_INFO[boards[1]!.league].name} ✖️ · ${LEAGUE_INFO[third.league].name} ✖️ · 100 points`,
-      `${new URL(page.url()).origin}/?mode=cuts&day=${TODAY}`,
+      `${new URL(page.url()).origin}/${pinned('cuts')}`,
     ]);
     // nobody's name is in what gets shared
     expect(await shareText(page)).not.toContain(cuts.names[first.league][deep.name]!);
@@ -153,7 +160,7 @@ test.describe('Deep Cuts', () => {
     await page.locator('.bar .back').tap();
     await expect(page.locator('.mode[data-mode="cuts"]')).toContainText('100 points');
     await expect(page.locator('.mode[data-mode="cuts"]')).toHaveClass(/is-done/);
-    await expect(page.locator('.daybar')).toHaveText('Today’s card: 1 of 10 played');
+    await expect(page.locator('.daybar')).toHaveText('Today’s card: 1 of 6 played');
     await expect(page.locator('.streak-chip')).toHaveText('1-day streak');
   });
 
@@ -181,7 +188,7 @@ test.describe('Deep Cuts', () => {
 });
 
 test.describe('Squads', () => {
-  const puzzle = squadPuzzle(extras<SquadSet>('squads'), TODAY, VERSION.from, shown);
+  const puzzle = squadPuzzle(daily<SquadSet>('squads'), TODAY, DAILY.from, shown);
   const [one, two] = puzzle.groups;
 
   test('finds four groups, charges a mistake once, and shares only colored squares', async ({ page }) => {
@@ -222,7 +229,7 @@ test.describe('Squads', () => {
     await expect(page.locator('.squad')).toHaveCount(4);
     await expect(page.locator('.squad.is-missed')).toHaveCount(0);
     const text = await shareText(page);
-    expect(text.split('\n')).toEqual(['Daily Sports Picks: Squads', DATE, '🟦🟦🟦🟩', '🟦🟦🟦🟦', '🟩🟩🟩🟩', '🟧🟧🟧🟧', '🟪🟪🟪🟪', 'Solved with 1 mistake', `${new URL(page.url()).origin}/?mode=squads&day=${TODAY}`]);
+    expect(text.split('\n')).toEqual(['The Daily Tally: Squads', DATE, '🟦🟦🟦🟩', '🟦🟦🟦🟦', '🟩🟩🟩🟩', '🟧🟧🟧🟧', '🟪🟪🟪🟪', 'Solved with 1 mistake', `${new URL(page.url()).origin}/${pinned('squads')}`]);
     for (const group of puzzle.groups) expect(text).not.toContain(group.label);
 
     await page.reload();
@@ -251,7 +258,7 @@ test.describe('Squads', () => {
 });
 
 test.describe('Blind Rank', () => {
-  const puzzle = rankPuzzle(extras<RankSet>('rank'), TODAY, VERSION.from, shown);
+  const puzzle = rankPuzzle(daily<RankSet>('rank'), TODAY, DAILY.from, shown);
   const answer = rankAnswer(puzzle);
 
   test('deals one card at a time, hides every total until the end, and scores the slots', async ({ page }) => {
@@ -296,7 +303,7 @@ test.describe('Blind Rank', () => {
 });
 
 test.describe('Bust', () => {
-  const puzzle = bustPuzzle(extras<BustSet>('bust'), TODAY, VERSION.from, shown);
+  const puzzle = bustPuzzle(daily<BustSet>('bust'), TODAY, DAILY.from, shown);
   const line = bestLine(puzzle);
 
   test('a perfect line lands right on the number', async ({ page }) => {
@@ -360,7 +367,7 @@ test.describe('Bust', () => {
 });
 
 test.describe('Nameplate', () => {
-  const entry = nameplateEntry(extras<NameplateSet>('nameplate'), TODAY, VERSION.from, shown);
+  const entry = nameplateEntry(daily<NameplateSet>('nameplate'), TODAY, DAILY.from, shown);
   const answer = entry.answer;
   // A wrong guess of the right length that shares letters with the answer: the answer turned around.
   const turned = answer.split('').reverse().join('');
@@ -415,7 +422,7 @@ test.describe('Nameplate', () => {
     await expect(page.locator('.score')).toHaveText('2 guesses');
     const text = await shareText(page);
     const squares = { place: '🟩', name: '🟨', none: '⬛' } as const;
-    expect(text.split('\n')).toEqual(['Daily Sports Picks: Nameplate', DATE, marks.map((mark) => squares[mark]).join(''), '🟩'.repeat(answer.length), '2/6', `${new URL(page.url()).origin}/?mode=nameplate&day=${TODAY}`]);
+    expect(text.split('\n')).toEqual(['The Daily Tally: Nameplate', DATE, marks.map((mark) => squares[mark]).join(''), '🟩'.repeat(answer.length), '2/6', `${new URL(page.url()).origin}/${pinned('nameplate')}`]);
     expect(text).not.toContain(answer);
     await page.goto('./');
     await expect(page.locator('.mode[data-mode="nameplate"]')).toContainText('Solved in 2');
@@ -456,7 +463,7 @@ test.describe('the day’s special', () => {
     await expect(result).toHaveAttribute('data-score', '3');
     await expect(page.locator('.sheet__context').first()).toHaveText(`${special.pack.name}, today’s special`);
     await expect(page.locator('[data-news="streak"]')).toHaveText('Streak started: day 1');
-    expect((await shareText(page)).split('\n')).toEqual([`Daily Sports Picks: ${special.pack.name} special`, DATE, '🟩⬛🟩🟩⬛ 3/5', `${new URL(page.url()).origin}/?mode=special&day=${TODAY}`]);
+    expect((await shareText(page)).split('\n')).toEqual([`The Daily Tally: ${special.pack.name} special`, DATE, '🟩⬛🟩🟩⬛ 3/5', `${new URL(page.url()).origin}/?mode=special&day=${TODAY}`]);
     expect((await saved(page))!.days[TODAY]!.done!.special).toEqual({ score: 3, max: 5, on: TODAY });
 
     await page.reload();
@@ -503,7 +510,7 @@ test.describe('packs', () => {
     await playRound(page, sets[1]!, ALL_RIGHT);
     await expect(page.locator('.result--quiz')).toHaveAttribute('data-score', '5');
     await expect(page.locator('.sheet__context').first()).toHaveText('Gunslingers, set 2 of 6');
-    expect((await shareText(page)).split('\n')).toEqual(['Daily Sports Picks: Gunslingers, set 2', '🟩🟩🟩🟩🟩 5/5', `${new URL(page.url()).origin}/?mode=pack&pack=gunslingers&set=2`]);
+    expect((await shareText(page)).split('\n')).toEqual(['The Daily Tally: Gunslingers, set 2', '🟩🟩🟩🟩🟩 5/5', `${new URL(page.url()).origin}/?mode=pack&pack=gunslingers&set=2`]);
     await expect(page.locator('[data-next-set]')).toHaveText('Play set 3');
 
     // playing it again never lowers the best
@@ -666,5 +673,82 @@ test.describe('the record book', () => {
     await expect(page.locator('.ledger__row')).toContainText('Blind Rank');
     await expect(page.locator('.ledger__row')).toContainText('1 played');
     await expect(page.locator('.records')).toContainText('kept in this browser, on this device only');
+  });
+});
+
+test.describe('picks', () => {
+  test('a league and seasons give their own puzzle, kept and shared under that pick, and remembered for next time', async ({ page }) => {
+    await openAt(page, NOW, './?mode=rank');
+    const bar = page.locator('.pickbar');
+    await expect(bar.locator('[data-pick="league:all"]')).toHaveAttribute('aria-current', 'true');
+    await expect(bar.locator('[data-pick="span:all"]')).toHaveAttribute('aria-current', 'true');
+    const wide = rankPuzzle(daily<RankSet>('rank'), TODAY, DAILY.from, shown);
+    await expect(page.locator('.dealt__name')).toHaveText(wide.cards[0]!.name.replace(/'/g, '’'));
+
+    // NHL, then the last five seasons: each tap is a new puzzle, from that pick's own list
+    await bar.locator('[data-pick="league:nhl"]').tap();
+    await expect(page.locator('.pickbar [data-pick="league:nhl"]')).toHaveAttribute('aria-current', 'true');
+    expect(new URL(page.url()).search).toBe(pinned('rank', TODAY, 'nhl-all'));
+    await page.locator('.pickbar [data-pick="span:5"]').tap();
+    expect(new URL(page.url()).search).toBe(pinned('rank', TODAY, 'nhl-5'));
+    const narrow = rankPuzzle(daily<RankSet>('rank', 'nhl-5'), TODAY, DAILY.from, shown);
+    expect(narrow.league).toBe('nhl');
+    for (const card of narrow.cards) expect(card.season).toBeGreaterThanOrEqual(DAILY.through.nhl - 4);
+    await expect(page.locator('.dealt__name')).toHaveText(narrow.cards[0]!.name.replace(/'/g, '’'));
+    await expect(page.locator('.bar__where')).toContainText('Blind Rank · NHL · Last 5');
+
+    for (let slot = 1; slot <= 5; slot += 1) await page.locator(`.slot--open[data-slot="${slot}"]`).click();
+    await expect(page.locator('.result--rank')).toBeVisible();
+    const lines = (await shareText(page)).split('\n');
+    expect(lines[0]).toBe('The Daily Tally: Blind Rank (NHL · Last 5)');
+    expect(lines.at(-1)).toBe(`${new URL(page.url()).origin}/${pinned('rank', TODAY, 'nhl-5')}`);
+
+    // the result is kept under the pick, and the day counts towards the streak
+    const record = await saved(page);
+    expect(Object.keys(record!.days[TODAY]!.done!)).toEqual(['rank@nhl-5']);
+    expect(record!.active).toEqual([TODAY]);
+
+    // back on the lineup the card opens with the same pick and shows its result
+    await page.goto('./');
+    const card = page.locator('.mode[data-mode="rank"]');
+    await expect(card).toContainText('NHL · Last 5:');
+    await expect(card).toHaveClass(/is-done/);
+    await expect(page.locator('.daybar')).toHaveText('Today’s card: 1 of 6 played');
+    await card.tap();
+    await expect(page.locator('.result--rank')).toBeVisible();
+    expect(new URL(page.url()).search).toBe(pinned('rank', TODAY, 'nhl-5'));
+
+    // another pick of the same game is a fresh puzzle, played separately
+    await page.locator('.pickbar [data-pick="league:nba"]').tap();
+    await expect(page.locator('.rank')).toBeVisible();
+    await expect(page.locator('.result--rank')).toHaveCount(0);
+
+    // a shared link opens exactly that pick, even where another was remembered
+    await page.goto(`./${pinned('squads', TODAY, 'nfl-10')}`);
+    await expect(page.locator('.pickbar [data-pick="league:nfl"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('.pickbar [data-pick="span:10"]')).toHaveAttribute('aria-current', 'true');
+    const grid = squadPuzzle(daily<SquadSet>('squads', 'nfl-10'), TODAY, DAILY.from, shown);
+    expect(grid.scope).toBe('nfl');
+    const names = grid.groups.flatMap((group) => group.members).map((name) => name.replace(/'/g, '’')).sort();
+    expect((await page.locator('.grid__tile').allTextContents()).map((text) => text.trim()).sort()).toEqual(names);
+
+    // the record book names the pick
+    await page.goto('./?view=records');
+    await expect(page.locator('.ledger__row')).toContainText(['Blind Rank · NHL · Last 5']);
+  });
+
+  test('Deep Cuts with one league shows one board per stat, all from that league', async ({ page }) => {
+    await openAt(page, NOW, `./${pinned('cuts', TODAY, 'nba-10')}`);
+    const set = daily<CutsSet>('cuts', 'nba-10');
+    const boards = cutsBoards(set, TODAY, DAILY.from, shown);
+    expect(new Set(boards.map((board) => board.league))).toEqual(new Set(['nba']));
+    expect(new Set(boards.map((board) => board.stat)).size).toBe(3);
+    await expect(page.locator('.hud__count')).toContainText('Board 1 of 3');
+    await expect(page.locator('.sheet--cuts')).toHaveAttribute('data-surface', 'nba');
+  });
+
+  test('a link with a league or span that does not exist says so', async ({ page }) => {
+    await openAt(page, NOW, './?mode=bust&league=nhl&span=3');
+    await expect(page.locator('.notice')).toContainText('“3” is not a span of seasons');
   });
 });

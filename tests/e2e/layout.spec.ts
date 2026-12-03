@@ -32,17 +32,26 @@ async function expectTapTargets(page: Page, selector: string, min = 44): Promise
 }
 
 test.describe('small screens', () => {
-  test('home: four play buttons fit on the first screen, nothing overflows', async ({ page }) => {
+  test('home: the first game fits on the first screen, nothing overflows', async ({ page }) => {
     await openAt(page, NOW);
-    await expect(page.locator('.tiles a.tile')).toHaveCount(4);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
     const viewport = page.viewportSize()!;
-    const last = (await page.locator('.tiles a.tile').last().boundingBox())!;
-    expect(last.y + last.height).toBeLessThanOrEqual(viewport.height);
+    const first = (await page.locator('.modes--daily a.mode').first().boundingBox())!;
+    expect(first.y + first.height).toBeLessThanOrEqual(viewport.height);
     await expectNoSidewaysScroll(page, 'home');
-    await expectTapTargets(page, '.tiles a.tile', 76);
+    await expectTapTargets(page, '.modes--daily a.mode', 64);
     await expectTapTargets(page, '.lineup__links a');
-    // the keyboard hint is for keyboards, not for phones
-    await expect(page.locator('.keys')).toBeHidden();
+  });
+
+  test('the pick bar fits beside every daily game, with chips big enough to tap', async ({ page }) => {
+    for (const mode of ['cuts', 'squads', 'rank', 'bust', 'nameplate']) {
+      await openAt(page, NOW, `./?mode=${mode}&league=nhl&span=10&day=${TODAY}`);
+      await expect(page.locator('.pickbar .chip')).toHaveCount(7);
+      await expectNoSidewaysScroll(page, `${mode} pick bar`);
+      await expectTapTargets(page, '.pickbar .chip', 40);
+      const cut = await page.locator('.pickbar .chip').evaluateAll((chips) => chips.filter((chip) => chip.scrollWidth > chip.clientWidth + 1).length);
+      expect(cut, `${mode}: no chip label cut off`).toBe(0);
+    }
   });
 
   for (const round of ROUNDS) {

@@ -357,7 +357,7 @@ export function extrasReport(id: string, from: string, bundle: ExtrasBundle, iss
   for (let day = 0; day < Math.min(GAME_CYCLE, 14); day += 1) {
     lines.push(`**Day ${day + 1}**`, '');
     for (const league of LEAGUES) {
-      const board = cuts.boards[cuts.order[league][day] as number];
+      const board = cuts.boards[cuts.order[league]?.[day] as number];
       if (!board) continue;
       const rows = onBoard(board).map((row) => `${row.place}${row.tied ? '=' : ''} ${cuts.names[league][row.name]} ${formatNumber(row.value)} (${row.points})`);
       lines.push(`- ${board.seasonLabel} ${LEAGUE_INFO[league].name} ${statInfo(league, board.stat).name}: ${rows.join('; ')}`);

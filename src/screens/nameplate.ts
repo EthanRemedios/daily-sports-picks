@@ -1,14 +1,16 @@
 import { record, takeNews } from '../celebrate';
 import { h, srOnly } from '../dom';
 import { burst, replay } from '../fx';
-import type { DayShown } from '../modes/daily';
+import { dayShown } from '../modes/daily';
 import { clueText } from '../modes/mystery';
 import { NAMEPLATE_GUESSES, cluesOpen, guessPlate, keyMarks, markGuess, nameplateEntry, newNameplate, plateOver, plateScore, plateSolved, plateTier, saveNameplate, type LetterMark, type NameplateSaved, type PlateClue } from '../modes/nameplate';
-import { modeChallengeUrl } from '../router';
+import { dailyChallengeUrl } from '../router';
 import { LEAGUE_INFO } from '../shared/catalog';
 import { formatDayCompact, formatDayShort } from '../shared/dates';
 import { nameWords, type NameplateSet } from '../shared/games';
-import { nameplateShareText } from '../share';
+import { nameplateShareText, taggedShare } from '../share';
+import { pickTag, pickedId, type Pick } from '../shared/picks';
+import { pickBar } from '../views/pick';
 import { icon, mark } from '../sprites';
 import { store } from '../store';
 import { lineupLink, newsBanner, shareBox, sourceLine, tierBadge, topBar } from '../views/common';
@@ -23,21 +25,26 @@ const MARK_WORDS: Record<LetterMark, string> = { place: 'right place', name: 'in
 const CLUE_ASK: Record<PlateClue, string> = { position: 'Position', era: 'Years', teams: 'Teams', best: 'Best season', first: 'First name' };
 
 /** Spell the surname on the back of the jersey. */
-export function openNameplate(stage: Stage, set: NameplateSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
+export function openNameplate(stage: Stage, set: NameplateSet, from: string, day: string, pick: Pick, focus: boolean): Screen {
+  // Nothing else on the site is tied to a day's puzzles any more, so nothing has to step aside.
+  const shown = dayShown(null);
+  /** Results and progress are kept per pick: each pick is its own puzzle. */
+  const id = pickedId('nameplate', pick);
+  const tag = pickTag(pick);
   const entry = nameplateEntry(set, day, from, shown);
-  const game = newNameplate(day, entry, store.state<NameplateSaved>(day, 'nameplate'));
+  const game = newNameplate(day, entry, store.state<NameplateSaved>(day, id));
   const league = LEAGUE_INFO[entry.league].name;
   const length = entry.answer.length;
-  const title = `Nameplate, ${formatDayShort(day)}`;
-  const where = `Nameplate, ${formatDayCompact(day)}`;
+  const title = `Nameplate${tag ? ` (${tag})` : ''}, ${formatDayShort(day)}`;
+  const where = `Nameplate${tag ? ` · ${tag}` : ''}, ${formatDayCompact(day)}`;
   let typed = '';
   let message = '';
   /** The row played by the latest guess, so only its tiles turn over. */
   let fresh = -1;
 
   function keep(): void {
-    store.saveState(day, 'nameplate', saveNameplate(game));
-    if (plateOver(game)) record(day, 'nameplate', plateScore(game), NAMEPLATE_GUESSES, stage.today);
+    store.saveState(day, id, saveNameplate(game));
+    if (plateOver(game)) record(day, id, plateScore(game), NAMEPLATE_GUESSES, stage.today);
   }
 
   function clue(id: PlateClue): string {
@@ -178,6 +185,7 @@ export function openNameplate(stage: Stage, set: NameplateSet, from: string, day
       'section',
       { class: 'nameplate', 'data-mode': 'nameplate', 'data-day': day, 'data-league': entry.league, 'data-letters': length, 'data-guesses': used },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('nameplate', day, pick),
       h('div', { class: 'hud' }, h('p', { class: 'hud__count' }, icon('jersey', { scale: 2 }), 'Guess ', h('strong', { class: 'hud__number' }, String(used + 1)), ` of ${NAMEPLATE_GUESSES}`), h('p', { class: 'hud__note' }, `${length} letters`)),
       h(
         'article',
@@ -210,12 +218,13 @@ export function openNameplate(stage: Stage, set: NameplateSet, from: string, day
       game.guesses.map((guess) => markGuess(entry.answer, guess)),
       solved,
       NAMEPLATE_GUESSES,
-      modeChallengeUrl(stage.app.pageUrl(), 'nameplate', day),
+      dailyChallengeUrl(stage.app.pageUrl(), 'nameplate', day, pick),
     );
     return h(
       'section',
       { class: 'result result--nameplate', 'data-mode': 'nameplate', 'data-day': day, 'data-league': entry.league, 'data-solved': String(solved), 'data-score': plateScore(game) },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('nameplate', day, pick),
       h(
         'article',
         { class: 'sheet sheet--result', 'data-surface': entry.league },
@@ -223,11 +232,11 @@ export function openNameplate(stage: Stage, set: NameplateSet, from: string, day
         h('p', { class: 'sheet__subject', 'data-answer': true }, showName(entry.name)),
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__number score__number--small' }, solved ? (game.guesses.length === 1 ? 'First guess' : `${game.guesses.length} guesses`) : 'Out of guesses')),
         tierBadge(plateTier(game)),
-        newsBanner(takeNews(day, 'nameplate'), { bestText: 'Your fewest guesses yet' }),
+        newsBanner(takeNews(day, id), { bestText: 'Your fewest guesses yet' }),
         rows(),
         clueList(true),
         sourceLine(set.sources[entry.source]),
-        shareBox(text),
+        shareBox(taggedShare(text, tag)),
       ),
       dailyShelf(day, stage.today, 'nameplate'),
     );

@@ -1,14 +1,16 @@
-# Daily Sports Picks
+# The Daily Tally
 
-A mobile-first daily sports trivia site. Four rounds a day (NHL, NBA, NFL, Mixed), five questions each, one point per correct answer, and a spoiler-free result to paste into a group chat. Under the rounds:
+A mobile-first daily sports trivia site, live at **thedailytally.dev**. Every day there is a themed five-question special and five daily puzzles, each with a spoiler-free result to paste into a group chat:
 
-- **Today's games**: a themed five-question special and five daily puzzles (Deep Cuts, Squads, Blind Rank, Bust, Nameplate), the same for everyone each day.
+- **Today's games**: the special, and Deep Cuts, Squads, Blind Rank, Bust and Nameplate. Each of the five is played with a **pick**: a league (all three, NHL, NBA or NFL) and a span of seasons (every season on file, the last 10 or the last 5). Everyone who makes the same pick on the same day gets the same puzzle (see [Picks](#picks)).
 - **Arcade**: Sudden Death, Blitz, Mystery Player, and seven themed packs of questions.
 - **Party**: Imposter and Closest Wins, both played by passing one phone around.
 
 On today's lineup these are three tabs, Daily, Arcade and Party, and the lineup comes back on the tab the last game was opened from. A streak counts the days in a row you finished something, and a record book keeps your results.
 
-It is a static site. The browser downloads HTML, CSS, one script and one small JSON file for the day being played, plus one data file when a game outside the rounds is opened. There is no backend, login, cookie, database, tracker or runtime API. Questions and puzzles are prepared ahead of time from open datasets and committed to this repository. The only thing kept anywhere is the player's own results, in their own browser (see [What is saved on the device](#what-is-saved-on-the-device)).
+The site used to lead with four rounds of five questions (NHL, NBA, NFL, Mixed). Those were retired on 2026-12-03: they are no longer on the lineup and no new ones are published, but links to the days that had them (2026-12-01 to 2026-12-14) still open and play.
+
+It is a static site. The browser downloads HTML, CSS, one script and two small index files, plus one data file when a game is opened. There is no backend, login, cookie, database, tracker or runtime API. Questions and puzzles are prepared ahead of time from open datasets and committed to this repository. The only thing kept anywhere is the player's own results, in their own browser (see [What is saved on the device](#what-is-saved-on-the-device)).
 
 ## Commands
 
@@ -23,8 +25,8 @@ All of these were run at hand-off (see [Hand-off record](#hand-off-record)).
 | `npm test` | Unit and content tests (Vitest). No network needed. |
 | `npm run test:e2e` | Build, then run the browser tests (Playwright, Chromium) against `dist/`. First time: `npx playwright install chromium`. |
 | `npm run check` | Both test suites. |
-| `npm run content:preview -- --days 14` | Show the next batch of questions and its distribution. Writes nothing. |
-| `npm run content:append -- --days 14` | Publish the next batch. |
+| `npm run content:daily` | Publish a new version of the daily games' lists, one per game per pick (see [Picks](#picks)). Add `-- --dry-run` to see the list lengths and write nothing, or `-- --id d1` to rebuild a published version and check it is unchanged. |
+| `npm run content:preview` / `content:append` | The retired four rounds' generator. Kept because the published days are validated against it; nothing needs publishing with it any more. |
 | `npm run content:extras` | Publish the next version of the arcade and daily-game data (see [Arcade and daily-game data](#arcade-and-daily-game-data)). Add `-- --dry-run` to preview it and write nothing. |
 | `npm run content:validate` | Check everything published against every content rule. Add `-- --summary` for the distribution tables. |
 | `npm run content:verify-sources` | Re-read the cited source files and re-check every published number. Add `-- --refresh` to download them again. |
@@ -33,9 +35,9 @@ All of these were run at hand-off (see [Hand-off record](#hand-off-record)).
 
 To deploy, upload the contents of `dist/` to any static file host.
 
-## Publishing the next batch
+## The retired rounds' generator
 
-Coverage currently ends **2026-12-14 (UTC)**. Days are UTC calendar dates and a new lineup opens at 00:00 UTC.
+The four daily rounds are retired and nothing below has to be run to keep the site going: the daily games come round on their own (see [Picks](#picks)). This section is kept as a record of how the published round days (2026-12-01 to 2026-12-14) were made, and because `content:validate` still checks them. Days are UTC calendar dates and a new lineup opens at 00:00 UTC.
 
 1. **Preview.** `npm run content:preview -- --days 14`
    The report lists every question with its answer, then shows how the batch is distributed: league by mechanic, stat by mechanic, eras, where the correct answer sits, how close the calls are, the most used players, and how much of each fact pool the batch uses. Read the preview; it takes a couple of minutes.
@@ -84,12 +86,12 @@ Nothing here is live yet, so the launch batch can still be thrown away, for exam
 
 ## Today's games
 
-Six cards sit under the four rounds. Each is one puzzle a day, the same for everyone, dated in its link like a round, saved move by move, and shared without giving anything away.
+Six cards make up the day. Each is one puzzle a day per pick, dated in its link, saved move by move, and shared without giving anything away. The five daily games' links carry their pick: `/?mode=squads&league=nba&span=10&day=2026-12-03`. A link without one opens the pick last used for that game on the device, or all leagues and every season.
 
 | Game | Link | How it plays |
 |---|---|---|
 | The special | `/?mode=special` | Five more questions on the weekday's theme, drawn from the arcade pool: Football Sunday (NFL rushing yards and receiving touchdowns), Gunslingers on Monday (passing yards), Dime Time on Tuesday (assists), Snipers on Wednesday (goals and made threes), Throwback on Thursday (seasons from 2013 and earlier), New School on Friday (the newest seasons) and Point Night on Saturday (NHL and NBA points). Played and scored like a round. |
-| Deep Cuts | `/?mode=cuts` | Three season leaderboards, one per league. Name anyone in the top ten. The leader is worth 10 points and each place down is worth 10 more, up to 100, so the obvious name is the cheap one. One answer per board, 300 points at most. The whole board is shown after each answer. |
+| Deep Cuts | `/?mode=cuts` | Three season leaderboards: one per league, or with one league picked, one per stat. Name anyone in the top ten. The leader is worth 10 points and each place down is worth 10 more, up to 100, so the obvious name is the cheap one. One answer per board, 300 points at most. The whole board is shown after each answer. |
 | Squads | `/?mode=squads` | Sixteen players in four hidden groups of four: a shared first name, surnames that are colors, a 750-assist season, the top five in one season. Four mistakes end the grid. A guess that is one away says so, and the same four are never charged twice. |
 | Blind Rank | `/?mode=rank` | Five season totals for one stat, dealt one at a time. Each goes into a slot from most to fewest before the next is seen, and stays there. One point per card in the right slot. |
 | Bust | `/?mode=bust` | Blackjack with season totals, on a felt table. A target and eight cards, each one player's total in one season. The player and season show, the number stays face down. Hit to add a card to your hand, pass up to three times, stand whenever. Over the target scores nothing. Every target can be hit exactly. |
@@ -97,9 +99,9 @@ Six cards sit under the four rounds. Each is one puzzle a day, the same for ever
 
 What holds for all of them, each covered by tests:
 
-- **Nothing gives the day's rounds away, and no game gives another away.** Deep Cuts never opens a leaderboard that one of the day's twenty questions draws on; Blind Rank, Bust and the special never show a total from them; Squads never groups players by a leaderboard in play that day; Nameplate and Mystery Player are never the same person on the same day, and never someone the rounds ask about. This is settled when content is generated: the lists are built first, and each date's rounds are then generated around whatever the games show that date. The games keep a fallback for a clash (the puzzle whose turn it is steps aside for the one half a list away), but nothing published needs it, and the tests check that.
+- **Within a pick, no game gives another away.** Blind Rank, Bust and Squads keep clear of the leaderboards Deep Cuts shows the same day for the same pick, and Nameplate keeps clear of the day's Mystery Player.
 - **Every puzzle is machine-checked against the fact records.** A board is used only if it is whole (the tenth total is above the smallest total on file, so nobody level with tenth can be missing). A Squads grid is published only if its sixteen names can be split into the four groups in exactly one way, counting every heading each name could fit. Blind Rank totals are far enough apart to call. A Bust target is the best total a perfect player can reach.
-- **The lists run 90 days.** Each game has a fixed list in `public/data/extras/v1/`, and a date's puzzle is its place in the list counted from the day the version took over. After 90 days a list starts again; publish a new version before then (see below) for fresh puzzles.
+- **Each pick has its own list, up to 90 days long.** The lists are in `public/data/daily/d1/<game>/<league>-<span>.json`, and a date's puzzle is its place in the list counted from the day the version took over. A list starts again when it runs out (see [Picks](#picks) for how long each one is).
 - **Squads headings are true for the players the game keeps**, which is the top 20 to 40 per league, season and stat. "Top 5 in points, 2016–17 NBA" and "750+ assists in an NBA season" are exact for that reason: both are far above the cut-off.
 
 ### The reveal
@@ -130,7 +132,7 @@ Party games keep nothing at all: a table lasts as long as the tab.
 
 Rules that hold across the arcade and the party games, each covered by tests:
 
-- **No overlap with the day's rounds.** Sudden Death and Blitz never deal a total that appears in that day's four rounds. The Mystery Player of the day is never someone who is in them, because the rounds are generated around him.
+- **No overlap with the old rounds.** On the days published with the retired rounds, Sudden Death, Blitz and the special never deal a total from that day's rounds, and the Mystery Player is never someone they ask about.
 - **Dated like a round.** The day is in the address from the moment a game opens. A dated link such as `/?mode=streak&day=2026-12-03` opens the same deck or the same player for everyone, and a game that has not opened yet says when it opens.
 - **Results do not give answers away.** The share text carries the score and the link, never the questions, the player or the word.
 - **A card is only open while its name is held.** In Imposter the word is removed from the page when the name is released, when the hold is interrupted, or when the page goes to the background. The imposter's card has the same colors and shape as everyone else's.
@@ -256,24 +258,50 @@ How the site behaves:
 - **Look.** A pixel-art system built on one 4-pixel unit: notched corners, hard shadows, sprites drawn in code, and each league shown as its playing surface. Names, numbers and questions are set in Jersey 10 and running text in Pixelify Sans. Digits inside running text are drawn with Jersey 10's block numerals, through a digits-only font face, because a game about numbers cannot have a 5 that reads as an 8. Right and wrong are always a drawn mark, a word and a border style, never color alone. Motion only ever moves things up and down or in place, so nothing is pushed past the edge of a narrow screen, and it stops when the device asks for reduced motion.
 - **Policy.** The built page carries a Content-Security-Policy that allows only its own files, so "no third-party requests" is enforced by the browser.
 
+## Picks
+
+A pick is a league (`all`, `nhl`, `nba`, `nfl`) and a span of seasons (`all`, `10`, `5`, counted back from the latest season on file per league): twelve picks in all. `npm run content:daily` builds each game's list for each pick from only the facts that pick covers (`scripts/lib/daily.ts`), using the same builders as before with the league list narrowed. With one league, Deep Cuts shows that league's three stats (one board each) instead of one board per league, and every Squads grid is that league's. Nameplate clues always describe the whole career on file, even when the player was chosen from the last five seasons.
+
+Results, saved progress and records are kept per pick (`rank@nhl-5`; the default pick keeps the plain name, `rank`), so two picks of one game are two puzzles. A game finished with any pick counts for the day's card and the streak. The record book lists each pick played separately. The share text names the pick on its first line, and its link opens that exact pick.
+
+A narrow pick has fewer puzzles before its list starts again. Days per list in version d1 (Deep Cuts: the shortest of its three boards' runs):
+
+| Pick | Deep Cuts | Squads | Blind Rank | Bust | Nameplate |
+|---|---|---|---|---|---|
+| all leagues, every season | 45 | 90 | 90 | 90 | 90 |
+| all leagues, last 10 | 30 | 84 | 90 | 76 | 90 |
+| all leagues, last 5 | 15 | 48 | 90 | 40 | 90 |
+| NHL, every season | 15 | 32 | 90 | 90 | 90 |
+| NHL, last 10 | 10 | 17 | 90 | 90 | 90 |
+| NHL, last 5 | 5 | 11 | 51 | 41 | 90 |
+| NBA, every season | 25 | 49 | 90 | 90 | 90 |
+| NBA, last 10 | 10 | 25 | 90 | 79 | 90 |
+| NBA, last 5 | 5 | 17 | 58 | 36 | 90 |
+| NFL, every season | 15 | 48 | 90 | 40 | 90 |
+| NFL, last 10 | 10 | 48 | 86 | 28 | 90 |
+| NFL, last 5 | 5 | 33 | 32 | 10 | 90 |
+
+The short ones are short because the facts run out, not by choice: five seasons of one league have only fifteen season leaderboards, and Bust needs eight cards a puzzle that no other puzzle in the list has used. Importing a new season (`npm run content:import`) and publishing a new version with `npm run content:daily` lengthens them. A published version never changes: `content:daily` refuses to overwrite one with different content, and `tests/content/daily.test.ts` rebuilds two picks and checks the bytes.
+
+The original lists in `public/data/extras/v1/` (cuts, squads, rank, bust, nameplate) are no longer read by the site; they stay because the extras version they belong to is immutable and validated as a whole.
+
 ## Nothing repeats
 
 What a player sees on one date is never what they saw on another, within these limits:
 
 | Game | Different every day for | Why it ends there |
 | --- | --- | --- |
-| The four rounds | as long as days are published | The ledger refuses a question that was ever asked, in the rounds or in the arcade pool. The facts on file can supply about 160 more days after the launch batch. |
-| Squads, Blind Rank, Bust, Nameplate, Mystery Player | 90 days (one cycle) | Each list holds 90 puzzles and is played straight through. No card appears twice anywhere in Blind Rank or in Bust. |
+| Deep Cuts, Squads, Blind Rank, Bust, Nameplate | the length of the pick's list (see [Picks](#picks)), at most 90 days | Each list is played straight through and holds no puzzle twice; no card appears twice in a pick's Blind Rank or Bust list. |
+| Mystery Player | 90 days (one cycle) | One player per day of the cycle. |
 | The special | 90 days | Every question belongs to one pack's specials only, and each week takes that pack's next set of five. |
-| Deep Cuts | 45 days for NHL and NFL, 75 for NBA | There are only that many season leaderboards on file (three stats a season). Each is shown once before any comes back. |
 
-Two things make this hold. First, `npm run content:append` generates each date's rounds around what that date's games show (`scripts/lib/reserve.ts`), so no game ever steps aside and shows a puzzle out of turn. Second, the lists themselves hold no duplicates. `tests/content/games.test.ts` ("nothing comes round twice") checks all of it against the published files.
+The lists hold no duplicates, and nothing makes a game step aside and show a puzzle out of turn. `tests/content/daily.test.ts` checks every pick's lists against the published files.
 
 After 90 days the lists start again unless a new version is published with `npm run content:extras`. A new version made from the same facts reshuffles the same players and totals; adding a season or a stat (`npm run content:import`) is what brings new material. Sudden Death, Blitz, the packs and Closest Wins are replayable modes that draw at random from the arcade pool, so they can show a question that is also in a special.
 
 ## Hosting
 
-The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The same job runs every Monday and publishes the next 14 days of questions when fewer than 14 are left. The site's address is `thedailytally.dev` (`public/CNAME`, and the custom domain in the repository's Pages settings); it is served from the root of that domain, so the link in `404.html` is right as it is. The notes below apply to any other host.
+The site is published to GitHub Pages by `.github/workflows/deploy.yml`: every push to `main` builds and publishes `dist/`. The site's address is `thedailytally.dev` (`public/CNAME`, and the custom domain in the repository's Pages settings); it is served from the root of that domain, so the link in `404.html` is right as it is. The notes below apply to any other host.
 
 Upload `dist/`. It works at a domain root or in a sub-folder (all paths are relative).
 
@@ -290,14 +318,14 @@ The experiment is whether people come back on their own and bring friends. The s
 
 - **Unit** (`tests/unit`): UTC dates and rollover, canonical keys, scoring, links, share text and its fallbacks, round state (one answer per question, no skipped reveals), wording, the daily rotation, the three question builders across every fact in the pool, the importers' refusals, and the rules of every game as plain functions: seeded decks, Sudden Death and its saved run, Blitz timing, Mystery Player points, name search, the stand-in rule and its saved game, Imposter dealing and vote outcomes, Deep Cuts boards with ties, Squads guesses and the count of ways a grid can be split, Blind Rank, Bust and the best line through a deck, Nameplate marking with repeated letters, packs and specials, Closest Wins (parsing, ties, an exact guess, turn order), and result titles. The store is tested against a stand-in for local storage: one key, first finish only, streaks across gaps and late plays, pruning, erasing, refusal to trust a damaged save, and working from memory when storage is refused.
 - **Content** (`tests/content`): every published question against every rule, a validator that is shown to catch each violation, and the generator run in throwaway folders: reproducible bytes, byte-for-byte schedule extension, refusal to overwrite or leave gaps, tamper detection, blocklist, shortage reports that write nothing, and a 60-day run with no repeats. For the arcade and the daily games: every pool question, every mystery clue, every party word and hint, every board, grid, card, target and nameplate against the fact records; a checker shown to catch a changed total, a grid with two solutions, an unreachable target, a repeated spelling and a pool that cannot fill a pack; no game giving the day's rounds away on any published day; every pack filled and every published day's special complete; and the rules for publishing later versions.
-- **Browser** (`tests/e2e`): the production build behind a plain static server on a 360×740 phone, a 320×568 phone and a desktop. All four rounds, scoring, repeat taps, carrying on after a reload, color-free feedback, tape accuracy, the reveal's extra line and tags, dated and invalid links, coverage limits, UTC rollover, share and copy fallbacks, keyboard-only play with a visible focus ring, layout, no third-party requests, and the single-file preview copy. Every daily game is played to a result with answers worked out from the published files, then reloaded; the special, a pack set and its replay, a three-round game of Closest Wins, and the record book. Storage: exactly one local storage entry and what is in it, erasing (including what the page held in memory), and play with storage refused. Motion: everything measured after it settles, and a run with reduced motion that checks nothing animates and nothing is missing. All of it again by keyboard, on both phone sizes (including all seven weekday specials), and from the single-file copy.
+- **Browser** (`tests/e2e`): the production build behind a plain static server on a 360×740 phone, a 320×568 phone and a desktop. Picks (a league and seasons per game, their own puzzles, results, shares and records), old round links, scoring, repeat taps, carrying on after a reload, color-free feedback, tape accuracy, the reveal's extra line and tags, dated and invalid links, coverage limits, UTC rollover, share and copy fallbacks, keyboard-only play with a visible focus ring, layout, no third-party requests, and the single-file preview copy. Every daily game is played to a result with answers worked out from the published files, then reloaded; the special, a pack set and its replay, a three-round game of Closest Wins, and the record book. Storage: exactly one local storage entry and what is in it, erasing (including what the page held in memory), and play with storage refused. Motion: everything measured after it settles, and a run with reduced motion that checks nothing animates and nothing is missing. All of it again by keyboard, on both phone sizes (including all seven weekday specials), and from the single-file copy.
 
 ## Hand-off record
 
-Recorded on 2026-12-02 (UTC), on the finished project.
+Recorded on 2026-12-03 (UTC), after picks were added, the rounds retired and the game renamed The Daily Tally.
 
-- `npm test`: 275 passed (16 files).
-- `npm run test:e2e`: 131 passed.
+- `npm test`: 351 passed (18 files).
+- `npm run test:e2e`: 133 passed.
 - `npm run content:validate`: 14 days, 280 questions, arcade and daily-game data v1 with 630 arcade questions, all rules pass. This includes all 90 days of each daily game, every pack, and the special for each published day.
 - `npm run content:verify-sources`: all 374 published numbers match the source files downloaded on 2026-12-02 (126 NHL, 125 NBA, 123 NFL).
 - Import: 5,320 fact records; 68 independent spot-check totals reproduced exactly.

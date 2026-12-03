@@ -47,6 +47,8 @@ export interface Saved {
   bestStreak: number;
   /** Themed packs: which sets of a pack have been played. */
   packs: Record<string, number[]>;
+  /** The pick (league and seasons) each daily game was last played with, as "nhl-5". */
+  picks: Record<string, string>;
 }
 
 export interface StorageLike {
@@ -56,7 +58,7 @@ export interface StorageLike {
 }
 
 function blank(): Saved {
-  return { v: 1, days: {}, totals: {}, active: [], bestStreak: 0, packs: {} };
+  return { v: 1, days: {}, totals: {}, active: [], bestStreak: 0, packs: {}, picks: {} };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -104,6 +106,9 @@ export function parseSaved(text: string | null): Saved {
       if (Array.isArray(sets)) out.packs[id] = [...new Set(sets.filter((set): set is number => Number.isInteger(set) && set >= 0))].sort((x, y) => x - y);
     }
   }
+  if (isRecord(raw.picks)) {
+    for (const [mode, key] of Object.entries(raw.picks)) if (typeof key === 'string' && /^[a-z0-9-]{1,16}$/.test(key)) out.picks[mode] = key;
+  }
   return out;
 }
 
@@ -128,6 +133,11 @@ export interface Store {
   state<T>(day: string, id: string): T | null;
   saveState(day: string, id: string, state: unknown): void;
   finished(day: string, id: string): Finish | null;
+  /** Everything finished on a day, by id. */
+  doneOn(day: string): Record<string, Finish>;
+  /** The pick a daily game was last played with ("nhl-5"), or null. */
+  pickFor(mode: string): string | null;
+  setPick(mode: string, key: string): void;
   /**
    * Record that a game is over. Only the first finish of a game on a day
    * counts; later ones change nothing. `today` is the current UTC day.
@@ -210,6 +220,13 @@ export function createStore(storage: StorageLike | null): Store {
     finished(day, id) {
       return saved.days[day]?.done?.[id] ?? null;
     },
+    doneOn: (day) => ({ ...(saved.days[day]?.done ?? {}) }),
+    pickFor: (mode) => saved.picks[mode] ?? null,
+    setPick(mode, key) {
+      if (saved.picks[mode] === key) return;
+      saved.picks = { ...saved.picks, [mode]: key };
+      write();
+    },
     finish(day, id, score, max, today) {
       const record = dayOf(day);
       if (record.done?.[id]) return false;
@@ -252,7 +269,7 @@ export function createStore(storage: StorageLike | null): Store {
       saved.packs[pack] = [...sets].sort((x, y) => x - y);
       write();
     },
-    empty: () => Object.keys(saved.days).length === 0 && Object.keys(saved.totals).length === 0 && Object.keys(saved.packs).length === 0,
+    empty: () => Object.keys(saved.days).length === 0 && Object.keys(saved.totals).length === 0 && Object.keys(saved.packs).length === 0 && Object.keys(saved.picks).length === 0,
     erase() {
       saved = blank();
       if (storage) {

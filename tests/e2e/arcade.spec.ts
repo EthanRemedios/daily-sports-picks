@@ -41,8 +41,8 @@ test.describe('arcade shelf', () => {
     // three tabs: the daily card first, with its progress
     await expect(page.locator('.tabs .tab__name')).toHaveText(['Daily', 'Arcade', 'Party']);
     await expect(page.locator('[data-tab="daily"]')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('[data-tab="daily"] .tab__badge')).toHaveText('0/10');
-    await expect(page.locator('[data-panel="daily"] .tile')).toHaveCount(4);
+    await expect(page.locator('[data-tab="daily"] .tab__badge')).toHaveText('0/6');
+    await expect(page.locator('[data-panel="daily"] a.mode')).toHaveCount(6);
     await expect(page.locator('[data-panel="arcade"]')).toBeHidden();
     await tab(page, 'party');
     await expect(page.locator('[data-panel="daily"]')).toBeHidden();

@@ -4,7 +4,7 @@ import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, TODAY, openAt, playRound, quest
 
 /** League, date, one square per question and the score, then the exact challenge link. */
 function expectedText(baseURL: string, round: string, name: string, picks: readonly boolean[]): string {
-  return [`Daily Sports Picks: ${name}`, formatDayShort(TODAY), `${shareSquares(picks)} ${shareScore(picks)}`, `${baseURL}?day=${TODAY}&round=${round}`].join('\n');
+  return [`The Daily Tally: ${name}`, formatDayShort(TODAY), `${shareSquares(picks)} ${shareScore(picks)}`, `${baseURL}?day=${TODAY}&round=${round}`].join('\n');
 }
 
 test.describe('sharing a result', () => {

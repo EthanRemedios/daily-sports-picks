@@ -1,15 +1,17 @@
 import { record, takeNews } from '../celebrate';
 import { h, srOnly } from '../dom';
 import { burst, counted } from '../fx';
-import type { DayShown } from '../modes/daily';
+import { dayShown } from '../modes/daily';
 import { newRank, placeRank, rankAnswer, rankCard, rankOver, rankPlaced, rankPuzzle, rankResults, rankScore, saveRank, type RankSaved } from '../modes/rank';
 import { roundTier } from '../modes/tiers';
-import { modeChallengeUrl } from '../router';
+import { dailyChallengeUrl } from '../router';
 import { LEAGUE_INFO, statInfo } from '../shared/catalog';
 import { formatDayCompact, formatDayShort } from '../shared/dates';
 import { formatNumber, ordinal } from '../shared/format';
 import { RANK_CARDS, type RankSet, type StatCard } from '../shared/games';
-import { rankShareText } from '../share';
+import { rankShareText, taggedShare } from '../share';
+import { pickTag, pickedId, type Pick } from '../shared/picks';
+import { pickBar } from '../views/pick';
 import { icon, mark } from '../sprites';
 import { store } from '../store';
 import { lineupLink, newsBanner, shareBox, sourceLine, squares, tierBadge, topBar } from '../views/common';
@@ -24,19 +26,24 @@ function seasonOf(card: StatCard): string {
 }
 
 /** Five season totals, dealt one at a time. Slot each before you see the next. */
-export function openRank(stage: Stage, set: RankSet, from: string, day: string, shown: DayShown, focus: boolean): Screen {
+export function openRank(stage: Stage, set: RankSet, from: string, day: string, pick: Pick, focus: boolean): Screen {
+  // Nothing else on the site is tied to a day's puzzles any more, so nothing has to step aside.
+  const shown = dayShown(null);
+  /** Results and progress are kept per pick: each pick is its own puzzle. */
+  const id = pickedId('rank', pick);
+  const tag = pickTag(pick);
   const puzzle = rankPuzzle(set, day, from, shown);
-  const game = newRank(day, puzzle, store.state<RankSaved>(day, 'rank'));
+  const game = newRank(day, puzzle, store.state<RankSaved>(day, id));
   const stat = statInfo(puzzle.league, puzzle.stat);
   const league = LEAGUE_INFO[puzzle.league].name;
-  const title = `Blind Rank, ${formatDayShort(day)}`;
-  const where = `Blind Rank, ${formatDayCompact(day)}`;
+  const title = `Blind Rank${tag ? ` (${tag})` : ''}, ${formatDayShort(day)}`;
+  const where = `Blind Rank${tag ? ` · ${tag}` : ''}, ${formatDayCompact(day)}`;
   /** The slot filled by the latest move. */
   let fresh = -1;
 
   function keep(): void {
-    store.saveState(day, 'rank', saveRank(game));
-    if (rankOver(game)) record(day, 'rank', rankScore(game), RANK_CARDS, stage.today);
+    store.saveState(day, id, saveRank(game));
+    if (rankOver(game)) record(day, id, rankScore(game), RANK_CARDS, stage.today);
   }
 
   function place(slot: number): void {
@@ -102,6 +109,7 @@ export function openRank(stage: Stage, set: RankSet, from: string, day: string, 
       'section',
       { class: 'rank', 'data-mode': 'rank', 'data-day': day, 'data-placed': placed },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('rank', day, pick),
       h('div', { class: 'hud' }, h('p', { class: 'hud__count' }, icon('podium', { scale: 2 }), 'Card ', h('strong', { class: 'hud__number' }, String(placed + 1)), ` of ${RANK_CARDS}`), h('p', { class: 'hud__note' }, `${league} ${stat.name}`)),
       h(
         'article',
@@ -121,11 +129,12 @@ export function openRank(stage: Stage, set: RankSet, from: string, day: string, 
     const results = rankResults(game);
     const score = rankScore(game);
     const answer = rankAnswer(puzzle).map((index) => puzzle.cards[index] as StatCard);
-    const text = rankShareText(day, results, modeChallengeUrl(stage.app.pageUrl(), 'rank', day));
+    const text = rankShareText(day, results, dailyChallengeUrl(stage.app.pageUrl(), 'rank', day, pick));
     return h(
       'section',
       { class: 'result result--rank', 'data-mode': 'rank', 'data-day': day, 'data-score': score },
       topBar(lineupLink(day, stage.today, 'Lineup', 'back'), where),
+      pickBar('rank', day, pick),
       h(
         'article',
         { class: 'sheet sheet--result', 'data-surface': puzzle.league },
@@ -133,7 +142,7 @@ export function openRank(stage: Stage, set: RankSet, from: string, day: string, 
         h('h1', { class: 'score', tabindex: -1, 'data-focus': true }, h('span', { class: 'score__lead' }, 'You got '), h('span', { class: 'score__number' }, `${score} of ${RANK_CARDS}`)),
         squares(results, RANK_CARDS, 'Your slots, first to fifth'),
         tierBadge(roundTier(score, RANK_CARDS)),
-        newsBanner(takeNews(day, 'rank')),
+        newsBanner(takeNews(day, id)),
         h('p', { class: 'score__line' }, SCORE_LINE[score] ?? ''),
         h('h2', { class: 'sheet__sub' }, `Your ranking, by ${stat.name}`),
         slotList(true),
@@ -146,7 +155,7 @@ export function openRank(stage: Stage, set: RankSet, from: string, day: string, 
               h('ol', { class: 'truth__list' }, ...answer.map((card) => h('li', {}, h('span', { class: 'truth__name' }, showName(card.name), ` ${seasonOf(card)}`), h('span', { class: 'truth__value' }, formatNumber(card.value))))),
             ),
         sourceLine(set.sources[puzzle.source]),
-        shareBox(text),
+        shareBox(taggedShare(text, tag)),
       ),
       dailyShelf(day, stage.today, 'rank'),
     );

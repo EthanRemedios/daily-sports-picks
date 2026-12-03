@@ -1,6 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 import { askLine } from '../../src/copy';
-import { NOW, TODAY, openAt, questionsOf, right, wrong } from './helpers';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { factsShown } from '../../src/modes/deck';
+import { ROUNDS } from '../../src/shared/catalog';
+import type { ArcadePool } from '../../src/shared/extras';
+import { packForDay, specialQuestions } from '../../src/shared/packs';
+import { NOW, TODAY, index, openAt, questionsOf, right, wrong } from './helpers';
+
+const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
+const arcade = JSON.parse(readFileSync(join(DIST, 'data', 'extras', index.extras![0]!.id, 'arcade.json'), 'utf8')) as ArcadePool;
+/** The day's special, as the site deals it: clear of that day's old rounds, which are still published. */
+const special = specialQuestions(arcade.questions, arcade.id, TODAY, factsShown(ROUNDS.flatMap((round) => questionsOf(TODAY, round)))).questions;
 
 /** The focused element and how its focus ring is drawn. */
 async function focusRing(page: Page): Promise<{ tag: string; text: string; style: string; width: number; visible: boolean }> {
@@ -18,13 +30,12 @@ async function focusRing(page: Page): Promise<{ tag: string; text: string; style
 }
 
 test.describe('keyboard play', () => {
-  test('a whole round with the keyboard alone, with a visible focus ring throughout', async ({ page, context }) => {
+  test('the day’s special with the keyboard alone, with a visible focus ring throughout', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    const questions = questionsOf(TODAY, 'nba');
+    const questions = special;
     await openAt(page, NOW);
-    await expect(page.locator('.keys')).toBeVisible(); // the keyboard hint shows where there is a keyboard
 
-    // Tab reaches the skip link, the streak, then the four play buttons, each with a clear ring.
+    // Tab reaches the skip link, the streak, the tabs, then the games, each with a clear ring.
     await page.keyboard.press('Tab');
     expect((await focusRing(page)).text).toBe('Skip to the game');
     await page.keyboard.press('Tab');
@@ -42,7 +53,7 @@ test.describe('keyboard play', () => {
     await expect(page.locator('[data-tab="party"]')).toBeFocused();
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('[data-panel="daily"]')).toBeVisible();
-    for (const name of ['NHL', 'NBA']) {
+    for (const name of [packForDay(TODAY).name]) {
       await page.keyboard.press('Tab');
       const ring = await focusRing(page);
       expect(ring.tag).toBe('a');
@@ -51,8 +62,8 @@ test.describe('keyboard play', () => {
       expect(ring.style).toBe('solid');
       expect(ring.width).toBeGreaterThanOrEqual(3);
     }
-    await page.keyboard.press('Enter'); // NBA has focus
-    await expect(page.locator('.round')).toHaveAttribute('data-round', 'nba');
+    await page.keyboard.press('Enter'); // the special has focus
+    await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
 
     for (const [i, question] of questions.entries()) {
       await expect(page.locator('.sheet__ask')).toHaveText(askLine(question));
@@ -90,30 +101,7 @@ test.describe('keyboard play', () => {
     expect(ring.visible).toBe(true);
     await page.keyboard.press('Enter');
     await expect(page.locator('.share__status')).toHaveText('Copied. Paste it into your group chat.');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`?day=${TODAY}&round=nba`);
-  });
-
-  test('number keys start rounds from the lineup, arrows answer higher or lower, N moves on', async ({ page }) => {
-    await openAt(page, NOW);
-    await expect(page.locator('.tile[data-round="nfl"]')).toBeVisible(); // a key can only pick a round once the lineup is there
-    await page.keyboard.press('3');
-    await expect(page.locator('.round')).toHaveAttribute('data-round', 'nfl');
-    const questions = questionsOf(TODAY, 'nfl');
-    for (const [i, question] of questions.entries()) {
-      await expect(page.locator('.round')).toHaveAttribute('data-question', String(i + 1));
-      if (question.mechanic === 'line') {
-        await page.keyboard.press(right(question) === 0 ? 'ArrowUp' : 'ArrowDown');
-      } else {
-        // a key with no choice behind it does nothing
-        if (question.mechanic !== 'closest') await page.keyboard.press('3');
-        await expect(page.locator('.reveal')).toHaveCount(0);
-        await page.keyboard.press(String(right(question) + 1));
-      }
-      await expect(page.locator('.verdict__text')).toHaveText('Correct');
-      await page.clock.fastForward(500);
-      await page.keyboard.press(i === 0 ? 'n' : 'ArrowRight');
-    }
-    await expect(page.locator('.result')).toHaveAttribute('data-score', String(questions.length));
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`?mode=special&day=${TODAY}`);
   });
 
   test('holding Enter down cannot race through a reveal', async ({ page }) => {
@@ -133,12 +121,11 @@ test.describe('keyboard play', () => {
   });
 
   test('keys with Ctrl, Alt or Cmd are left to the browser', async ({ page }) => {
-    await openAt(page, NOW);
-    await expect(page.locator('.tile[data-round="nhl"]')).toBeVisible();
+    await openAt(page, NOW, `./?day=${TODAY}&round=nhl`);
+    await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
     await page.keyboard.press('Control+1');
     await page.keyboard.press('Alt+2');
-    await expect(page.locator('.lineup')).toBeVisible();
-    await expect(page.locator('.round')).toHaveCount(0);
+    await expect(page.locator('.reveal')).toHaveCount(0);
   });
 });
 

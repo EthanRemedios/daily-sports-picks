@@ -2,18 +2,18 @@ import { dayProgress } from '../celebrate';
 import { h } from '../dom';
 import { allPacksProgress } from '../modes/packs';
 import { ARCADE_MODES, PACKS_SEARCH, PARTY_MODES, RECORDS_SEARCH, type ModeId } from '../router';
-import { LEAGUES, QUESTIONS_PER_ROUND, ROUNDS } from '../shared/catalog';
+import { LEAGUES } from '../shared/catalog';
 import { formatDayLong, formatDayShort, msUntilNextDay } from '../shared/dates';
 import { numberWord } from '../shared/format';
 import { SITE_NAME } from '../share';
 import { flicker } from '../sprites';
 import { store } from '../store';
-import { archiveLink, homeLink, keyboardHint, modeCard, recordsLink, roundTile, type App } from './common';
+import { archiveLink, homeLink, modeCard, recordsLink, type App } from './common';
 import { dailyCard, specialCard } from './daily';
 import { DAILY_MODES } from '../router';
 
-/** "Four rounds, five questions each." Built from the catalog so the words cannot drift from the game. */
-const ROUNDS_LEDE = `${numberWord(ROUNDS.length).replace(/^./, (first) => first.toUpperCase())} rounds, ${numberWord(QUESTIONS_PER_ROUND)} questions each.`;
+/** What the home screen promises, built from the list of games so the words cannot drift from the game. */
+const DAILY_LEDE = `${numberWord(DAILY_MODES.length).replace(/^./, (first) => first.toUpperCase())} daily games and a special. Pick the league and seasons for each.`;
 
 function localTime(ms: number): string {
   return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -48,7 +48,7 @@ function streakChip(today: string): HTMLElement {
   );
 }
 
-/** How much of today's card is done: the four rounds, the daily games and the special. */
+/** How much of today's card is done: the daily games and the special, with any pick. */
 function dayMeter(day: string, special: boolean): HTMLElement {
   const { done, count, total } = dayProgress(day, special);
   const text = count === 0 ? `Today’s card: ${total} to play` : count === total ? 'Clean sweep. Everything on today’s card is played.' : `Today’s card: ${count} of ${total} played`;
@@ -143,7 +143,7 @@ export function lineupView(options: LineupOptions): HTMLElement {
         { class: 'masthead' },
         h('h1', { class: 'wordmark', tabindex: -1, 'data-focus': true }, SITE_NAME),
         h('p', { class: 'masthead__date' }, h('time', { datetime: day }, formatDayLong(day))),
-        h('p', { class: 'masthead__lede' }, ROUNDS_LEDE),
+        h('p', { class: 'masthead__lede' }, DAILY_LEDE),
         streakChip(options.today),
         options.extras ? dayMeter(day, special) : null,
       )
@@ -152,23 +152,20 @@ export function lineupView(options: LineupOptions): HTMLElement {
         { class: 'masthead' },
         h('p', { class: 'masthead__back' }, homeLink('Today’s lineup', 'back')),
         h('h1', { class: 'wordmark wordmark--day', tabindex: -1, 'data-focus': true }, h('time', { datetime: day }, formatDayShort(day))),
-        h('p', { class: 'masthead__lede' }, 'An earlier lineup. Same rounds and games everyone got that day.'),
+        h('p', { class: 'masthead__lede' }, 'An earlier lineup. Same games everyone got that day, with any pick.'),
       );
 
   const dailyLabel = home ? 'Today’s games' : `Games for ${formatDayShort(day)}`;
   const packs = home && options.arcade && options.pool ? allPacksProgress(options.pool) : null;
   const daily: Array<HTMLElement | null> = [
+    h('h2', { class: 'shelf' }, dailyLabel),
     h(
       'nav',
-      { class: 'tiles', 'aria-label': home ? 'Today’s rounds' : `Rounds for ${formatDayShort(day)}` },
-      ...ROUNDS.map((round, i) => roundTile(day, round, { shortcut: i + 1 })),
+      { class: 'modes modes--daily', 'aria-label': dailyLabel },
+      special ? specialCard(day, options.today) : null,
+      ...(options.extras ? DAILY_MODES.map((mode) => dailyCard(mode, day, options.today)) : []),
     ),
-    options.extras ? h('h2', { class: 'shelf' }, dailyLabel) : null,
-    options.extras
-      ? h('nav', { class: 'modes modes--daily', 'aria-label': dailyLabel }, special ? specialCard(day, options.today) : null, ...DAILY_MODES.map((mode) => dailyCard(mode, day, options.today)))
-      : null,
-    home ? h('p', { class: 'lineup__next' }, `The next lineup arrives at ${nextAt} your time.`) : null,
-    keyboardHint('Keyboard: press 1 to 4 to start a round.'),
+    home ? h('p', { class: 'lineup__next' }, `New puzzles arrive at ${nextAt} your time.`) : null,
   ];
   const tabs = home && options.arcade;
   const progress = tabs && options.extras ? dayProgress(day, special) : null;

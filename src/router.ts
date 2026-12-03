@@ -1,5 +1,6 @@
 import { isLeague, isRoundId, type League, type RoundId } from './shared/catalog';
 import { isDay } from './shared/dates';
+import { isPickLeague, isPickSpan, type Pick } from './shared/picks';
 
 /**
  * The whole site is one page. Where you are is in the query string:
@@ -7,7 +8,10 @@ import { isDay } from './shared/dates';
  *   /                              today's lineup and everything else to play
  *   /?day=2026-12-01               one day's four rounds
  *   /?day=2026-12-01&round=nba     one round (the challenge link people share)
- *   /?mode=squads&day=2026-12-01   a daily game, or an arcade mode with that day's deck
+ *   /?mode=squads&day=2026-12-01&league=nhl&span=5
+ *                                  a daily game with a pick (league: all, nhl, nba, nfl;
+ *                                  span: all, 10 or 5 seasons); without them, the last pick
+ *   /?mode=blitz&day=2026-12-01    an arcade mode with that day's deck
  *   /?mode=mystery&league=nba      Mystery Player for one league
  *   /?mode=special&day=2026-12-01  that day's themed round
  *   /?mode=pack&pack=throwback     a themed pack; add &set=2 for one of its sets
@@ -53,11 +57,11 @@ export type Route =
   | { view: 'home' }
   | { view: 'day'; day: string }
   | { view: 'round'; day: string; round: RoundId; pinned: boolean }
-  | { view: 'mode'; mode: ModeId; day: string; pinned: boolean; league: League | null; pack: string | null; set: number | null }
+  | { view: 'mode'; mode: ModeId; day: string; pinned: boolean; league: League | null; pack: string | null; set: number | null; pick: Pick | null }
   | { view: 'archive' }
   | { view: 'records' }
   | { view: 'packs' }
-  | { view: 'invalid'; reason: 'day' | 'round' | 'mode' | 'league'; value: string };
+  | { view: 'invalid'; reason: 'day' | 'round' | 'mode' | 'league' | 'span'; value: string };
 
 /**
  * @param search  location.search, with or without the leading "?"
@@ -73,7 +77,10 @@ export function parseRoute(search: string, today: string): Route {
   if (day !== null && !isDay(day)) return { view: 'invalid', reason: 'day', value: day };
   if (round !== null && !isRoundId(round)) return { view: 'invalid', reason: 'round', value: round };
   if (mode !== null && !isModeId(mode)) return { view: 'invalid', reason: 'mode', value: mode };
-  if (mode !== null && league !== null && !isLeague(league)) return { view: 'invalid', reason: 'league', value: league };
+  const span = params.get('span');
+  const daily = mode !== null && isModeId(mode) && isDailyMode(mode);
+  if (mode !== null && league !== null && !(daily ? isPickLeague(league) : isLeague(league))) return { view: 'invalid', reason: 'league', value: league };
+  if (daily && span !== null && !isPickSpan(span)) return { view: 'invalid', reason: 'span', value: span };
 
   if (round !== null) {
     // A round link without a day means "today", fixed the moment it is opened.
@@ -91,6 +98,8 @@ export function parseRoute(search: string, today: string): Route {
       pack: mode === 'pack' && pack && /^[a-z0-9-]{1,32}$/.test(pack) ? pack : null,
       // Sets are numbered from 1 in a link.
       set: mode === 'pack' && set && /^[1-9]\d?$/.test(set) ? Number(set) : null,
+      // A daily game's pick is in the link only when both halves are.
+      pick: daily && isPickLeague(league) && isPickSpan(span) ? { league, span } : null,
     };
   }
   if (day !== null) return { view: 'day', day };
@@ -116,6 +125,15 @@ export function modeSearch(mode: ModeId, day?: string | null, league?: League | 
   if (mode === 'pack' && pack && set) parts.push(`set=${set}`);
   if (day && !UNDATED.includes(mode)) parts.push(`day=${day}`);
   return `?${parts.join('&')}`;
+}
+
+/** A daily game with its pick: the exact puzzle, for anyone who opens the link. */
+export function dailySearch(mode: DailyModeId, day: string | null, pick: Pick): string {
+  return `?mode=${mode}&league=${pick.league}&span=${pick.span}${day ? `&day=${day}` : ''}`;
+}
+
+export function dailyChallengeUrl(pageUrl: string, mode: DailyModeId, day: string, pick: Pick): string {
+  return withSearch(pageUrl, dailySearch(mode, day, pick));
 }
 
 export const ARCHIVE_SEARCH = '?view=archive';

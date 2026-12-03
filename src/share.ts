@@ -1,7 +1,7 @@
 import { ROUND_NAME, type RoundId } from './shared/catalog';
 import { formatDayShort } from './shared/dates';
 
-export const SITE_NAME = 'Daily Sports Picks';
+export const SITE_NAME = 'The Daily Tally';
 
 const HIT = '🟩';
 const MISS = '⬛';
@@ -18,6 +18,13 @@ export interface ShareInput {
 /** Title, date, one line of result, link: the shape of everything this game shares. */
 export function shareLines(title: string, day: string, result: string, url: string): string {
   return [`${SITE_NAME}: ${title}`, formatDayShort(day), result, url].join('\n');
+}
+
+/** Name the pick a daily game was played with on the share's first line: "Deep Cuts (NHL · Last 5)". */
+export function taggedShare(text: string, tag: string): string {
+  if (!tag) return text;
+  const [first, ...rest] = text.split('\n');
+  return [`${first} (${tag})`, ...rest].join('\n');
 }
 
 /**

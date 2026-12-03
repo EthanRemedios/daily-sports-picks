@@ -51,7 +51,7 @@ export function reservations(extras: readonly PublishedExtras[], refs: readonly 
     const cuts = parsed<CutsSet>(version, 'cuts');
     if (cuts) {
       for (const league of LEAGUES) {
-        const board = cuts.boards[turn(cuts.order[league])] as CutsBoard;
+        const board = cuts.boards[turn(cuts.order[league] ?? [])] as CutsBoard;
         boards.add(boardKey(board.league, board.stat, board.season));
       }
     }

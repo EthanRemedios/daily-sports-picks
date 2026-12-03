@@ -1,9 +1,10 @@
+import { DAILY_MODES } from '../../src/router';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { askLine, choiceLabels, combinedNote, contextLine, explainLine, hintLine, revealLines, verdictLine } from '../../src/copy';
-import { QUESTIONS_PER_ROUND, ROUNDS } from '../../src/shared/catalog';
+import { QUESTIONS_PER_ROUND } from '../../src/shared/catalog';
 import { numberWord } from '../../src/shared/format';
 import { ADVANCE_GUARD_MS, advance, answer, currentQuestion, getAttempt, isFinished, results, score, startAttempt } from '../../src/state';
 import { closest, line, more } from '../helpers/questions';
@@ -60,18 +61,17 @@ describe('one round in memory', () => {
 });
 
 describe('wording', () => {
-  it('says how many rounds and questions there are, in the page as in the game', () => {
-    expect(numberWord(ROUNDS.length)).toBe('four');
-    expect(numberWord(QUESTIONS_PER_ROUND)).toBe('five');
+  it('says how many daily games there are and that each takes a pick, in the page as in the game', () => {
+    expect(numberWord(DAILY_MODES.length)).toBe('five');
     expect(numberWord(42)).toBe('42');
-    // The static page text is written by hand, so it is checked against the catalog here.
+    // The static page text is written by hand, so it is checked against the game here.
     const page = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'index.html'), 'utf8').replace(/\s+/g, ' ');
-    const each = `${numberWord(QUESTIONS_PER_ROUND)} questions`;
-    expect(page).toContain(`Four rounds, ${each} each, from real`); // meta description
-    expect(page).toContain(`Four rounds, ${each} each. New lineup every day.`); // link preview
-    expect(page).toContain(`Each one has ${each}`); // How it works
-    expect(page).toContain(`opens the same ${each} for anyone`);
-    expect(page).not.toMatch(/three questions/);
+    expect(page).toContain('five puzzles a day from real'); // meta description
+    expect(page).toContain('Five puzzles a day. Pick your league and era.'); // link preview
+    expect(page).toContain('Every day there are five daily games and a themed special.'); // How it works
+    expect(page).toContain('the last 10 or the last 5');
+    // The four rounds are retired: the page no longer offers them.
+    expect(page).not.toMatch(/four rounds|Four rounds|Pick a round/);
   });
 
   it('prints the season, the stat and the unit in every question', () => {

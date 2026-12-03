@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- content-security-policy -->
-    <title>Daily Sports Picks</title>
+    <title>The Daily Tally</title>
     <meta
       name="description"
-      content="A quick daily sports trivia game. Four rounds, five questions each, from real NHL, NBA and NFL season totals. Share your score with the group chat."
+      content="A daily sports trivia game: five puzzles a day from real NHL, NBA and NFL season totals. Pick your league and era, then share your score with the group chat."
     />
-    <meta property="og:title" content="Daily Sports Picks" />
-    <meta property="og:description" content="Four rounds, five questions each. New lineup every day. Can you beat the group chat?" />
+    <meta property="og:title" content="The Daily Tally" />
+    <meta property="og:description" content="Five puzzles a day. Pick your league and era. Can you beat the group chat?" />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dbe6ff" />
@@ -26,7 +26,7 @@
       </main>
 
       <noscript>
-        <p class="boot">Daily Sports Picks needs JavaScript to deal the questions and keep score. Turn it on and reload.</p>
+        <p class="boot">The Daily Tally needs JavaScript to deal the questions and keep score. Turn it on and reload.</p>
       </noscript>
 
       <div id="announcer" class="sr-only" aria-live="polite"></div>
@@ -37,18 +37,12 @@
           <div class="how__body">
             <h2>Playing</h2>
             <p>
-              Pick a round. Each one has five questions, you get one answer per question, and every correct answer is
-              worth one point. The NHL, NBA and NFL rounds stay in their league, and the Mixed round draws from all
-              three. When you finish, share your score and the link. The link opens the same five questions for anyone.
+              Every day there are five daily games and a themed special. Before you play a daily game, pick a league
+              (all three, or just the NHL, NBA or NFL) and the seasons (every season on file, the last 10 or the last
+              5). Each pick is its own puzzle: everyone who makes the same pick on the same day gets the same one, so
+              your scores compare. Change the pick and you get a different puzzle; you can play as many picks as you
+              like. The game remembers your last pick.
             </p>
-            <ul>
-              <li><strong>Who had more?</strong> Two players, one stat, one season. Pick the higher total.</li>
-              <li>
-                <strong>Higher or lower?</strong> One player and a benchmark, which is a round number set near the real
-                total and never equal to it.
-              </li>
-              <li><strong>Closest guess.</strong> Three numbers. Pick the one nearest the real total.</li>
-            </ul>
             <p>
               Every number is a full regular-season total. A player traded during a season carries his combined total
               for that season.
@@ -56,12 +50,11 @@
 
             <h2>A new lineup every day</h2>
             <p>
-              Lineups change at 00:00 UTC and everyone gets the same questions for the same date. Earlier lineups stay
-              open, and old links keep working.
+              Puzzles change at 00:00 UTC. Earlier days stay open, and links keep working: a shared link opens the same
+              puzzle with the same pick.
             </p>
 
             <h2>Daily games</h2>
-            <p>One of each a day, the same for everyone, alongside the four rounds.</p>
             <ul>
               <li>
                 <strong>The special.</strong> Five more questions on the theme of the day: NFL rushing and receiving
@@ -69,7 +62,8 @@
                 on Thursdays, the newest seasons on Fridays, and points on Saturdays.
               </li>
               <li>
-                <strong>Deep Cuts.</strong> Three season leaderboards, one per league. Name anyone in the top ten. The
+                <strong>Deep Cuts.</strong> Three season leaderboards: one per league, or with one league picked, one
+                per stat. Name anyone in the top ten. The
                 leader is worth 10 points and the bottom of the board 100, so the obvious name is the cheap one.
               </li>
               <li>
@@ -89,7 +83,10 @@
                 place or not in the name, and every miss opens a clue.
               </li>
             </ul>
-            <p>None of these ever shows a total that is in the same day’s four rounds.</p>
+            <p>
+              The special has a theme of its own, so it has no pick. A narrow pick (one league, the last five seasons)
+              has fewer puzzles to go round, so it comes back to the start sooner than the wider ones.
+            </p>
 
             <h2>Arcade</h2>
             <ul>
@@ -110,7 +107,6 @@
                 you like, in any order.
               </li>
             </ul>
-            <p>The arcade never uses a total that is in the same day’s four rounds.</p>
 
             <h2>Party</h2>
             <ul>
@@ -128,7 +124,7 @@
 
             <h2>Streaks and records</h2>
             <p>
-              Finish any of a day’s rounds or games on its own date and that day counts towards your streak. Your
+              Finish any of a day’s games on its own date, with any pick, and that day counts towards your streak. Your
               record book keeps the streak and your results, and a game you leave half played carries on where you left
               it.
             </p>
@@ -142,9 +138,8 @@
 
             <h2>Keyboard</h2>
             <p>
-              On a lineup, press <kbd>1</kbd> to <kbd>4</kbd> to start a round. In a round, press <kbd>1</kbd>,
-              <kbd>2</kbd> or <kbd>3</kbd> to answer, then <kbd>Enter</kbd> or <kbd>N</kbd> for the next question. The
-              same keys work in the special, in packs, in Sudden Death and in Blitz. Blind Rank takes <kbd>1</kbd> to
+              In the special, in packs, in Sudden Death and in Blitz, press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>
+              to answer, then <kbd>Enter</kbd> or <kbd>N</kbd> for the next question. Blind Rank takes <kbd>1</kbd> to
               <kbd>5</kbd> for a slot, Bust takes <kbd>1</kbd> to hit, <kbd>2</kbd> to pass and <kbd>3</kbd> to stand,
               and Nameplate takes letters, <kbd>Enter</kbd> and <kbd>Backspace</kbd>. In Imposter, hold
               <kbd>Space</kbd> on your name to see your card.
@@ -176,7 +171,7 @@
           </div>
         </details>
         <p class="foot__note">
-          Daily Sports Picks is an independent game. It is not affiliated with or endorsed by the NHL, the NBA, the NFL
+          The Daily Tally is an independent game. It is not affiliated with or endorsed by the NHL, the NBA, the NFL
           or any team.
         </p>
       </footer>

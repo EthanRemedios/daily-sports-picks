@@ -16,7 +16,7 @@
  * The game code itself is byte-for-byte the code in dist/. Its requests for
  * `data/...` are answered from the embedded copies.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const dist = resolve(process.argv[2] ?? 'dist');
@@ -72,6 +72,20 @@ const files = { 'data/index.json': JSON.parse(readFileSync(join(dist, 'data', 'i
 for (const name of readdirSync(join(dist, 'data', 'days')).sort()) {
   files[`data/days/${name}`] = JSON.parse(readFileSync(join(dist, 'data', 'days', name), 'utf8'));
 }
+// The daily games' lists, one per game per pick.
+const dailyDir = join(dist, 'data', 'daily');
+let dailyFiles = 0;
+function embedDaily(dir, prefix) {
+  for (const name of readdirSync(dir).sort()) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) embedDaily(path, `${prefix}${name}/`);
+    else if (name.endsWith('.json')) {
+      files[`${prefix}${name}`] = JSON.parse(readFileSync(path, 'utf8'));
+      dailyFiles += 1;
+    }
+  }
+}
+if (existsSync(dailyDir)) embedDaily(dailyDir, 'data/daily/');
 const extrasDir = join(dist, 'data', 'extras');
 let extrasFiles = 0;
 if (existsSync(extrasDir)) {
@@ -108,7 +122,7 @@ html = html.replace('</body>', () => `${shim}\n    <script type="module">${inlin
 html = html.replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/, '');
 html = html.replace(/\s*<link rel="icon"[^>]*>/, '');
 html = html.replace('<a href="./licenses.txt">Full notices and licenses</a>.', 'Full notices and licenses ship with the site as licenses.txt.');
-html = html.replace('<title>Daily Sports Picks</title>', '<title>Daily Sports Picks (preview)</title>');
+html = html.replace('<title>The Daily Tally</title>', '<title>The Daily Tally (preview)</title>');
 html = html.replace(
   '<p class="foot__note">',
   '<p class="foot__note">Preview copy: every published lineup is packed into this one file, and result links only work on the hosted site.</p>\n        <p class="foot__note">',
@@ -120,4 +134,4 @@ for (const leftover of ['./assets/', 'url(./', 'Content-Security-Policy', './lic
 
 writeFileSync(output, html);
 const days = Object.keys(files).length - 1 - extrasFiles;
-console.log(`Wrote ${output} (${Math.round(html.length / 1024)} KB, ${days} days and ${extrasFiles} arcade data files embedded).`);
+console.log(`Wrote ${output} (${Math.round(html.length / 1024)} KB, ${days} days and ${extrasFiles} arcade data files and ${dailyFiles} daily-game lists embedded).`);

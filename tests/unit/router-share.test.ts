@@ -52,7 +52,7 @@ describe('share text', () => {
 
   it('names the league and date, shows one square per question, and ends with the link', () => {
     const text = buildShareText({ round: 'nba', day: '2026-12-01', results: [true, false, true, true, false], url });
-    expect(text.split('\n')).toEqual(['Daily Sports Picks: NBA', 'Tue, Dec 1, 2026', '🟩⬛🟩🟩⬛ 3/5', url]);
+    expect(text.split('\n')).toEqual(['The Daily Tally: NBA', 'Tue, Dec 1, 2026', '🟩⬛🟩🟩⬛ 3/5', url]);
   });
 
   it('covers every score and the mixed round', () => {

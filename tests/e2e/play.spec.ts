@@ -8,35 +8,16 @@ import { showName } from '../../src/views/round';
 import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, choose, next, openAt, playRound, questionsOf, readDay, right, roundPath, scoreOf, wrong } from './helpers';
 
 test.describe('home', () => {
-  test('shows four obvious play buttons for today, all on screen without scrolling', async ({ page }) => {
+  test('leads with the daily games, the first of them on screen without scrolling, and no rounds', async ({ page }) => {
     await openAt(page, NOW);
-    await expect(page.getByRole('heading', { level: 1, name: 'Daily Sports Picks' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'The Daily Tally' })).toBeVisible();
     await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(TODAY));
-    const tiles = page.locator('.tiles a.tile');
-    await expect(tiles).toHaveCount(4);
-    const viewport = page.viewportSize()!;
-    for (const [i, round] of ROUNDS.entries()) {
-      const tile = tiles.nth(i);
-      await expect(tile).toHaveAttribute('href', `?day=${TODAY}&round=${round}`);
-      await expect(tile.locator('.tile__name')).toHaveText(ROUND_NAME[round]);
-      await expect(tile.locator('.tile__sub')).toHaveText(/^Play /);
-      // the drawing is decoration: the link is named by its words alone
-      await expect(page.getByRole('link', { name: new RegExp(`^${ROUND_NAME[round]}\\s*Play `) })).toHaveCount(1);
-      const box = (await tile.boundingBox())!;
-      expect(box.y + box.height, `${round} tile is fully on screen`).toBeLessThanOrEqual(viewport.height);
-      expect(box.height).toBeGreaterThanOrEqual(76);
-    }
-  });
-
-  test('one tap opens question one', async ({ page }) => {
-    await openAt(page, NOW);
-    await page.locator('.tile[data-round="nfl"]').tap();
-    await expect(page.locator('.round')).toHaveAttribute('data-question', '1');
-    await expect(page.locator('.progress__text')).toHaveText(`Question 1 of ${ROUND_SIZE}`);
-    await expect(page.locator('.progress__step')).toHaveCount(ROUND_SIZE);
-    const first = questionsOf(TODAY, 'nfl')[0]!;
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(askLine(first));
-    await expect(page).toHaveURL(new RegExp(`\\?day=${TODAY}&round=nfl$`));
+    await expect(page.locator('.masthead__lede')).toHaveText('Five daily games and a special. Pick the league and seasons for each.');
+    await expect(page.locator('.tiles')).toHaveCount(0);
+    const cards = page.locator('.modes--daily a.mode');
+    await expect(cards).toHaveCount(6);
+    const box = (await cards.first().boundingBox())!;
+    expect(box.y + box.height, 'the first card is fully on screen').toBeLessThanOrEqual(page.viewportSize()!.height);
   });
 });
 
@@ -46,8 +27,8 @@ for (const round of ROUNDS) {
     expect(questions).toHaveLength(ROUND_SIZE);
     const manifest = readDay(TODAY);
     const picks = MIXED_PICKS;
-    await openAt(page, NOW);
-    await page.locator(`.tile[data-round="${round}"]`).tap();
+    // The rounds are retired from the lineup; a link to a day published with them still plays.
+    await openAt(page, NOW, roundPath(TODAY, round));
 
     for (const [i, question] of questions.entries()) {
       await expect(page.locator('.round')).toHaveAttribute('data-question', String(i + 1));
@@ -120,27 +101,6 @@ test.describe('scoring', () => {
       await expect(page.locator('.tier')).toContainText(['Benched', 'Rookie', 'Starter', 'All-Star', 'MVP', 'Hall of Famer'][expected]!);
     });
   }
-
-  test('the lineup remembers finished and unfinished rounds for this tab', async ({ page }) => {
-    await openAt(page, NOW);
-    await page.locator('.tile[data-round="nhl"]').tap();
-    await playRound(page, questionsOf(TODAY, 'nhl'), MIXED_PICKS);
-    // other rounds are offered from the result screen
-    await expect(page.locator('.tiles--small .tile')).toHaveCount(3);
-    await page.locator('.tiles--small .tile[data-round="nba"]').tap();
-    await choose(page, right(questionsOf(TODAY, 'nba')[0]!));
-    await page.locator('.bar .back').tap();
-    await expect(page.locator('.tile[data-round="nhl"]')).toContainText('You got 3 of 5');
-    await expect(page.locator('.tile[data-round="nhl"] .square')).toHaveCount(5);
-    await expect(page.locator('.tile[data-round="nhl"] .square--hit')).toHaveCount(3);
-    await expect(page.locator('.tile[data-round="nba"]')).toContainText('Continue at question 1');
-    await expect(page.locator('.tile[data-round="nfl"]')).toContainText('Play 5 questions');
-    // a finished round opens on its result, not on the questions again
-    await page.locator('.tile[data-round="nhl"]').tap();
-    await expect(page.locator('.result')).toHaveAttribute('data-score', '3');
-    // the small buttons under a result show a finished round's score in words
-    await expect(page.locator('.tiles--small .tile[data-round="nba"]')).toContainText('Continue');
-  });
 });
 
 test.describe('one answer per question', () => {
@@ -210,9 +170,7 @@ test.describe('reload', () => {
     await page.reload();
     await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE - 1));
     await expect(page.locator('.news')).toHaveCount(0);
-    await page.goto('./');
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText(`You got ${ROUND_SIZE - 1} of ${ROUND_SIZE}`);
-    await expect(page.locator('.tile[data-round="mixed"] .square--miss')).toHaveCount(1);
+    await expect(page.locator('.sheet--result .square--miss')).toHaveCount(1);
   });
 
   test('a new browser starts the same questions from the beginning', async ({ page }) => {
@@ -222,8 +180,9 @@ test.describe('reload', () => {
     await expect(page.locator('.sheet__ask')).toHaveText(askLine(questions[0]!));
     await playRound(page, questions, ALL_RIGHT);
     await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
-    await page.goto('./');
-    await expect(page.locator('.tile[data-round="mixed"]')).toContainText(`You got ${ROUND_SIZE} of ${ROUND_SIZE}`);
+    // opened again, the finished round shows its result
+    await page.goto(roundPath(TODAY, 'mixed'));
+    await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
   });
 });
 
@@ -314,7 +273,7 @@ test.describe('reduced motion', () => {
     };
     await openAt(page, NOW);
     await still('home');
-    await page.locator('.tile[data-round="nhl"]').tap();
+    await page.goto(roundPath(TODAY, 'nhl'));
     for (const [i, question] of questions.entries()) {
       await choose(page, right(question));
       await still(`reveal ${i + 1}`);

@@ -422,7 +422,7 @@ describe('links to the new games', () => {
   });
 
   it('reads them back', () => {
-    expect(parseRoute('?mode=nameplate', TODAY)).toEqual({ view: 'mode', mode: 'nameplate', day: TODAY, pinned: false, league: null, pack: null, set: null });
+    expect(parseRoute('?mode=nameplate', TODAY)).toEqual({ pick: null, view: 'mode', mode: 'nameplate', day: TODAY, pinned: false, league: null, pack: null, set: null });
     expect(parseRoute('?mode=bust&day=2026-12-01', TODAY)).toMatchObject({ mode: 'bust', day: '2026-12-01', pinned: true });
     expect(parseRoute('?mode=pack&pack=throwback&set=3', TODAY)).toMatchObject({ mode: 'pack', pack: 'throwback', set: 3 });
     expect(parseRoute('?mode=pack&pack=throwback', TODAY)).toMatchObject({ mode: 'pack', pack: 'throwback', set: null });
@@ -441,21 +441,21 @@ describe('what the new games share', () => {
 
   it('never gives an answer away', () => {
     const cuts = cutsShareText(TODAY, [{ league: 'NHL', place: null }, { league: 'NBA', place: 6 }, { league: 'NFL', place: 10 }], 160, url);
-    expect(cuts.split('\n')).toEqual(['Daily Sports Picks: Deep Cuts', 'Wed, Dec 2, 2026', '⛏️ NHL ✖️ · NBA #6 · NFL #10 · 160 points', url]);
+    expect(cuts.split('\n')).toEqual(['The Daily Tally: Deep Cuts', 'Wed, Dec 2, 2026', '⛏️ NHL ✖️ · NBA #6 · NFL #10 · 160 points', url]);
     const squads = squadsShareText(TODAY, [[0, 0, 0, 1], [0, 0, 0, 0], [1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3]], 4, 1, url);
-    expect(squads.split('\n')).toEqual(['Daily Sports Picks: Squads', 'Wed, Dec 2, 2026', '🟦🟦🟦🟩', '🟦🟦🟦🟦', '🟩🟩🟩🟩', '🟧🟧🟧🟧', '🟪🟪🟪🟪', 'Solved with 1 mistake', url]);
+    expect(squads.split('\n')).toEqual(['The Daily Tally: Squads', 'Wed, Dec 2, 2026', '🟦🟦🟦🟩', '🟦🟦🟦🟦', '🟩🟩🟩🟩', '🟧🟧🟧🟧', '🟪🟪🟪🟪', 'Solved with 1 mistake', url]);
     expect(squadsShareText(TODAY, [], 2, 4, url)).toContain('2 of 4 groups');
     expect(rankShareText(TODAY, [true, false, true, true, false], url)).toContain('🟩⬛🟩🟩⬛ 3/5');
     expect(bustShareText(TODAY, '1,835', '4,099', 2, false, url)).toContain('🎯 1,835 of 4,099 with 2 cards');
     expect(bustShareText(TODAY, '4,500', '4,099', 4, true, url)).toContain('💥 Bust at 4,500 of 4,099');
     const plate = nameplateShareText(TODAY, [['none', 'name', 'place'], ['place', 'place', 'place']], true, 6, url);
-    expect(plate.split('\n')).toEqual(['Daily Sports Picks: Nameplate', 'Wed, Dec 2, 2026', '⬛🟨🟩', '🟩🟩🟩', '2/6', url]);
+    expect(plate.split('\n')).toEqual(['The Daily Tally: Nameplate', 'Wed, Dec 2, 2026', '⬛🟨🟩', '🟩🟩🟩', '2/6', url]);
     expect(nameplateShareText(TODAY, [['none']], false, 6, url)).toContain('X/6');
   });
 
   it('names the pack for a special and a set', () => {
-    expect(specialShareText(TODAY, 'Snipers', [true, true, false, true, true], url).split('\n')).toEqual(['Daily Sports Picks: Snipers special', 'Wed, Dec 2, 2026', '🟩🟩⬛🟩🟩 4/5', url]);
-    expect(packShareText('Throwback', 3, [true, false, false, false, true], url).split('\n')).toEqual(['Daily Sports Picks: Throwback, set 3', '🟩⬛⬛⬛🟩 2/5', url]);
+    expect(specialShareText(TODAY, 'Snipers', [true, true, false, true, true], url).split('\n')).toEqual(['The Daily Tally: Snipers special', 'Wed, Dec 2, 2026', '🟩🟩⬛🟩🟩 4/5', url]);
+    expect(packShareText('Throwback', 3, [true, false, false, false, true], url).split('\n')).toEqual(['The Daily Tally: Throwback, set 3', '🟩⬛⬛⬛🟩 2/5', url]);
   });
 });
 

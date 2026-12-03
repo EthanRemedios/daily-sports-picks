@@ -86,7 +86,7 @@ describe('the five daily games as published', () => {
       expect(cuts.sources[board.source], at).toBeDefined();
     }
     for (const league of LEAGUES) {
-      const order = cuts.order[league];
+      const order = cuts.order[league]!;
       // A league has fewer season leaderboards than the cycle has days, so boards come round again: never within a month.
       const last = new Map<number, number>();
       order.forEach((at, day) => {
@@ -316,7 +316,7 @@ describe('nothing comes round twice', () => {
       expect(rankPuzzle(rank, day, FROM, shown), day).toBe(rank.puzzles[at]);
       expect(bustPuzzle(bust, day, FROM, shown), day).toBe(bust.puzzles[at]);
       expect(nameplateEntry(nameplate, day, FROM, shown), day).toBe(nameplate.entries[at]);
-      cutsBoards(cuts, day, FROM, shown).forEach((board, i) => expect(board, day).toBe(cuts.boards[cuts.order[LEAGUES[i]!][at]!]));
+      cutsBoards(cuts, day, FROM, shown).forEach((board, i) => expect(board, day).toBe(cuts.boards[cuts.order[LEAGUES[i]!]![at]!]));
       for (const league of LEAGUES) {
         const list = mystery.leagues[league].players;
         expect(dailyMystery(mystery.leagues[league], day, FROM, shown.players[league]), day).toBe(list[dayOffset(day, FROM, list.length)]);

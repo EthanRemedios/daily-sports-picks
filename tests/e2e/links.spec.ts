@@ -27,10 +27,10 @@ test.describe('dated links', () => {
     await expect(rows.last()).toContainText(formatDayShort(FIRST_DAY));
     await rows.last().tap();
     await expect(page).toHaveURL(new RegExp(`\\?day=${FIRST_DAY}$`));
-    await expect(page.locator('.tiles a.tile')).toHaveCount(4);
-    await expect(page.locator('.tile[data-round="nba"]')).toHaveAttribute('href', `?day=${FIRST_DAY}&round=nba`);
-    await page.locator('.tile[data-round="nba"]').tap();
-    await expect(page.locator('.sheet__ask')).toHaveText(askLine(questionsOf(FIRST_DAY, 'nba')[0]!));
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
+    await expect(page.locator('.mode[data-mode="squads"]')).toHaveAttribute('href', `?mode=squads&day=${FIRST_DAY}`);
+    await page.locator('.mode[data-mode="squads"]').tap();
+    await expect(page.locator('.squads')).toHaveAttribute('data-day', FIRST_DAY);
     // the back link returns to that day's lineup, not to today
     await page.locator('.bar .back').tap();
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', FIRST_DAY);
@@ -42,14 +42,14 @@ test.describe('dated links', () => {
     await expect(page).toHaveURL(new RegExp(`\\?day=${TODAY}&round=nba$`));
   });
 
-  test('browser back and forward move between lineup and round', async ({ page }) => {
+  test('browser back and forward move between lineup and game', async ({ page }) => {
     await openAt(page, NOW);
-    await page.locator('.tile[data-round="nhl"]').tap();
-    await expect(page.locator('.round')).toBeVisible();
+    await page.locator('.mode[data-mode="nameplate"]').tap();
+    await expect(page.locator('.nameplate')).toBeVisible();
     await page.goBack();
     await expect(page.locator('.lineup')).toBeVisible();
     await page.goForward();
-    await expect(page.locator('.round')).toHaveAttribute('data-round', 'nhl');
+    await expect(page.locator('.nameplate')).toHaveAttribute('data-day', TODAY);
   });
 });
 
@@ -74,11 +74,11 @@ test.describe('invalid links', () => {
     });
   }
 
-  test('a day outside published coverage shows the coverage and the archive', async ({ page }) => {
-    for (const day of [addDays(FIRST_DAY, -1), addDays(LAST_DAY, 1), '2031-07-04']) {
-      await openAt(page, NOW, roundPath(day, 'nfl'));
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`No lineup for ${formatDayShort(day)}`);
-      await expect(page.locator('.notice__body')).toContainText(`from ${formatDayShort(FIRST_DAY)} through ${formatDayShort(LAST_DAY)}`);
+  test('a day from before launch shows what is open and the archive', async ({ page }) => {
+    for (const path of [roundPath(addDays(FIRST_DAY, -1), 'nfl'), `./?day=${addDays(FIRST_DAY, -5)}`]) {
+      await openAt(page, NOW, path);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^No lineup for /);
+      await expect(page.locator('.notice__body')).toContainText(`open from ${formatDayShort(FIRST_DAY)} up to today`);
       await expect(page.locator('.days__link')).toHaveCount(3);
     }
   });
@@ -97,29 +97,33 @@ test.describe('invalid links', () => {
   });
 });
 
-test.describe('after coverage ends', () => {
+test.describe('after the last day of the old rounds', () => {
   const later = `${addDays(LAST_DAY, 3)}T10:00:00Z`;
+  const day = addDays(LAST_DAY, 3);
 
-  test('home explains that today is not published and lists every earlier lineup', async ({ page }) => {
+  test('home still has every daily game, and the archive runs up to today', async ({ page }) => {
     await openAt(page, later);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today’s lineup is not published yet');
-    await expect(page.locator('.notice__body')).toContainText(`through ${formatDayShort(LAST_DAY)}`);
-    await expect(page.locator('.days__link')).toHaveCount(index.days.length);
-    await expect(page.locator('.days__link').first()).toContainText(formatDayShort(LAST_DAY));
+    await expect(page.locator('.lineup')).toHaveAttribute('data-day', day);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
+    await page.locator('.mode[data-mode="bust"]').tap();
+    await expect(page.locator('.bust')).toHaveAttribute('data-day', day);
+    await page.goto('./?view=archive');
+    await expect(page.locator('.days__link')).toHaveCount(index.days.length + 3);
   });
 
-  test('past links keep working', async ({ page }) => {
+  test('a link to an old round keeps working, and a round on a later day says rounds are retired', async ({ page }) => {
     await openAt(page, later, roundPath(FIRST_DAY, 'mixed'));
     const questions = questionsOf(FIRST_DAY, 'mixed');
     await playRound(page, questions, ALL_RIGHT);
     await expect(page.locator('.result')).toHaveAttribute('data-score', String(ROUND_SIZE));
+    await page.goto(roundPath(day, 'nba'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('The daily rounds are retired');
   });
 
   test('before launch, home says so and offers nothing to play', async ({ page }) => {
     await openAt(page, `${addDays(FIRST_DAY, -2)}T10:00:00Z`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('No lineup today');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today’s games are not published yet');
     await expect(page.locator('.days__link')).toHaveCount(0);
-    await expect(page.locator('#app')).toContainText('No lineups are open yet.');
   });
 });
 
@@ -127,8 +131,7 @@ test.describe('UTC rollover', () => {
   test('a round keeps its date when midnight UTC passes mid-game', async ({ page }) => {
     const questions = questionsOf(TODAY, 'nhl');
     await openAt(page, `${TODAY}T23:59:40Z`);
-    await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(TODAY));
-    await page.locator('.tile[data-round="nhl"]').tap();
+    await page.goto(roundPath(TODAY, 'nhl'));
     await choose(page, right(questions[0]!));
 
     await page.clock.fastForward(60_000); // 00:00:40 on the next UTC day
@@ -170,19 +173,19 @@ test.describe('UTC rollover', () => {
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', tomorrow);
     await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(tomorrow));
     await expect(page.locator('.flash')).toContainText('new day');
-    await expect(page.locator('.tile[data-round="nba"]')).toHaveAttribute('href', `?day=${tomorrow}&round=nba`);
+    await expect(page.locator('.mode[data-mode="special"]')).toBeVisible();
   });
 
-  test('tapping a play button just after midnight never starts yesterday’s round unannounced', async ({ page }) => {
+  test('tapping a game just after midnight never starts yesterday’s puzzle unannounced', async ({ page }) => {
     const tomorrow = addDays(TODAY, 1);
     await openAt(page, `${TODAY}T23:59:58Z`);
     await page.clock.pauseAt(new Date(`${tomorrow}T00:00:03Z`)); // the page has not noticed the new day yet
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', TODAY);
-    await page.locator('.tile[data-round="nfl"]').tap();
+    await page.locator('.mode[data-mode="rank"]').tap();
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', tomorrow);
     await expect(page.locator('.flash')).toBeVisible();
-    await expect(page.locator('.round')).toHaveCount(0);
-    await page.locator('.tile[data-round="nfl"]').tap();
-    await expect(page.locator('.round')).toHaveAttribute('data-day', tomorrow);
+    await expect(page.locator('.rank')).toHaveCount(0);
+    await page.locator('.mode[data-mode="rank"]').tap();
+    await expect(page.locator('.rank')).toHaveAttribute('data-day', tomorrow);
   });
 });
