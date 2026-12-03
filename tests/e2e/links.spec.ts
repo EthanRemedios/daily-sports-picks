@@ -27,10 +27,10 @@ test.describe('dated links', () => {
     await expect(rows.last()).toContainText(formatDayShort(FIRST_DAY));
     await rows.last().tap();
     await expect(page).toHaveURL(new RegExp(`\\?day=${FIRST_DAY}$`));
-    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
-    await expect(page.locator('.mode[data-mode="squads"]')).toHaveAttribute('href', `?mode=squads&day=${FIRST_DAY}`);
-    await page.locator('.mode[data-mode="squads"]').tap();
-    await expect(page.locator('.squads')).toHaveAttribute('data-day', FIRST_DAY);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(3);
+    await expect(page.locator('.mode[data-mode="rare"]')).toHaveAttribute('href', `?mode=rare&day=${FIRST_DAY}`);
+    await page.locator('.mode[data-mode="rare"]').tap();
+    await expect(page.locator('.rare')).toHaveAttribute('data-day', FIRST_DAY);
     // the back link returns to that day's lineup, not to today
     await page.locator('.bar .back').tap();
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', FIRST_DAY);
@@ -104,9 +104,9 @@ test.describe('after the last day of the old rounds', () => {
   test('home still has every daily game, and the archive runs up to today', async ({ page }) => {
     await openAt(page, later);
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', day);
-    await expect(page.locator('.modes--daily a.mode')).toHaveCount(6);
-    await page.locator('.mode[data-mode="bust"]').tap();
-    await expect(page.locator('.bust')).toHaveAttribute('data-day', day);
+    await expect(page.locator('.modes--daily a.mode')).toHaveCount(3);
+    await page.locator('.mode[data-mode="statline"]').tap();
+    await expect(page.locator('.statline')).toHaveAttribute('data-day', day);
     await page.goto('./?view=archive');
     await expect(page.locator('.days__link')).toHaveCount(index.days.length + 3);
   });
@@ -173,7 +173,7 @@ test.describe('UTC rollover', () => {
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', tomorrow);
     await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(tomorrow));
     await expect(page.locator('.flash')).toContainText('new day');
-    await expect(page.locator('.mode[data-mode="special"]')).toBeVisible();
+    await expect(page.locator('.mode[data-mode="statline"]')).toBeVisible();
   });
 
   test('tapping a game just after midnight never starts yesterday’s puzzle unannounced', async ({ page }) => {
@@ -181,11 +181,11 @@ test.describe('UTC rollover', () => {
     await openAt(page, `${TODAY}T23:59:58Z`);
     await page.clock.pauseAt(new Date(`${tomorrow}T00:00:03Z`)); // the page has not noticed the new day yet
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', TODAY);
-    await page.locator('.mode[data-mode="rank"]').tap();
+    await page.locator('.mode[data-mode="statline"]').tap();
     await expect(page.locator('.lineup')).toHaveAttribute('data-day', tomorrow);
     await expect(page.locator('.flash')).toBeVisible();
-    await expect(page.locator('.rank')).toHaveCount(0);
-    await page.locator('.mode[data-mode="rank"]').tap();
-    await expect(page.locator('.rank')).toHaveAttribute('data-day', tomorrow);
+    await expect(page.locator('.statline')).toHaveCount(0);
+    await page.locator('.mode[data-mode="statline"]').tap();
+    await expect(page.locator('.statline')).toHaveAttribute('data-day', tomorrow);
   });
 });

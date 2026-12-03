@@ -3,6 +3,13 @@ import { join } from 'node:path';
 import type { League } from '../../src/shared/catalog';
 import { extrasFor, type MysterySet } from '../../src/shared/extras';
 import { GAME_FILES, type GameFile } from '../../src/shared/games';
+import type { GridBank } from '../../src/shared/grid';
+import type { RareSet } from '../../src/shared/rare';
+import type { StatLineSet } from '../../src/shared/statline';
+import { buildGrid } from './grid';
+import { loadPeople, type PeopleStore } from './people';
+import { buildRare } from './rare';
+import { buildStatLine } from './statline';
 import { ALL_PICKS, pickKey, pickLeagues, spanStart, type DailyIndex, type DailyRef, type Pick } from '../../src/shared/picks';
 import { indexFacts, type FactStore } from './facts';
 import { buildGames, serializeGames, type GamesBundle } from './games';
@@ -34,7 +41,15 @@ export function dailyIndexFile(paths: ContentPaths): string {
   return join(dailyDir(paths), 'index.json');
 }
 
-export function dailyFile(paths: ContentPaths, id: string, game: GameFile, pick: Pick): string {
+/** The daily games built from the people files, added to a version after its first five. */
+export const PEOPLE_GAMES = ['statline', 'rare'] as const;
+export type PeopleGame = (typeof PEOPLE_GAMES)[number];
+
+export function gridFile(paths: ContentPaths, id: string): string {
+  return join(dailyDir(paths), id, 'grid.json');
+}
+
+export function dailyFile(paths: ContentPaths, id: string, game: GameFile | PeopleGame, pick: Pick): string {
   return join(dailyDir(paths), id, game, `${pickKey(pick)}.json`);
 }
 
@@ -57,9 +72,12 @@ export interface DailyBuild {
   id: string;
   through: Record<League, number>;
   lists: Map<string, GamesBundle>;
+  /** Stat Line and Rare Finds per pick, and the Big Board bank: present when built with the people files. */
+  people?: Map<string, { statline: StatLineSet; rare: RareSet }>;
+  grid?: GridBank;
 }
 
-export function buildDaily(facts: FactStore, id: string, seed: string, mystery: MysterySet, picks: readonly Pick[] = ALL_PICKS): DailyBuild {
+export function buildDaily(facts: FactStore, id: string, seed: string, mystery: MysterySet, picks: readonly Pick[] = ALL_PICKS, people?: PeopleStore): DailyBuild {
   const through = latestSeasons(facts);
   const lists = new Map<string, GamesBundle>();
   for (const pick of picks) {
@@ -67,7 +85,19 @@ export function buildDaily(facts: FactStore, id: string, seed: string, mystery: 
     // Every pick gets its own seed, so the same player is not dealt on the same day across picks.
     lists.set(pickKey(pick), buildGames(own, id, `${seed}|${pickKey(pick)}`, mystery, { leagues: pickLeagues(pick), shortAfter: SHORTEST_LIST, clues: facts }));
   }
-  return { id, through, lists };
+  if (!people) return { id, through, lists };
+  const more = new Map<string, { statline: StatLineSet; rare: RareSet }>();
+  for (const pick of picks) {
+    const own = `${seed}|${pickKey(pick)}`;
+    more.set(pickKey(pick), { statline: buildStatLine(people, pick, through, id, own), rare: buildRare(people, pick, through, id, own) });
+  }
+  return { id, through, lists, people: more, grid: buildGrid(people, through, id, seed) };
+}
+
+/** A list or bank as published: one puzzle, prompt day or question per line. */
+function serializeLines(head: Record<string, unknown>, key: string, items: readonly unknown[]): string {
+  const top = Object.entries(head).map(([name, value]) => `  ${JSON.stringify(name)}: ${JSON.stringify(value)},`).join('\n');
+  return `{\n${top}\n  ${JSON.stringify(key)}: [\n${items.map((item) => `    ${JSON.stringify(item)}`).join(',\n')}\n  ]\n}\n`;
 }
 
 /** Every file of a version, by path. */
@@ -78,12 +108,23 @@ export function serializeDaily(paths: ContentPaths, build: DailyBuild): Map<stri
     if (!bundle) continue;
     const texts = serializeGames(bundle);
     for (const game of GAME_FILES) files.set(dailyFile(paths, build.id, game, pick), texts[game]);
+    const more = build.people?.get(pickKey(pick));
+    if (more) {
+      const { puzzles, ...statHead } = more.statline;
+      files.set(dailyFile(paths, build.id, 'statline', pick), serializeLines(statHead, 'puzzles', puzzles));
+      const { days, ...rareHead } = more.rare;
+      files.set(dailyFile(paths, build.id, 'rare', pick), serializeLines(rareHead, 'days', days));
+    }
+  }
+  if (build.grid) {
+    const { questions, ...gridHead } = build.grid;
+    files.set(gridFile(paths, build.id), serializeLines(gridHead, 'questions', questions));
   }
   return files;
 }
 
 /** How many days each pick's list of each game holds. */
-export function listLengths(build: DailyBuild): Array<{ pick: string; lengths: Record<GameFile, number> }> {
+export function listLengths(build: DailyBuild): Array<{ pick: string; lengths: Record<GameFile | PeopleGame, number> }> {
   return [...build.lists.entries()].map(([pick, bundle]) => ({
     pick,
     lengths: {
@@ -92,6 +133,8 @@ export function listLengths(build: DailyBuild): Array<{ pick: string; lengths: R
       rank: bundle.rank.puzzles.length,
       bust: bundle.bust.puzzles.length,
       nameplate: bundle.nameplate.entries.length,
+      statline: build.people?.get(pick)?.statline.puzzles.length ?? 0,
+      rare: build.people?.get(pick)?.rare.days.length ?? 0,
     },
   }));
 }
@@ -130,7 +173,7 @@ export function publishDaily(paths: ContentPaths, options: { from: string; facts
   const existing = options.id ? index.versions.find((ref) => ref.id === options.id) : undefined;
   const id = options.id ?? nextDailyId(paths);
   const from = existing?.from ?? options.from;
-  const build = buildDaily(options.facts, id, config.seed, mysteryOn(paths, from));
+  const build = buildDaily(options.facts, id, config.seed, mysteryOn(paths, from), ALL_PICKS, loadPeople(paths, options.facts));
   const files = serializeDaily(paths, build);
   const written: string[] = [];
   for (const [file, text] of files) {

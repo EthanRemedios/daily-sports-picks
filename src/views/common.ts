@@ -86,36 +86,24 @@ export function roundTile(day: string, round: RoundId, options: { small?: boolea
 }
 
 const MODE_COPY: Record<ModeId, string> = {
-  streak: 'Go until you miss',
-  blitz: 'Beat the clock',
-  mystery: 'Ask, then name him',
+  statline: 'Name him from his numbers',
+  rare: 'The rarer the answer, the better',
+  nameplate: 'Spell the surname',
   imposter: 'Pass-and-play bluffing',
   closest: 'Pass-and-play number duel',
-  cuts: 'Name a top-ten finisher',
-  squads: 'Find four groups of four',
-  rank: 'Order five seasons, sight unseen',
-  bust: 'Blackjack with season totals',
-  nameplate: 'Spell the surname',
-  special: 'Five themed questions',
-  pack: 'Themed question packs',
+  grid: 'Pick a square, win the board',
 };
 
-const MODE_ICON: Record<Exclude<ModeId, 'streak'>, SpriteName> = {
-  blitz: 'clock',
-  mystery: 'mystery',
+const MODE_ICON: Record<ModeId, SpriteName> = {
+  statline: 'board',
+  rare: 'medal',
+  nameplate: 'jersey',
   imposter: 'mask',
   closest: 'target',
-  cuts: 'board',
-  squads: 'grid',
-  rank: 'podium',
-  bust: 'card',
-  nameplate: 'jersey',
-  special: 'star',
-  pack: 'box',
+  grid: 'grid',
 };
 
 function modeSprite(mode: ModeId): Element {
-  if (mode === 'streak') return flicker(3);
   return icon(MODE_ICON[mode], { scale: 3 });
 }
 
@@ -134,7 +122,7 @@ export interface ModeCardOptions {
   search?: string;
 }
 
-/** A card on one of the shelves under the four rounds. */
+/** A card on one of the shelves of games. */
 export function modeCard(mode: ModeId, options: ModeCardOptions = {}): HTMLAnchorElement {
   const search = options.search ?? modeSearch(mode, options.day);
   return h(

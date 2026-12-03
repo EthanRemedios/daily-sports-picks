@@ -6,6 +6,10 @@ import { QUESTIONS_PER_ROUND, type RoundId } from '../../src/shared/catalog';
 import { addDays } from '../../src/shared/dates';
 import { choiceCount, correctChoice } from '../../src/shared/evaluate';
 import type { DayIndex, DayManifest, Question } from '../../src/shared/types';
+import { dayOffset } from '../../src/shared/games';
+import type { DailyIndex } from '../../src/shared/picks';
+import type { RarePrompt, RareSet } from '../../src/shared/rare';
+import type { StatLinePuzzle, StatLineSet } from '../../src/shared/statline';
 
 /** Everything is read from dist/, the same files the browser gets. */
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
@@ -112,4 +116,50 @@ export function shareScore(picks: readonly boolean[]): string {
 
 export function roundPath(day: string, round: RoundId): string {
   return `./?day=${day}&round=${round}`;
+}
+
+// ---------------------------------------------------------------- daily games
+
+
+export const DAILY = (JSON.parse(readFileSync(join(DIST, 'data', 'daily', 'index.json'), 'utf8')) as DailyIndex).versions[0]!;
+
+/** One daily list as the browser gets it: a game's file for a pick ("all-all" unless said). */
+export function dailyList<T>(game: string, key = 'all-all'): T {
+  return JSON.parse(readFileSync(join(DIST, 'data', 'daily', DAILY.id, game, `${key}.json`), 'utf8')) as T;
+}
+
+/** The address a daily game settles on: its pick and its day. */
+export function pinned(mode: string, day = TODAY, key = 'all-all'): string {
+  const [league, span] = key.split('-');
+  return `?mode=${mode}&league=${league}&span=${span}&day=${day}`;
+}
+
+/** The day's Stat Line for a pick, with the answer's name and every name that can be typed. */
+export function statlineOn(day = TODAY, key = 'all-all'): { puzzle: StatLinePuzzle; answer: string; names: string[] } {
+  const set = dailyList<StatLineSet>('statline', key);
+  const puzzle = set.puzzles[dayOffset(day, DAILY.from, set.puzzles.length)]!;
+  const names = set.names[puzzle.league]!;
+  return { puzzle, answer: names[puzzle.answer]!, names };
+}
+
+export function rareOn(day = TODAY, key = 'all-all'): { prompts: RarePrompt[]; names: Partial<Record<string, string[]>> } {
+  const set = dailyList<RareSet>('rare', key);
+  return { prompts: set.days[dayOffset(day, DAILY.from, set.days.length)]!, names: set.names };
+}
+
+/** Type a name and pick it from the list under the box. */
+export async function typeName(page: Page, names: readonly string[], name: string): Promise<void> {
+  const index = names.indexOf(name);
+  expect(index, name).toBeGreaterThanOrEqual(0);
+  await page.locator('[data-guess]').fill(name);
+  await page.locator(`[data-suggest="${index}"]`).click();
+}
+
+/** Play the day's Stat Line: `misses` wrong names first, then the right one (or none, if misses is 6). */
+export async function playStatLine(page: Page, misses: number, key = 'all-all'): Promise<void> {
+  const { answer, names } = statlineOn(TODAY, key);
+  const wrong = names.filter((name) => name !== answer).slice(0, misses);
+  for (const name of wrong) await typeName(page, names, name);
+  if (misses < 6) await typeName(page, names, answer);
+  await expect(page.locator('.result--statline')).toBeVisible();
 }

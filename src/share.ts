@@ -94,6 +94,20 @@ export function bustShareText(day: string, total: string, target: string, cards:
   return shareLines('Bust', day, result, url);
 }
 
+/** Stat Line: a square per guess, red for a miss and green for the name. Never the player. */
+export function statlineShareText(day: string, guesses: number, solved: boolean, limit: number, url: string): string {
+  const row = `${'🟥'.repeat(solved ? guesses - 1 : guesses)}${solved ? '🟩' : ''}${'⬜'.repeat(limit - guesses)}`;
+  return shareLines('Stat Line', day, `📊 ${row} ${solved ? `${guesses}/${limit}` : `X/${limit}`}`, url);
+}
+
+const RARE_SQUARES = ['🟦', '🟩', '🟪', '🟨'] as const;
+
+/** Rare Finds: one square per prompt by how rare the answer was, ⬛ for none, and the points. */
+export function rareShareText(day: string, rarities: ReadonlyArray<number | null>, points: number, url: string): string {
+  const row = rarities.map((rarity) => (rarity === null ? '⬛' : RARE_SQUARES[rarity] ?? '⬛')).join('');
+  return shareLines('Rare Finds', day, `${row} ${points} points`, url);
+}
+
 const PLATE_SQUARES = { place: '🟩', name: '🟨', none: '⬛' } as const;
 
 /** Nameplate: the grid of marks, never a letter. */

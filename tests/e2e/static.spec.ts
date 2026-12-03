@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { NOW, TODAY, distHtml, index, openAt, saved, tab } from './helpers';
+import { NOW, TODAY, distHtml, index, openAt, saved, playStatLine, rareOn, typeName } from './helpers';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
 
@@ -13,10 +13,9 @@ function distFiles(dir = DIST): string[] {
   });
 }
 
-/** Play Blind Rank to the end: every card into the next open slot. */
+/** Play Stat Line to the end: one miss, then the name. */
 async function playRank(page: Page): Promise<void> {
-  for (let slot = 1; slot <= 5; slot += 1) await page.locator(`.slot--open[data-slot="${slot}"]`).click();
-  await expect(page.locator('.result--rank')).toBeVisible();
+  await playStatLine(page, 1);
 }
 
 test.describe('thin delivery, and nothing kept that the player did not make', () => {
@@ -36,18 +35,18 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     });
 
     await openAt(page, NOW);
-    await page.locator('.mode[data-mode="rank"]').tap();
+    await page.locator('.mode[data-mode="statline"]').tap();
     await playRank(page);
     await page.locator('.bar .back').tap();
-    await page.locator('.mode[data-mode="rank"]').tap();
-    await expect(page.locator('.result--rank')).toBeVisible();
+    await page.locator('.mode[data-mode="statline"]').tap();
+    await expect(page.locator('.result--statline')).toBeVisible();
     violations.push(...(await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? [])));
 
     const origin = new URL(baseURL!).origin;
     expect(requests.filter((url) => !url.startsWith(origin)), 'requests to other hosts').toEqual([]);
     // data: the two indexes and the one list being played. No other game, pick or day, and not the source dataset.
     const data = requests.filter((url) => url.includes('/data/')).map((url) => url.slice(url.indexOf('/data/')));
-    expect([...new Set(data)].sort()).toEqual(['/data/daily/d1/rank/all-all.json', '/data/daily/index.json', '/data/index.json']);
+    expect([...new Set(data)].sort()).toEqual(['/data/daily/d1/statline/all-all.json', '/data/daily/index.json', '/data/index.json']);
     expect(requests.some((url) => /facts|ledger|content\//.test(url))).toBe(false);
     // everything else is the page, one script, one stylesheet, fonts and the icon
     const kinds = new Set(requests.map((url) => url.split('?')[0]!.split('.').pop()));
@@ -60,7 +59,7 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     await openAt(page, NOW);
     // nothing is written until something is played
     expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
-    await page.locator('.mode[data-mode="rank"]').tap();
+    await page.locator('.mode[data-mode="statline"]').tap();
     await playRank(page);
     const stored = await page.evaluate(async () => ({
       cookie: document.cookie,
@@ -76,9 +75,9 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     // what is in it: answers, results and the streak, and nothing else
     const record = (await saved(page))!;
     expect(Object.keys(record).sort()).toEqual(['active', 'bestStreak', 'days', 'packs', 'picks', 'totals', 'v']);
-    expect(record.days[TODAY]!.done).toEqual({ rank: { score: expect.any(Number), max: 5, on: TODAY } });
-    expect(Object.keys(record.days[TODAY]!.state!)).toEqual(['rank']);
-    expect((record as unknown as { picks: Record<string, string> }).picks).toEqual({ rank: 'all-all' });
+    expect(record.days[TODAY]!.done).toEqual({ statline: { score: 5, max: 6, on: TODAY } });
+    expect(Object.keys(record.days[TODAY]!.state!)).toEqual(['statline']);
+    expect((record as unknown as { picks: Record<string, string> }).picks).toEqual({ statline: 'all-all' });
     expect(record.active).toEqual([TODAY]);
     const text = JSON.stringify(record);
     expect(text.length).toBeLessThan(600);
@@ -87,24 +86,20 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
 
   test('everything saved can be erased from the record book', async ({ page }) => {
     await openAt(page, NOW);
-    await page.locator('.mode[data-mode="rank"]').tap();
+    await page.locator('.mode[data-mode="statline"]').tap();
     await playRank(page);
-    // and a Sudden Death run that ends at once, without leaving the page (so it is also held in memory)
+    // and a Rare Finds prompt answered without leaving the page (so it is also held in memory)
     await page.locator('.bar .back').tap();
-    await tab(page, 'arcade');
-    await page.locator('.mode[data-mode="streak"]').tap();
-    const first = await page.locator('.sheet[data-qid]').getAttribute('data-qid');
-    for (let i = 0; i < 40 && (await page.locator('.result--streak').count()) === 0; i += 1) {
-      await page.locator('.choice[data-choice="1"]').click();
-      await expect(page.locator('.reveal')).toBeVisible();
-      await page.clock.fastForward(500);
-      await page.locator('[data-next]').click();
-    }
-    await expect(page.locator('.result--streak')).toBeVisible();
+    await page.locator('.mode[data-mode="rare"]').tap();
+    await page.locator('[data-begin]').click();
+    const { prompts, names } = rareOn();
+    await typeName(page, names[prompts[0]!.league]!, names[prompts[0]!.league]![prompts[0]!.answers[0]![0]]!);
+    await expect(page.locator('.rare')).toHaveAttribute('data-phase', 'reveal');
     await page.locator('.bar .back').tap();
+    await expect(page.locator('.mode[data-mode="rare"]')).toContainText('Continue');
     await page.locator('.streak-chip').tap();
     await expect(page.locator('.records')).toHaveAttribute('data-streak', '1');
-    await expect(page.locator('.ledger__row')).toHaveCount(2);
+    await expect(page.locator('.ledger__row')).toHaveCount(1);
     await expect(page.locator('[data-erase-yes]')).toBeHidden();
     await page.locator('[data-erase]').click();
     // a second, deliberate tap is needed, and backing out changes nothing
@@ -118,18 +113,19 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
     // without reloading: what the page still held in memory is gone too, and nothing writes itself back
     await page.locator('.bar .back').tap();
-    await expect(page.locator('.mode[data-mode="rank"]')).not.toHaveClass(/is-done/);
+    await expect(page.locator('.mode[data-mode="statline"]')).not.toHaveClass(/is-done/);
     await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '0');
-    await expect(page.locator('.mode[data-mode="streak"]')).not.toHaveClass(/is-done/);
-    await page.locator('.mode[data-mode="streak"]').tap();
-    await expect(page.locator('.round--streak')).toHaveAttribute('data-question', '1');
-    await expect(page.locator('.round--streak')).toHaveAttribute('data-practice', 'false');
-    await expect(page.locator('.sheet[data-qid]')).toHaveAttribute('data-qid', first!);
-    expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
+    await expect(page.locator('.mode[data-mode="rare"]')).not.toContainText('Continue');
+    await page.locator('.mode[data-mode="rare"]').tap();
+    await expect(page.locator('.rare')).toHaveAttribute('data-phase', 'ready');
+    await expect(page.locator('.rare')).toHaveAttribute('data-prompt', '1');
+    // opening a game only notes its pick again: no answers or results came back
+    const after = await saved(page);
+    expect(after?.days ?? {}).toEqual({});
+    expect(after?.totals ?? {}).toEqual({});
     await page.locator('.bar .back').tap();
-    await tab(page, 'daily');
-    await page.locator('.mode[data-mode="rank"]').tap();
-    await expect(page.locator('.rank')).toHaveAttribute('data-placed', '0');
+    await page.locator('.mode[data-mode="statline"]').tap();
+    await expect(page.locator('.statline')).toHaveAttribute('data-guesses', '0');
   });
 
   test('the game still plays when the browser refuses to store anything', async ({ page }) => {
@@ -143,11 +139,11 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await openAt(page, NOW);
-    await page.locator('.mode[data-mode="rank"]').tap();
+    await page.locator('.mode[data-mode="statline"]').tap();
     await playRank(page);
     // results last for the visit
     await page.locator('.bar .back').tap();
-    await expect(page.locator('.mode[data-mode="rank"]')).toHaveClass(/is-done/);
+    await expect(page.locator('.mode[data-mode="statline"]')).toHaveClass(/is-done/);
     await expect(page.locator('.streak-chip')).toHaveAttribute('data-streak', '1');
     await page.locator('.streak-chip').tap();
     await expect(page.locator('.records')).toContainText('This browser is not letting the game save anything');
@@ -199,7 +195,7 @@ test.describe('thin delivery, and nothing kept that the player did not make', ()
     // the bundle stays small enough to feel instant
     const script = files.filter((file) => file.endsWith('.js'));
     expect(script).toHaveLength(1);
-    expect(statSync(script[0]!).size).toBeLessThan(165_000); // about 46 KB over the wire: the rounds, six daily games, the arcade, packs and two party games
+    expect(statSync(script[0]!).size).toBeLessThan(165_000); // about 46 KB over the wire: the old rounds, three daily games and three party games
   });
 
   test('a missing file is a plain 404, with no fallback to the app', async ({ request }) => {

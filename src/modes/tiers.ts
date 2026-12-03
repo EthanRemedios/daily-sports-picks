@@ -32,3 +32,13 @@ export function roundTier(score: number, total: number): Tier {
   const share = total > 0 ? Math.max(0, Math.min(1, score / total)) : 0;
   return TIERS[Math.round(share * (TIERS.length - 1))] as Tier;
 }
+
+/** Stat Line: points from 6 (first guess) to 0. */
+export function statlineTier(points: number): Tier {
+  return ladder(points, [1, 2, 3, 4, 6]);
+}
+
+/** Rare Finds: points out of 700. */
+export function rareTier(points: number): Tier {
+  return ladder(points, [10, 100, 200, 300, 450]);
+}

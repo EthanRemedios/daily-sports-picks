@@ -252,19 +252,17 @@ describe('news for a result screen', () => {
   });
 
   it('measures how much of the day’s card is played, counting a game finished with any pick', () => {
-    expect(dayCard(true)).toHaveLength(6);
-    expect(dayCard(false)).toHaveLength(5);
-    expect(dayProgress(DAY, true)).toMatchObject({ count: 0, total: 6 });
-    record(DAY, 'special', 5, 5, DAY);
+    expect(dayCard()).toEqual(['statline', 'rare', 'nameplate']);
+    expect(dayProgress(DAY)).toMatchObject({ count: 0, total: 3 });
     record(DAY, 'nameplate@nhl-5', 0, 6, DAY);
-    record(DAY, 'cuts', 120, 300, DAY);
-    // arcade runs are not part of the card
+    record(DAY, 'statline', 4, 6, DAY);
+    // party games and anything else are not part of the card
     record(DAY, 'streak', 4, 30, DAY);
     // and a second pick of the same game does not count twice
-    record(DAY, 'cuts@nba-10', 80, 300, DAY);
-    const progress = dayProgress(DAY, true);
-    expect(progress.count).toBe(3);
-    expect(progress.done.filter(Boolean)).toHaveLength(3);
-    expect(dayProgress(DAY, false)).toMatchObject({ count: 2, total: 5 });
+    record(DAY, 'statline@nba-10', 2, 6, DAY);
+    const progress = dayProgress(DAY);
+    expect(progress.count).toBe(2);
+    expect(progress.done).toEqual([true, false, true]);
   });
+
 });

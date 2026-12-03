@@ -11,9 +11,9 @@ names are used only to say whose statistics a question is about.
 
 Every number in the game is a regular-season total taken from one of the
 open datasets below. Only a small selection of players, seasons and columns
-is used. The same records supply the arcade games: the questions in Sudden
-Death and Blitz, the clues in Mystery Player (position, seasons, teams, best
-season) and the player and team names in Imposter.
+is used. The same records supply every game: the season lines in Stat Line,
+the prompts and answers in Rare Finds, the questions on Big Board, the
+numbers in Closest Wins and the player and team names in Imposter.
 
 NFL: nflverse-data, "stats_player" release
   https://github.com/nflverse/nflverse-data
@@ -30,6 +30,24 @@ NBA: hoopR-nba-data, "espn_nba_player_season_stats" release (SportsDataverse)
   https://creativecommons.org/licenses/by/4.0/
   Changes: none to the values. Season totals are used as published; made
   three-pointers are read from the published made-attempted pair.
+
+Off the field (colleges, drafts, birthplaces), used in Stat Line clues, Rare
+Finds prompts and Big Board questions:
+
+NFL: nflverse-data, "players" release
+  https://github.com/nflverse/nflverse-data/releases/tag/players
+  License: CC BY 4.0. Changes: none; college and draft columns used as published.
+
+NBA: SportsDataverse "nba_stats_rosters" and "espn_nba_rosters" releases
+  https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_rosters
+  https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_rosters
+  License: CC BY 4.0. Changes: the school column is matched to players by
+  name; a name that matches two schools or two birthdays is left out.
+
+NHL: TidyTuesday, 9 January 2024 ("nhl_player_births.csv"), from NHL data
+  https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-01-09
+  License: CC0 1.0 (the TidyTuesday repository). Changes: country codes
+  written out in full.
 
 NHL: fastRhockey-nhl-data, "nhl_player_boxscores" and "nhl_rosters" releases
 (SportsDataverse)

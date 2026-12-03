@@ -31,7 +31,7 @@ interface CacheIndex {
   files: Record<string, Omit<CachedFile, 'path' | 'url'> & { file: string }>;
 }
 
-const ALLOWED_HOSTS = new Set(['github.com']);
+const ALLOWED_HOSTS = new Set(['github.com', 'raw.githubusercontent.com']);
 
 function indexPath(cacheDir: string): string {
   return join(cacheDir, 'index.json');

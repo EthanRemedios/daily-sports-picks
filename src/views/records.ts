@@ -1,11 +1,9 @@
 import { h, srOnly } from '../dom';
-import { allPacksProgress } from '../modes/packs';
-import { MODE_NAME, type DailyModeId } from '../router';
-import { LEAGUES, LEAGUE_INFO, QUESTIONS_PER_ROUND, ROUNDS, ROUND_NAME } from '../shared/catalog';
+import { DAILY_MODES, MODE_NAME, type DailyModeId } from '../router';
+import { QUESTIONS_PER_ROUND, ROUNDS, ROUND_NAME } from '../shared/catalog';
 import { formatDayShort } from '../shared/dates';
 import { ALL_PICKS, pickTag, pickedId } from '../shared/picks';
 import { flicker, icon } from '../sprites';
-import { BLITZ_SECONDS } from '../modes/blitz';
 import { roundRecord } from '../state';
 import { eraseEverything, store, type Totals } from '../store';
 import { homeLink, topBar, type App } from './common';
@@ -24,14 +22,10 @@ function plays(count: number): string {
 /** One line per daily game, saying what is worth saying about it. */
 function gameLine(mode: DailyModeId, totals: Totals): string {
   switch (mode) {
-    case 'cuts':
+    case 'statline':
+      return `${plays(totals.played)} · ${totals.wins} solved${totals.best > 0 ? ` · best: ${7 - totals.best === 1 ? 'first guess' : `${7 - totals.best} guesses`}` : ''}`;
+    case 'rare':
       return `${plays(totals.played)} · best ${totals.best} points · average ${average(totals, 0)}`;
-    case 'squads':
-      return `${plays(totals.played)} · ${totals.perfect} solved`;
-    case 'rank':
-      return `${plays(totals.played)} · average ${average(totals)} of 5 · ${totals.perfect} perfect`;
-    case 'bust':
-      return `${plays(totals.played)} · ${totals.wins} safe · ${totals.perfect} right on the number`;
     case 'nameplate':
       return `${plays(totals.played)} · ${totals.wins} solved${totals.best > 0 ? ` · best: ${7 - totals.best === 1 ? 'first guess' : `${7 - totals.best} guesses`}` : ''}`;
   }
@@ -43,8 +37,6 @@ function row(name: string, text: string): HTMLElement {
 
 export interface RecordsOptions {
   today: string;
-  /** The version of the question pool the packs are drawn from, when there is one. */
-  pool?: string | null;
   app: App;
 }
 
@@ -60,28 +52,13 @@ export function recordsView(options: RecordsOptions): HTMLElement {
     return own ? [row(ROUND_NAME[round], `${plays(own.played)} · average ${average(own)} of ${QUESTIONS_PER_ROUND} · ${own.perfect} perfect`)] : [];
   });
   // One row per game and pick played: each pick is its own puzzle, so its bests are its own.
-  const games = (['cuts', 'squads', 'rank', 'bust', 'nameplate'] as const).flatMap((mode) =>
+  const games = DAILY_MODES.flatMap((mode) =>
     ALL_PICKS.flatMap((pick) => {
       const own = totals[pickedId(mode, pick)];
       const tag = pickTag(pick);
       return own ? [row(tag ? `${MODE_NAME[mode]} · ${tag}` : MODE_NAME[mode], gameLine(mode, own))] : [];
     }),
   );
-  const special = totals.special ? [row('Daily special', `${plays(totals.special.played)} · average ${average(totals.special)} of ${QUESTIONS_PER_ROUND} · ${totals.special.perfect} perfect`)] : [];
-  const mystery = LEAGUES.flatMap((league) => {
-    const own = totals[`mystery:${league}`];
-    return own ? [row(`Mystery Player, ${LEAGUE_INFO[league].name}`, `${plays(own.played)} · ${own.wins} solved · best ${own.best} points`)] : [];
-  });
-  const packs = options.pool ? allPacksProgress(options.pool) : null;
-  const arcade = [
-    ...(totals.streak ? [row('Sudden Death', `Best run: ${totals.streak.best} in a row`)] : []),
-    ...BLITZ_SECONDS.flatMap((clock) => {
-      const own = totals[`blitz:${clock}`];
-      return own && own.best > 0 ? [row(`Blitz, ${clock} seconds`, `Best: ${own.best} right`)] : [];
-    }),
-    ...mystery,
-    ...(packs && packs.played > 0 ? [row('Packs', `${packs.played} of ${packs.total} sets played · ${packs.perfect} perfect`)] : []),
-  ];
 
   const confirm = h(
     'div',
@@ -135,7 +112,7 @@ export function recordsView(options: RecordsOptions): HTMLElement {
     'Erase everything saved here',
   );
 
-  const nothing = rounds.length + games.length + arcade.length + special.length === 0;
+  const nothing = rounds.length + games.length === 0;
   return h(
     'section',
     { class: 'records', 'data-streak': streak.current, 'data-best': streak.best },
@@ -175,10 +152,8 @@ export function recordsView(options: RecordsOptions): HTMLElement {
       nothing ? h('p', { class: 'records__empty' }, 'Nothing played yet. Your results will collect here.') : null,
       rounds.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily rounds (retired)') : null,
       rounds.length > 0 ? h('ul', { class: 'ledger' }, ...rounds) : null,
-      games.length + special.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily games') : null,
-      games.length + special.length > 0 ? h('ul', { class: 'ledger' }, ...games, ...special) : null,
-      arcade.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Arcade') : null,
-      arcade.length > 0 ? h('ul', { class: 'ledger' }, ...arcade) : null,
+      games.length > 0 ? h('h2', { class: 'sheet__sub' }, 'Daily games') : null,
+      games.length > 0 ? h('ul', { class: 'ledger' }, ...games) : null,
       h('h2', { class: 'sheet__sub' }, 'What is saved'),
       h(
         'p',

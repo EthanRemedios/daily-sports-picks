@@ -48,22 +48,22 @@ describe('picks', () => {
 
 describe('links with a pick', () => {
   it('carry the league and the span, and read back', () => {
-    const search = dailySearch('squads', TODAY, { league: 'nba', span: '10' });
-    expect(search).toBe('?mode=squads&league=nba&span=10&day=2026-12-03');
-    expect(parseRoute(search, TODAY)).toMatchObject({ view: 'mode', mode: 'squads', day: TODAY, pinned: true, pick: { league: 'nba', span: '10' } });
-    expect(dailyChallengeUrl('https://thedailytally.dev/?x=1#how', 'cuts', TODAY, { league: 'all', span: '5' })).toBe('https://thedailytally.dev/?mode=cuts&league=all&span=5&day=2026-12-03');
+    const search = dailySearch('statline', TODAY, { league: 'nba', span: '10' });
+    expect(search).toBe('?mode=statline&league=nba&span=10&day=2026-12-03');
+    expect(parseRoute(search, TODAY)).toMatchObject({ view: 'mode', mode: 'statline', day: TODAY, pinned: true, pick: { league: 'nba', span: '10' } });
+    expect(dailyChallengeUrl('https://thedailytally.dev/?x=1#how', 'rare', TODAY, { league: 'all', span: '5' })).toBe('https://thedailytally.dev/?mode=rare&league=all&span=5&day=2026-12-03');
   });
 
   it('leave the pick open when the link has none, so the last one is used', () => {
-    expect(parseRoute('?mode=rank', TODAY)).toMatchObject({ pick: null, pinned: false });
-    expect(parseRoute('?mode=rank&league=nhl', TODAY)).toMatchObject({ pick: null });
+    expect(parseRoute('?mode=rare', TODAY)).toMatchObject({ pick: null, pinned: false });
+    expect(parseRoute('?mode=rare&league=nhl', TODAY)).toMatchObject({ pick: null });
   });
 
-  it('refuse a league or span that does not exist, and keep "all" for daily games only', () => {
-    expect(parseRoute('?mode=bust&league=mlb&span=5', TODAY)).toEqual({ view: 'invalid', reason: 'league', value: 'mlb' });
-    expect(parseRoute('?mode=bust&league=nhl&span=3', TODAY)).toEqual({ view: 'invalid', reason: 'span', value: '3' });
-    expect(parseRoute('?mode=mystery&league=all', TODAY)).toEqual({ view: 'invalid', reason: 'league', value: 'all' });
-    expect(parseRoute('?mode=mystery&league=nba', TODAY)).toMatchObject({ league: 'nba', pick: null });
+  it('refuse a league or span that does not exist', () => {
+    expect(parseRoute('?mode=statline&league=mlb&span=5', TODAY)).toEqual({ view: 'invalid', reason: 'league', value: 'mlb' });
+    expect(parseRoute('?mode=statline&league=nhl&span=3', TODAY)).toEqual({ view: 'invalid', reason: 'span', value: '3' });
+    // a party game takes no pick
+    expect(parseRoute('?mode=grid&league=nba&span=5', TODAY)).toMatchObject({ mode: 'grid', pick: null });
   });
 });
 
@@ -72,11 +72,11 @@ describe('the last pick', () => {
     const memory = new Map<string, string>();
     const storage = { getItem: (key: string) => memory.get(key) ?? null, setItem: (key: string, value: string) => void memory.set(key, value), removeItem: (key: string) => void memory.delete(key) };
     const store = createStore(storage);
-    expect(store.pickFor('cuts')).toBeNull();
-    store.setPick('cuts', 'nhl-5');
-    expect(createStore(storage).pickFor('cuts')).toBe('nhl-5');
-    expect(createStore(storage).pickFor('rank')).toBeNull();
+    expect(store.pickFor('statline')).toBeNull();
+    store.setPick('statline', 'nhl-5');
+    expect(createStore(storage).pickFor('statline')).toBe('nhl-5');
+    expect(createStore(storage).pickFor('rare')).toBeNull();
     store.erase();
-    expect(createStore(storage).pickFor('cuts')).toBeNull();
+    expect(createStore(storage).pickFor('statline')).toBeNull();
   });
 });

@@ -10,6 +10,7 @@
  *                the first version applies from the launch day)
  */
 import { GAME_FILES } from '../src/shared/games';
+import { PEOPLE_GAMES } from './lib/daily';
 import { addDays, utcDay } from '../src/shared/dates';
 import { listLengths, publishDaily, readDailyIndex } from './lib/daily';
 import { loadFacts } from './lib/facts';
@@ -33,8 +34,8 @@ function main(): void {
   const started = Date.now();
   const result = publishDaily(paths, { from, id, dryRun, facts: loadFacts(paths) });
   console.log(`Daily games ${result.id}, from ${result.from}, built in ${Math.round((Date.now() - started) / 1000)}s. Days per list (Deep Cuts: the shortest of its three):`);
-  console.log(`  ${'pick'.padEnd(8)} ${GAME_FILES.map((game) => game.padStart(9)).join(' ')}`);
-  for (const row of listLengths(result.build)) console.log(`  ${row.pick.padEnd(8)} ${GAME_FILES.map((game) => String(row.lengths[game]).padStart(9)).join(' ')}`);
+  console.log(`  ${'pick'.padEnd(8)} ${[...GAME_FILES, ...PEOPLE_GAMES].map((game) => game.padStart(9)).join(' ')}`);
+  for (const row of listLengths(result.build)) console.log(`  ${row.pick.padEnd(8)} ${[...GAME_FILES, ...PEOPLE_GAMES].map((game) => String(row.lengths[game]).padStart(9)).join(' ')}`);
   if (dryRun) console.log('Preview only. Nothing was written.');
   else for (const file of result.written) console.log(`  wrote ${file.replace(`${REPO_ROOT}/`, '')}`);
 }

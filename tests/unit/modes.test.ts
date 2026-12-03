@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BLITZ_SECONDS, HIT_PAUSE_MS, MISS_PAUSE_MS, answerBlitz, blitzQuestion, newBlitz, showingAnswer, startBlitz, tickBlitz, timeLeft } from '../../src/modes/blitz';
 import { buildDeck, deckSeed, factsShown } from '../../src/modes/deck';
 import { HOLD_MS, MAX_PLAYERS, MIN_PLAYERS, cardFor, cleanNames, deal, groupWins, maxImposters, setupProblems, type PartySetup } from '../../src/modes/imposter';
 import { CLUES, MAX_WRONG_GUESSES, SOLVED_FLOOR, START_POINTS, askClue, clueText, dailyMystery, finalPoints, foldName, giveUp, guessPlayer, newMystery, pointsLeft, searchNames } from '../../src/modes/mystery';
-import { advanceStreak, answerStreak, clearedDeck, newStreak, streakQuestion } from '../../src/modes/streak';
 import { blitzTier, mysteryTier, roundTier, streakTier } from '../../src/modes/tiers';
 import type { MysteryPlayer, PartyWord } from '../../src/shared/extras';
 import { rngFor } from '../../src/shared/rng';
 import type { Question } from '../../src/shared/types';
-import { ADVANCE_GUARD_MS } from '../../src/state';
 import { closest, line, more } from '../helpers/questions';
 
 /** A small pool of distinct hand-made questions. Choice 0 is correct for every one of them. */
@@ -49,103 +46,6 @@ describe('dealing an arcade deck', () => {
     const pair = questions[3]!;
     const single = factsShown([pair]);
     expect(buildDeck(questions, { seed: 's', exclude: new Set([[...single][1]!]) })).not.toContain(pair);
-  });
-});
-
-describe('Sudden Death', () => {
-  const deck = pool(5);
-
-  it('counts correct answers until the first miss, then ends', () => {
-    const run = newStreak('2026-12-01', deck, false);
-    let now = 0;
-    for (let i = 0; i < 3; i += 1) {
-      expect(streakQuestion(run)).toBe(deck[i]);
-      expect(answerStreak(run, 0, now)).toBe(true);
-      expect(answerStreak(run, 1, now)).toBe(false); // one answer per question
-      expect(advanceStreak(run, now + ADVANCE_GUARD_MS - 1)).toBe(false); // a double tap cannot skip the reveal
-      now += ADVANCE_GUARD_MS;
-      expect(advanceStreak(run, now)).toBe(true);
-    }
-    expect(run.streak).toBe(3);
-    expect(answerStreak(run, 1, now)).toBe(true); // a miss
-    expect(run.missed).toBe(true);
-    expect(run.over).toBe(false); // the reveal of the miss is still on screen
-    expect(advanceStreak(run, now + ADVANCE_GUARD_MS)).toBe(true);
-    expect(run.over).toBe(true);
-    expect(run.streak).toBe(3);
-    expect(streakQuestion(run)).toBeUndefined();
-    expect(answerStreak(run, 0, now + 9999)).toBe(false);
-    expect(clearedDeck(run)).toBe(false);
-  });
-
-  it('ends cleanly when every question in the deck is answered', () => {
-    const run = newStreak('2026-12-01', deck, true);
-    deck.forEach((_, i) => {
-      answerStreak(run, 0, i * 1000);
-      advanceStreak(run, i * 1000 + ADVANCE_GUARD_MS);
-    });
-    expect(run.over).toBe(true);
-    expect(run.streak).toBe(5);
-    expect(clearedDeck(run)).toBe(true);
-    expect(newStreak('2026-12-01', [], false).over).toBe(true);
-  });
-});
-
-describe('Blitz', () => {
-  const deck = pool(9).filter((question) => question.mechanic !== 'closest');
-
-  it('does nothing until it is started, then runs the clock down', () => {
-    const run = newBlitz('2026-12-01', deck, false, 30);
-    expect(blitzQuestion(run)).toBeUndefined();
-    expect(answerBlitz(run, 0, 0)).toBe(false);
-    expect(timeLeft(run, 0)).toBe(30_000);
-    startBlitz(run, 1000);
-    startBlitz(run, 5000); // starting twice does not reset the clock
-    expect(timeLeft(run, 1000)).toBe(30_000);
-    expect(timeLeft(run, 21_000)).toBe(10_000);
-    expect(timeLeft(run, 99_000)).toBe(0);
-    expect(BLITZ_SECONDS).toContain(30);
-  });
-
-  it('scores correct answers, pauses longer on a miss, and takes one answer per question', () => {
-    const run = newBlitz('2026-12-01', deck, false, 60);
-    startBlitz(run, 0);
-    expect(answerBlitz(run, 0, 100)).toBe(true);
-    expect(answerBlitz(run, 1, 150)).toBe(false);
-    expect(showingAnswer(run, 200)).toBe(true);
-    expect(tickBlitz(run, 100 + HIT_PAUSE_MS - 1)).toBe('none');
-    expect(tickBlitz(run, 100 + HIT_PAUSE_MS)).toBe('next');
-    expect(run.index).toBe(1);
-    expect(showingAnswer(run, 100 + HIT_PAUSE_MS)).toBe(false);
-
-    const t = 1000;
-    expect(answerBlitz(run, 1, t)).toBe(true); // a miss
-    expect(tickBlitz(run, t + HIT_PAUSE_MS)).toBe('none'); // still showing the right answer
-    expect(tickBlitz(run, t + MISS_PAUSE_MS)).toBe('next');
-    expect(run.correct).toBe(1);
-    expect(run.log.map((entry) => entry.hit)).toEqual([true, false]);
-  });
-
-  it('stops when the clock runs out, even in the middle of an answer', () => {
-    const run = newBlitz('2026-12-01', deck, false, 30);
-    startBlitz(run, 0);
-    answerBlitz(run, 0, 29_900);
-    expect(tickBlitz(run, 30_000)).toBe('over');
-    expect(run.over).toBe(true);
-    expect(run.correct).toBe(1);
-    expect(answerBlitz(run, 0, 30_001)).toBe(false);
-    expect(tickBlitz(run, 31_000)).toBe('none');
-    expect(blitzQuestion(run)).toBeUndefined();
-  });
-
-  it('ends early if the deck runs out', () => {
-    const run = newBlitz('2026-12-01', deck.slice(0, 2), false, 90);
-    startBlitz(run, 0);
-    answerBlitz(run, 0, 10);
-    expect(tickBlitz(run, 10 + HIT_PAUSE_MS)).toBe('next');
-    answerBlitz(run, 0, 1000);
-    expect(tickBlitz(run, 1000 + HIT_PAUSE_MS)).toBe('over');
-    expect(run.correct).toBe(2);
   });
 });
 

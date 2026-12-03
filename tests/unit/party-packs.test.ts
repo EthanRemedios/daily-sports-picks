@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { closeCall, kickerLine, standingLine } from '../../src/copy';
 import {
   BULLSEYE_POINTS,
@@ -19,18 +19,13 @@ import {
   promptsFrom,
   standings,
 } from '../../src/modes/closest';
-import { MAX_WRONG_GUESSES, askClue, guessPlayer, mysteryRecord, newMystery, resumeMystery, saveMystery } from '../../src/modes/mystery';
-import { allPacksProgress, finishSet, nextSet, packKey, packProgress, setRecord } from '../../src/modes/packs';
-import { answerStreak, advanceStreak, newStreak, resumeStreak } from '../../src/modes/streak';
-import { DAILY_MODES, MODES, MODE_NAME, PACKS_SEARCH, isDailyMode, modeSearch, packChallengeUrl, packSearch, parseRoute } from '../../src/router';
+import { DAILY_MODES, MODES, MODE_NAME, isDailyMode, modeSearch, parseRoute } from '../../src/router';
 import { addDays } from '../../src/shared/dates';
-import type { MysteryPlayer } from '../../src/shared/extras';
 import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import { PACKS, PACK_SETS, PACK_SET_SIZE, SPECIAL_SIZE, packById, packForDay, packSets, specialQuestions, specialSets, weekdayOf } from '../../src/shared/packs';
 import type { Question } from '../../src/shared/types';
-import { bustShareText, cutsShareText, nameplateShareText, packShareText, rankShareText, specialShareText, squadsShareText } from '../../src/share';
+import { nameplateShareText, rareShareText, statlineShareText } from '../../src/share';
 import { ADVANCE_GUARD_MS, advance, answer, isFinished, newSitting, results, score } from '../../src/state';
-import { store } from '../../src/store';
 import { closest, line, more } from '../helpers/questions';
 
 const TODAY = '2026-12-02';
@@ -184,39 +179,6 @@ describe('the day’s special', () => {
 
   it('comes back empty rather than throwing when a pack has no questions', () => {
     expect(specialQuestions([], 'v1', TODAY).questions).toEqual([]);
-  });
-});
-
-describe('progress through the packs', () => {
-  beforeEach(() => store.erase());
-  const pack = packById('throwback')!;
-
-  it('keeps the best score per set, per version of the pool', () => {
-    expect(packProgress('v1', pack)).toEqual({ best: [null, null, null, null, null, null], played: 0, perfect: 0 });
-    expect(finishSet('v1', pack, 0, 3)).toBe(false);
-    expect(finishSet('v1', pack, 0, 2)).toBe(false);
-    expect(finishSet('v1', pack, 0, 5)).toBe(true);
-    finishSet('v1', pack, 2, 0);
-    expect(packProgress('v1', pack)).toEqual({ best: [5, null, 0, null, null, null], played: 2, perfect: 1 });
-    // a new pool starts the packs fresh
-    expect(packProgress('v2', pack).played).toBe(0);
-    expect(packKey('v1', 'throwback')).not.toBe(packKey('v2', 'throwback'));
-    expect(setRecord('v1', 'throwback', 0)).not.toBe(setRecord('v1', 'throwback', 1));
-    expect(allPacksProgress('v1')).toEqual({ played: 2, perfect: 1, total: PACKS.length * PACK_SETS });
-  });
-
-  it('finds the next set not played, wrapping round, and none once the pack is done', () => {
-    expect(nextSet('v1', pack, 0)).toBe(1);
-    finishSet('v1', pack, 1, 4);
-    expect(nextSet('v1', pack, 0)).toBe(2);
-    expect(nextSet('v1', pack, 5)).toBe(0);
-    for (let set = 0; set < PACK_SETS; set += 1) finishSet('v1', pack, set, 1);
-    expect(nextSet('v1', pack, 0)).toBeNull();
-  });
-
-  it('does not count a pack towards the streak', () => {
-    finishSet('v1', pack, 0, 5);
-    expect(store.streak(TODAY).current).toBe(0);
   });
 });
 
@@ -403,120 +365,40 @@ describe('what a reveal adds once the answer is out', () => {
   });
 });
 
-describe('links to the new games', () => {
-  it('knows every mode by name', () => {
-    expect(DAILY_MODES).toEqual(['cuts', 'squads', 'rank', 'bust', 'nameplate']);
+describe('links to the games', () => {
+  it('knows every game by name', () => {
+    expect(DAILY_MODES).toEqual(['statline', 'rare', 'nameplate']);
+    expect(MODES).toEqual(['statline', 'rare', 'nameplate', 'imposter', 'closest', 'grid']);
     for (const mode of MODES) expect(MODE_NAME[mode].length).toBeGreaterThan(0);
-    expect(isDailyMode('squads')).toBe(true);
-    expect(isDailyMode('streak')).toBe(false);
+    expect(isDailyMode('statline')).toBe(true);
+    expect(isDailyMode('grid')).toBe(false);
   });
 
-  it('dates the daily games and the special, and leaves party games and packs undated', () => {
-    expect(modeSearch('cuts', '2026-12-01')).toBe('?mode=cuts&day=2026-12-01');
-    expect(modeSearch('special', '2026-12-01')).toBe('?mode=special&day=2026-12-01');
+  it('dates the daily games, and leaves party games undated', () => {
+    expect(modeSearch('rare', '2026-12-01')).toBe('?mode=rare&day=2026-12-01');
     expect(modeSearch('closest', '2026-12-01')).toBe('?mode=closest');
-    expect(packSearch('throwback')).toBe('?mode=pack&pack=throwback');
-    expect(packSearch('throwback', 3)).toBe('?mode=pack&pack=throwback&set=3');
-    expect(packChallengeUrl('https://example.com/game/?day=2026-12-01#how', 'throwback', 2)).toBe('https://example.com/game/?mode=pack&pack=throwback&set=2');
-    expect(PACKS_SEARCH).toBe('?view=packs');
+    expect(modeSearch('grid', '2026-12-01')).toBe('?mode=grid');
   });
 
-  it('reads them back', () => {
-    expect(parseRoute('?mode=nameplate', TODAY)).toEqual({ pick: null, view: 'mode', mode: 'nameplate', day: TODAY, pinned: false, league: null, pack: null, set: null });
-    expect(parseRoute('?mode=bust&day=2026-12-01', TODAY)).toMatchObject({ mode: 'bust', day: '2026-12-01', pinned: true });
-    expect(parseRoute('?mode=pack&pack=throwback&set=3', TODAY)).toMatchObject({ mode: 'pack', pack: 'throwback', set: 3 });
-    expect(parseRoute('?mode=pack&pack=throwback', TODAY)).toMatchObject({ mode: 'pack', pack: 'throwback', set: null });
-    expect(parseRoute('?mode=pack&pack=Not%20OK&set=0', TODAY)).toMatchObject({ mode: 'pack', pack: null, set: null });
-    expect(parseRoute('?mode=pack&pack=throwback&set=abc', TODAY)).toMatchObject({ set: null });
-    // a set only means something for a pack
-    expect(parseRoute('?mode=cuts&pack=throwback&set=2', TODAY)).toMatchObject({ mode: 'cuts', pack: null, set: null });
+  it('reads them back, and says a retired game is retired', () => {
+    expect(parseRoute('?mode=nameplate', TODAY)).toEqual({ view: 'mode', mode: 'nameplate', day: TODAY, pinned: false, pick: null });
+    expect(parseRoute('?mode=statline&day=2026-12-01', TODAY)).toMatchObject({ mode: 'statline', day: '2026-12-01', pinned: true });
+    expect(parseRoute('?mode=grid', TODAY)).toMatchObject({ view: 'mode', mode: 'grid', pick: null });
     expect(parseRoute('?view=records', TODAY)).toEqual({ view: 'records' });
-    expect(parseRoute('?view=packs', TODAY)).toEqual({ view: 'packs' });
+    for (const old of ['cuts', 'squads', 'rank', 'bust', 'special', 'pack', 'streak', 'blitz', 'mystery']) expect(parseRoute(`?mode=${old}&day=2026-12-01`, TODAY)).toEqual({ view: 'retired', mode: old });
     expect(parseRoute('?mode=hopscotch', TODAY)).toEqual({ view: 'invalid', reason: 'mode', value: 'hopscotch' });
   });
 });
 
-describe('what the new games share', () => {
+describe('what the games share', () => {
   const url = 'https://example.com/?x';
 
   it('never gives an answer away', () => {
-    const cuts = cutsShareText(TODAY, [{ league: 'NHL', place: null }, { league: 'NBA', place: 6 }, { league: 'NFL', place: 10 }], 160, url);
-    expect(cuts.split('\n')).toEqual(['The Daily Tally: Deep Cuts', 'Wed, Dec 2, 2026', '⛏️ NHL ✖️ · NBA #6 · NFL #10 · 160 points', url]);
-    const squads = squadsShareText(TODAY, [[0, 0, 0, 1], [0, 0, 0, 0], [1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3]], 4, 1, url);
-    expect(squads.split('\n')).toEqual(['The Daily Tally: Squads', 'Wed, Dec 2, 2026', '🟦🟦🟦🟩', '🟦🟦🟦🟦', '🟩🟩🟩🟩', '🟧🟧🟧🟧', '🟪🟪🟪🟪', 'Solved with 1 mistake', url]);
-    expect(squadsShareText(TODAY, [], 2, 4, url)).toContain('2 of 4 groups');
-    expect(rankShareText(TODAY, [true, false, true, true, false], url)).toContain('🟩⬛🟩🟩⬛ 3/5');
-    expect(bustShareText(TODAY, '1,835', '4,099', 2, false, url)).toContain('🎯 1,835 of 4,099 with 2 cards');
-    expect(bustShareText(TODAY, '4,500', '4,099', 4, true, url)).toContain('💥 Bust at 4,500 of 4,099');
     const plate = nameplateShareText(TODAY, [['none', 'name', 'place'], ['place', 'place', 'place']], true, 6, url);
     expect(plate.split('\n')).toEqual(['The Daily Tally: Nameplate', 'Wed, Dec 2, 2026', '⬛🟨🟩', '🟩🟩🟩', '2/6', url]);
     expect(nameplateShareText(TODAY, [['none']], false, 6, url)).toContain('X/6');
-  });
-
-  it('names the pack for a special and a set', () => {
-    expect(specialShareText(TODAY, 'Snipers', [true, true, false, true, true], url).split('\n')).toEqual(['The Daily Tally: Snipers special', 'Wed, Dec 2, 2026', '🟩🟩⬛🟩🟩 4/5', url]);
-    expect(packShareText('Throwback', 3, [true, false, false, false, true], url).split('\n')).toEqual(['The Daily Tally: Throwback, set 3', '🟩⬛⬛⬛🟩 2/5', url]);
-  });
-});
-
-describe('arcade runs that are saved', () => {
-  const deck = [more(60, 40), line(60, 50), closest(41, [40, 50, 60]), more(70, 40)];
-
-  it('replays a Sudden Death run from its answers, ending it again if it had ended', () => {
-    const live = newStreak(TODAY, deck, false);
-    answerStreak(live, 0, 0);
-    advanceStreak(live, ADVANCE_GUARD_MS);
-    answerStreak(live, 0, 1000);
-    expect(live.answers).toEqual([0, 0]);
-
-    const resumed = newStreak(TODAY, deck, false);
-    resumeStreak(resumed, live.answers);
-    expect(resumed.streak).toBe(2);
-    expect(resumed.index).toBe(2);
-    expect(resumed.over).toBe(false);
-    expect(resumed.revealed).toBe(false);
-
-    const ended = newStreak(TODAY, deck, false);
-    resumeStreak(ended, [0, 1, 0, 0]);
-    expect(ended.over).toBe(true);
-    expect(ended.missed).toBe(true);
-    expect(ended.streak).toBe(1);
-    expect(ended.answers).toEqual([0, 1]);
-
-    const odd = newStreak(TODAY, deck, false);
-    resumeStreak(odd, [0, 7, 0]);
-    expect(odd.streak).toBe(1);
-    expect(odd.over).toBe(false);
-  });
-
-  it('puts a Mystery Player game back, but never onto a different player', () => {
-    const player = { id: 'p1', name: 'Player One' } as MysteryPlayer;
-    const game = newMystery('nba', TODAY, player, false);
-    askClue(game, 'position');
-    guessPlayer(game, 'x', 'Wrong Guy');
-    const saved = saveMystery(game);
-    expect(saved).toEqual({ player: 'p1', asked: ['position'], wrong: ['Wrong Guy'], status: 'playing' });
-
-    const resumed = newMystery('nba', TODAY, player, false);
-    resumeMystery(resumed, saved);
-    expect(resumed.asked).toEqual(['position']);
-    expect(resumed.wrong).toEqual(['Wrong Guy']);
-    expect(resumed.status).toBe('playing');
-
-    const other = newMystery('nba', TODAY, { id: 'p2', name: 'Player Two' } as MysteryPlayer, false);
-    resumeMystery(other, saved);
-    expect(other.asked).toEqual([]);
-
-    const solved = newMystery('nba', TODAY, player, false);
-    resumeMystery(solved, { ...saved, status: 'solved' });
-    expect(solved.status).toBe('solved');
-
-    const junk = newMystery('nba', TODAY, player, false);
-    resumeMystery(junk, { player: 'p1', asked: ['position', 'position', 'nonsense'], wrong: ['a', 'b', 'c', 'd', 'e', 'f', 'Player One'], status: 'whatever' });
-    expect(junk.asked).toEqual(['position']);
-    expect(junk.wrong).toHaveLength(MAX_WRONG_GUESSES);
-    expect(junk.status).toBe('lost');
-    resumeMystery(junk, null);
-    expect(mysteryRecord('nba')).toBe('mystery:nba');
+    expect(statlineShareText(TODAY, 3, true, 6, url).split('\n')).toEqual(['The Daily Tally: Stat Line', 'Wed, Dec 2, 2026', '📊 🟥🟥🟩⬜⬜⬜ 3/6', url]);
+    expect(statlineShareText(TODAY, 6, false, 6, url)).toContain('📊 🟥🟥🟥🟥🟥🟥 X/6');
+    expect(rareShareText(TODAY, [0, 3, null, 1, 2, 0, 3], 310, url).split('\n')).toEqual(['The Daily Tally: Rare Finds', 'Wed, Dec 2, 2026', '🟦🟨⬛🟩🟪🟦🟨 310 points', url]);
   });
 });

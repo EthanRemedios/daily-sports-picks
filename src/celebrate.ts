@@ -59,9 +59,9 @@ export function takeNews(day: string, id: string): News | null {
   return news;
 }
 
-/** The games that make up a day's card: the special and the five daily games. */
-export function dayCard(special: boolean): string[] {
-  return [...(special ? ['special'] : []), 'cuts', 'squads', 'rank', 'bust', 'nameplate'];
+/** The games that make up a day's card: the daily games. */
+export function dayCard(): string[] {
+  return ['statline', 'rare', 'nameplate'];
 }
 
 /** True when a game on the card was finished that day, with any pick. */
@@ -70,8 +70,8 @@ function playedOn(done: Record<string, unknown>, game: string): boolean {
 }
 
 /** How much of a day's card has been played. */
-export function dayProgress(day: string, special: boolean): { done: boolean[]; count: number; total: number } {
+export function dayProgress(day: string): { done: boolean[]; count: number; total: number } {
   const finished = store.doneOn(day);
-  const done = dayCard(special).map((game) => playedOn(finished, game));
+  const done = dayCard().map((game) => playedOn(finished, game));
   return { done, count: done.filter(Boolean).length, total: done.length };
 }

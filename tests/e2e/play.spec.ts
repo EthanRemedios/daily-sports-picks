@@ -5,17 +5,17 @@ import { formatDayLong } from '../../src/shared/dates';
 import { formatNumber } from '../../src/shared/format';
 import { subjectsOf } from '../../src/shared/keys';
 import { showName } from '../../src/views/round';
-import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, choose, next, openAt, playRound, questionsOf, readDay, right, roundPath, scoreOf, wrong } from './helpers';
+import { ALL_RIGHT, ALL_WRONG, MIXED_PICKS, NOW, ROUND_SIZE, TODAY, choose, next, openAt, playRound, questionsOf, readDay, right, roundPath, scoreOf, wrong, statlineOn, typeName } from './helpers';
 
 test.describe('home', () => {
   test('leads with the daily games, the first of them on screen without scrolling, and no rounds', async ({ page }) => {
     await openAt(page, NOW);
     await expect(page.getByRole('heading', { level: 1, name: 'The Daily Tally' })).toBeVisible();
     await expect(page.locator('.masthead__date')).toHaveText(formatDayLong(TODAY));
-    await expect(page.locator('.masthead__lede')).toHaveText('Five daily games and a special. Pick the league and seasons for each.');
+    await expect(page.locator('.masthead__lede')).toHaveText('Three new puzzles every day, and party games for a group. Pick the league and seasons for each puzzle.');
     await expect(page.locator('.tiles')).toHaveCount(0);
     const cards = page.locator('.modes--daily a.mode');
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(3);
     const box = (await cards.first().boundingBox())!;
     expect(box.y + box.height, 'the first card is fully on screen').toBeLessThanOrEqual(page.viewportSize()!.height);
   });
@@ -291,12 +291,12 @@ test.describe('reduced motion', () => {
     await expect(page.locator('[data-news="streak"]')).toBeVisible();
     await expect(page.locator('.square--hit')).toHaveCount(ROUND_SIZE);
 
-    // a daily game with a growing meter and a counting total: both simply show the new number
-    await page.goto('./?mode=bust');
-    await page.locator('[data-take]').click();
-    await still('bust');
-    const total = await page.locator('.meter').getAttribute('data-total');
-    await expect(page.locator('.meter__total')).toHaveText(Number(total).toLocaleString('en-US'));
+    // a daily game opening a clue: it is simply there
+    await page.goto('./?mode=statline');
+    const { answer, names } = statlineOn();
+    await typeName(page, names, names.find((name) => name !== answer)!);
+    await still('stat line clue');
+    await expect(page.locator('.clue')).toHaveCount(1);
   });
 });
 

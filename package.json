@@ -22,7 +22,8 @@
     "content:verify-sources": "tsx scripts/verify-sources.ts",
     "preview:single": "node scripts/single-file.mjs dist daily-sports-picks-preview.html",
     "content:extras": "tsx scripts/extras.ts",
-    "content:daily": "tsx scripts/daily.ts"
+    "content:daily": "tsx scripts/daily.ts",
+    "content:people": "tsx scripts/people.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

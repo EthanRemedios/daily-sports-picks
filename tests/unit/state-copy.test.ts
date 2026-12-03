@@ -1,4 +1,4 @@
-import { DAILY_MODES } from '../../src/router';
+import { DAILY_MODES, MODE_NAME } from '../../src/router';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,17 +61,18 @@ describe('one round in memory', () => {
 });
 
 describe('wording', () => {
-  it('says how many daily games there are and that each takes a pick, in the page as in the game', () => {
-    expect(numberWord(DAILY_MODES.length)).toBe('five');
+  it('names the six games and the pick, in the page as in the game', () => {
+    expect(numberWord(DAILY_MODES.length)).toBe('three');
     expect(numberWord(42)).toBe('42');
     // The static page text is written by hand, so it is checked against the game here.
     const page = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'index.html'), 'utf8').replace(/\s+/g, ' ');
-    expect(page).toContain('five puzzles a day from real'); // meta description
-    expect(page).toContain('Five puzzles a day. Pick your league and era.'); // link preview
-    expect(page).toContain('Every day there are five daily games and a themed special.'); // How it works
+    expect(page).toContain('Stat Line, Rare Finds and Nameplate every day'); // meta description
+    expect(page).toContain('Three sports puzzles a day, and party games for a group.'); // link preview
+    expect(page).toContain('Every day there are three new puzzles');
+    for (const name of Object.values(MODE_NAME)) expect(page, name).toContain(`<strong>${name}.</strong>`);
     expect(page).toContain('the last 10 or the last 5');
-    // The four rounds are retired: the page no longer offers them.
-    expect(page).not.toMatch(/four rounds|Four rounds|Pick a round/);
+    // Retired games are not offered any more.
+    expect(page).not.toMatch(/Sudden Death|Blitz|Mystery Player|Deep Cuts|Squads|Blind Rank|Pick a round/);
   });
 
   it('prints the season, the stat and the unit in every question', () => {

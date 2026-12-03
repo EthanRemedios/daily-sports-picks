@@ -6,14 +6,7 @@ import { nameplateLeague, rankSubject, bustSubject, squadScope } from '../../scr
 import { dailyKeys, latestExtras, loadLedger } from '../../scripts/lib/ledger';
 import { contentPaths, extrasFile } from '../../scripts/lib/paths';
 import { readIndex, readPublished, readPublishedExtras, validateContent } from '../../scripts/lib/validate';
-import { bustPuzzle } from '../../src/modes/bust';
-import { cutsBoards } from '../../src/modes/cuts';
-import { dayShown } from '../../src/modes/daily';
 import { factsShown } from '../../src/modes/deck';
-import { nameplateEntry } from '../../src/modes/nameplate';
-import { rankPuzzle } from '../../src/modes/rank';
-import { squadPuzzle } from '../../src/modes/squads';
-import { dailyMystery } from '../../src/modes/mystery';
 import { LEAGUES, STATS } from '../../src/shared/catalog';
 import { addDays } from '../../src/shared/dates';
 import type { ArcadePool, MysterySet, PartySet } from '../../src/shared/extras';
@@ -29,18 +22,15 @@ import {
   SQUAD_GROUPS,
   SQUAD_SIZE,
   bestBust,
-  boardKey,
-  dayOffset,
   onBoard,
   plateAnswer,
-  squadBoards,
   type BustSet,
   type CutsSet,
   type NameplateSet,
   type RankSet,
   type SquadSet,
 } from '../../src/shared/games';
-import { factKey, factKeysOf, subjectsOf } from '../../src/shared/keys';
+import { factKeysOf, subjectsOf } from '../../src/shared/keys';
 import { PACKS, PACK_SETS, PACK_SET_SIZE, SPECIAL_SIZE, packForDay, packSets, specialQuestions } from '../../src/shared/packs';
 
 /**
@@ -159,30 +149,6 @@ describe('the five daily games as published', () => {
   });
 });
 
-describe('nothing gives the day’s rounds away', () => {
-  it('holds for every published day, for all five games', () => {
-    expect(days.length).toBeGreaterThan(0);
-    for (const { day, manifest } of days) {
-      const shown = dayShown(manifest);
-      for (const board of cutsBoards(cuts, day, FROM, shown)) expect(shown.boards.has(boardKey(board.league, board.stat, board.season)), `${day} cuts`).toBe(false);
-      for (const key of squadBoards(squadPuzzle(squads, day, FROM, shown))) expect(shown.boards.has(key), `${day} squads`).toBe(false);
-      for (const puzzle of [rankPuzzle(rank, day, FROM, shown), bustPuzzle(bust, day, FROM, shown)]) {
-        for (const card of puzzle.cards) expect(shown.facts.has(factKey(puzzle.league, puzzle.stat, 'regular', card.season, card.id)), `${day} ${card.name}`).toBe(false);
-      }
-      const plate = nameplateEntry(nameplate, day, FROM, shown);
-      expect(shown.players[plate.league].has(plate.id), `${day} nameplate`).toBe(false);
-    }
-  });
-
-  it('still holds a full cycle later, when the lists come round again', () => {
-    const { manifest } = days[0]!;
-    const shown = dayShown(manifest);
-    const later = addDays(FROM, GAME_CYCLE);
-    expect(cutsBoards(cuts, later, FROM, dayShown(null))).toEqual(cutsBoards(cuts, FROM, FROM, dayShown(null)));
-    for (const board of cutsBoards(cuts, later, FROM, shown)) expect(shown.boards.has(boardKey(board.league, board.stat, board.season))).toBe(false);
-  });
-});
-
 describe('the checker catches a tampered game', () => {
   const rulesFor = (mutate: (bundle: Omit<ExtrasBundle, 'through'>) => void): string[] => {
     const bundle = structuredClone({ arcade, mystery, party, cuts, squads, rank, bust, nameplate });
@@ -270,59 +236,6 @@ describe('packs and specials on the published pool', () => {
       }
     }
     expect(seen.size).toBe(GAME_CYCLE * SPECIAL_SIZE);
-  });
-});
-
-describe('nothing comes round twice', () => {
-  const shownOn = new Map(days.map(({ day, manifest }) => [day, dayShown(manifest)]));
-  const cycle = Array.from({ length: GAME_CYCLE }, (_, i) => addDays(FROM, i));
-  const distinct = (keys: string[]): number => new Set(keys).size;
-
-  it('plays Squads, Blind Rank, Bust, Nameplate and Mystery Player straight through: a different one every day of the cycle', () => {
-    expect(distinct(cycle.map((day) => JSON.stringify(squadPuzzle(squads, day, FROM, shownOn.get(day) ?? dayShown(null)).groups.map((group) => group.members))))).toBe(GAME_CYCLE);
-    expect(distinct(cycle.map((day) => JSON.stringify(rankPuzzle(rank, day, FROM, shownOn.get(day) ?? dayShown(null)).cards)))).toBe(GAME_CYCLE);
-    expect(distinct(cycle.map((day) => JSON.stringify(bustPuzzle(bust, day, FROM, shownOn.get(day) ?? dayShown(null)).cards)))).toBe(GAME_CYCLE);
-    expect(distinct(cycle.map((day) => nameplateEntry(nameplate, day, FROM, shownOn.get(day) ?? dayShown(null)).id))).toBe(GAME_CYCLE);
-    for (const league of LEAGUES) {
-      const players = cycle.map((day) => dailyMystery(mystery.leagues[league], day, FROM, (shownOn.get(day) ?? dayShown(null)).players[league]).id);
-      expect(distinct(players), league).toBe(GAME_CYCLE);
-    }
-  });
-
-  it('never uses a card twice in Blind Rank or in Bust', () => {
-    for (const set of [rank, bust]) {
-      const cards = set.puzzles.flatMap((puzzle) => puzzle.cards.map((card) => `${puzzle.league}|${puzzle.stat}|${card.season}|${card.id}`));
-      expect(distinct(cards)).toBe(cards.length);
-    }
-  });
-
-  it('shows every Deep Cuts leaderboard once before any comes back', () => {
-    for (const league of LEAGUES) {
-      const boards = cycle.map((day) => {
-        const board = cutsBoards(cuts, day, FROM, shownOn.get(day) ?? dayShown(null))[LEAGUES.indexOf(league)]!;
-        return boardKey(board.league, board.stat, board.season);
-      });
-      const supply = cuts.boards.filter((board) => board.league === league).length;
-      // A league has three stats a season, so there are only so many leaderboards; each is used once per pass.
-      expect(distinct(boards.slice(0, Math.min(supply, GAME_CYCLE))), league).toBe(Math.min(supply, GAME_CYCLE));
-    }
-  });
-
-  it('never makes a game step aside for the rounds of a published day', () => {
-    for (const { day } of days) {
-      const shown = shownOn.get(day)!;
-      const at = dayOffset(day, FROM, GAME_CYCLE);
-      expect(squadPuzzle(squads, day, FROM, shown), day).toBe(squads.puzzles[at]);
-      expect(rankPuzzle(rank, day, FROM, shown), day).toBe(rank.puzzles[at]);
-      expect(bustPuzzle(bust, day, FROM, shown), day).toBe(bust.puzzles[at]);
-      expect(nameplateEntry(nameplate, day, FROM, shown), day).toBe(nameplate.entries[at]);
-      cutsBoards(cuts, day, FROM, shown).forEach((board, i) => expect(board, day).toBe(cuts.boards[cuts.order[LEAGUES[i]!]![at]!]));
-      for (const league of LEAGUES) {
-        const list = mystery.leagues[league].players;
-        expect(dailyMystery(mystery.leagues[league], day, FROM, shown.players[league]), day).toBe(list[dayOffset(day, FROM, list.length)]);
-      }
-      expect(specialQuestions(arcade.questions, arcade.id, day, shown.facts).questions, day).toEqual(specialQuestions(arcade.questions, arcade.id, day).questions);
-    }
   });
 });
 

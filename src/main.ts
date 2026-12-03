@@ -1,36 +1,29 @@
 import './styles.css';
 import { takeFinish } from './celebrate';
-import { LoadError, loadDailyIndex, loadDaily, loadDay, loadExtras, loadIndex, resetData } from './data';
+import { LoadError, loadDailyIndex, loadDaily, loadExtras, loadGrid, loadIndex, loadDay, resetData } from './data';
 import { h } from './dom';
 import { celebrate, runCounts, stagger } from './fx';
-import { factsShown } from './modes/deck';
-import { subjectsOf } from './shared/keys';
-import { MODES, MODE_NAME, PACKS_SEARCH, dailySearch, isDailyMode, modeSearch, packSearch, parseRoute, roundSearch, type DailyModeId, type ModeId, type Route } from './router';
-import { openBlitz } from './screens/blitz';
-import { openBust } from './screens/bust';
+import { MODES, MODE_NAME, dailySearch, isDailyMode, parseRoute, roundSearch, type DailyModeId, type Route } from './router';
 import { openClosest } from './screens/closest';
-import { openCuts } from './screens/cuts';
+import { openGrid } from './screens/grid';
 import { openImposter } from './screens/imposter';
-import { openMystery, openMysteryPicker } from './screens/mystery';
-import { openPackSet, openSpecial } from './screens/quiz';
 import { openNameplate } from './screens/nameplate';
-import { openRank } from './screens/rank';
+import { openRare } from './screens/rare';
 import { openRound } from './screens/round';
-import { openSquads } from './screens/squads';
-import { openStreak } from './screens/streak';
+import { openStatLine } from './screens/statline';
 import type { Screen, Stage } from './screens/types';
 import { addDays, formatDayShort, utcDay } from './shared/dates';
-import { extrasFor, type ArcadePool, type MysterySet, type PartySet } from './shared/extras';
-import type { BustSet, CutsSet, NameplateSet, RankSet, SquadSet } from './shared/games';
-import { PACK_SETS, packById } from './shared/packs';
+import { extrasFor, type ArcadePool, type PartySet } from './shared/extras';
+import type { NameplateSet } from './shared/games';
 import { DEFAULT_PICK, dailyFor, firstDailyDay, parsePickKey, pickKey, type DailyIndex, type Pick } from './shared/picks';
+import type { RareSet } from './shared/rare';
+import type { StatLineSet } from './shared/statline';
 import { store } from './store';
 import type { DayIndex, DayManifest } from './shared/types';
 import { SITE_NAME } from './share';
 import { archiveView } from './views/archive';
-import { noticeView, type App } from './views/common';
+import { homeLink, noticeView, type App } from './views/common';
 import { lineupView, rememberTab } from './views/lineup';
-import { packView, packsView } from './views/packs';
 import { recordsView } from './views/records';
 
 const root = document.getElementById('app') as HTMLElement;
@@ -188,15 +181,16 @@ async function render(focus: boolean): Promise<void> {
   }
 
   if (route.view === 'records') {
-    mount(recordsView({ today, pool: extrasFor(index.extras, today)?.id ?? null, app }), 'Your records', focus);
+    mount(recordsView({ today, app }), 'Your records', focus);
     return;
   }
 
-  if (route.view === 'packs') {
-    rememberTab('packs');
-    const ref = extrasFor(index.extras, today);
-    if (!ref) mount(noticeView({ title: 'Packs are not available yet', body: ['The themed packs have not been published on this site.'], today }), 'Packs', focus);
-    else mount(packsView({ today, poolId: ref.id }), 'Packs', focus);
+  if (route.view === 'retired') {
+    mount(
+      noticeView({ title: 'That game has been retired', body: ['The Daily Tally now has six games: Stat Line, Rare Finds and Nameplate every day, and Imposter, Closest Wins and Big Board for a group.'], today, action: h('p', {}, homeLink('Go to today’s games', 'button button--primary')) }),
+      'Game retired',
+      focus,
+    );
     return;
   }
 
@@ -207,14 +201,13 @@ async function render(focus: boolean): Promise<void> {
   }
 
   if (route.view === 'home') {
-    const arcade = extrasFor(index.extras, today) !== null;
     const games = dailyFor(daily.versions, today) !== null;
-    if (!arcade && !games) {
+    if (!games) {
       mount(noticeView({ title: 'Today’s games are not published yet', body: [`${coverageSentence(openDays(index, daily, today))}`], published: openDays(index, daily, today), today, action: null }), SITE_NAME, focus);
       return;
     }
     homeDay = today;
-    mount(lineupView({ day: today, today, home: true, justRolledOver, arcade, extras: games, pool: extrasFor(index.extras, today)?.id ?? null, app }), SITE_NAME, focus);
+    mount(lineupView({ day: today, today, home: true, justRolledOver, extras: games, app }), SITE_NAME, focus);
     return;
   }
 
@@ -227,7 +220,7 @@ async function render(focus: boolean): Promise<void> {
   if (route.view === 'day') {
     const home = route.day === today;
     mount(
-      lineupView({ day: route.day, today, home, arcade: home && extrasFor(index.extras, today) !== null, extras: dailyFor(daily.versions, route.day) !== null, pool: extrasFor(index.extras, route.day)?.id ?? null, app }),
+      lineupView({ day: route.day, today, home, extras: dailyFor(daily.versions, route.day) !== null, app }),
       `Lineup for ${formatDayShort(route.day)}`,
       focus,
     );
@@ -269,100 +262,40 @@ function stage(today: string): Stage {
 
 type OpenDaily = (stage: Stage, set: unknown, from: string, day: string, pick: Pick, focus: boolean) => Screen;
 
-/** The five daily games. Each one reads its own file and nothing else. */
+/** The three daily games. Each reads its own list for the pick, and nothing else. */
 const OPEN_DAILY: Record<DailyModeId, OpenDaily> = {
-  cuts: (stage, set, from, day, pick, focus) => openCuts(stage, set as CutsSet, from, day, pick, focus),
-  squads: (stage, set, from, day, pick, focus) => openSquads(stage, set as SquadSet, from, day, pick, focus),
-  rank: (stage, set, from, day, pick, focus) => openRank(stage, set as RankSet, from, day, pick, focus),
-  bust: (stage, set, from, day, pick, focus) => openBust(stage, set as BustSet, from, day, pick, focus),
+  statline: (stage, set, from, day, pick, focus) => openStatLine(stage, set as StatLineSet, from, day, pick, focus),
+  rare: (stage, set, from, day, pick, focus) => openRare(stage, set as RareSet, from, day, pick, focus),
   nameplate: (stage, set, from, day, pick, focus) => openNameplate(stage, set as NameplateSet, from, day, pick, focus),
 };
 
-/** Everything that is not one of the four rounds. Each mode loads only the one file it needs. */
 async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayIndex, daily: DailyIndex, today: string, token: number, focus: boolean): Promise<void> {
-  const name = route.mode === 'special' ? 'special' : MODE_NAME[route.mode];
-
-  if (route.mode === 'pack') {
-    await renderPack(route, index, today, token, focus);
+  if (isDailyMode(route.mode)) {
+    await renderDaily(route, route.mode, index, daily, today, token, focus);
     return;
   }
-
-  if (route.mode === 'imposter' || route.mode === 'closest') {
-    // Party games are the same every day: they use whatever version is current.
+  // Party games are the same every day: they use whatever version is current.
+  const name = MODE_NAME[route.mode];
+  try {
+    if (route.mode === 'grid') {
+      const ref = dailyFor(daily.versions, today);
+      if (!ref) throw new LoadError('Big Board is not published on this site.', true);
+      const bank = await loadGrid(ref.id);
+      if (token === renderToken) current = openGrid(stage(today), bank, focus);
+      return;
+    }
     const ref = extrasFor(index.extras, today);
     if (!ref) {
       mount(noticeView({ title: `${name} is not available yet`, body: ['This game has not been published on this site.'], today }), name, focus);
       return;
     }
-    try {
-      if (route.mode === 'imposter') {
-        const words = await loadExtras<PartySet>(ref.id, 'party');
-        if (token === renderToken) current = openImposter(stage(today), words, focus);
-      } else {
-        const pool = await loadExtras<ArcadePool>(ref.id, 'arcade');
-        if (token === renderToken) current = openClosest(stage(today), pool, focus);
-      }
-    } catch (error) {
-      if (token === renderToken) loadFailure(error, today, focus);
+    if (route.mode === 'imposter') {
+      const words = await loadExtras<PartySet>(ref.id, 'party');
+      if (token === renderToken) current = openImposter(stage(today), words, focus);
+    } else {
+      const pool = await loadExtras<ArcadePool>(ref.id, 'arcade');
+      if (token === renderToken) current = openClosest(stage(today), pool, focus);
     }
-    return;
-  }
-
-  if (route.day > today) {
-    mount(
-      noticeView({ title: `This ${name} opens ${formatDayShort(route.day)}`, body: ['Every daily game opens at 00:00 UTC on its date, for everyone at the same moment.'], published: openDays(index, daily, today), today }),
-      name,
-      focus,
-    );
-    return;
-  }
-  if (isDailyMode(route.mode)) {
-    await renderDaily(route, route.mode, index, daily, today, token, focus);
-    return;
-  }
-
-  const ref = extrasFor(index.extras, route.day);
-  if (!ref) {
-    mount(noticeView({ title: `No ${name} for ${formatDayShort(route.day)}`, body: ['That date is from before this game was added.'], published: openDays(index, daily, today), today }), name, focus);
-    return;
-  }
-  // Fixed for as long as the game is on screen, exactly like a round.
-  if (!route.pinned) go(modeSearch(route.mode as ModeId, route.day, route.league), true);
-
-  try {
-    if (route.mode === 'mystery') {
-      if (!route.league) {
-        current = openMysteryPicker(stage(today), route.day, focus);
-        return;
-      }
-      // The day's player is never someone who is in that day's daily rounds.
-      const league = route.league;
-      const [set, manifest] = await Promise.all([loadExtras<MysterySet>(ref.id, 'mystery'), index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null)]);
-      if (token !== renderToken) return;
-      const inRounds = new Set(
-        manifest
-          ? Object.values(manifest.rounds)
-              .flat()
-              .filter((question) => question.league === league)
-              .flatMap((question) => subjectsOf(question).map((subject) => subject.id))
-          : [],
-      );
-      current = openMystery(stage(today), set, ref.from, league, route.day, inRounds, focus);
-      return;
-    }
-    // Sudden Death and Blitz never deal a total that is in that day's daily rounds.
-    const [pool, manifest] = await Promise.all([
-      loadExtras<ArcadePool>(ref.id, 'arcade'),
-      index.days.includes(route.day) ? loadDay(route.day) : Promise.resolve(null),
-    ]);
-    if (token !== renderToken) return;
-    const rounds = manifest ? Object.values(manifest.rounds).flat() : [];
-    if (route.mode === 'special') {
-      current = openSpecial(stage(today), pool, route.day, rounds, focus);
-      return;
-    }
-    const exclude = factsShown(rounds);
-    current = route.mode === 'streak' ? openStreak(stage(today), pool, route.day, exclude, focus) : openBlitz(stage(today), pool, route.day, exclude, focus);
   } catch (error) {
     if (token === renderToken) loadFailure(error, today, focus);
   }
@@ -374,6 +307,14 @@ async function renderMode(route: Extract<Route, { view: 'mode' }>, index: DayInd
  */
 async function renderDaily(route: Extract<Route, { view: 'mode' }>, mode: DailyModeId, index: DayIndex, daily: DailyIndex, today: string, token: number, focus: boolean): Promise<void> {
   const name = MODE_NAME[mode];
+  if (route.day > today) {
+    mount(
+      noticeView({ title: `This ${name} opens ${formatDayShort(route.day)}`, body: ['Every daily game opens at 00:00 UTC on its date, for everyone at the same moment.'], published: openDays(index, daily, today), today }),
+      name,
+      focus,
+    );
+    return;
+  }
   const ref = dailyFor(daily.versions, route.day);
   if (!ref) {
     mount(noticeView({ title: `No ${name} for ${formatDayShort(route.day)}`, body: ['That date is from before this game was added.'], published: openDays(index, daily, today), today }), name, focus);
@@ -388,29 +329,6 @@ async function renderDaily(route: Extract<Route, { view: 'mode' }>, mode: DailyM
     const set = await loadDaily<{ v: number; id: string }>(ref.id, mode, pickKey(pick));
     if (token !== renderToken) return;
     current = OPEN_DAILY[mode](stage(today), set, ref.from, route.day, pick, focus);
-  } catch (error) {
-    if (token === renderToken) loadFailure(error, today, focus);
-  }
-}
-
-/** A pack's page, or one of its sets. Packs are the same every day, so there is no date in their links. */
-async function renderPack(route: Extract<Route, { view: 'mode' }>, index: DayIndex, today: string, token: number, focus: boolean): Promise<void> {
-  const ref = extrasFor(index.extras, today);
-  const pack = packById(route.pack);
-  if (!ref || !pack) {
-    // No such pack: show the ones there are.
-    go(PACKS_SEARCH, true);
-    void render(focus);
-    return;
-  }
-  if (route.set === null || route.set > PACK_SETS) {
-    if (route.set !== null) go(packSearch(pack.id), true);
-    mount(packView({ pack, poolId: ref.id }), pack.name, focus);
-    return;
-  }
-  try {
-    const pool = await loadExtras<ArcadePool>(ref.id, 'arcade');
-    if (token === renderToken) current = openPackSet(stage(today), pool, pack, route.set - 1, focus);
   } catch (error) {
     if (token === renderToken) loadFailure(error, today, focus);
   }
